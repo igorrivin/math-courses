@@ -1,5 +1,5 @@
 \section{Periodic tails are fixed points}
-\label{sec:periodic-fixed-points}
+\label{sec:periodic-fixed-points}\index{continued fraction!periodic expansions}
 
 The matrix language answers a question that the nested notation conceals:
 what kind of number can a repeating continued fraction represent?
@@ -20,7 +20,7 @@ we do not call those eventually periodic here.
 \end{definition}
 
 \begin{definition}
-A \emph{quadratic irrational} (or quadratic surd) is an irrational real
+A \emph{quadratic irrational}\index{quadratic irrational} (or quadratic surd) is an irrational real
 root of a quadratic polynomial with integer coefficients. Its other root
 is its \emph{conjugate}, written $x'$. Equivalently,
 \[
@@ -59,7 +59,7 @@ strictly positive.
 \end{warningbox}
 
 \begin{theorem}[Lagrange]
-\label{thm:lagrange-periodicity}
+\label{thm:lagrange-periodicity}\index{Lagrange, Joseph-Louis!periodic continued fractions}\index{Lagrange's periodicity theorem}
 A real number has an eventually periodic simple continued fraction if and
 only if it is a quadratic irrational.
 \end{theorem}
@@ -203,7 +203,11 @@ Indeed,
  =\frac{Q_n}{\sqrt D-P_{n+1}}
  =\frac{P_{n+1}+\sqrt D}{(D-P_{n+1}^2)/Q_n}.
 \]
-Since $P_{n+1}\congr-P_n\pmod{Q_n}$, the new $Q_{n+1}$ is an integer.
+The sum $P_{n+1}+P_n=a_nQ_n$ is divisible by $Q_n$. Multiplying
+by $P_{n+1}-P_n$ shows that $P_{n+1}^2-P_n^2$ is divisible by $Q_n$
+as well. Since $Q_n$ already divides $D-P_n^2$, it divides
+$D-P_{n+1}^2$, so the new $Q_{n+1}$ is an integer. This works even
+when $Q_n$ is negative.
 It is nonzero because $D$ is not a square. The equality
 $D-P_{n+1}^2=Q_nQ_{n+1}$ supplies the divisibility condition for the
 next step. Thus the representation persists forever with the same $D$.
@@ -254,7 +258,7 @@ quadratic. It does \emph{not} tell us which quadratic irrationals have
 no initial nonrepeating segment. That distinction is Galois's theorem.
 
 \begin{theorem}[Galois's pure-periodicity criterion]
-\label{thm:galois}
+\label{thm:galois}\index{Galois, Évariste!periodic continued fractions}\index{Galois's periodicity criterion}
 The simple continued fraction of a quadratic irrational $x$ is purely
 periodic if and only if $x$ is reduced:
 \[
@@ -299,6 +303,21 @@ For instance, the finite map $0\mapsto1$, $1\mapsto1$ has an initial
 segment when started at $0$; finiteness alone does not exclude one.
 \end{bigidea}
 
+\begin{historicalnote}{Évariste Galois}{1811--1832}
+\historicalimage{galois}{https://www.numdam.org/item/ASENS_1896_3_13__197_0/}{Drawn from memory by his brother Alfred in 1848.}
+\tcblower
+\index{Galois, Évariste}\phantomsection\label{bio:galois}
+Open Galois's first published paper and the byline identifies him as
+a pupil at the Collège Louis-le-Grand. He was seventeen. The paper is
+about the continued fractions on this very page. He noticed that
+reading the repeating block backwards gives information about the
+\emph{other} root of the quadratic equation. His later work on
+symmetries of polynomial roots made his name famous. Here we can
+read a discovery from his school days in much the same form in which
+he offered it to his first readers.
+\historicalreading{Galois}{\href{https://www.numdam.org/item/AMPA_1828-1829__19__294_0/}{Galois's 1829 paper}}
+\end{historicalnote}
+
 \begin{example}[Two inequalities, both necessary]
 The number $\sqrt2=[1;\overline2]$ is not reduced, because
 $-\sqrt2<-1$. It is eventually but not purely periodic.
@@ -320,7 +339,7 @@ detects pure periodicity despite the first way of writing the digits.
 \end{example}
 
 \begin{corollary}[The conjugate reverses the period]
-\label{cor:period-reversal}
+\label{cor:period-reversal}\index{continued fraction!reversing a period}
 If $x=[\overline{b_0,\ldots,b_{\ell-1}}]$, then
 \[
  -\frac1{x'}=[\overline{b_{\ell-1},\ldots,b_0}].

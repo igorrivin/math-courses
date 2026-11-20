@@ -1,0 +1,91 @@
+{
+  "verifiedOn": "17 November 2026",
+  "projects": [
+    {
+      "id": "a", "title": "Are a classifier’s probabilities reliable?", "area": "Machine learning · Calibration",
+      "data": "Penguins: Adelie versus Gentoo, using four physical measurements.", "dataset": "penguins",
+      "question": "Compare a constant probability with logistic regression and, optionally, a small tree. How informative are their predicted probabilities?",
+      "plan": "Keep preprocessing in the training data. On held-out cases, report a confusion matrix, Brier score, and a reliability plot with a few bins and their counts. Keep island out of the primary model.",
+      "math": "Derive E[(Y − q)²] = p(1 − p) + (q − p)² for a Bernoulli outcome. Quantify uncertainty in the mean Brier score, conditional on the fitted model and an appropriate independence assumption.",
+      "caution": "Missing measurements, small test sets, and localized sampling matter. Do not tune probability calibration on the final test set."
+    },
+    {
+      "id": "b", "title": "How expensive is a false spam alarm?", "area": "Machine learning · Conditional probability",
+      "data": "Spambase: 4,601 email feature vectors.", "dataset": "spambase",
+      "question": "Choose a decision threshold using an explicit cost ratio, and measure the tradeoff between missed spam and legitimate messages blocked.",
+      "plan": "Compare a constant decision with logistic regression or a small tree. Choose the threshold on validation data. Report false-positive and false-negative rates, precision, their denominators, and an interval for at least one conditional error rate. Keep duplicate feature vectors in the same split.",
+      "math": "Derive expected cost as false-positive cost × (1 − prevalence) × false-positive rate plus false-negative cost × prevalence × false-negative rate. Use Bayes’ rule to explain how precision changes with prevalence when conditional error rates stay fixed.",
+      "caution": "This is an old, personalized email sample. Its results do not establish the performance of a modern spam filter."
+    },
+    {
+      "id": "c", "title": "How predictable is a wine-quality score?", "area": "Regression · Paired comparisons",
+      "data": "Red Wine Quality: 1,599 wines and 11 chemical measurements.", "dataset": "wine",
+      "question": "Compare the training median with a simple regression and, optionally, a shallow tree using mean absolute error.",
+      "plan": "Treat quality as an ordered numeric score and explain the limits of equal score distances. Audit duplicates before splitting. Show residuals and errors in preselected score ranges; evaluate both frozen predictors on the same held-out wines.",
+      "math": "Derive why a median minimizes expected absolute loss. Analyze paired baseline-minus-model absolute losses and quantify uncertainty in their mean.",
+      "caution": "Extreme quality scores are rare. Predictive associations do not identify causal effects of changing chemical measurements."
+    },
+    {
+      "id": "d", "title": "Can we predict tomorrow’s bicycle demand?", "area": "Forecasting · Dependence",
+      "data": "UCI Bike Sharing day.csv: 731 dated daily observations.", "dataset": "bike",
+      "question": "Compare yesterday’s count or last week’s count with one simple model for next-day demand.",
+      "plan": "Use calendar features and properly lagged counts. Fix chronological training, validation, and final-test periods before fitting. Report mean absolute error and errors by month or weekday.",
+      "math": "Write the covariance terms in the variance of an average error. Use justified time-block resampling, or report variation across nonoverlapping periods descriptively without claiming an independent-row confidence interval.",
+      "caution": "The total equals casual plus registered: both components leak the target. Observed next-day weather is unavailable at forecast time; using it changes the prediction question."
+    },
+    {
+      "id": "e", "title": "How stable is a fuel-economy relationship?", "area": "Regression · Missing data",
+      "data": "Auto MPG: 398 cars, with six missing horsepower values.", "dataset": "mpg",
+      "question": "Study fuel economy and weight, and ask how the fitted relationship changes when model year is included.",
+      "plan": "Compare a constant predictor with a small regression, inspect residuals, and evaluate held-out errors. Omit car names as predictors. If horsepower is included, compare complete cases with imputation learned only from training data.",
+      "math": "Define the conditional mean being estimated and derive the one-predictor least-squares slope. Quantify uncertainty in a coefficient or held-out mean loss under stated assumptions.",
+      "caution": "Vintage cars are not a random sample of today’s fleet. Association is not the effect of physically reducing a car’s weight."
+    },
+    {
+      "id": "f", "title": "What can a difference of penguin means tell us?", "area": "Classical inference · Student’s t",
+      "data": "The authors’ penguins.csv, which retains year; restrict the analysis to Adelie penguins.", "dataset": "penguins",
+      "question": "Estimate the male-minus-female mean body-mass difference, with its uncertainty and sampling assumptions visible.",
+      "plan": "Show distributions, group sizes, missingness, a Welch interval, and a two-sided test. Interpret the difference in grams. Repeat within an adequately represented island or year as a labeled sensitivity analysis.",
+      "math": "Derive the variance of a difference of independent sample means and explain Welch’s standard error. Distinguish exact normal-sample results from large-sample approximations, and non-rejection from practical equivalence.",
+      "caution": "Sex was not randomly assigned. Localized sampling and shared environmental conditions limit causal and population claims; a row bootstrap does not remove dependence."
+    },
+    {
+      "id": "g", "title": "Do shellfish categories have the same ring-count distribution?", "area": "Classical inference · Chi-square",
+      "data": "Abalone: 4,177 records, with M, F, and I (infant) categories.", "dataset": "abalone",
+      "question": "Compare ring-count distributions across the three recorded categories using a contingency table.",
+      "plan": "Fix ring groups at ≤8, 9–11, and ≥12 before inspecting associations. Show observed and expected counts, Pearson’s statistic, degrees of freedom, and an approximate p-value. Add row proportions and Cramér’s V; check expected counts.",
+      "math": "Derive expected counts under independence and explain (r − 1)(c − 1) degrees of freedom. Work one cell’s contribution by hand and discuss the effect of bin choices.",
+      "caution": "I means infant, so the categories mix sex with life stage. Association with an age proxy does not identify a causal sex effect."
+    },
+    {
+      "id": "h", "title": "When does a 5% test behave like a 5% test?", "area": "Simulation · Size and power",
+      "data": "Reproducible simulated data; no external download is needed.", "dataset": null,
+      "question": "Study the rejection rate of a two-sided one-sample t-test under different distributions and sample sizes.",
+      "plan": "Use n = 10, 30, 100 and at least 2,000 independent replications per condition. Compare N(0,1), Exp(1) − 1, and the mixture 0.95 N(0,1) + 0.05 N(0,25), where the second normal parameter is variance. Repeat under a stated nonzero mean shift to study power.",
+      "math": "Derive the Monte Carlo standard error √[r̂(1 − r̂)/B]. Explain exact normal calibration versus approximation, size versus power, and why one simulation cannot prove validity.",
+      "caution": "Keep the null means at zero, use independent replications, and distinguish the number of repetitions from the sample size within each repetition."
+    },
+    {
+      "id": "i", "title": "Does a physical randomizer fit its model?", "area": "Data collection · Goodness of fit",
+      "data": "Your ordered record of 300 throws of one six-sided die.", "dataset": null,
+      "question": "Test a uniform face-probability model and investigate what the result can and cannot say about the die.",
+      "plan": "Write the sampling, stopping, and invalid-throw rules before collecting data. Report face proportions, expected counts, Pearson’s statistic, five degrees of freedom, and an approximate p-value; compare with null simulation. Inspect runs or lagged patterns descriptively.",
+      "math": "Derive face-count means, variances, and cross-covariances from indicators. Explain the single total-count constraint. Simulate power against (0.10, 0.10, 0.10, 0.10, 0.10, 0.50) and a prespecified milder alternative, including Monte Carlo error.",
+      "caution": "Do not stop when the result becomes interesting. Fair marginal counts do not establish independent throws."
+    }
+  ],
+  "datasets": [
+    {"id":"penguins","name":"Penguins","openml":42585,"version":1,"size":"344 rows · 6 predictors","target":"species","note":"Missing measurements and sex coding need an audit. For project F use the authors’ CSV, which includes year.","original":"https://allisonhorst.github.io/palmerpenguins/","sourceName":"Authors’ documentation and CSV"},
+    {"id":"spambase","name":"Spambase","openml":44,"version":1,"size":"4,601 rows · 57 predictors","target":"class (1 = spam)","note":"Audit duplicate feature vectors; the sample is historical and personalized.","original":"https://archive.ics.uci.edu/dataset/94/spambase","sourceName":"UCI source"},
+    {"id":"wine","name":"Red Wine Quality","openml":40691,"version":1,"size":"1,599 rows · 11 predictors","target":"class (quality score)","note":"Parse ordered scores numerically. UCI’s CSV uses semicolons; red and white wines are separate files.","original":"https://archive.ics.uci.edu/dataset/186/wine+quality","sourceName":"UCI source and CSV files"},
+    {"id":"mpg","name":"Auto MPG","openml":196,"version":1,"size":"398 rows · 7 predictors","target":"class (miles per gallon)","note":"Six horsepower values are missing. OpenML’s model column means model year.","original":"https://archive.ics.uci.edu/dataset/9/auto+mpg","sourceName":"UCI source"},
+    {"id":"abalone","name":"Abalone","openml":183,"version":1,"size":"4,177 rows · 8 predictors","target":"Class_number_of_rings","note":"Convert ring labels to numbers. Category I means infant, not an unknown sex.","original":"https://archive.ics.uci.edu/dataset/1/abalone","sourceName":"UCI source"},
+    {"id":"bike","name":"Bike Sharing","openml":42712,"version":2,"size":"17,379 hourly rows · 14 other columns","target":"count","note":"Drop casual and registered. Project D uses UCI day.csv instead: 731 dated daily rows.","original":"https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset","sourceName":"UCI source: recommended day.csv"}
+  ],
+  "stages": [
+    {"name":"Proposal","points":10,"deliverable":"Suggested one page: question, data version, target, analysis and validation plan.","criteria":"Question and target 4; data and feasibility 3; plan 3."},
+    {"name":"Checkpoint","points":15,"deliverable":"Suggested two pages plus a runnable draft: audit, baseline, preliminary findings and revisions.","criteria":"Data audit 5; initial evidence 5; reproducibility and revision 5."},
+    {"name":"Final report","points":60,"deliverable":"Suggested 6–8 main pages including figures; references and technical appendices extra.","criteria":"Mathematics 20; design and validity 15; results and uncertainty 10; reproducibility and provenance 10; exposition 5."},
+    {"name":"Oral explanation","points":15,"deliverable":"Suggested six-minute presentation and four minutes of questions; explain a calculation or code segment.","criteria":"Design 5; ownership of the work 5; interpretation and limits 5."}
+  ]
+}

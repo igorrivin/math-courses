@@ -33,6 +33,11 @@
 \setlist{itemsep=2pt,topsep=5pt}
 \setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*}
 
+% Leave room for two-digit chapter and section numbers in the contents.
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{3em}}
+\makeatother
+
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{muted}\nouppercase{\leftmark}}
@@ -118,10 +123,13 @@
 \input{chapters/08_estimation_testing}
 \input{chapters/09_bayesian_inference}
 \input{chapters/10_exchangeability}
+\input{chapters/11_hypothesis_testing}
+\input{chapters/12_t_chi_square}
 
 \appendix
 \input{chapters/calculus_refresher}
 \input{chapters/solutions}
+\input{chapters/testing_solutions}
 \input{chapters/reference}
 
 \backmatter

@@ -1,0 +1,130 @@
+\subsection*{An aside on integrating with reduced fractions}
+\phantomsection\label{aside:farey-averages}
+\index{Farey fractions!averaging a function}\index{Mobius function@Möbius function!Farey fractions}
+
+Suppose we have a function $f$ on $[0,1]$ and would like to estimate
+the area under its graph. One familiar recipe is to evaluate $f$ at the
+equally spaced points $1/N,2/N,\ldots,1$ and average. What happens if
+we give every \emph{reduced fraction} of denominator at most $N$ one vote?
+At $N=4$ the points are
+\[
+  \tfrac14,\quad\tfrac13,\quad\tfrac12,\quad\tfrac23,\quad\tfrac34,\quad 1 .
+\]
+The half gets a single vote, although it also turned up as $2/4$.
+These are the positive terms of the \emph{Farey sequence} of order $N$.
+We include $1/1$ and leave out $0/1$, as with a right-endpoint Riemann
+sum. A strict denominator cutoff $b<N$ gives the list of order $N-1$.
+Write $\mathcal F_N^+$ for our list and $L_N=\sum_{b=1}^N\varphi(b)$
+for its length, counting $\varphi(1)=1$. Our average and its target are
+\[
+  A_N(f)=\frac1{L_N}\sum_{r\in\mathcal F_N^+}f(r),
+  \qquad I(f)=\int_0^1 f(t)\,dt .
+\]
+
+\textbf{The cosine sum.}
+Take the cosine function $c(t)=\cos(2\pi t)$, whose integral is zero. On the full grid
+$1/m,\ldots,m/m$ its sum is zero whenever $m>1$. Indeed, these cosines
+are the horizontal coordinates of all $m$th roots of unity. Rotating
+the polygon by one place leaves the sum of its vectors fixed, so that
+sum must be the zero vector. For $m=1$ the sum is $1$.
+
+Now let $C(b)$ be the cosine sum over fractions of \emph{exact} reduced
+denominator $b$. On the full grid of denominator $m$, each reduced
+fraction whose denominator divides $m$ occurs once. We have just
+computed $\sum_{b\mid m}C(b)$. It is $1$ at $m=1$ and $0$ afterwards.
+That is exactly the divisor sum of $\mu$. M\"obius inversion gives
+$C(b)=\mu(b)$. Adding the denominators yields an exact identity
+\begin{equation}\label{eq:farey-cosine}
+ \boxed{\displaystyle\sum_{r\in\mathcal F_N^+}\cos(2\pi r)
+        =\sum_{b\le N}\mu(b)=M(N).}
+\end{equation}
+The last sum is called the \emph{Mertens function}.\index{Mertens function}
+Try the six fractions above. Their cosines add to
+$0-\tfrac12-1-\tfrac12+0+1=-1$, just as $1-1-1+0=-1$.
+
+We need to know how many votes we have. The elementary bounds
+$N^2/8\le L_N\le N^2$ will do. Of the $N^2$ ordered pairs
+$1\le a,b\le N$, the proportion with a common divisor greater than
+one is at most $\sum_{d=2}^N 1/d^2$. For any shared divisor $d$,
+both coordinates must be multiples of $d$. This sum is at most $3/4$, since
+$1/2^2=1/4$ and $\sum_{d\ge3}1/[d(d-1)]=1/2$ by telescoping.
+At least $N^2/4$ pairs are therefore coprime. At least half of those
+have $a\le b$, and these are precisely the pairs counted by $L_N$.
+
+Even the trivial bound $|M(N)|\le N$ now shows that the cosine
+average tends to zero. The interesting question is \emph{how fast}.
+Two classical results of analytic number theory give the following
+dictionary for \eqref{eq:farey-cosine}.\index{prime number theorem!Farey averages}
+\index{Riemann hypothesis!Farey averages}
+\[
+\begin{aligned}
+ \text{Prime number theorem}
+ &\ \Longleftrightarrow\ M(N)=o(N)
+    &&\ \Longleftrightarrow\ A_N(c)=o(1/N),\\
+ \text{Riemann hypothesis}
+ &\ \Longleftrightarrow\ M(N)=O_\epsilon(N^{1/2+\epsilon})
+    &&\ \Longleftrightarrow\ A_N(c)=O_\epsilon(N^{-3/2+\epsilon}).
+\end{aligned}
+\]
+In the second line both estimates are required for every $\epsilon>0$.
+Here $o(1/N)$ means that even after we multiply the error by $N$ it
+tends to zero. The $O_\epsilon$ estimate allows a constant depending
+on $\epsilon$. In the prime number theorem, $\pi(x)$ counts the primes
+up to $x$, and $\pi(x)\sim x/\log x$ means the ratio tends to one.
+Section~\ref{sec:euler-product} defined $\zeta(s)$ for real $s>1$.
+Riemann extended it to complex $s\ne1$. Its zeros in the strip
+$0<\operatorname{Re}s<1$ are called \emph{nontrivial}. His hypothesis
+puts them all on the middle line $\operatorname{Re}s=1/2$. Chapter~8
+returns to the connection between this function and primes.
+
+\textbf{What if we change the function?}
+There is a short way to see why the ordinary average works. Center
+$f$ by putting $g=f-I(f)$, and write $U_m(g)=\sum_{a=1}^m g(a/m)$
+for the sum on the full grid. Group by exact denominator as above,
+invert, and collect terms with the same grid size $m$. This gives
+\[
+ L_N\bigl(A_N(f)-I(f)\bigr)
+   =\sum_{dm\le N}\mu(d)\,U_m(g)
+   =\sum_{m\le N}M(\lfloor N/m\rfloor)\,U_m(g).
+\]
+For Riemann-integrable $f$, the grid averages $U_m(g)/m$ tend to zero.
+Since $|M(\lfloor N/m\rfloor)|\le N/m$ and $L_N\ge N^2/8$,
+\[
+  |A_N(f)-I(f)|\le\frac8N\sum_{m=1}^N\frac{|U_m(g)|}{m}.
+\]
+The average on the right tends to zero too. Choose a point beyond
+which every term is small. The finitely many earlier terms have
+vanishing weight in the average. This proves convergence on the
+unevenly spaced Farey fractions for every Riemann-integrable $f$.
+
+\textbf{The rate for a smooth curve.} A little calculus recovers the finer
+rates for \emph{every} twice continuously differentiable $f$. First suppose
+$f(0)=f(1)$. Then the right-endpoint grid average is exactly the
+composite trapezoidal rule. The two half-weights at the ends add to
+one endpoint value. On each interval of length $1/m$ the straight
+chord differs from the graph by at most a constant times
+$\max|f''|/m^2$, by Taylor's theorem. Integration and summation give
+$|U_m(g)|\le C_f/m$. For the parabola $f(t)=t(1-t)$ one can see the
+size of the error exactly. Its integral is $1/6$, and the formulas for
+the sums of the first $m$ integers and their squares give $U_m(g)=-1/(6m)$.
+
+Under the prime number theorem each fixed $m$ contributes $o(N)$ to the
+sum for the unnormalized error. The terms with $m>K$
+contribute at most $C_f N\sum_{m>K}m^{-2}$, which is as small a
+fraction of $N$ as we like. Under the Riemann hypothesis the whole
+sum is bounded by a constant times
+$N^{1/2+\epsilon}\sum_{m\ge1}m^{-3/2-\epsilon}$.
+Dividing by $L_N$ gives the two rates above for $A_N(f)-I(f)$.
+
+Finally, if the endpoint values differ, subtract
+$(f(1)-f(0))(t-\tfrac12)$ to make them equal. The subtracted function
+has integral zero. In the Farey sum the fractions strictly between
+zero and one pair under $r\mapsto1-r$, so only $r=1$ contributes
+to its sum. This changes the average by just
+$(f(1)-f(0))/(2L_N)$. Thus either rate, asserted for every such
+smooth $f$, is equivalent to the corresponding prime statement.
+The single cosine already gives the converse. There is a surprise
+even in our parabola example. In 1950 Mikol\'as showed that the
+$O_\epsilon(N^{-3/2+\epsilon})$ bound for $t(1-t)$ alone, for every
+$\epsilon>0$, already implies the Riemann hypothesis.
+His paper and Franel's earlier work are listed in the further reading.

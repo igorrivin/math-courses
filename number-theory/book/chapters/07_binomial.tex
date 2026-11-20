@@ -1,25 +1,48 @@
 \chapter{Arithmetic in Pascal's triangle}
-\label{chap:binomial}
+\label{chap:binomial}\index{binomial coefficients}\index{Pascal's triangle}
 \chaptertag{Binomial coefficients and divisibility}
 
+Choose a two-person committee from five people. There are five choices
+for the first person and four for the second, which gives twenty
+\emph{ordered} selections. Every committee occurs twice, since either
+member could have been chosen first. There are ten committees.
+If there are $k$ people on a committee, the number of ways to list
+them is $k!=k(k-1)\cdots1$. The empty committee has one ordering,
+the empty list, so we put $0!=1$.
+
 \begin{definition}
-For $0\le k\le n$,
+For integers $0\le k\le n$,
 \[
 \binom nk=\frac{n!}{k!(n-k)!}.
 \]
-It counts the $k$-element subsets of an $n$-element set.
+It counts the $k$-element subsets of an $n$-element set. Indeed,
+choosing in order gives $n(n-1)\cdots(n-k+1)$ lists, and each subset
+occurs in exactly $k!$ of them. We set $\binom nk=0$ for $k<0$ or $k>n$,
+since no subset has such a size.
 \end{definition}
 
 The counting meaning proves integrality without asking the fraction to look integral. It also makes identities visible.
 
 \begin{proposition}[Pascal and symmetry]
+For $n\ge0$ symmetry holds, and for $n\ge1$ so does Pascal's recurrence:
 \[
 \binom nk=\binom n{n-k},\qquad
 \binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}.
 \]
 \end{proposition}
 
-For Pascal's identity, distinguish $k$-subsets that contain a chosen element from those that do not.
+A committee and the people left outside it determine each other.
+Taking the complement therefore pairs each $k$-subset with an
+$(n-k)$-subset. That proves the symmetry.
+
+For Pascal's identity, return to the five people choosing a committee
+of two. Pick one person, Ada. A committee containing Ada needs one
+of the other four people, giving four possibilities. A committee
+without Ada needs two of those four people, giving six possibilities.
+The cases are disjoint and exhaust the ten committees. In the triangle,
+the entries $4$ and $6$ immediately above $10$ record those very two
+counts. With $n$ people and a committee of size $k$, the same split
+gives $\binom{n-1}{k-1}$ and $\binom{n-1}{k}$.
 
 \begin{center}
 \begin{tikzpicture}[x=.92cm,y=.70cm]
@@ -34,19 +57,27 @@ For Pascal's identity, distinguish $k$-subsets that contain a chosen element fro
 \draw[coral,thick,rounded corners] ($(p5-2)+(-.34,.28)$) rectangle ($(p5-2)+(.34,-.28)$);
 \draw[-{Stealth},teal] (p4-1)--(p5-2);
 \draw[-{Stealth},teal] (p4-2)--(p5-2);
-\node[coral,right=15mm of p5-2] {$4+6=10$};
+\node[coral,right=7mm of p6-6] (addition) {$4+6=10$};
+\draw[coral!80!black,thin] (p5-2.south east) -- ++(.1,-.12)
+  -- ([yshift=-.31cm]p5-5.center) -| (addition.north);
 \end{tikzpicture}
 \end{center}
 
-\section{Three ways to see the binomial theorem}
+\section{The binomial theorem by counting choices}
 
-\begin{theorem}[Binomial theorem]
+\begin{theorem}[Binomial theorem]\index{binomial theorem}
 \[
 (x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k.
 \]
 \end{theorem}
 
-In expanding $(x+y)^n$, choose which $k$ of the $n$ factors contribute $y$. This proof also explains why the coefficients are integers and why their sum is $2^n$.
+When multiplying out $(x+y)^n$, pick one term from each of the
+$n$ factors. To produce $x^{n-k}y^k$ we must choose $y$ in exactly
+$k$ positions. Every such choice produces the same monomial with
+coefficient one, so collecting terms gives the stated coefficient.
+For example, the three choices $yxx$, $xyx$, $xxy$ explain the $3$
+in front of $x^2y$ when $n=3$. Setting $x=y=1$ shows that the
+coefficients in row $n$ sum to $2^n$.
 
 \begin{proposition}[Vandermonde]
 For nonnegative integers $r,s,n$,
@@ -108,7 +139,7 @@ bijection and shows it exchanging two roots of the Fibonacci
 characteristic polynomial. That is where the term
 \emph{Frobenius automorphism} acquires a concrete role.
 
-\section{Measuring divisibility one prime at a time}
+\section{Measuring divisibility one prime at a time}\index{valuation $v_p$}
 
 \begin{definition}
 For nonzero integer $m$, $v_p(m)$ is the exponent of $p$ in its prime factorization. Thus $v_2(40)=3$.
@@ -121,7 +152,7 @@ v_p\!\left(\frac ab\right)=v_p(a)-v_p(b)
 \]
 when the quotient is an integer.
 
-\begin{theorem}[Legendre]
+\begin{theorem}[Legendre]\index{Legendre's factorial formula}\index{Legendre, Adrien-Marie!factorial valuation}
 \[
 v_p(n!)=\floor{\frac np}+\floor{\frac n{p^2}}+\floor{\frac n{p^3}}+\cdots.
 \]
@@ -135,13 +166,21 @@ Consequently,
 \[
 v_p\binom nk=\sum_{j\ge1}\left(\floor{\frac n{p^j}}-\floor{\frac k{p^j}}-\floor{\frac{n-k}{p^j}}\right).
 \]
-Each parenthesis is $0$ or $1$: it records whether adding $k$ and $n-k$ creates a carry at the $p^j$ place.
+Why should a difference of floors know about a carry? Cut the
+base-$p$ addition just before the $p^j$ column. The blocks to the right
+are the remainders $r=k\bmod p^j$ and $s=(n-k)\bmod p^j$.
+The pieces to the left have already been counted by the two subtracted
+floors. The difference that remains is $\floor{(r+s)/p^j}$.
+Because $0\le r,s<p^j$, this is either zero or one. It is one exactly
+when the right-hand blocks together send a carry \emph{into} column
+$p^j$. This reasoning includes carries propagated through several columns.
 
-\begin{theorem}[Kummer's carry rule]
+\begin{theorem}[Kummer's carry rule]\index{Kummer's carry rule}
 $v_p\binom nk$ equals the number of carries when $k$ and $n-k$ are added in base $p$.
 \end{theorem}
 
-The formula above is already the proof once carries are read from right to left. It gives a remarkable visual test: $\binom nk$ is not divisible by $p$ precisely when subtracting $k$ from $n$ in base $p$ needs no borrowing.
+Summing the indicator over $j\ge1$ counts each receiving column once.
+This proves the rule. In particular, $\binom nk$ is not divisible by $p$ precisely when subtracting $k$ from $n$ in base $p$ needs no borrowing.
 
 \begin{example}
 To find $v_2\binom{10}{3}$, add $3=0011_2$ and $7=0111_2$:
@@ -159,9 +198,9 @@ Color entry $\binom nk$ when it is nonzero modulo $2$, then modulo $3$. Zoom out
 \begin{enumerate}
   \item Prove $\sum_k\binom nk=2^n$ and $\sum_k(-1)^k\binom nk=0$ for $n>0$. \exlevel{Fluency}
   \item Compute $v_2(100!)$, $v_5(100!)$, and the number of trailing zeros of $100!$. \exlevel{Fluency}
-  \item Give a counting proof of $k\binom nk=n\binom{n-1}{k-1}$. \exlevel{Reasoning}
+  \item For $1\le k\le n$, give a counting proof of $k\binom nk=n\binom{n-1}{k-1}$. \exlevel{Reasoning}
   \item Use Vandermonde's identity to prove $\sum_k\binom nk^2=\binom{2n}{n}$. \exlevel{Reasoning}
-  \item Determine all $n$ for which every interior entry of row $n$ is even. Use Kummer's rule. \exlevel{Reasoning}
+  \item Which positive rows of Pascal's triangle have only even interior entries? Use Kummer's rule. Discuss row zero separately. \exlevel{Reasoning}
   \item For a fixed prime $p$, explore the first $p^2$ rows of Pascal's triangle modulo $p$. State a digit-based conjecture for when $\binom nk\not\congr0\pmod p$. \exlevel{Exploration}
   \item Prove that $\operatorname{lcm}(1,2,\dots,2n)$ is divisible by $\binom{2n}{n}$ by comparing $p$-adic valuations. \exlevel{Bridge}
   \item Compare the polynomials $X^p$ and $X$ over $\F_p$. Explain why

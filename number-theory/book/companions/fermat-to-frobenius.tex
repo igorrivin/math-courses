@@ -1,0 +1,1564 @@
+% Standalone companion to Patterns, Proofs, and Primes.
+% Build with: latexmk -pdf fermat-to-frobenius.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{cochineal}
+\usepackage[scale=.91]{tgheros}
+\usepackage{mathtools,amsthm}
+\usepackage[cochineal]{newtxmath}
+\usepackage{microtype,booktabs}
+\usepackage[margin=1.13in,top=.95in,bottom=.95in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,needspace}
+\usepackage[explicit]{titlesec}
+\usepackage[breaklinks,bookmarksnumbered]{hyperref}
+\definecolor{ink}{HTML}{1D2D37}
+\definecolor{sea}{HTML}{16585D}
+\definecolor{slate}{HTML}{4A5B66}
+\hypersetup{pdftitle={From Fermat to Frobenius},pdfauthor={Igor Rivin},
+  pdfsubject={A companion to Patterns, Proofs, and Primes. With acknowledgements to Codex.},
+  colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}From Fermat to Frobenius}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.55em}{#1}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{#1}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newcommand{\aside}[1]{\par\addvspace{.55\baselineskip}\noindent
+  \textsf{\textbf{\color{sea}#1.}}\enspace\ignorespaces}
+\newcommand{\parttitle}[1]{\needspace{4\baselineskip}\subsection*{#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt plus .5pt}
+\linespread{1.05}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=5000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\symb}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}A companion to \emph{Patterns, Proofs, and Primes}}\par
+\vspace{8pt}
+\noindent{\fontsize{33}{37}\selectfont\bfseries\color{ink}From Fermat to Frobenius\par}
+\vspace{3pt}
+\noindent{\Large Powers, primes, and the permutations of roots}\par
+\vspace{8pt}
+\noindent{\large Igor Rivin}\par
+\medskip\noindent{\color{sea}\rule{\linewidth}{.6pt}}\par
+
+\noindent Consider the cubic
+\[
+                         f(X)=X^3-X-1.
+\]
+Modulo \(2\) it has no root. Modulo \(5\) it has exactly one. With
+these two small computations we can determine the entire group of
+symmetries of its three complex roots. Why should arithmetic with the
+numbers \(0,1\) tell us anything about complex roots? And how did we
+know to try \(2\) and \(5\)?
+
+The first question leads back to Fermat. Raising to the \(p\)th power
+looks like the identity on residues modulo \(p\). In a larger field
+of characteristic \(p\) the same operation may move the roots, and
+its orbits are exactly what a factorization records. The second
+question is about the distribution of primes. Euler's product already
+gives a lower bound on the number of primes without exhibiting them. At the
+other end of the story a density theorem tells us how often a
+factorization will reveal a desired permutation. Finally we keep
+one prime fixed and put the same cubic on the right side of
+\(y^2=x^3-x-1\). How many points does the resulting curve have?
+
+\tableofcontents
+\medskip
+\noindent{\small\itshape I thank Codex for assistance in preparing these notes.}\par
+\clearpage
+
+\section{Powers, periods, and Euler's theorem}\label{sec:euler}
+Fermat told Bernard Frénicle de Bessy in October 1640 that, if a
+prime \(p\) does not divide \(a\), the least positive exponent \(r\)
+with \(p\mid a^r-1\) divides \(p-1\). He wrote that he would have
+sent the demonstration if he had not feared going on too long.
+The letter gives us the assertion and leaves
+his method open \cite{fermat}. Its usual consequence is
+\[
+             a^{p-1}\equiv1\pmod p\quad(p\nmid a),
+             \qquad a^p\equiv a\pmod p\quad\text{for all }a.
+\]
+Indeed, once \(r\) exists, division with remainder shows that all the
+exponents giving \(1\) are precisely the multiples of \(r\).
+
+\parttitle{What Euler actually did}
+Euler's first published proof proceeds by induction on \(a\). For
+\(0<j<p\) the numerator of \(\binom pj\) contains \(p\) and the
+denominator \(j!\) is prime to \(p\). The binomial theorem therefore
+gives \((a+1)^p\equiv a^p+1\pmod p\). Start with \(0^p=0\) and walk
+through the residues. This is the argument of E54 in modern
+notation \cite{eulerproofs}. We shall meet the same binomial
+calculation again when \(a\) is an element of an extension field.
+
+For a composite modulus \(n\), a \emph{unit} is a residue with a
+multiplicative inverse. Bézout's identity says that \(a\) is a unit
+exactly when \(\gcd(a,n)=1\). Write \(U_n=(\Z/n\Z)^\times\) for
+these residues, and \(\varphi(n)=|U_n|\). Euler's later argument
+(E271, especially Theorem 11) looks remarkably like group theory.
+List \(1,a,a^2,\ldots\) until the first return to \(1\), say at step
+\(r\). A return must occur because there are finitely many units and
+we can cancel \(a\) from a repetition. Every unit \(b\) belongs to
+one of the lists
+\[
+                      b,\;ba,\;\ldots,\;ba^{r-1}.
+\]
+Two lists that meet are rotations of the same list. Each has \(r\)
+entries, so \(r\mid\varphi(n)\) and \(a^{\varphi(n)}\equiv1\pmod n\).
+Today we call these lists the cosets of the subgroup generated by
+\(a\). Euler worked directly with remainders \cite{eulerproofs}.
+For instance, modulo \(15\) the powers of \(2\) run through
+\(1,2,4,8\). Starting at \(7\) gives \(7,14,13,11\) and accounts
+for the other four units.
+
+There is an even shorter modern proof. Multiplying each unit by \(a\)
+permutes \(U_n\). The product of all the units is itself a unit,
+so we may cancel it from the identity
+\[
+           \prod_{u\in U_n}u=\prod_{u\in U_n}(au)
+                          =a^{\varphi(n)}\prod_{u\in U_n}u
+                     \quad\text{in }\Z/n\Z .
+\]
+Euler's list argument also explains why all the cycles of this
+permutation have the same length.
+
+\parttitle{What a necklace proves}
+Put \(a\ge1\) colors on \(p\) labeled positions around a circle.
+A word fixed by a rotation through \(j\) places, \(0<j<p\), must be
+constant because repeated steps of size \(j\) visit every position. Of the
+\(a^p\) words, \(a\) are constant. All the others fall into packets
+of \(p\) rotations. Thus \(p\mid a^p-a\). This proof has the virtue
+that it also explains divisibility by a \emph{power} of \(p\).
+
+Take \(p^k\) positions. The least period of a word divides \(p^k\)
+by division with remainder. If the least period is smaller than
+\(p^k\), it therefore divides \(p^{k-1}\). Precisely the words made by repeating their first
+\(p^{k-1}\) positions \(p\) times have a shorter period. Removing
+those words leaves
+\[
+              p^k\mid a^{p^k}-a^{p^{k-1}} .
+\]
+For example, at length \(9\) with two colors one removes the
+\(2^3=8\) repeated blocks, including both monochrome words.
+The remaining \(512-8=504\) words give \(56\) full rotation orbits.
+For \(p\nmid a\), cancellation yields
+\begin{equation}
+          a^{p^{k-1}(p-1)}\equiv1\pmod{p^k}.          \label{eq:lift}
+\end{equation}
+Choosing a positive representative of any residue extends the
+argument to all integer bases to which the congruence applies.
+
+\parttitle{How far does the Chinese remainder theorem get us?}
+Write \(n=\prod_i p_i^{k_i}\) with the \(p_i\) distinct.
+The Chinese remainder theorem (CRT) identifies a residue modulo
+\(n\) with its residues modulo the pairwise coprime factors
+\(p_i^{k_i}\). To construct a residue with prescribed entries \(b_i\),
+put \(m_i=n/p_i^{k_i}\), choose \(t_i m_i\equiv1\bmod p_i^{k_i}\)
+by Bézout, and add the terms \(b_i t_i m_i\). The resulting sum has
+entry \(b_i\) in position \(i\). Two such sums with identical
+entries differ by a multiple of \(n\).
+
+A tuple is a unit when every entry is a unit. Counting gives
+\[
+ \varphi(p^k)=p^k-p^{k-1},\qquad
+ \varphi(n)=\prod_i p_i^{k_i-1}(p_i-1)
+           =n\prod_{p\mid n}(1-p^{-1}).
+\]
+For squarefree \(n\), Fermat now finishes the proof immediately
+because every \(p_i-1\) divides \(\varphi(n)\). With repeated factors we
+need the congruence at the full prime power. For example Fermat
+gives \(2^2\equiv1\pmod3\), while \(2^2\equiv4\pmod9\).
+The exponent \(6\) in \eqref{eq:lift} does work modulo \(9\).
+
+There is a quick way to get \eqref{eq:lift} directly from Fermat.
+If \(u=1+p^jt\) with \(j\ge1\), then
+\[
+       u^p=(1+p^jt)^p\equiv1\pmod{p^{j+1}}.
+\]
+The linear term contains \(p^{j+1}\) and every higher term contains
+at least \(p^{2j}\). Starting with \(u=a^{p-1}\), raise to the
+\(p\)th power \(k-1\) times. Finally \(\varphi(p_i^{k_i})\) divides
+\(\varphi(n)\) for every \(i\), and CRT assembles the prime-power
+congruences. This powering argument appears already in Laplace's
+1776 treatment \cite{laplace}. Euler had already stated the
+prime-power congruence in Theorem~2 of E26, written in 1732,
+among observations for which he then lacked proofs. The very next
+theorem concerns a product of distinct primes. Decades later E271
+gave both the totient formulas and his proof by cycles
+\cite{eulerproofs}.
+
+\section{An Euler product and a sum over fractions}\label{sec:farey}
+The little product in the formula for \(\varphi(n)\) discards the
+multiples of a finite list of primes. Euler also learned to use
+products to \emph{include} all integers whose prime factors belong
+to such a list \cite{eulerseries}. For real \(s>1\), expand the
+geometric series in
+\[
+ \prod_{p\le y}(1-p^{-s})^{-1}
+   =\sum_{\substack{m\ge1\\p\mid m\Rightarrow p\le y}}m^{-s}.
+\]
+Unique factorization supplies each denominator once. Increasing
+\(y\) eventually includes any given integer. The series on the
+right is bounded above by the convergent series
+\(\zeta(s)=\sum_{m\ge1}m^{-s}\), and its limit is that series.
+This proves Euler's product for \(\zeta(s)\).
+
+As \(s\downarrow1\), even the integral
+\(\int_1^\infty t^{-s}\,dt=1/(s-1)\) forces \(\zeta(s)\) to grow
+without bound. If the primes formed a finite list, their product
+would tend to the finite number \(\prod_p p/(p-1)\). Hence there
+are infinitely many primes.
+
+\parttitle{Keeping the finite inequality}
+We may set \(s=1\) in the \emph{finite} product. It includes every
+integer through \(2^N\), and many more. Write \(H_m=\sum_{j=1}^m1/j\).
+In each block \(2^{i-1}<j\le2^i\), there are \(2^{i-1}\) terms and
+each is at least \(2^{-i}\). Consequently
+\begin{equation}
+  \prod_{p\le2^N}\frac{p}{p-1}\ \ge\ H_{2^N}\ \ge\ 1+\frac N2.
+  \label{eq:dyadic}
+\end{equation}
+This even counts primes. If \(p_1<\cdots<p_r\le2^N\) is the whole
+list, then \(p_j\ge j+1\), so that \(p_j/(p_j-1)\le(j+1)/j\).
+The upper bound telescopes to \(r+1\). Thus \(\pi(2^N)\ge N/2\),
+where \(\pi(x)\) counts primes up to \(x\).
+
+The same inequality even shows that \(\sum_p1/p\) diverges.
+Take logarithms on the left of \eqref{eq:dyadic}. Each summand
+\(-\log(1-1/p)=\sum_{k\ge1}p^{-k}/k\) is at most \(1/(p-1)\le2/p\),
+while the logarithm of \(1+N/2\) increases without bound.
+
+More precise information lies in the same product. Take its logarithm,
+expand and differentiate for \(s>1\), where the series converge
+locally absolutely. The logarithmic derivative is
+\[
+  -\frac{\zeta'(s)}{\zeta(s)}
+      =\sum_p\sum_{j\ge1}\frac{\log p}{p^{js}} .
+\]
+The right side remembers the location of each prime power. Recovering
+their distribution from the behavior of the function on the left is
+an analytic problem. The prime number theorem (PNT), for example,
+asserts \(\pi(x)\sim x/\log x\), meaning that their ratio tends to \(1\).
+Section~\ref{sec:bounds} will use a
+similar principle for a splitting field.
+
+\parttitle{What Euler counted}
+How many distinct fractions \(0<a/b<1\) have \(b\le N\)? For a fixed
+\(b>1\), use only the numerators prime to \(b\), so Euler's count is
+\(\sum_{2\le b\le N}\varphi(b)\). His table gives \(3043\) at
+\(N=100\). In that paper he gives the count and investigates the
+totient \cite{eulerfractions}. To obtain an asymptotic from his
+product, it helps to draw the fractions as lattice points.
+
+Take an ordered pair independently and uniformly from
+\(\{1,\ldots,N\}^2\). The limiting proportion having no common prime
+\(\le y\) is \(\prod_{p\le y}(1-p^{-2})\), since residues modulo
+\(\prod_{p\le y}p\) become uniform and CRT separates them. How much
+have we missed by stopping at \(y\)? For each prime \(p>y\) the
+proportion of pairs with both entries divisible by \(p\) is
+\(\floor{N/p}^{\,2}/N^2\le p^{-2}\). Their total contribution is
+at most \(\sum_{m>y}m^{-2}\), uniformly in \(N\). Let \(y\) increase.
+The limiting coprime density is \(1/\zeta(2)=6/\pi^2\), using
+Euler's evaluation of the Basel sum. The only coprime pair on the
+diagonal is \((1,1)\). The strict triangle therefore gives
+\[
+            \sum_{2\le b\le N}\varphi(b)
+                     \sim \frac{N^2}{2\zeta(2)}
+                     =\frac{3N^2}{\pi^2}.
+\]
+At \(100\) this predicts \(3039.6\), already close to Euler's table.
+
+There is a way to recognize the same constant in a series.
+Grouping \(1/n,2/n,\ldots,n/n\) by reduced denominator gives
+\(\sum_{d\mid n}\varphi(d)=n\), with \(\varphi(1)=1\).
+Multiply by \(n^{-s}\) and sum for real \(s>2\). The divisor sum
+turns into a product, giving
+\[
+                 \sum_{n\ge1}\frac{\varphi(n)}{n^s}
+                           =\frac{\zeta(s-1)}{\zeta(s)}.
+\]
+At \(s=2\) the numerator reaches the pole we already saw, and
+the denominator is \(\zeta(2)\). The lattice-point argument above
+explains directly how its reciprocal enters the count.
+
+\parttitle{When does an average detect the primes?}
+For sampling a function it is convenient to include \(1/1\). Put
+\[
+ \cF_N=\{a/b:1\le a\le b\le N,\ (a,b)=1\},\qquad
+ L_N=|\cF_N|,\qquad A_N(h)=\frac1{L_N}\sum_{r\in\cF_N}h(r).
+\]
+Here \((a,b)=\gcd(a,b)\), and a strict cutoff \(b<N\) simply replaces
+\(N\) by \(N-1\). Ordinary convergence to \(I(h)=\int_0^1h(t)\,dt\)
+already holds for every Riemann-integrable \(h\). The primes enter
+in the \emph{rate}. One function sees the whole phenomenon.
+
+Define \(\mu(1)=1\), put \(\mu(n)=0\) if a prime square divides \(n\),
+and otherwise put \(\mu(n)=(-1)^k\) for \(k\) distinct prime factors.
+Then \(\sum_{d\mid m}\mu(d)\) is \(1\) at \(m=1\) and zero otherwise,
+by expansion of \((1-1)^k\). To invert a divisor sum, write
+\(B(m)=\sum_{d\mid m}b(d)\). Then
+\(b(m)=\sum_{d\mid m}\mu(d)B(m/d)\), as substitution shows.
+
+Take \(h(t)=\cos(2\pi t)\). The sum over \(1/m,\ldots,m/m\) is
+zero for \(m>1\), by summing the \(m\)th roots of unity, and is \(1\)
+for \(m=1\). Group that grid by exact reduced denominator. Inversion
+shows that the sum at denominator \(b\) is \(\mu(b)\). Hence
+\begin{equation}
+       L_N A_N(h)=\sum_{b\le N}\mu(b)=M(N).       \label{eq:mertens}
+\end{equation}
+At \(N=4\) the fractions are \(1/4,1/3,1/2,2/3,3/4,1\), and their
+cosines add to \(-1\). Already \(|M(N)|\le N\) and \(L_N\sim
+3N^2/\pi^2\) give convergence. The following classical analytic
+characterizations give the rates more precisely \cite{fareysource}.
+\begin{align*}
+ \mathrm{PNT}&\iff M(N)=o(N)
+                       \iff A_N(h)=o(N^{-1}),\\
+ \mathrm{RH}&\iff M(N)=O_\eps(N^{1/2+\eps})\quad(\text{all }\eps>0)\\
+             &\iff A_N(h)=O_\eps(N^{-3/2+\eps})\quad(\text{all }\eps>0).
+\end{align*}
+Here \(o(N)\) means a quantity whose ratio to \(N\) tends to zero,
+and the constant in \(O_\eps\) may depend on \(\eps\).
+RH is the assertion that the nontrivial zeros of the Riemann
+zeta function have real part \(1/2\). The connection to \(\mu\)
+comes from \(1/\zeta(s)=\sum_{m\ge1}\mu(m)m^{-s}\) for \(\Re s>1\).
+The equivalences involving \(M\) are quoted analytic theorems.
+
+For a general \(h\), set \(g=h-I(h)\) and \(U_m=\sum_{a=1}^m g(a/m)\).
+The same grouping, inversion and change of order give
+\[
+       L_N\bigl(A_N(h)-I(h)\bigr)
+           =\sum_{m\le N} M(\floor{N/m})U_m .
+\]
+Ordinary Riemann sums give \(U_m/m\to0\). Since \(|M(\floor{N/m})|
+\le N/m\), division by \(L_N\) bounds the error by a constant times
+the Cesàro average \(N^{-1}\sum_{m\le N}|U_m|/m\), which tends to zero.
+
+If \(h\) has two continuous derivatives and \(h(0)=h(1)\), its grid
+average equals the trapezoidal rule. The error of linear interpolation
+on a subinterval of length \(1/m\) is \(O_h(m^{-2})\), giving
+\(U_m=O_h(m^{-1})\). After division of the last displayed sum
+by \(N\), the PNT makes each fixed term tend to zero. The term is bounded by a constant
+times \(m^{-2}\). Under RH the sum is
+\(O_{h,\eps}(N^{1/2+\eps}\sum_m m^{-3/2-\eps})\).
+For unequal endpoints subtract \((h(1)-h(0))(t-\tfrac12)\). Reflection
+\(r\mapsto1-r\) pairs all interior fractions, leaving just the
+endpoint \(1\). The average of the subtracted term is therefore
+\((h(1)-h(0))/(2L_N)\).
+Thus the two rates above hold for \(A_N(h)-I(h)\) for every such smooth function under
+their respective hypotheses. Requiring either rate for all of them
+also gives the converse, by the single cosine in \eqref{eq:mertens}.
+
+\section{Finite fields and two kinds of generator}\label{sec:fields}
+Every finite field \(K\) contains a copy of \(\F_p=\Z/p\Z\) for
+some prime \(p\). Indeed the additive order of \(1\) is finite,
+and a composite order would produce two nonzero elements whose
+product is zero. As a vector space over \(\F_p\), the field has
+some dimension \(d\), hence \(q=p^d\) elements. Multiplication
+by \(a\ne0\) permutes the \(q-1\) nonzero elements. Taking their
+product and cancelling, just as in Section~\ref{sec:euler}, gives
+\[
+              a^{q-1}=1,\qquad X^q-X=\prod_{b\in K}(X-b).
+\]
+This identity supplies both a construction and a uniqueness theorem.
+
+\parttitle{Why there is one field of order \(q\)}
+Work in an algebraic closure of \(\F_p\), a field containing roots
+for every polynomial over it. The map \(x\mapsto x^p\) preserves
+addition by the binomial theorem, preserves multiplication, and
+fixes \(\F_p\). It is injective, and it is surjective in the
+algebraic closure since \(X^p-y\) has a root for each \(y\).
+This automorphism is called \emph{Frobenius}. Its \(d\)th power
+sends \(x\) to \(x^q\).
+The roots of \(X^q-X\) are precisely its fixed points. They form
+a field because sums, products, negatives and inverses of nonzero
+fixed points are fixed. The polynomial splits and its derivative is
+\(-1\), so it has exactly \(q\) distinct roots. We have constructed
+\(\F_q\). Inside the chosen closure there is literally one such
+subfield, since any subfield of order \(q\) must contain precisely
+those roots.
+
+For abstract fields the conclusion is uniqueness up to an
+\(\F_p\)-isomorphism. A \emph{splitting field} of a polynomial over
+\(k\) is a field generated over \(k\) by a full set of roots. Both
+\(X^q-X\) and \(X^{q-1}-1\) have \(\F_q\) as their splitting
+field over \(\F_p\), since adjoining the extra root \(0\) costs nothing.
+One can construct a splitting field without assuming an algebraic
+closure by adjoining roots one at a time. For an irreducible factor \(m\), the quotient \(k[X]/(m)\)
+is a field in which the class of \(X\) is a root. Factor out the
+new linear factor and continue. The degree still to be split
+decreases at each step.
+
+Why can we identify two fields obtained by different choices? Start
+with the identity on \(k\) and suppose we have an embedding
+\(\iota:E\to L\) from part of one splitting field into the other.
+For a new root \(\alpha\), take its \emph{minimal polynomial}
+\(m\) over \(E\), the monic polynomial of smallest positive degree
+vanishing at \(\alpha\). Division with remainder shows that \(m\)
+divides every polynomial over \(E\) vanishing there, including
+the original polynomial. Thus \(\iota(m)\) splits in \(L\).
+Any root \(\beta\) of it gives an embedding of \(E(\alpha)\)
+by \(P(\alpha)\mapsto\iota(P)(\beta)\), since
+\(E(\alpha)\simeq E[X]/(m)\). Repeat. Applying the resulting
+embedding to the entire linear factorization shows that its image
+contains all the roots in \(L\). They generate \(L\), so the map
+is onto. Taking the minimal polynomial over the \emph{current}
+field makes all the choices compatible, including when the original
+polynomial is reducible.
+
+\parttitle{A cyclic shift finds a generator}
+Can one element of \(K^\times\) have order \(N=q-1\)?
+Suppose first that \(N\) is squarefree. Cauchy's
+theorem on finite groups supplies an element of order \(\ell\)
+for each prime \(\ell\mid N\). Their product has order \(N\).
+Here is the elementary reason for the last step. If commuting
+\(a,b\) have coprime orders \(r,s\) and \((ab)^t=1\), then
+\(a^t=b^{-t}\) has order dividing both \(r\) and \(s\). It is \(1\),
+so \(rs\mid t\), while \((ab)^{rs}=1\). For general \(N\) we
+want the \emph{entire} power of each prime in \(N\).
+
+Fix \(r=\ell^e\) with \(\ell^e\mid N\) and \(\ell^{e+1}\nmid N\).
+On the auxiliary vector space \(K^r\), let \(S\) move each basis
+vector to the next and the last back to the first. Since \(S^N=I\)
+and \(X^N-1\) splits into distinct linear factors in \(K\), \(S\)
+is diagonalizable over \(K\). Indeed, a linear operator annihilated by a product
+of distinct linear factors has a basis of eigenvectors. For example,
+the interpolation polynomials \(e_\lambda(X)\) which take value \(1\)
+at \(\lambda\) and \(0\) at the other roots add to \(1\).
+Since \((X-\lambda)e_\lambda(X)\) vanishes at every root,
+\((S-\lambda I)e_\lambda(S)=0\). Thus
+\(v=\sum_\lambda e_\lambda(S)v\) decomposes each vector into
+its eigencomponents.
+
+Now \(S^{r/\ell}\) moves the first basis vector. It cannot fix an
+eigenbasis, so some eigenvalue \(\lambda_\ell\in K\) satisfies
+\(\lambda_\ell^{r/\ell}\ne1\). On the other hand \(S^r=I\), so
+\(\lambda_\ell\) has exact order \(r\). Multiply one such
+\(\lambda_\ell\) for each prime in \(N\). Their orders are coprime,
+which gives an element \(g\) of order \(N\). For \(q=2\) the
+element \(1\) already generates the group. On the original
+\(d\)-dimensional space over \(\F_p\), multiplication by \(g\)
+now cycles through all the nonzero vectors.
+
+In scalars the crucial step takes one line. Since \(r\mid N\),
+\(X^r-1\) has \(r\) distinct roots in \(K\). Only \(r/\ell\)
+satisfy \(X^{r/\ell}=1\). Every remaining root has exact order \(r\).
+The familiar divisor-counting proof uses the same roots. For \(m\mid N\)
+let \(b(m)\) count elements of order \(m\). Then
+\(\sum_{j\mid m}b(j)=m\). Inversion gives \(b(m)=\varphi(m)\),
+since counting fractions \(1/m,\ldots,m/m\) by reduced denominator
+also gives \(\sum_{j\mid m}\varphi(j)=m\). At \(m=N\) this even
+counts all possible generators.
+
+\parttitle{Six generators and only three possible images}
+If \(g\) generates \(K^\times\), it generates \(K\) as a field over
+\(\F_p\). For a field generator of smaller multiplicative order,
+consider \(\F_7[u]/(u^2-5)\). The element \(u\) generates this field of order
+\(49\), since \(5\) is a nonsquare modulo \(7\), but \(u^{12}=5^6=1\).
+Once a multiplicative generator is available, uniqueness of the field
+has a one-step proof. Its minimal polynomial divides \(X^{q-1}-1\).
+A root of that minimal polynomial in any other field of order \(q\)
+gives an embedding, which is surjective by equality of sizes.
+
+Now reduce our cubic \(f=X^3-X-1\) modulo \(2\). It becomes
+\(X^3+X+1\), which vanishes at neither \(0\) nor \(1\). A reducible
+cubic has a linear factor, so
+\[
+     \F_8=\F_2[g],\qquad g^3+g+1=0 .
+\]
+All six nonidentity elements of \(\F_8^\times\) have order \(7\).
+The three roots of this particular cubic are \(g,g^2,g^4\), since
+squaring preserves the equation, and \(g^8=g\) closes the orbit.
+The other three elements of order \(7\) are the roots of
+\(X^3+X^2+1\), the reciprocal polynomial. We can now see exactly
+what each factor of \(X^7-1\) accounts for.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Factor over \(\F_2\) & Successive images under squaring\\
+\midrule
+\(X+1\)        & \(1\longmapsto1\)\\
+\(X^3+X+1\)    & \(g\longmapsto g^2\longmapsto g^4\longmapsto g\)\\
+\(X^3+X^2+1\)  & \(g^3\longmapsto g^6\longmapsto g^5\longmapsto g^3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus an
+\(\F_2\)-automorphism has three choices for the image of \(g\).
+Every choice is realized by a power of Frobenius, and placing \(g\)
+determines the image of every field element.
+
+In general a root \(\beta\) of an irreducible degree-\(m\)
+polynomial over \(\F_p\) generates a field of \(p^m\) elements.
+If its Frobenius orbit has length \(j\), the orbit polynomial
+\(\prod_{i=0}^{j-1}(X-\beta^{p^i})\) has coefficients fixed by
+Frobenius, hence in \(\F_p\) (the \(p\) roots of \(X^p-X\)).
+The minimal polynomial therefore has degree at most \(j\), and all
+\(j\) distinct orbit elements are its roots. Thus \(j=m\).
+In particular \(\Gal(\F_{p^d}/\F_p)\) is cyclic of order \(d\),
+generated by Frobenius, as we see by applying the orbit argument to
+a generator of the field. Its multiplicative group has order \(p^d-1\).
+These two cyclic groups act quite differently on the same elements.
+
+\clearpage
+\section{A quadratic character as a witness}\label{sec:jacobi}
+Suppose \(p\) is odd and prime. Among the \(p-1\) nonzero residues,
+half are squares, since \(x^2=y^2\) exactly when \(x=\pm y\).
+The \emph{Legendre symbol} \(\symb ap\) is \(0\) for \(p\mid a\),
+\(+1\) for a nonzero square, and \(-1\) otherwise. With a generator
+\(g\) of \(\F_p^\times\), the squares are the even powers of \(g\).
+Since \(g^{(p-1)/2}=-1\), we obtain \emph{Euler's criterion}
+\[
+                   a^{(p-1)/2}\equiv\symb ap\pmod p
+                       \qquad (p\nmid a).
+\]
+Already this is a statement about a permutation of roots. For
+\(p\nmid D\) choose \(\beta^2=D\) in an algebraic closure. Then
+\(\beta^p=\beta D^{(p-1)/2}=\symb Dp\beta\). The sign tells us
+whether Frobenius fixes the two roots or exchanges them.
+
+Zolotarev found a second permutation carrying the same sign.
+On the nonzero residues, multiplication by \(g\) is one cycle of
+even length \(p-1\), so its sign is \(-1\). Multiplication by
+\(a=g^j\) has sign \((-1)^j=\symb ap\). Including the residue \(0\)
+just adds a fixed point \cite{zolotarev}.
+
+\parttitle{The reciprocity calculation}
+For completeness we can see where the sign in quadratic
+reciprocity comes from. Write \(m=(p-1)/2\). For \(p\nmid a\),
+reduce \(a,2a,\ldots,ma\) to representatives between \(-m\) and
+\(m\). Their absolute values are \(1,\ldots,m\) in some order
+because an equality would give \(i\equiv\pm j\bmod p\), which in this range
+forces \(i=j\). If \(\nu\) representatives are negative, multiplying
+and cancelling \(m!\) shows \(\symb ap=(-1)^\nu\). This is
+Gauss's lemma.
+
+For an odd positive \(a\), write \(ai=p k_i+r_i\) with
+\(1\le r_i<p\). The absolute signed representatives are \(r_i\)
+for \(r_i\le m\), and \(p-r_i\) otherwise. Summing modulo \(2\)
+gives \(\sum_i r_i\equiv\sum_i i+\nu\pmod2\). Summing
+\(ai=p k_i+r_i\) therefore gives
+\(\nu\equiv\sum_{i=1}^{m}\floor{ai/p}\pmod2\).
+For distinct odd primes \(p,q\), count lattice points
+\[
+  1\le i\le(p-1)/2,\qquad 1\le j\le(q-1)/2 .
+\]
+The line \(j=qi/p\) misses every one. Counting below by columns
+gives \(\sum_i\floor{qi/p}\), and counting above by rows gives
+\(\sum_j\floor{pj/q}\). Their sum is the area of this rectangle
+in lattice points. Taking parities gives
+\[
+ \symb qp\symb pq=(-1)^{(p-1)(q-1)/4}.
+\]
+Gauss's lemma also gives \(\symb{-1}p=(-1)^m\).
+For \(a=2\) the negative representatives occur at \(i>p/4\),
+giving \(m-\floor{p/4}\) of them. Checking the four odd residue
+classes modulo \(8\) gives \(\symb2p=(-1)^{(p^2-1)/8}\).
+
+\parttitle{A test that works without factoring the candidate}
+For positive odd \(n=\prod p^{e_p}\), the \emph{Jacobi symbol} is
+\(\symb an=\prod_{p\mid n}\symb ap^{e_p}\), where the exponent
+applies to the whole symbol. The empty product at \(n=1\) is \(1\).
+For example \(\symb2{15}=(-1)(-1)=1\), although \(2\) is a
+nonsquare modulo \(3\). Multiplying the prime reciprocity laws
+gives the same rules for odd coprime composite arguments. Indeed, for odd
+\(u,v\), \((uv-1)/2\equiv(u-1)/2+(v-1)/2\bmod2\).
+The supplement for \(2\) extends the same way, since
+\(((uv)^2-1)/8\equiv(u^2-1)/8+(v^2-1)/8\bmod2\).
+Thus the symbol is computed by Euclidean division. Reduce \(a\)
+modulo \(n\), strip powers of \(2\) with the supplement, and
+exchange the two odd arguments, changing sign when both are \(3\bmod4\).
+A zero remainder ends the descent with the accumulated sign if the
+last denominator is \(1\), and with zero otherwise.
+
+For an odd candidate \(n\ge3\), choose a base \(1\le a<n\).
+One Solovay--Strassen round computes \(j=\symb an\). A zero or a
+failure of \(a^{(n-1)/2}\equiv j\bmod n\) proves compositeness.
+For \(341\), ordinary Fermat testing at base \(2\) passes because
+\(2^{10}=1024\equiv1\pmod{341}\). The halfway power \(2^{170}\)
+is also \(1\). Yet \(341\equiv5\bmod8\) gives \(\symb2{341}=-1\).
+The same base now proves compositeness.
+
+Why does a random base work? For odd composite \(n\), put
+\(t=(n-1)/2\). The passing units form a subgroup of \(U_n\) by
+multiplicativity. To see it is proper, first suppose \(p^e\) divides
+\(n\) exactly with \(e\ge2\). The unit \(a=1+n/p\) is \(1\)
+modulo every prime dividing \(n\), hence its Jacobi symbol is \(1\).
+But \(a^t\equiv1+t(n/p)\not\equiv1\bmod p^e\) since \(p\nmid t\).
+If \(n\) is squarefree, use CRT to choose a nonsquare at one prime
+and \(1\) at every other prime dividing \(n\). Its Jacobi symbol is
+\(-1\), while its power is \(1\) at any of the other primes.
+Multiplication by one failing unit gives a disjoint translate of
+the passing subgroup. At most half the units pass, and all nonunits
+fail. Thus \(k\) independent uniform rounds pass a fixed composite
+with probability at most \(2^{-k}\) \cite{solovay}.
+
+\aside{Try it in Sage}
+Here is a single round for odd \(n\ge3\) and \(1\le a<n\), with
+\texttt{jacobi(a, n)} computed by the descent above. The final
+remainder puts a symbol of \(-1\) in the same range as the modular power.
+{\small
+\begin{verbatim}
+def solovay_strassen_round(n, a):
+    j = jacobi(a, n)
+    return j != 0 and pow(a, (n - 1) // 2, n) == j % n
+\end{verbatim}
+}
+Notebook~7, the book's
+\href{https://numbertheoryintro.dimensionreducers.ai/07_quadratic_reciprocity.ipynb}{quadratic reciprocity notebook},
+includes the Jacobi routine and the random choice of bases.
+Try \((n,a)=(341,2)\) and \((9,3)\). In the second case both the
+symbol and the modular power are zero, so the explicit check
+\texttt{j != 0} catches the composite.
+
+\section{How a factorization lifts to characteristic zero}\label{sec:dedekind}
+Let \(f\in\Z[X]\) be monic of degree \(n\) with distinct roots
+\(\alpha_1,\ldots,\alpha_n\). Let \(L\) be its splitting field
+over \(\Q\), and let \(G=\Gal(L/\Q)\) be the group of field
+automorphisms fixing \(\Q\). Such an automorphism permutes the
+roots, and its action on them determines it. A numbering of the
+roots thus realizes \(G\) as a subgroup of the permutation group
+\(S_n\). A different numbering conjugates that subgroup.
+
+The discriminant \(\disc(f)=\prod_{i<j}(\alpha_i-\alpha_j)^2\)
+is an integer. It is a symmetric polynomial in the roots with
+integer coefficients, so it can be expressed in the coefficients
+of the monic \(f\). In particular, \(p\nmid\disc(f)\) means exactly
+that the reduction \(\bar f\in\F_p[X]\) has distinct roots. We
+call this a \emph{good prime for \(f\)}.
+
+\aside{Dedekind's theorem}
+If \(\bar f\) at a good prime has irreducible factor degrees
+\(d_1,\ldots,d_r\), then one element of \(G\) has disjoint
+cycles of lengths \(d_1,\ldots,d_r\) on the roots. This holds
+also for \(f\) reducible over \(\Q\) \cite{dedekind}.
+
+Over \(\F_p\) we already know the answer. The roots of one
+irreducible factor form a single Frobenius orbit, as proved in
+Section~\ref{sec:fields}. What requires proof is that \emph{one}
+automorphism over \(\Q\) induces these cycles on \emph{all} the
+roots at once. Choosing a lift for each factor separately could
+lose a relation between roots of different factors.
+
+\parttitle{Put the entire list of roots into one polynomial}
+First choose a way of reducing the roots. Let
+\(R=\Z[\alpha_1,\ldots,\alpha_n]\). Each \(\alpha_i\) satisfies a
+monic polynomial over \(\Z\), so powers can be reduced and \(R\)
+is finitely generated as an abelian group. Its elements are
+algebraic integers. One way to see this last point is to use the
+characteristic polynomial of multiplication by an element on the
+finite free abelian group \(R\) (it is torsion-free inside \(L\)).
+A rational algebraic integer is an ordinary integer, by clearing
+denominators in its monic equation. Hence \(1/p\notin R\), so
+\(R/pR\) is finite and nonzero. Quotienting by a maximal ideal
+gives a finite field \(k\) of characteristic \(p\) and a map
+\(\rho:R\to k\). This is the elementary content of choosing a
+prime above \(p\) for the calculation.
+
+Write \(\beta_i=\rho(\alpha_i)\). They are all the roots of \(\bar f\)
+and are distinct by the discriminant condition. To keep their
+labels as we change characteristic, introduce an indeterminate \(T\) and form
+\[
+ A(T)=\alpha_1+\alpha_2T+\cdots+\alpha_nT^{n-1},\qquad
+ H(Y,T)=\prod_{\tau\in G}\bigl(Y-\tau A(T)\bigr).
+\]
+The coefficients of \(H\) are algebraic integers fixed by \(G\).
+They lie in \(\Z\), since the fixed field of the splitting field
+of a separable polynomial is its base field. Recall the short
+reason for this basic Galois fact. An element outside the base has
+a distinct conjugate by separability. The embedding sending the
+element to that conjugate extends to the splitting field by the
+root-adjoining argument of Section~\ref{sec:fields}, working first in
+an algebraic closure. A splitting field is carried onto itself,
+so some automorphism moves the element.
+
+Reduce the displayed factorization of \(H\). Frobenius on \(k\),
+extended to its rational function field by \emph{fixing \(T\)},
+fixes the coefficients of \(\bar H\). It sends the \(Y\)-root
+\(\rho A(T)\) to another displayed root \(\rho(\sigma A(T))\).
+Comparing coefficients of \(T\) gives
+\begin{equation}
+                    \rho(\sigma\alpha_i)=\beta_i^p
+                       \quad(1\le i\le n).             \label{eq:simultaneous}
+\end{equation}
+The reduced roots are distinct, so their permutation is exactly
+the permutation of the original roots by \(\sigma\).
+This proves Dedekind's theorem and makes \(\sigma\) unique once
+\(\rho\) has been fixed. This use of an auxiliary polynomial is
+the classical method of resolvents \cite{dedekind}.
+
+There is one more dividend. Embed all residue fields in
+\(\overline{\F}_p\). If \(\rho'\) is a second reduction at the same
+prime \(p\), then \(\rho'A(T)\) is also a root of the same \(\bar H\),
+so \(\rho'=\rho\circ\tau\) on \(R\) for some \(\tau\in G\).
+Equation~\eqref{eq:simultaneous} now gives
+\(\sigma_{\rho'}=\tau^{-1}\sigma_\rho\tau\).
+Thus a good prime \(p\) determines a \emph{conjugacy class} of \(G\), the
+arithmetic Frobenius class \(\Frob_p\). The factor degrees record
+its cycle lengths in \(S_n\).
+
+\parttitle{The cubic, at last}
+Modulo \(2\), \(X^3-X-1\) is irreducible. The squaring cycle
+\((g,g^2,g^4)\) in \(\F_8\) lifts to a 3-cycle over \(\Q\).
+Trying \(3\) next gives the same cycle type. Indeed \(a^3=a\) for
+every \(a\in\F_3\), so \(f(a)=-1\) throughout the field.
+At the next prime, \(5\), the factorization changes to
+\[
+             X^3-X-1=(X-2)(X^2+2X+3)\quad\text{in }\F_5[X].
+\]
+The quadratic has discriminant \(2\bmod5\), a nonsquare, so here
+we get a transposition. A subgroup of \(S_3\) containing elements
+of orders \(2\) and \(3\) has order divisible by \(6\), hence it is
+\(S_3\). We have answered the question about complex roots without
+approximating a single one. Both primes are good because the
+discriminant of this cubic is \(-23\).
+
+\section{Bad primes and inertia}\label{sec:inertia}
+What happened to \(23\)? In \(\F_{23}[X]\) one finds
+\[
+                X^3-X-1=(X-3)(X-10)^2.
+\]
+One way to find the double root is to solve \(f(a)=f'(a)=0\).
+Then \(a^3=a+1\) and \(3a^2=1\), so \(3(a+1)=a\), giving
+\(a=-3/2=10\) in \(\F_{23}\).
+There are still three roots in characteristic zero. On reduction,
+one goes to \(3\) and two go to \(10\). Raising to the \(23\)rd power
+fixes both residues. From those two residues alone, how could we
+tell whether an automorphism exchanges the two roots above \(10\)?
+
+\parttitle{What reduction can forget}
+Let \(L\) be the splitting field of \(f\) over \(\Q\), with Galois group \(G\).
+Use its full ring of integers \(\mathcal O_L\), consisting of the
+elements of \(L\) satisfying a monic polynomial over \(\Z\).
+Choose a prime ideal \(\mathfrak P\) of \(\mathcal O_L\) above \(p\),
+meaning that \(\mathfrak P\cap\Z=p\Z\). Reducing modulo
+\(\mathfrak P\) gives a finite field \(k=\mathcal O_L/\mathfrak P\).
+An automorphism \(\sigma\) preserving \(\mathfrak P\) acts on \(k\)
+by \(\bar a\mapsto\overline{\sigma a}\). These automorphisms form
+the \emph{decomposition group} \(D_{\mathfrak P}\). The ones acting
+as the identity on \(k\) form the \emph{inertia group}
+\[
+ I_{\mathfrak P}=\{\sigma\in D_{\mathfrak P}:
+       \sigma a\equiv a\bmod\mathfrak P\ \text{for every }a\in\mathcal O_L\}.
+\]
+In particular, inertia can move a root only to another root with
+the same reduction. At a good prime all the reductions are distinct,
+so inertia fixes every root. They generate the splitting field,
+and consequently \(I_{\mathfrak P}=\{1\}\).
+
+Every automorphism of \(k/\F_p\) lifts to \(D_{\mathfrak P}\). We
+can see this with the same trick as in Section~\ref{sec:dedekind}.
+Write \(\rho:\mathcal O_L\to k\) for reduction and \(F(x)=x^p\).
+Use an integral basis of \(\mathcal O_L\) as the coefficients of
+\(A(T)\) in the resolvent construction. The polynomial
+\(\prod_{\tau\in G}(Y-\tau A(T))\) has integer coefficients.
+After reduction, both \(\rho A(T)\) and its image under \(F\)
+acting on the coefficients are roots. Hence
+\(F\circ\rho=\rho\circ\sigma\) on every basis element for some
+\(\sigma\in G\), and therefore on all of \(\mathcal O_L\).
+Taking kernels gives \(\sigma\mathfrak P=\mathfrak P\). We have
+lifted \(F\), and its powers give every automorphism of \(k/\F_p\).
+In group notation this says
+\begin{equation}
+  1\longrightarrow I_{\mathfrak P}\longrightarrow D_{\mathfrak P}
+    \longrightarrow \Gal(k/\F_p)\longrightarrow 1.       \label{eq:inertia}
+\end{equation}
+For a chosen \(\mathfrak P\), arithmetic Frobenius thus specifies
+a coset of \(I_{\mathfrak P}\) in \(D_{\mathfrak P}\). Any two
+lifts differ by inertia. When \(I_{\mathfrak P}=\{1\}\) there is a
+unique lift. Even with nontrivial inertia the coset determines a
+permutation of the \emph{inertia orbits} on the roots. Indeed
+\(D_{\mathfrak P}\) permutes those orbits because \(I_{\mathfrak P}\)
+is normal in it, and two lifts act the same way on the set of orbits.
+Replacing \(\mathfrak P\) by \(\tau\mathfrak P\)
+conjugates both groups and the Frobenius coset by \(\tau\).
+
+\parttitle{How large is inertia?}
+In \(\mathcal O_L\) the ideal generated by \(p\) factors uniquely
+into prime ideals. In a Galois extension \(G\) acts transitively on
+the primes above \(p\), so each occurs with the same exponent \(e\)
+and each residue field has the same degree \(r\) over \(\F_p\).
+Writing \(g\) for their number, the prime factorization and degree
+formula are \cite{inertia}
+\[
+ p\mathcal O_L=\mathfrak P_1^e\cdots\mathfrak P_g^e,\qquad
+                e\,r\,g=[L:\Q].
+\]
+The second formula counts dimensions over \(\F_p\). An integral basis
+gives \(\mathcal O_L/p\mathcal O_L\) dimension \([L:\Q]\).
+The Chinese remainder theorem separates this ring into \(g\) factors
+\(\mathcal O_L/\mathfrak P_i^e\). The \(e\) successive quotients
+\(\mathfrak P_i^j/\mathfrak P_i^{j+1}\), \(0\le j<e\), each have
+dimension one over the residue field, hence dimension \(r\) over \(\F_p\).
+
+The exponent \(e\) is the \emph{ramification index}. The prime
+\emph{ramifies} when \(e>1\). Now count the automorphisms.
+As a stabilizer, \(D_{\mathfrak P}\) has order \(|G|/g=er\).
+Its image on \(k\) has order \(r\), so \eqref{eq:inertia} gives
+\(\lvert I_{\mathfrak P}\rvert=e\). In particular, trivial inertia
+is equivalent to being unramified.
+
+\parttitle{A transposition at \(23\)}
+Fix a prime \(\mathfrak P\) of the splitting field above \(23\).
+Every element of \(D_{\mathfrak P}\) fixes \(3\) and \(10\) in the
+residue field because both lie in \(\F_{23}\). It therefore fixes
+the unique root reducing to \(3\). Its only choice is whether to
+swap the other two roots. This bounds \(|D_{\mathfrak P}|\) by two.
+To force the swap we can use the discriminant a second time.
+Put \(\Delta=\prod_{i<j}(\alpha_i-\alpha_j)\), so \(\Delta^2=-23\).
+For a nonzero algebraic integer \(a\), let \(v_{\mathfrak P}(a)\)
+be the exponent of \(\mathfrak P\) in the ideal \((a)\). Then
+\[
+              2v_{\mathfrak P}(\Delta)=v_{\mathfrak P}(23)=e .
+\]
+Thus \(e\) is even. Since \(e=|I_{\mathfrak P}|\) and
+\(|D_{\mathfrak P}|\le2\), inertia must contain the transposition.
+In fact \(D_{\mathfrak P}=I_{\mathfrak P}\), so \(r=1\) and \(g=3\).
+The residue Frobenius here is the identity. Both the identity and
+the transposition lift it.
+
+\needspace{7\baselineskip}
+Compare the three primes in the splitting field of our cubic.
+Here \(C_m\) denotes a cyclic group of order \(m\).
+\begin{center}
+\begin{tabular}{@{}clccccc@{}}
+\toprule
+\(p\) & Factors of \(X^3-X-1\bmod p\) & \(e\) & \(r\) & \(g\)
+    & \(I_{\mathfrak P}\) & \(D_{\mathfrak P}\)\\
+\midrule
+\(2\)  & irreducible cubic             & 1 & 3 & 2 & \(1\) & \(C_3\)\\
+\(5\)  & linear and irreducible quadratic & 1 & 2 & 3 & \(1\) & \(C_2\)\\
+\(23\) & one simple root and one double root & 2 & 1 & 3 & \(C_2\) & \(C_2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(23\) can supply the transposition in our \(S_3\) argument
+as well as \(5\) can. At \(5\) it acts nontrivially on the residue
+field. At \(23\) it acts trivially there. More generally, suppose
+\(\bar f\) has exactly one double root over \(\overline{\F}_p\) and
+all its other roots are simple. Inertia can only swap the pair
+above that double root. If \(v_p(\disc f)\) is odd, the same identity
+\(2v_{\mathfrak P}(\Delta)=e\,v_p(\disc f)\) forces it to do so.
+
+Ramification is called \emph{tame} if \(p\nmid e\) and
+\emph{wild} if \(p\mid e\). Our prime \(23\) is tame.
+For a wild example with the very same inertia group, consider
+\(\Q(i)\) at \(2\). In \(\Z[i]\) we have \(2=-i(1+i)^2\)
+and \(\Z[i]/(1+i)\simeq\F_2\). Here \(e=2\), and complex conjugation
+generates inertia.
+
+\parttitle{A bad polynomial at an unramified prime}
+Take the very same three roots and double each of them. Their new
+polynomial is
+\[
+            h(X)=8f(X/2)=X^3-4X-8,\qquad \bar h(X)=X^3
+                     \quad\text{over }\F_2 .
+\]
+All three roots now reduce to zero. Yet dividing the new roots by
+two recovers the original ones in characteristic zero, so the
+splitting field is the same. At \(2\) its inertia is trivial and
+Frobenius is still a 3-cycle. The original roots let us see that
+cycle in the residue field. Doubling them erased the distinction.
+Indeed the three pairwise differences each doubled, so
+\(\disc(h)=2^6\disc(f)\). The extra prime in this polynomial
+discriminant came entirely from our choice of roots.
+
+For an irreducible monic polynomial \(h\in\Z[X]\) there is a formula
+for this effect. If \(\theta\) is a root and \(K=\Q(\theta)\) is the
+field of that one root, then
+\[
+                \disc(h)=[\mathcal O_K:\Z[\theta]]^2\,\disc(K).
+\]
+Here the index counts additive cosets of \(\Z[\theta]\) in \(\mathcal O_K\).
+Both sides come from the trace pairing \((u,v)\mapsto\operatorname{Tr}_{K/\Q}(uv)\),
+where the trace of an element is the trace of multiplication by that element
+on \(K\) as a rational vector space. Its determinant in the power basis of
+\(\theta\) is \(\disc(h)\). In an integral basis it is \(\disc(K)\).
+The index appears twice because the basis changes in both entries of
+the pairing \cite{inertia}. For our original cubic the squarefree
+discriminant \(-23\) forces the index to be \(1\). Doubling the root
+changes it to \(8\).
+
+\section{Which permutations do the primes reveal?}\label{sec:density}
+We have found two primes that settle the question for our cubic.
+Suppose we keep going. How often should we see a cubic stay
+irreducible? In \(S_3\) there are six permutations. Two are
+3-cycles. It is tempting to predict that at one third of the
+primes the cubic will stay irreducible. There is a theorem behind
+exactly this prediction.
+
+For a partition \(\lambda\) of \(n\), let \(C_\lambda\) be the set of
+permutations in \(S_n\) with those cycle lengths. For a good prime
+\(p\), let \(\lambda_p\) list the degrees of the irreducible factors
+of \(f\bmod p\). In modern natural-density language the
+\emph{Frobenius density theorem for factorization types} says
+\begin{equation}
+  \lim_{x\to\infty}
+  \frac{\#\{p\le x:p\nmid\disc(f),\ \lambda_p=\lambda\}}{\pi(x)}
+       =\frac{|G\cap C_\lambda|}{|G|}.                 \label{eq:density}
+\end{equation}
+Thus one can model a single factorization type in the limit by
+drawing a uniform element of the actual group. For \(G=S_n\) the
+probability has a short formula. If there are \(m_j\) cycles of
+length \(j\), it is \(1/\prod_j j^{m_j}m_j!\). Indeed an ordering
+of the \(n\) letters describes the cycles once their lengths and
+order are fixed. Each \(j\)-cycle admits \(j\) choices of where to
+start writing it, and the \(m_j!\) orders of equally long cycles
+describe the same permutation.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Factor degrees for \(X^3-X-1\) & \(1,1,1\) & \(1,2\) & \(3\)\\
+\midrule
+Elements of \(S_3\) & \(1\) & \(3\) & \(2\)\\
+Limiting proportion & \(1/6\) & \(1/2\) & \(1/3\)\\
+Good primes through \(100\) & \(1\) & \(14\) & \(9\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table is reproducible with pencil and paper. For each prime
+except \(23\), count the roots by trying residues. A cubic with
+three, one, or zero roots belongs to the first, second, or third
+column respectively. The lone completely split prime in this range
+is \(59\). A limiting proportion still leaves plenty of room for
+irregularity among the first two dozen primes. Even before the
+first completely split prime appeared, \(2\) and \(5\) had already
+settled the group.
+
+\parttitle{Frobenius and Chebotarev}
+There are two meanings of conjugacy here. Two permutations are
+conjugate in \(S_n\) exactly when their cycle lengths agree.
+Conjugacy in a subgroup \(G\) can be finer. Among primes unramified
+in \(L\), Chebotarev's density theorem says that each conjugacy class \(B\) \emph{in \(G\)} occurs
+as \(\Frob_p\) with density \(|B|/|G|\). Summing this formula over
+the classes in \(G\cap C_\lambda\) gives \eqref{eq:density}.
+When the candidate group is \(S_n\), the two density formulas say
+exactly the same thing about that candidate.
+
+A cyclic cubic field makes the distinction visible. Its group
+\(\{1,\sigma,\sigma^2\}\) permutes three roots. At an inert prime
+the cubic stays irreducible, so the permutation is a 3-cycle.
+Both \(\sigma\) and \(\sigma^2\) are 3-cycles, and the group is
+abelian, so each forms a conjugacy class of its own.
+Frobenius's factorization theorem gives their combined density
+\(2/3\). Chebotarev assigns density \(1/3\) to each separately.
+Factoring the cubic reports the same degree \(3\) in both cases.
+
+Frobenius himself drew this distinction. In his 1896 paper he
+recalls communicating the result to Stickelberger and Dedekind in
+1880. His Theorem IV counts a \emph{division}, consisting of the
+generators of all conjugates of a given cyclic subgroup. Generators
+of the same cyclic subgroup have the same orbits, so each division
+has a single cycle type in any permutation action. Several divisions
+can share that type. Frobenius used an analytic density, weighting
+primes by \(p^{-s}\) as \(s\downarrow1\). On the same page he gives
+the finer conjugacy-class claim as Theorem V, conditional on a
+hypothesis. Chebotarev later proved the class theorem.
+Equation~\eqref{eq:density} states the factorization consequence in
+its usual natural-density form \cite{frobenius,chebotarev}.
+
+\parttitle{Testing the \(S_n\) hypothesis}
+Given a polynomial whose group we do not know, \(S_n\) is a
+natural first guess. One use of the guess is to estimate how often
+we might see a helpful partition. The logical use of an actual
+observation goes the other way. It eliminates every candidate
+subgroup having no element of that type. If the observations rule
+out every proper subgroup, then the group is \(S_n\).
+The certificate consists of the factorizations and the group
+argument. Dedekind's theorem suffices to check it.
+
+Here is a certificate that works in every degree \(n\ge3\) when
+the indicated factorizations can be found. Suppose \(f\) is
+irreducible over \(\Q\), so \(G\) is transitive on its roots by
+the embedding argument of Section~\ref{sec:fields}.
+A good prime of type \((n-1,1)\) gives an element fixing one root
+and cycling through all the others. The stabilizer of that root
+is transitive on the rest. By transitivity the same holds at any
+root, so \(G\) can carry any ordered pair of distinct roots to any
+other. Now find a good prime giving exactly one quadratic factor
+and only odd degrees for the remaining factors. Raise its
+permutation to the product of those odd degrees. This kills the
+odd cycles and preserves the transposition. Conjugating by \(G\)
+gives the transposition of any pair of roots. All transpositions
+together generate \(S_n\).
+
+In fact every proper subgroup \(H<S_n\) misses at least one cycle
+type. Let \(S_n\) act on the cosets of \(H\). If there are \(m>1\)
+cosets, each has \(|H|\) elements in its stabilizer. Counting pairs
+of a permutation and a coset it fixes gives \(m|H|=n!\), so the
+average number of fixed cosets is one. The identity fixes all
+\(m\), so some permutation fixes none. Such a permutation belongs
+to no conjugate of \(H\), and its whole cycle type is absent from
+\(H\). When \(G=S_n\), \eqref{eq:density} ensures that a prime
+revealing each missing type will eventually appear.
+
+Different primes offer no common numbering of their reduced
+roots. Can we generate the desired group for \emph{every}
+independent choice of conjugate representatives of the observed
+permutations? This is the question of \emph{invariable generation}.
+The literature on permutation sampling makes this computational
+question explicit \cite{computing}. Equation~\eqref{eq:density}
+describes a limiting frequency for each type. To put a probability
+on a search through a finite range one must also specify how the
+primes are drawn and how close the frequencies are in that range.
+For example, if a fraction \(u>0\) of the eligible primes in an
+interval have a useful type, independent uniform draws with
+replacement take \(1/u\) trials on average to see it.
+
+\section{How far must we search?}\label{sec:bounds}
+Fix a nontrivial splitting field \(L/\Q\) with group \(G\).
+Write \(n_L=[L:\Q]\) and \(D_L\) for its absolute discriminant,
+the absolute determinant of the trace pairing on an integral
+basis. The primes dividing \(D_L\) are precisely the ramified
+primes \cite{inertia}. At every other prime, trivial inertia gives
+the Frobenius conjugacy class described in Section~\ref{sec:inertia}.
+For a class \(B\) set
+\[
+ a_B=|B|/|G|,\qquad
+ \pi_B(x)=\#\{p\le x:p\nmid D_L,\ \Frob_p=B\},\qquad
+ \Li(x)=\int_2^x\frac{dt}{\log t}.
+\]
+An effective theorem bounds \(\lvert\pi_B(x)-a_B\Li(x)\rvert\).
+One possible reward is a bound for the first prime with a desired
+Frobenius class. Another is a count in a prescribed interval,
+which is more helpful if we plan to sample a prime at random.
+
+\parttitle{The classical bounds}
+The analytic object that enters here is the \emph{Dedekind zeta
+function}. Where the series converges absolutely, it is again
+Euler's product, now over the nonzero prime ideals
+\(\mathfrak p\) of the ring of integers \(\mathcal O_L\). It takes the form
+\[
+ \zeta_L(s)=\prod_{\mathfrak p}(1-(N\mathfrak p)^{-s})^{-1},
+ \qquad N\mathfrak p=|\mathcal O_L/\mathfrak p|,
+ \qquad \Re s>1 .
+\]
+Over \(\Q\) this is the product in Section~\ref{sec:farey}. Even a
+ramified rational prime contributes to this product. In our cubic's
+splitting field the three primes above \(23\) all have norm \(23\),
+so their combined factor is \((1-23^{-s})^{-3}\). Analytic
+continuation allows one to discuss zeros to the left of \(1\).
+The generalized Riemann hypothesis (GRH) for \(\zeta_L\) places
+its nontrivial zeros on the line \(\Re s=1/2\).
+
+Lagarias and Odlyzko proved effective forms of Chebotarev
+both with and without GRH. Their unconditional counting theorem
+allows for a possible exceptional real zero close to \(1\).
+The unconditional least-prime theorem of Lagarias, Montgomery,
+and Odlyzko gives \(p\ll D_L^A\) for an effective absolute
+exponent \(A\). Under GRH for \(\zeta_L\), a prime in the
+prescribed class already occurs at \(p\ll(\log D_L)^2\)
+\cite{lagarias,leastprime}. Here \(\ll\) means an upper bound up to
+a constant. The move from a power of the discriminant to a power
+of its logarithm makes a considerable difference in a search.
+
+\parttitle{What a zero-free strip buys}
+Suppose for some fixed \(0<\delta\le1/2\) that \(\zeta_L(s)\) has
+no zeros in \(\Re s>1-\delta\). This leaves its pole at \(s=1\)
+in place. Frei, Sofos and Widmer give the following bound for
+\(x>2\), with an effectively computable absolute constant \cite{fsw}.
+\begin{equation}
+ \big|\pi_B(x)-a_B\Li(x)\big|
+   \ll a_B\,x^{1-\delta}
+          \big(\delta^{-1}\log D_L+n_L\log x\big).
+                                                         \label{eq:qcheb}
+\end{equation}
+The factor \(a_B\) occurs on both sides of the comparison with
+the main term. In particular, for \(D_L\) sufficiently large,
+every class has on the order of \(a_B x/\log x\) primes in
+\((x/2,x]\) once
+\begin{equation}
+ x\ \ge\ c_\delta(\log D_L)^{1/\delta}
+                      (\log\log D_L)^{2/\delta}.        \label{eq:threshold}
+\end{equation}
+This is their Corollary~1.2. It explains what a fixed saving in
+the exponent of \(x\) does for a search. A zero-free half-plane
+with boundary \(7/8\) already makes the scale in
+\eqref{eq:threshold} a power of \(\log D_L\).
+
+\aside{The scope of the recent results (19 November 2026)}
+OpenAI's September preprint gives the \(7/8\) boundary for
+Dirichlet \(L\)-functions and for finite-order Hecke \(L\)-functions
+over \(\Q(\sqrt{-3})\) \cite{openai}. This already covers a
+quadratic field of discriminant \(D\), since its zeta function is
+\(\zeta(s)L(s,\chi_D)\) for a Dirichlet character \(\chi_D\).
+At an odd \(p\nmid D\) its value is the sign \(\symb Dp\) from
+Section~\ref{sec:jacobi}. The two Euler factors multiply to
+\((1-p^{-s})^{-2}\) if the roots split and to \((1-p^{-2s})^{-1}\)
+if Frobenius exchanges them.
+
+To apply \eqref{eq:qcheb} to \emph{every}
+polynomial one needs the statement for the zeta function of its
+own splitting field. Cureton and Thorner's revised preprint states
+the boundary \(31/32\) for all number fields, and they provide a
+Lean formalization \cite{ct}. Hu's subsequent preprint states the
+boundary \(7/8\) for all number fields \cite{hu}. Taking the
+respective preprint theorems as input, their consequences for the
+interval threshold are
+\[
+ \begin{array}{c@{\qquad}l}
+ \delta=1/32 & (\log D_L)^{32}(\log\log D_L)^{64},\\[2pt]
+ \delta=1/8  & (\log D_L)^{8}(\log\log D_L)^{16}.
+ \end{array}
+\]
+These are bounds on a range containing many primes of each
+class. The sharper GRH bound quoted above asks only for the least
+such prime. This paragraph records the statements and the
+substitution into \eqref{eq:threshold}. An independent verification
+of the new zero-free theorems is a separate undertaking.
+
+One last wrinkle matters for an actual computation. The theorem
+counts primes unramified in the \emph{field}. To factor a particular
+\(f\bmod p\) and read the answer by Dedekind's rule, we also discard
+every \(p\mid\disc(f)\). Section~\ref{sec:inertia} showed how extra
+exclusions can arise. For \(n>1\) and an integer \(b>1\), the polynomial
+\(b^n f(X/b)\) reduces to \(X^n\) at each prime dividing \(b\).
+At worst, filtering the count in an interval
+costs the number of distinct prime divisors of \(\disc(f)\).
+For \(X^3-X-1\) there was just one prime to skip. Having found the
+factorizations at \(2\) and \(5\), we could put the estimates aside
+and prove \(G=S_3\) from those two primes alone.
+
+\clearpage
+\section{Counting points with Frobenius and character sums}\label{sec:pointcounts}
+Until now we have varied the prime and watched three roots move.
+Keep \(p\) fixed this time. We can watch Frobenius act on the
+points of an entire curve, and we can ask how many of them come
+back after one step, two steps, or \(r\) steps. There is also a way
+to obtain the same numbers by adding roots of unity.
+
+\parttitle{From fixed points to an Euler product}
+On \(\overline{\F}_p\) put \(F(a)=a^p\). Fermat gives \(p\) roots
+of \(T^p-T\) in \(\F_p\), and the degree leaves room for no others.
+Thus \(\F_p\) is exactly the fixed field of \(F\).
+Section~\ref{sec:fields} gives the same description of
+\(\F_{p^r}\) as the fixed field of \(F^r\). Now suppose \(X\) is
+given by polynomial equations over \(\F_p\). Raising the coordinates
+of a solution to the \(p\)th power gives another solution. In affine
+coordinates, being fixed by \(F^r\) means that every coordinate
+lies in \(\F_{p^r}\). For a projective point, first scale a nonzero
+coordinate to \(1\) and the same argument applies. Consequently
+\[
+       N_r=\#X(\F_{p^r})
+          =\#\operatorname{Fix}\bigl(F^r\mid X(\overline{\F}_p)\bigr).
+\]
+
+Every geometric point belongs to a finite orbit, since its
+coordinates lie in a finite extension. An orbit of length \(d\)
+contributes all \(d\) of its points when \(d\mid r\), and zero
+otherwise. For our cubic modulo \(2\), the three roots form one
+orbit of length \(3\). Over \(\F_4\) it still has no roots, and
+over \(\F_8\) it has all three. More generally, an orbit is what
+geometers call a \emph{closed point}, and its length is its
+\emph{degree}. Write \(b_d\) for the number of these orbits of
+degree \(d\). Then \(N_r=\sum_{d\mid r}d\,b_d\). We can package
+all the counts into one series, the \emph{zeta function of \(X\)
+over \(\F_p\)}, by putting
+\begin{equation}
+ Z(X,T)=\exp\!\left(\sum_{r\ge1}N_r\,\frac{T^r}{r}\right)
+       =\prod_{d\ge1}(1-T^d)^{-b_d}.                  \label{eq:pointzeta}
+\end{equation}
+To see the equality, take formal logarithms. One orbit contributes
+\(\sum_{j\ge1}T^{dj}/j=-\log(1-T^d)\). Thus the zeta function
+of the three roots in our example is simply \(1/(1-T^3)\).
+For the affine line, \(N_r=p^r\) gives \(Z=1/(1-pT)\).
+Adding the point at infinity contributes one orbit of degree one,
+so the projective line has \(Z=1/((1-T)(1-pT))\).
+
+There is even a necklace count hiding in the affine line.
+An orbit of length \(r\) consists of the roots of one monic irreducible
+polynomial of degree \(r\) over \(\F_p\). Möbius inversion therefore
+gives their number as
+\[
+                b_r=\frac1r\sum_{d\mid r}\mu(d)\,p^{r/d}.
+\]
+For \(p=2\) and \(r=3\) we get \((8-2)/3=2\), exactly the two
+irreducible cubics whose squaring orbits we listed in
+Section~\ref{sec:fields}. The same divisor calculation counts
+words of least period \(r\) on \(p\) letters up to rotation.
+
+For a smooth projective curve, the closed points are the places of
+its function field. Substituting \(T=p^{-s}\) turns a degree-\(d\)
+factor into \((1-(p^d)^{-s})^{-1}\), just the Euler factor for a
+residue field of size \(p^d\). This is the \emph{congruence zeta
+function} that Emil Artin studied for quadratic function fields.
+For a variety over a finite field one also calls \(Z(X,T)\) its
+local Hasse--Weil zeta function. From the viewpoint of dynamics,
+the fixed-point expression in \eqref{eq:pointzeta} is the
+Artin--Mazur zeta function of the map \(F\) \cite{artinpoints}.
+Weil's paper on counting solutions in finite fields put point
+counts, character sums and zeta functions side by side \cite{artinpoints}.
+
+\clearpage
+\parttitle{The Lefschetz trace formula}
+For a permutation of a finite set, its permutation matrix has a
+\(1\) on the diagonal for each fixed point. Taking the trace
+counts them. For a curve the set of geometric points is infinite.
+Grothendieck's trace formula gives a finite-dimensional calculation
+for the same count.
+
+Here is the theorem we shall use. Let \(X\) be a separated variety
+of dimension \(d\) over \(\F_p\) (affine and projective varieties
+both qualify), put \(\bar X=X_{\overline{\F}_p}\), and choose a
+prime \(\ell\ne p\). The spaces \(H_c^i(\bar X,\Q_\ell)\) are
+the \emph{\(\ell\)-adic étale cohomology groups with compact support}.
+They are finite-dimensional vector spaces, one for each degree
+\(0\le i\le 2d\). Compact supports allow the formula to count points
+on affine varieties as well. Let \(\Phi\) be the pullback on these
+spaces of the \(p\)-power endomorphism of \(X\), extended to \(\bar X\)
+by keeping scalars in \(\overline{\F}_p\) fixed.
+In the Galois action on cohomology this is \emph{geometric Frobenius},
+the inverse of the arithmetic field automorphism \(a\mapsto a^p\)
+used in Section~\ref{sec:dedekind}. With this convention the
+Grothendieck--Lefschetz trace formula reads \cite{grothpoints}
+\begin{equation}
+ N_r=\sum_{i=0}^{2d}(-1)^i
+       \operatorname{Tr}\bigl(\Phi^r\mid H_c^i(\bar X,\Q_\ell)\bigr).
+                                                           \label{eq:pointtrace}
+\end{equation}
+For the projective line the only contributions are \(1\) in degree
+zero and \(p^r\) in degree two. This recovers the count \(p^r+1\)
+and checks the Frobenius convention. For the affine line only the
+compactly supported group in degree two survives, giving \(p^r\).
+
+From here a little linear algebra proves rationality. A matrix
+\(A\) with eigenvalues \(\alpha_j\) has
+\(-\log\det(1-TA)=\sum_{r\ge1}\operatorname{Tr}(A^r)T^r/r\),
+by expanding \(-\log(1-\alpha_jT)\) for each \(j\), with
+multiplicity. Insert \eqref{eq:pointtrace} into \eqref{eq:pointzeta}.
+The infinitely many counts give a quotient of finitely many polynomials,
+\[
+ Z(X,T)=\prod_{i=0}^{2d}
+    \det\bigl(1-T\Phi\mid H_c^i(\bar X,\Q_\ell)\bigr)^{(-1)^{i+1}}.
+\]
+Deligne's weight theorem gives additional information. For smooth
+projective \(X\), the eigenvalues in degree \(i\) are algebraic
+numbers whose images under every complex embedding have absolute
+value \(p^{i/2}\) \cite{weights}.
+
+\parttitle{How a sum of roots of unity counts solutions}
+Put \(q=p^r\). An \emph{additive character} satisfies
+\(\psi(u+v)=\psi(u)\psi(v)\). A convenient nontrivial one on
+\(\F_q\) is
+\[
+ \psi_q(u)=\exp\!\left(\frac{2\pi i}{p}
+                   \operatorname{Tr}_{\F_q/\F_p}(u)\right),\qquad
+ \operatorname{Tr}_{\F_q/\F_p}(u)=u+u^p+\cdots+u^{p^{r-1}} .
+\]
+In the exponential we use any integer representing the trace.
+The trace is onto \(\F_p\). It is \(\F_p\)-linear, and its defining
+polynomial has degree \(p^{r-1}<q\), so it cannot vanish on all of
+\(\F_q\).
+For \(v\ne0\), the sum of \(\psi_q(tv)\) over \(t\) is zero.
+Indeed, translating \(t\) by a suitable constant multiplies the
+sum by a character value different from \(1\) and leaves the sum
+unchanged. For \(v=0\) every term is \(1\). Dividing by \(q\)
+therefore gives the indicator of \(v=0\). For any polynomial \(h\)
+in \(m\) variables we have the exact Fourier formula
+\begin{equation}
+ \#\{x\in\F_q^m:h(x)=0\}
+    =\frac1q\sum_{t\in\F_q}\sum_{x\in\F_q^m}\psi_q(t h(x)).
+                                                        \label{eq:fouriercount}
+\end{equation}
+The term \(t=0\) contributes \(q^{m-1}\). All deviations from that
+number are in the remaining exponential sums.
+
+\clearpage
+\parttitle{An elliptic curve from our three roots}
+Return to \(f(x)=x^3-x-1\), and take an odd \(p\ne23\).
+The curve \(y^2=f(x)\) is smooth because \(f\) has distinct roots.
+Its projective equation \(Y^2Z=X^3-XZ^2-Z^3\) adds one point at
+infinity, \(O=[0:1:0]\), which is smooth since the \(Z\)-derivative
+of the defining equation there is \(1\). This smooth cubic \(E\)
+with its chosen point is an elliptic curve.
+There is a reason to use this particular one. In the elliptic
+curve group the inverse of \((x,y)\) is \((x,-y)\), so the three
+nonzero points of order two over the algebraic closure are precisely the \((\alpha,0)\) with
+\(f(\alpha)=0\). The permutations we computed earlier already
+describe Frobenius on these three points.
+
+In \eqref{eq:fouriercount} for this curve, the inner sum factors as
+\(\bigl(\sum_y\psi_q(ty^2)\bigr)\bigl(\sum_x\psi_q(-tf(x))\bigr)\).
+To understand the first factor, write \(\chi_q\) for the quadratic
+character, \(1\) on nonzero squares, \(-1\) on nonsquares and \(0\)
+at zero. There are \(1+\chi_q(u)\) solutions of \(y^2=u\), even
+when \(u=0\). Grouping the sum over \(y\) by \(u=y^2\), we get for
+\(t\ne0\)
+\[
+ \sum_y\psi_q(ty^2)
+    =\sum_u(1+\chi_q(u))\psi_q(tu)
+    =\chi_q(t)\sum_u\chi_q(u)\psi_q(u).
+\]
+The constant term dropped out by orthogonality, and the last
+equality uses the change of variable \(u\mapsto tu\). This is the
+quadratic Gauss sum in the point count. For a small field we can
+use the fiber sizes directly. Including \(O\) gives
+\begin{equation}
+             \#E(\F_q)=q+1+\sum_{x\in\F_q}\chi_q(f(x)).
+                                                         \label{eq:ellcount}
+\end{equation}
+Here is the entire calculation over \(\F_5\).
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(x\)                & 0 & 1 & 2 & 3 & 4\\
+\midrule
+\(f(x)\bmod5\)       & 4 & 4 & 0 & 3 & 4\\
+\(\chi_5(f(x))\)     & 1 & 1 & 0 & \(-1\) & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The character sum is \(2\), giving \(8\) points.
+
+\parttitle{What eight points tell us about the next field}
+For an elliptic curve the three cohomology spaces have dimensions
+\(1,2,1\). As for the projective line, Frobenius contributes \(1\)
+and \(p^r\) in the outside degrees. On \(H^1\) its determinant is
+\(p\), since the exterior square of \(H^1\) is \(H^2\).
+Thus its trace \(a_p=p+1-\#E(\F_p)\) determines the whole
+characteristic polynomial \(U^2-a_pU+p\). The two roots have
+absolute value \(\sqrt p\), giving Hasse's bound \(|a_p|\le2\sqrt p\)
+\cite{ellpoints}. The same two roots govern every extension field.
+
+At \(p=5\) we have \(a_5=-2\). The eigenvalues are
+\(\alpha=-1+2i\) and \(\beta=-1-2i\). Consequently
+\[
+  Z(E/\F_5,T)=\frac{1+2T+5T^2}{(1-T)(1-5T)},\qquad
+  \#E(\F_{5^r})=1+5^r-\alpha^r-\beta^r.
+\]
+The zeros of the numerator are \(1/\alpha\) and \(1/\beta\), both
+of absolute value \(5^{-1/2}\). In the variable \(T=5^{-s}\) they
+lie on \(\Re s=1/2\), the Riemann hypothesis for this curve.
+In particular \(\alpha^2+\beta^2=(-2)^2-2\cdot5=-6\), predicting
+\(32\) points over \(\F_{25}\). To check it by hand, write
+\(\F_{25}=\F_5[w]\) with \(w^2=2\). Its field norm sends \(a+bw\)
+to \(a^2-2b^2\), since conjugation sends \(w\) to \(-w\).
+For \(z\ne0\) the norm is \(z^6\), so Euler's criterion gives
+\(\chi_{25}(z)=\chi_5(\operatorname{Norm}(z))\) from the identity
+\(z^{12}=(z^6)^2\). Both characters vanish at zero.
+Summing \(\chi_{25}(f(a+bw))\) over \(a\) gives, for
+\(b=0,1,2,3,4\) respectively, \(4,-1,2,2,-1\). For \(b=0\), for
+instance, all four nonzero values in the table become squares in
+\(\F_{25}\). The five row sums add to \(6\),
+so the direct count gives \(25+1+6=32\).
+
+\clearpage
+\parttitle{A Gauss sum at two different primes}
+There is a particularly short way back to reciprocity from these
+counts. Fix an odd prime \(p\) and write \(\chi=\chi_p\).
+For a primitive \(p\)th root of unity \(\xi\), put
+\[
+ G(\xi)=\sum_{x\in\F_p}\xi^{x^2}
+       =\sum_{u\in\F_p}\chi(u)\xi^u .
+\]
+The equality is exactly the fiber count \(1+\chi(u)\) from
+\eqref{eq:ellcount}, together with \(\sum_u\xi^u=0\).
+Changing variables gives \(G(\xi^b)=\chi(b)G(\xi)\) for \(p\nmid b\).
+Also, since \(2\) is invertible modulo \(p\), the substitution
+\((u,v)=(x-y,x+y)\) gives
+\[
+ G(\xi)G(\xi^{-1})
+      =\sum_{x,y}\xi^{x^2-y^2}
+      =\sum_{u,v}\xi^{uv}=p,\qquad
+ G(\xi)^2=\chi(-1)p .
+\]
+All of this works over any field of characteristic different from
+\(p\) containing \(\xi\). Now take a second odd prime \(s\ne p\)
+and choose \(\xi\) in \(\overline{\F}_s\). In that field
+Frobenius acts on the sum term by term, giving
+\[
+    G(\xi)^s=G(\xi^s)=\chi(s)G(\xi).
+\]
+Its square is nonzero, so we can divide by \(G(\xi)\). Euler's
+criterion modulo \(s\) now gives
+\[
+ \symb sp
+    =G(\xi)^{s-1}=(\chi(-1)p)^{(s-1)/2}
+    =(-1)^{(p-1)(s-1)/4}\symb ps \qquad\text{in }\F_s .
+\]
+Since \(1\ne-1\) in \(\F_s\), this proves quadratic reciprocity as
+an equality of integer signs.
+
+We can see Frobenius change the sign in the very field used for
+our point count. Take \(p=3\), \(s=5\) and \(w^2=2\) in \(\F_{25}\).
+Then \(\xi=(-1+w)/2\) satisfies \(\xi^2+\xi+1=0\). The squares
+modulo \(3\) are \(0,1,1\), so \(G(\xi)=1+2\xi=w\).
+The fifth power sends \(w\) to \(-w\), exhibiting the sign
+\(\symb53=-1\) in the Frobenius identity.
+
+What if we want the exact \emph{complex} Gauss sum? For
+\(\xi=e^{2\pi i/p}\), Gauss's evaluation gives \(+\sqrt p\) when
+\(p\equiv1\bmod4\) and \(+i\sqrt p\) when \(p\equiv3\bmod4\).
+Replacing \(\xi\) by \(\xi^b\) for a nonsquare \(b\) reverses
+the sign while preserving both the square and the absolute value.
+A weight theorem therefore leaves this phase undecided. The book
+uses Schur's Fourier determinant to fix it, then uses CRT to obtain
+reciprocity. The calculation in characteristic \(s\) above bypasses
+the phase when reciprocity itself is the goal. There is also a
+representation-theoretic proof of the exact sign using the finite
+Weil representation \cite{gaussphase}.
+
+\clearpage
+\parttitle{Where Deligne and Katz enter}
+The two approaches meet in the trace formula \emph{with coefficients}.
+For a glimpse of how a root of unity can occur in it, consider
+the Artin--Schreier equation \(v^p-v=z\). Its \(p\) solutions
+differ by elements of \(\F_p\). For \(z\in\F_q\), adding the
+equation to its successive \(p\)th powers gives
+\[
+          v^{q}-v=z+z^p+\cdots+z^{p^{r-1}}
+                   =\operatorname{Tr}_{\F_q/\F_p}(z).
+\]
+So Frobenius translates the fiber by precisely the element used
+to define \(\psi_q(z)\). If the trace vanishes, all \(p\) points
+of the fiber are rational over \(\F_q\). Otherwise none are.
+By orthogonality, the number of rational points in the fiber is
+\(\sum_{c\in\F_p}\psi_q(cz)\). For any polynomial \(h(x)\)
+in one variable this gives an elementary meeting of the two counts,
+\[
+ \#\{(x,v)\in\F_q^2:v^p-v=h(x)\}
+       =q+\sum_{c\in\F_p^\times}\sum_{x\in\F_q}\psi_q(c h(x)).
+\]
+To select one character of the translations \(v\mapsto v+c\),
+identify its complex roots of unity with the corresponding
+\(\ell\)-adic roots. The associated rank-one coefficient system,
+the \emph{Artin--Schreier sheaf}, can be chosen so that the local
+Frobenius trace at \(z\) is \(\psi_q(z)\). The quadratic
+cover \(y^2=z\) similarly gives the sign \(\chi_q(z)\) on
+\(\F_q^\times\). A coefficient system assigns vector spaces to the
+points in a way compatible with the algebraic variation of their
+fibers. In \eqref{eq:pointtrace} with such coefficients, the left
+side sums the local traces over the rational points and the right
+side takes traces on cohomology with those coefficients.
+Pulling the Artin--Schreier sheaf back along \(h\) gives
+\(\sum_x\psi_q(h(x))\) on the left \cite{grothpoints,katzsums}.
+
+Consider, for example, the Kloosterman family for \(a\in\F_p^\times\),
+\[
+              K_p(a)=\sum_{x\in\F_p^\times}\psi_p(x+a/x).
+\]
+The sum is real, since \(x\mapsto-x\) conjugates every term.
+For \(p=5\) and \(a=1\), the four residues \(x+1/x\) are
+\(2,0,0,3\), so \(K_5(1)=2+\zeta^2+\zeta^3\) for
+\(\zeta=e^{2\pi i/5}\).
+For each \(a\), \(-K_p(a)\) is the Frobenius trace on a
+two-dimensional space with both eigenvalues of absolute value
+\(\sqrt p\). This gives the bound \(|K_p(a)|\le2\sqrt p\).
+Katz also determined the \emph{geometric monodromy group}, which
+describes how these spaces vary with \(a\). Here it is
+\(\mathrm{SL}_2\). Combined with Deligne's equidistribution theorem,
+this answers a question about all the sums at once. Write
+\(-K_p(a)=2\sqrt p\cos\theta_{p,a}\) with \(0\le\theta_{p,a}\le\pi\).
+As \(p\) grows, the angles obtained by taking all \(p-1\) values of
+\(a\) at each prime approach the distribution
+\(\tfrac{2}{\pi}\sin^2\theta\,d\theta\) \cite{weights,katzsums}.
+For a single quadratic Gauss sum a change of variables gave the
+square in a line. For this family, geometry tells us how often a
+sum comes close to its extreme values.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+{\normalsize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus .5pt}
+\bibitem{fermat}
+P. de Fermat, \href{https://rcin.org.pl/Content/180022/PDF/WA35_198550_12629-2_Art52.pdf}{letter to Frénicle, 18 October 1640},
+in \emph{Œuvres de Fermat}, vol.~II, letter XLIV.
+\bibitem{eulerproofs}
+L. Euler, \href{https://scholarlycommons.pacific.edu/euler-works/26/}{\emph{Observationes de theoremate quodam Fermatiano}} (E26, written 1732, printed 1738), Theorems~2--3.
+See also \href{https://scholarlycommons.pacific.edu/euler-works/54/}{\emph{Theorematum quorundam ad numeros primos spectantium demonstratio}} (E54, 1741)
+and \href{https://scholarlycommons.pacific.edu/euler-works/271/}{\emph{Theoremata arithmetica nova methodo demonstrata}} (E271, 1763).
+\bibitem{laplace}
+P.-S. Laplace, \href{https://books.google.com/books?id=ngIOAAAAQAAJ&pg=PA427}{\emph{Théorie abrégée des nombres premiers}},
+appended to C. Bossut, \emph{Traité élémentaire d'algèbre} (1776).
+\bibitem{eulerseries}
+L. Euler, \href{https://scholarlycommons.pacific.edu/euler-works/72/}{\emph{Variae observationes circa series infinitas}} (E72, written 1737, printed 1744).
+\bibitem{eulerfractions}
+L. Euler, \href{https://scholarlycommons.pacific.edu/euler-works/564/}{\emph{Speculationes circa quasdam insignes proprietates numerorum}} (E564, 1784), §§1--4.
+See \href{https://arxiv.org/abs/0705.3929}{J. Bell's translation} for the table.
+\bibitem{fareysource}
+M. Mikolás, \href{https://acta.bibl.u-szeged.hu/13662/1/math_013_fasc_002_093-117.pdf}{\emph{Farey series and their connection with the prime number problem, I}},
+\emph{Acta Sci. Math. (Szeged)} \textbf{13} (1950), 93--117.
+J. Franel's \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1924/LOG_0032.pdf}{1924 paper} gives a related criterion in terms of ordered Farey fractions.
+For the estimates on \(M(x)\), see \href{https://math.berkeley.edu/~moorxu/oldsite/notes/155/155main.pdf}{K. Soundararajan's analytic number theory lectures}, notes by M. Xu, §§3.1 and 4.
+\bibitem{zolotarev}
+E. Zolotareff, \href{https://www.numdam.org/item/NAM_1872_2_11__354_0/}{\emph{Nouvelle démonstration de la loi de réciprocité de Legendre}},
+\emph{Nouvelles annales de mathématiques}, series~2, \textbf{11} (1872), 354--362.
+\bibitem{solovay}
+R. Solovay and V. Strassen, \href{https://doi.org/10.1137/0206006}{\emph{A fast Monte-Carlo test for primality}},
+\emph{SIAM J. Comput.} \textbf{6} (1977), 84--85. Erratum, \textbf{7} (1978), 118.
+\bibitem{dedekind}
+J. Brzeziński, \href{https://doi.org/10.1007/978-3-319-72326-6}{\emph{Galois Theory Through Exercises}}, Springer, 2018.
+See also K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf}{\emph{Galois groups over \(\Q\) and factorizations mod \(p\)}}.
+\bibitem{inertia}
+A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes7.pdf}{\emph{Galois extensions, Frobenius elements, and the Artin map}},
+MIT 18.785 (2021), Corollaries 7.3--7.5 and 7.11.
+For the field discriminant see \href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf}{Lecture 12, \emph{The different and the discriminant}}.
+\bibitem{frobenius}
+G. Frobenius, \href{https://archive.org/details/sitzungsberichte1896deut/page/702/mode/1up}{\emph{Über Beziehungen zwischen den Primidealen eines algebraischen Körpers und den Substitutionen seiner Gruppe}},
+\emph{Sitzungsber. Königl. Preuss. Akad. Wiss. Berlin} (1896), 689--703, especially 689--690 and 702.
+\bibitem{chebotarev}
+P. Stevenhagen and H. W. Lenstra, Jr.,
+\href{https://websites.math.leidenuniv.nl/algebra/chebotarev.pdf}{\emph{Chebotarëv and his density theorem}},
+\emph{Math. Intelligencer} \textbf{18}, no.~2 (1996), 26--37.
+\bibitem{computing}
+I. Rivin, \href{https://arxiv.org/abs/1312.3009}{\emph{Large Galois groups with applications to Zariski density}}, §4.
+R. Pemantle, Y. Peres and I. Rivin, \href{https://arxiv.org/abs/1412.3781}{\emph{Four random permutations conjugated by an adversary generate \(S_n\) with high probability}}, especially footnote~1.
+\newpage
+\bibitem{lagarias}
+J. C. Lagarias and A. M. Odlyzko, \href{https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf}{\emph{Effective versions of the Chebotarev density theorem}}, in \emph{Algebraic Number Fields} (1977), 409--464.
+\bibitem{leastprime}
+J. C. Lagarias, H. L. Montgomery and A. M. Odlyzko,
+\href{https://doi.org/10.1007/BF01390234}{\emph{A bound for the least prime ideal in the Chebotarev density theorem}},
+\emph{Invent. Math.} \textbf{54} (1979), 271--296.
+See also J.-H. Ahn and S.-H. Kwon, \href{https://doi.org/10.5802/aif.3274}{\emph{An explicit upper bound for the least prime ideal in the Chebotarev density theorem}}, Theorems A and B.
+\bibitem{fsw}
+C. Frei, E. Sofos and M. Widmer, \href{https://arxiv.org/html/2610.18491v2}{\emph{Some applications of the quasi-Riemann hypothesis to class groups and small generators of number fields}} (2026), Theorem~1.1 and Corollary~1.2.
+\bibitem{openai}
+OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026}{\emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane \(\Re(s)>7/8\)}}, preprint and accompanying proof material, 30 September 2026.
+\bibitem{ct}
+D. Cureton and J. Thorner, \href{https://hexagonmath.org/2610.00200v2}{\emph{A quasi-Riemann hypothesis for Dedekind zeta functions}}, version~2 (2026).
+\href{https://github.com/AxiomMath/DedekindZetaZeroFree}{Formalization accompanying the paper}.
+\bibitem{hu}
+B. Hu, \href{https://hexagonmath.org/2610.00216v2}{\emph{A seven-eighths zero-free half-plane for unitary Weil \(L\)-functions}}, version~2 (2026).
+\bibitem{artinpoints}
+E. Artin, \href{https://geodesic.mathdoc.fr/item/MZ_1924__19_167774/}{\emph{Quadratische Körper im Gebiete der höheren Kongruenzen. II}}, \emph{Math. Z.} \textbf{19} (1924), 207--246.
+A. Weil, \href{https://download.uni-mainz.de/mathematik/Algebraische%20Geometrie/Lehre/WS23.Padische.Weil.nf.pdf}{\emph{Numbers of solutions of equations in finite fields}}, \emph{Bull. Amer. Math. Soc.} \textbf{55} (1949), 497--508.
+For the dynamical definition see M. Artin and B. Mazur,
+\href{https://pdodds.w3.uvm.edu/files/papers/others/everything/artin1965a.pdf}{\emph{On periodic points}}, \emph{Ann. of Math.} \textbf{81} (1965), 82--99.
+\bibitem{grothpoints}
+A. Grothendieck, \href{https://www.numdam.org/item/SB_1964-1966__9__41_0/}{\emph{Formule de Lefschetz et rationalité des fonctions \(L\)}}, Séminaire Bourbaki, exposé 279 (1964/65).
+For the two Frobenius conventions see \href{https://stacks.math.columbia.edu/tag/03SL}{\emph{The Stacks Project}, §64.3}.
+\bibitem{weights}
+P. Deligne, \emph{La conjecture de Weil},
+\href{https://www.numdam.org/articles/10.1007/BF02684373/}{I}, \emph{Publ. Math. IHÉS} \textbf{43} (1974), 273--307, and
+\href{https://www.numdam.org/articles/10.1007/BF02684780/}{II}, \textbf{52} (1980), 137--252.
+\bibitem{ellpoints}
+A. V. Sutherland, \href{https://math.mit.edu/classes/18.783/2015/LectureNotes8.pdf}{\emph{Point counting}}, MIT 18.783 (2015), §8.1.
+\bibitem{gaussphase}
+I. Schur, \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1921/LOG_0028.pdf}{\emph{Über die Gaußschen Summen}} (1921).
+S. Gurevich, R. Hadani and R. Howe, \href{https://people.math.wisc.edu/~sgurevich/QR-IMRN.pdf}{\emph{Quadratic reciprocity and the sign of the Gauss sum via the finite Weil representation}} (2010).
+\bibitem{katzsums}
+N. M. Katz, \href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{\emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups}}, Annals of Mathematics Studies 116, Princeton (1988), introduction and Chapters 11 and 13.
+\end{thebibliography}
+}
+\end{document}

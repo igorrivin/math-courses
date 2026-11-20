@@ -1,0 +1,257 @@
+\section{Gauss's sum method: determine the phase}
+\label{sec:reciprocity-gauss-sums}\index{Gauss sums}\index{quadratic reciprocity!Gauss sums proof}
+
+We now trade signs of permutations for sums of roots of unity.
+There is a delicate point: knowing the square of a complex number
+does not determine its sign. We will prove the exact evaluation,
+including that sign, and then deduce reciprocity from CRT.
+The evaluation is Gauss's; the finite Fourier-matrix proof used here
+is due to Schur. This is a modern route to Gauss's formula,
+not a reconstruction of Gauss's original argument.
+
+\subsection{Fix the root of unity before summing}
+
+For an odd integer $n>1$, choose the \emph{canonical} root
+\[
+ \zeta_n=e^{2\pi i/n}=\cos(2\pi/n)+i\sin(2\pi/n),
+ \qquad
+ G(a;n)=\sum_{x=0}^{n-1}\zeta_n^{a x^2},\qquad G(n)=G(1;n).
+\]
+The positive sign in the exponential is part of the definition.
+Replacing $\zeta_n$ by its conjugate conjugates the sum. Every
+$\sqrt n$ below denotes the positive real square root.
+
+For $n=3$, the squares are $0,1,1$, so
+\[
+ G(3)=1+2\zeta_3=1+2\left(-\frac12+i\frac{\sqrt3}{2}\right)
+      =i\sqrt3.
+\]
+This small example already shows why the direction around the unit
+circle matters.
+
+\begin{lemma}[Twisting a prime Gauss sum]
+\label{lem:gauss-twist}
+For an odd prime $p$ and $p\nmid a$,
+\[
+ G(a;p)=\qrsym ap G(p),\qquad
+ G(p)=\sum_{t=0}^{p-1}\qrsym tp\zeta_p^t.
+\]
+\end{lemma}
+\begin{proof}
+The number of solutions of $x^2=t$ in $\F_p$ is
+$1+\qrsym tp$, including $t=0$. Therefore
+\[
+ G(a;p)=\sum_{t=0}^{p-1}\left(1+\qrsym tp\right)\zeta_p^{at}
+        =\sum_{t=0}^{p-1}\qrsym tp\zeta_p^{at}.
+\]
+The constant part vanishes by the geometric-sum formula. Substitute
+$u=at$. Multiplicativity gives
+$\qrsym{a^{-1}u}p=\qrsym ap\qrsym up$, proving both assertions.
+\end{proof}
+
+\begin{lemma}[Magnitude, including composite odd moduli]
+\label{lem:gauss-magnitude}
+For every odd $n>1$, $|G(n)|^2=n$.
+\end{lemma}
+\begin{proof}
+The change of variables $u=x-y$, $v=x+y$ is a bijection of
+$(\Z/n\Z)^2$, because $2$ is invertible modulo $n$. Thus
+\[
+ |G(n)|^2
+ =\sum_{x,y\bmod n}\zeta_n^{x^2-y^2}
+ =\sum_{u\bmod n}\sum_{v\bmod n}\zeta_n^{uv}=n.
+\]
+The inner sum is $n$ when $u=0$, and zero for every other $u$,
+by orthogonality of roots of unity. Primality was never used.
+\end{proof}
+
+At a prime, complex conjugation and the twisting lemma give
+$\overline{G(p)}=G(-1;p)=\qrsym{-1}p G(p)$, hence
+\[
+ G(p)^2=\qrsym{-1}p p.
+\]
+This only yields $G(p)=\pm\sqrt p$ or $\pm i\sqrt p$.
+The next argument resolves the ambiguity and works for every odd $n$.
+
+\subsection{The Fourier matrix supplies the missing sign}
+
+\begin{theorem}[Gauss's exact evaluation]
+\label{thm:gauss-exact}
+For every odd positive integer $n$, with $G(1)=1$,
+\[
+ \boxed{G(n)=\varepsilon_n\sqrt n,\qquad
+ \varepsilon_n=
+ \begin{cases}1,&n\congr1\pmod4,\\i,&n\congr3\pmod4.\end{cases}}
+\]
+\end{theorem}
+
+Before computing a Fourier matrix, consider a simpler operation on
+three coordinates. Let $e_0=(1,0,0)$, $e_1=(0,1,0)$, $e_2=(0,0,1)$.
+These are \emph{standard basis vectors}. Every triple can be written in
+exactly one way as a linear combination of the three. Let $J$ exchange
+the last two coordinates, so $J(x_0,x_1,x_2)=(x_0,x_2,x_1)$. There
+are three especially convenient directions for this operation:
+\[
+ Je_0=e_0,\qquad J(e_1+e_2)=e_1+e_2,\qquad
+ J(e_1-e_2)=-(e_1-e_2).
+\]
+An \emph{eigenvector} of a linear transformation $T$ is a nonzero
+vector $v$ sent to a scalar multiple of itself, $Tv=\lambda v$.
+The scalar $\lambda$ is its \emph{eigenvalue}. All vectors satisfying
+that equation, including zero, form the $\lambda$-\emph{eigenspace}.
+For our reversal, the fixed triples $(a,b,b)$ form a plane and the
+negated triples $(0,c,-c)$ form a line. In fact every triple splits as
+\[
+ (x,y,z)=\left(x,\frac{y+z}{2},\frac{y+z}{2}\right)
+         +\left(0,\frac{y-z}{2},-\frac{y-z}{2}\right).
+\]
+The decomposition is unique. This is what it means to say that the
+space is the \emph{direct sum} of those two eigenspaces. In the new
+basis $e_0,e_1+e_2,e_1-e_2$, the matrix is diagonal with entries
+$1,1,-1$. Counting repeated entries gives the \emph{multiplicities}
+of the eigenvalues, two and one in this case. Below the square of the
+Fourier matrix will perform just such a reversal, with more pairs of
+coordinates.
+
+The \emph{trace}
+of a matrix is the sum of its diagonal entries. In a basis of
+eigenvectors, trace is the sum of eigenvalues and determinant is their
+product, with multiplicities. These quantities do not depend on the
+basis: $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ follows by
+summing entries, and determinants are multiplicative.
+We will construct the required eigenspace decomposition explicitly.
+
+The one determinant formula we use is Vandermonde's:
+\[
+ \det(t_k^j)_{0\le j,k<n}=\prod_{0\le j<k<n}(t_k-t_j).
+\]
+To see it, regard the determinant as a polynomial in the $t_k$.
+It vanishes when two $t_k$ agree, so each difference divides it.
+The degrees on the two sides are both $n(n-1)/2$, and the coefficient
+of $t_0^0t_1^1\cdots t_{n-1}^{n-1}$ is $1$ on each side.
+This determines the remaining constant.
+
+\begin{proof}[Proof of the exact evaluation]
+The case $n=1$ is immediate. For odd $n>1$, form the normalized
+Fourier matrix
+\[
+ F=\frac1{\sqrt n}(\zeta_n^{jk})_{0\le j,k<n}.
+\]
+Its diagonal shows that
+$\operatorname{tr}F=G(n)/\sqrt n$, so the preceding lemma gives
+$|\operatorname{tr}F|=1$.
+
+\textbf{Step 1: square the matrix.}
+Orthogonality gives
+\[
+ (F^2)_{j\ell}=\frac1n\sum_{k=0}^{n-1}\zeta_n^{k(j+\ell)}
+ =\begin{cases}1,&\ell\congr-j\pmod n,\\0,&\text{otherwise}.
+ \end{cases}
+\]
+Thus $F^2=J$, where $J$ reverses an index $j$ to $-j$, and $F^4=I$.
+Writing $n=2m+1$, the vectors
+\[
+ e_0,\quad e_j+e_{n-j}\ (1\le j\le m),
+ \qquad e_j-e_{n-j}\ (1\le j\le m)
+\]
+give respectively the $+1$ and $-1$ eigenspaces of $J$, of dimensions
+$m+1$ and $m$.
+
+For completeness, $F^4=I$ really does provide a basis of eigenvectors
+for $F$. For $\lambda\in\{1,-1,i,-i\}$ define
+\[
+ P_\lambda=\frac14\sum_{k=0}^3\lambda^{-k}F^k.
+\]
+The finite geometric sum gives $\sum_\lambda P_\lambda=I$ and
+$FP_\lambda=\lambda P_\lambda$. On an eigenvector of eigenvalue
+$\mu$, $P_\lambda$ is $1$ if $\lambda=\mu$ and zero otherwise.
+Consequently their images form a direct sum of eigenspaces spanning
+the whole space.
+
+Let $a,b,c,d$ be the multiplicities of $1,-1,i,-i$ for $F$.
+Squaring eigenvalues and taking the trace gives
+\[
+ a+b=m+1,\qquad c+d=m,\qquad
+ \operatorname{tr}F=(a-b)+i(c-d).
+\]
+This trace has integer real and imaginary parts and absolute value
+$1$, so it is one of $1,-1,i,-i$. If $n=4r+1$, $a+b$ is odd
+and $c+d$ even, forcing trace $\pm1$. If $n=4r+3$, the parities
+reverse, forcing trace $\pm i$.
+
+\textbf{Step 2: compute the determinant's phase.}
+Vandermonde gives
+\[
+ \det F=n^{-n/2}\prod_{0\le j<k<n}(\zeta_n^k-\zeta_n^j).
+\]
+Every factor can be written
+\[
+ \zeta_n^k-\zeta_n^j
+ =2i\sin\!\left(\frac{\pi(k-j)}n\right)
+       e^{\pi i(k+j)/n}.
+\]
+The sine is strictly positive since $0<k-j<n$. There are
+$n(n-1)/2$ factors, and each index occurs in $n-1$ pairs, so
+\[
+ \sum_{j<k}(j+k)=\frac{n(n-1)^2}{2}.
+\]
+The product of the exponential factors is therefore
+$e^{\pi i(n-1)^2/2}=1$, because $n-1$ is even. The remaining
+positive real factor has magnitude $1$, since $F^4=I$ implies
+$|\det F|=1$. We have proved
+\[
+ \boxed{\det F=i^{n(n-1)/2}.}
+\]
+
+\textbf{Step 3: compare the two possible signs.}
+When $n=4r+1$, trace $+1$ would give
+$(a,b,c,d)=(r+1,r,r,r)$ and determinant $(-1)^r$.
+Trace $-1$ changes this determinant's sign. The formula just obtained
+is $i^{(4r+1)2r}=(-1)^r$, so the trace must be $+1$.
+
+When $n=4r+3$, trace $+i$ would give
+$(a,b,c,d)=(r+1,r+1,r+1,r)$ and determinant $(-1)^{r+1}i$.
+Trace $-i$ again changes this sign. The determinant formula gives
+$i^{(4r+3)(2r+1)}=(-1)^{r+1}i$, so the trace is $+i$.
+Multiplying the trace by $\sqrt n$ proves the theorem.
+\end{proof}
+
+\begin{warningbox}
+The choice $e^{+2\pi i/n}$ and the positive real square root fix the
+phase. A proof that stops at $G(p)^2=\qrsym{-1}p p$ has not yet
+proved the exact evaluation. Also, the evaluation for composite odd
+$n$ above was proved directly; it does not depend on reciprocity.
+This keeps the following deduction from being circular.
+\end{warningbox}
+
+\subsection{CRT turns the evaluation into reciprocity}
+
+For distinct odd primes $p,q$, each residue modulo $pq$ has a unique
+expression
+\[
+ x=qu+pv\pmod{pq},\qquad u\pmod p,\quad v\pmod q.
+\]
+Indeed, reducing modulo $p$ determines $u$ and reducing modulo $q$
+determines $v$, since the other prime is a unit. Now
+\[
+ \frac{(qu+pv)^2}{pq}=\frac{qu^2}{p}+2uv+\frac{pv^2}{q}.
+\]
+The middle term contributes $e^{2\pi i(2uv)}=1$, and the double
+sum factors:
+\[
+ \begin{aligned}
+ G(pq)&=G(q;p)G(p;q)\\
+      &=\qrsym qp\qrsym pq\,G(p)G(q).
+ \end{aligned}
+\]
+Insert the exact evaluations and cancel $\sqrt{pq}$:
+\[
+ \qrsym pq\qrsym qp=\frac{\varepsilon_{pq}}{\varepsilon_p\varepsilon_q}.
+\]
+If both primes are $3\pmod4$, the numerator is $1$ and the
+denominator is $i^2=-1$. In the other three cases the ratio is $1$.
+These are exactly the signs in quadratic reciprocity.
+
+For example, $G(3)=i\sqrt3$, $G(7)=i\sqrt7$, and $G(21)=\sqrt{21}$.
+Since $G(3)G(7)=-\sqrt{21}$, the CRT identity requires
+$\qrsym73\qrsym37=-1$, just as the $3\times7$ grid did.

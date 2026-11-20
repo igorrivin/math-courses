@@ -43,7 +43,7 @@ Only the elementary geometry of roots of unity is needed here;
 irreducibility of cyclotomic polynomials is not needed.
 
 \begin{lemma}
-\label{lem:wedderburn-cyclotomic}
+\label{lem:wedderburn-cyclotomic}\index{cyclotomic polynomials}
 The polynomials $\Phi_n$ are monic with integer coefficients and
 \[
 X^n-1=\prod_{d\mid n}\Phi_d(X).
@@ -78,7 +78,7 @@ and $\varphi(n)\ge1$.
 \end{proof}
 
 \begin{theorem}[Wedderburn's little theorem]
-\label{thm:little-wedderburn}
+\label{thm:little-wedderburn}\index{division ring}\index{Wedderburn's theorem}
 Every finite division ring is commutative, and therefore is a field.
 \end{theorem}
 \begin{proof}
@@ -103,8 +103,9 @@ $q^d$ elements for some $d\ge1$. It is closed under multiplication
 and under inverses of nonzero elements: if $xa=ax$, multiplying by
 $x^{-1}$ shows $x^{-1}a=ax^{-1}$. Thus its nonzero elements form
 a subgroup of $D^\times$ of order $q^d-1$. We do not assume that
-this centralizer is commutative. If $a$ is noncentral, the subspace
-is proper and $d<n$.
+this centralizer is commutative. If $a$ is noncentral, the centralizer contains both $Z$ and the
+element $a\notin Z$, so $d>1$. Some element of $D$ fails to commute
+with $a$, so the centralizer is proper and $d<n$.
 
 Lagrange gives $q^d-1\mid q^n-1$. This implies $d\mid n$:
 write $n=kd+r$, $0\le r<d$. Reduction modulo $q^d-1$ gives
@@ -117,7 +118,7 @@ with all of $D$. Each group centralizer is
 $C_D(a)\setminus\{0\}$. Therefore
 \[
 q^n-1=q-1+\sum_i\frac{q^n-1}{q^{d_i}-1},
-\qquad d_i\mid n,\quad d_i<n,
+\qquad d_i\mid n,\quad 1<d_i<n,
 \]
 where the sum runs over one representative of each noncentral
 conjugacy class.

@@ -41,7 +41,39 @@ Sections 5.8–5.11 now cover multiplicative functions and Möbius inversion,
 then bonus treatments of posets, inclusion–exclusion, incidence algebras,
 and Fourier inversion as interpolation at roots of unity. Notebook 6 checks
 the counts and both kinds of inversion using exact arithmetic in SageMath
-or standard Python. The companion links these sections and all six notebooks.
+or standard Python. The companion links these sections and all nine notebooks.
+
+Chapter 10 adds quadratic reciprocity through Zolotarev's illustrated
+CRT grids, Eisenstein's lattice rectangle, and canonical Gauss sums.
+The exact phase is proved for all odd moduli by Schur's Fourier-matrix
+argument before CRT yields reciprocity. Jacobi symbols, the supplements,
+a factoring-free algorithm with proof and trace, and 18 exercises with
+solutions complete the chapter. Notebook 7 runs in SageMath or standard
+Python. It carries Jacobi descent into a complete Solovay–Strassen test,
+compares bases 2 and 5 for 561, and counts the bases that pass. The homepage links the chapter (`chapter.10`) and algorithm
+(`section.10.7`) directly, and lists all twelve chapters, including projects.
+Earlier chapter and appendix destinations remain unchanged.
+
+Chapters 11–12 add primality testing and factoring, then a separate treatment
+of RSA and Bitcoin proof of work. The homepage links both chapter destinations
+and provides Notebooks 8–9 as `.ipynb` and `.sage` downloads. The chapters add
+28 exercises with worked solutions, a proved Solovay–Strassen half-bound,
+Miller–Rabin with its quarter-bound explicitly quoted, Lucas certificates,
+three elementary factoring methods, and an elliptic-curve preview. The
+cryptography notebook verifies a small RSA key on every residue and checks
+the actual Bitcoin genesis header, alongside a bounded toy hash puzzle.
+The new scripts also run in standard Python. No additional browser lab or
+dependency is required for these downloadable modules.
+
+Two expanded lecture PDFs accompany Chapters 11–12. The homepage anchor
+`#primality-cryptography-lectures` links the student decks under
+`public/lectures/primality-cryptography/`. They have 42 and 44 main slides,
+plus 3 optional extensions each (45 and 47 PDF pages). Each expanded route
+has a suggested 100-minute allocation and a 21-slide, 50-minute selection.
+The canonical PDFs, presenter
+notes, editable LaTeX, and build script live in
+`../lectures/primality-cryptography/`; only the two slide PDFs are copied to
+the public assets. After rebuilding them, refresh these two copies together.
 
 ## Pythagorean triples and descent
 

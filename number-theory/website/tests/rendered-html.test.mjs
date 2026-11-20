@@ -5,7 +5,7 @@ import { before, test } from "node:test";
 let html;
 
 test("ships the complete Sage notebook collection and runnable new scripts", async () => {
-  for (const stem of ["01_euclid_and_continued_fractions", "02_modular_necklaces_and_groups", "03_pascal_and_prime_counting", "04_mobius_lagrange_galois", "05_pell_and_archimedes", "06_mobius_inversion_and_fourier"]) {
+  for (const stem of ["01_euclid_and_continued_fractions", "02_modular_necklaces_and_groups", "03_pascal_and_prime_counting", "04_mobius_lagrange_galois", "05_pell_and_archimedes", "06_mobius_inversion_and_fourier", "07_quadratic_reciprocity", "08_primality_and_factoring", "09_rsa_and_proof_of_work"]) {
     const name = `${stem}.ipynb`;
     assert.ok(html.includes(`href="/${name}"`), `Missing download: ${name}`);
     const source = await readFile(new URL(`../public/${name}`, import.meta.url));
@@ -14,7 +14,7 @@ test("ships the complete Sage notebook collection and runnable new scripts", asy
     const notebook = JSON.parse(source);
     assert.equal(notebook.metadata.kernelspec.name, "sagemath");
     assert.ok(notebook.cells.some(cell => cell.cell_type === "code"));
-    if (stem.startsWith("02_") || stem.startsWith("04_") || stem.startsWith("05_") || stem.startsWith("06_")) {
+    if (["02_", "04_", "05_", "06_", "07_", "08_", "09_"].some(prefix => stem.startsWith(prefix))) {
       assert.ok(html.includes(`href="/${stem}.sage"`));
       assert.deepEqual(await readFile(new URL(`../dist/client/${stem}.sage`, import.meta.url)), await readFile(new URL(`../public/${stem}.sage`, import.meta.url)));
     }
@@ -68,7 +68,12 @@ test("renders the existing course, not the starter preview", () => {
   for (const id of ["course", "labs", "practice"]) {
     assert.ok(html.includes('id="' + id + '"'));
   }
-  assert.equal((html.match(/class="chapter-card /g) ?? []).length, 8);
+  assert.equal((html.match(/class="chapter-card /g) ?? []).length, 12);
+  assert.ok(html.includes('href="/course-packet.pdf#nameddest=chapter.10"'));
+  assert.ok(html.includes('href="/course-packet.pdf#nameddest=section.10.7"'));
+  for (const chapter of [11, 12]) {
+    assert.ok(html.includes(`href="/course-packet.pdf#nameddest=chapter.${chapter}"`));
+  }
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
 
@@ -109,6 +114,20 @@ test("ships a real PDF identical to the built asset", async () => {
   assert.equal(source.subarray(0, 5).toString(), "%PDF-");
   assert.ok(source.length > 500_000);
   assert.deepEqual(built, source);
+});
+
+test("links both lecture decks and ships only the student PDFs in their public folder", async () => {
+  const folder = "lectures/primality-cryptography";
+  const names = ["lecture-1-primality-factoring.pdf", "lecture-2-rsa-bitcoin.pdf"];
+  assert.ok(html.includes('id="primality-cryptography-lectures"'));
+  assert.deepEqual((await readdir(new URL(`../public/${folder}/`, import.meta.url))).sort(), names);
+  for (const name of names) {
+    assert.ok(html.includes(`href="/${folder}/${name}"`));
+    const source = await readFile(new URL(`../public/${folder}/${name}`, import.meta.url));
+    const built = await readFile(new URL(`../dist/client/${folder}/${name}`, import.meta.url));
+    assert.equal(source.subarray(0, 5).toString(), "%PDF-");
+    assert.deepEqual(built, source);
+  }
 });
 
 test("keeps the existing Site binding without adding storage", async () => {

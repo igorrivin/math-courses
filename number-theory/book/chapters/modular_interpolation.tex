@@ -1,5 +1,5 @@
 \section{Chinese remainders become Lagrange interpolation}
-\label{sec:crt-interpolation}
+\label{sec:crt-interpolation}\index{Lagrange interpolation}\index{Chinese remainder theorem!for polynomials}
 
 CRT builds an integer with prescribed remainders. Interpolation builds
 a polynomial with prescribed values. Polynomial division makes these
@@ -22,7 +22,16 @@ polynomial modulus.
 
 The division algorithm works in $K[X]$: cancel the leading term using
 division in $K$, subtract, and continue while the degree decreases.
-Extended Euclid therefore works too. For coprime polynomials $A,B$,
+For instance, dividing $X^2+2X+3$ by $X-1$ gives quotient $X+3$
+and remainder $6$. Evaluation at $1$ gives the same $6$.
+A polynomial is \emph{monic} if its leading coefficient is $1$.
+Two polynomials over a field are \emph{coprime} if every common
+divisor has degree zero. We choose their monic gcd, which in this
+case is $1$.
+
+Extended Euclid now works with the successive remainders of polynomial
+division. Just as in Chapter~1, running the divisions backwards keeps
+track of how to express that gcd. For coprime polynomials $A,B$,
 it produces $U,V$ with $UA+VB=1$.
 
 Consequently, for pairwise coprime monic moduli $m_1,\ldots,m_r$, set

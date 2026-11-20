@@ -1,0 +1,168 @@
+\clearpage
+\section*{Chapter 11: Hypothesis testing}
+\label{sec:testing-solutions}
+The numbering matches Section~\ref{sec:testing-exercises}.
+\begin{enumerate}
+\item The probability of exactly 15 successes is
+$\binom{20}{15}/2^{20}=15504/1048576\approx.01479$.
+The upper-tail value adds the probabilities for 16 through 20 as well,
+giving $21700/1048576\approx.02069$. A test orders outcomes by evidence
+against the null; it does not use only the mass of the exact observed outcome.
+For the specified two-model Bayesian calculation, the likelihood ratio is
+$B_{10}=(.7/.5)^{15}(.3/.5)^5\approx12.09698$. Hence
+\[
+ \P(H_0\mid X=15)=\frac{.9}{.9+.1B_{10}}\approx.42660.
+\]
+This uses the alternative $\theta=.7$, prior model probabilities $.9$ and
+$.1$, and the assumption that these are the only two models being compared.
+The tail calculation alone supplies none of these extra ingredients.
+\item The cutoff is 15: the tail at 14 is about $.05766$, above $.05$,
+while the tail at 15 is $.02069$. The size is $.02069$, not $.05$.
+At $p=.7$, power is
+$\sum_{k=15}^{20}\binom{20}{k}(.7)^k(.3)^{20-k}\approx.41637$;
+the corresponding Type II error probability is about $.58363$.
+\item Symmetry gives $p=2\P_{1/2}(X\ge15)\approx.04139$.
+The level-$.05$ rejection region is $\{0,\ldots,5\}\cup\{15,\ldots,20\}$.
+Including 6 and 14 would instead give size about $.11532$.
+\item The calculation conditions on a null model, not on the data to
+assign a probability to that model. A defensible statement is: ``Under the
+stated null and sampling assumptions, the probability of a statistic at
+least as extreme as observed is .02.'' Add the estimated effect, interval,
+and any limitations; do not translate .02 into a posterior probability.
+For the separate screening problem, write $R$ for rejection. Bayes' rule gives
+\[
+ \P(H_0\mid R)=\frac{(.9)(.05)}{(.9)(.05)+(.1)(.8)}=.36.
+\]
+The evidence is the event $R$, so the likelihoods are the probabilities
+of that event under both hypotheses. The size $.05$ describes the
+prespecified rule's rejection probability under this null, not the
+tail probability computed from a particular observed statistic. In
+particular, the earlier report's $.02$ cannot be substituted into this
+separate calculation.
+\item The standard error is 2 and $z=1.4$. The two-sided value is
+$2[1-\Phi(1.4)]\approx.16151$. The interval is $(98.88,106.72)$ and contains
+100, consistent with non-rejection. The upper-tail value $.08076$ answers
+a different, one-sided question.
+\item Under the alternative, write $Z=Z_0+\delta\sqrt n/\sigma$ with
+$Z_0\sim\Normal(0,1)$. Then
+\[
+ \P(Z>z_{1-\alpha})=1-\Phi(z_{1-\alpha}-\delta\sqrt n/\sigma).
+\]
+Requiring this to be at least $1-\beta$ and solving gives the formula in
+the text. Using $z_{.95}\approx1.64485$ and $z_{.8}\approx.84162$ gives
+$n\ge24.7302$, hence 25. A two-sided test uses two rejection tails and
+critical value $z_{1-\alpha/2}$; its power must include both tails.
+\item Non-rejection means
+$|\bar X-\mu_0|\le z_{1-\alpha/2}\sigma/\sqrt n$.
+Solving for $\mu_0$ gives the displayed interval. At the true fixed $\mu$,
+the random interval covers when the standardized mean falls between the
+two normal quantiles, an event of probability $1-\alpha$. No prior on
+$\mu$ has been introduced.
+\item The independent-tests calculation is $1-.95^{20}\approx.64151$.
+Bonferroni uses $.05/20=.0025$ for each test and controls familywise error
+without independence, provided each constituent $p$-value is valid.
+\item Selecting the maximum of noisy test accuracies makes the test set
+part of model selection. Retain a new untouched test set, or use a properly
+nested validation design to evaluate the entire selection procedure.
+Choosing among ten models and then testing the winner on the same data
+does not restore independence by changing the name of that dataset.
+\item There are $\binom84=70$ equally likely assignments under the
+randomized design and sharp null. A group mean difference of magnitude 4
+is maximal; only the two extreme partitions attain it. Thus $p=2/70$.
+Equality of means alone does not make observations with different
+distributions exchangeable; it does not supply this exact permutation law.
+\item The Monte Carlo value is $(19+1)/(1999+1)=.01$.
+With no exceedances it is $1/2000=.0005$, not zero. More simulations may
+be necessary if the decision depends on resolving such a small tail.
+\item The exact targets are $.02069$ under the null and $.41637$ at
+$p=.7$. With 2,000 independent repetitions their theoretical Monte Carlo
+standard errors are about $.00318$ and $.01102$, respectively. A typical
+simulation fluctuates around these values. The analytic probabilities
+establish size and power; a single successful simulation only checks their
+numerical implementation.
+\end{enumerate}
+
+\section*{Chapter 12: Student's t and chi-square}
+\label{sec:t-chi-solutions}
+The numbering matches Section~\ref{sec:t-chi-exercises}.
+\begin{enumerate}
+\item For $q>0$, the preimages $\sqrt q$ and $-\sqrt q$ each contribute
+$\phi(\sqrt q)/(2\sqrt q)$, giving
+$e^{-q/2}/\sqrt{2\pi q}$. A $\chi^2_6$ variable has mean 6 and variance 12.
+\item Write $X_i-\mu=(X_i-\bar X)+(\bar X-\mu)$ and sum the expanded
+squares. The cross term vanishes because $\sum_i(X_i-\bar X)=0$.
+Taking expectations gives $n\sigma^2=(n-1)\E S^2+\sigma^2$, hence
+$\E S^2=\sigma^2$. Normality is the additional assumption for the exact
+chi-square law and independence of mean and variance.
+\item The standardized mean $Z=\sqrt n(\bar X-\mu_0)/\sigma$ and
+$Q=(n-1)S^2/\sigma^2$ have the independent laws required in the definition.
+Their ratio simplifies to $(\bar X-\mu_0)/(S/\sqrt n)$, with $n-1$ degrees
+of freedom. Having the two marginal distributions alone would not justify
+the ratio law without their joint independence.
+\item The sum is 120, the mean is 12, and the centered sum of squares is
+72. Thus $s^2=72/9=8$, standard error $\sqrt{.8}$, and $t=\sqrt5\approx2.2361$.
+The two-sided $t_9$ value is about $.05218$, so do not reject at $.05$.
+The interval is $12\pm2.2622\sqrt{.8}\approx(9.977,14.023)$.
+The exact reference law requires an independent normal sample; a list of
+ten measurements does not itself establish that assumption.
+\item The differences sum to 16 and their deviations from 2 are
+$0,-1,1,0,2,-2,1,-1$. Their squared sum is 12. Hence
+$s_D^2=12/7$, $\operatorname{SE}=\sqrt{3/14}$, and
+$t=2/\sqrt{3/14}=\sqrt{56/3}$, with 7 degrees of freedom.
+There are eight independent pairs, not sixteen independent differences.
+\item The estimated variance of the difference is $16/10+9/15=2.2$.
+The Welch degrees of freedom are
+\[
+ \widehat\nu=\frac{2.2^2}{1.6^2/9+.6^2/14}\approx15.6049.
+\]
+With $t=3/\sqrt{2.2}$ the approximate two-sided value is $.06060$.
+An exact pooled $t_{23}$ law assumes independent normal samples with equal
+population variances; unequal sample standard deviations neither prove
+nor disprove that population assumption.
+\item $Q=15(9)/4=33.75$, and the upper $\chi^2_{15}$ tail is about
+$.00369$. For the interval, use $135/\chi^2_{15,.975}$ and
+$135/\chi^2_{15,.025}$, giving $(4.911,21.558)$. The larger denominator
+gives the smaller endpoint. For nonnormal data the standardized sample
+variance generally does not have this chi-square law.
+\item The contributions are $.2,.2,.8,.8,0,0$, summing to 2.
+The counts sum to 120, imposing one constraint. Their standardized
+residual vector has five, not six, asymptotically independent normal
+coordinates. The approximate upper-tail value is $.84915$.
+\item The usual degrees of freedom are $8-1-2=5$. The grouped likelihood
+fit is part of the standard result. Fitting to unbinned observations can
+use additional information and change the joint limit of fitted expected
+counts and residuals; the parameter-count subtraction is not an automatic
+rule for every estimator. Refit the full procedure in a justified
+parametric bootstrap when relying on that calibration instead.
+\item All row and column totals are 60, so all expected counts are 30.
+Each squared discrepancy is 36 and each contribution is $36/30=1.2$.
+Thus $X^2=4.8$, degrees of freedom 1, and the uncorrected asymptotic
+$p$-value is approximately $.02846$. Also $V=\sqrt{4.8/120}=.2$.
+Each unit must contribute one independent pair of categorical observations
+under the usual sampling model. Repeated responses need a different analysis.
+\item An expected count of 1.2 is small enough to make the chi-square
+approximation questionable. An exact or Monte Carlo fixed-margin test
+under the independence model is one alternative. Combining meaningful
+categories can be appropriate if the rule is fixed in advance; an arbitrary
+post-hoc merger chosen to change significance is not a neutral repair.
+\item Conditional on 28 discordant cases, the null gives
+$B\sim\Bin(28,.5)$. The two-sided value is
+$2\sum_{j=0}^{8}\binom{28}{j}2^{-28}\approx.03570$.
+The losses are paired on the same cases, so the two observed error rates
+are dependent. The test is conditional on frozen classifiers and an
+appropriate i.i.d. paired-case sampling model.
+\item Under independent normal sampling the theoretical rejection
+probability is exactly $.05$ at every stated $n$. With 2,000 repetitions
+its Monte Carlo standard error is $\sqrt{.05(.95)/2000}\approx.00487$.
+For centered exponential data the mean is zero and variance one, but the
+finite-sample $t$ law is not exact. Compare rejection frequencies with
+their simulation errors; larger $n$ can improve the studentized CLT
+approximation without making a single finite simulation a proof.
+\item For $s>0$, the inequality
+$|\bar x-\mu_0|/(s/\sqrt n)>t_{n-1,1-\alpha/2}$ is equivalent to
+$\mu_0$ falling outside $\bar x\pm t_{n-1,1-\alpha/2}s/\sqrt n$.
+An interval containing zero difference may also contain large positive
+and negative differences. To establish practical equivalence, its precision
+must be judged against a prespecified equivalence margin with an
+appropriate procedure.
+\end{enumerate}

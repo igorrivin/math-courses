@@ -1,0 +1,199 @@
+\begin{samepage}
+\section*{Chapter 11: primality and factoring}\label{sol:ch11}
+\hypertarget{solutions.11}{}
+
+\textbf{1.} $181=128+32+16+4+1=(10110101)_2$.
+The residues of $7^{1},7^2,7^4,7^8,7^{16},7^{32},7^{64},7^{128}$
+modulo $1000$ are $7,49,401,801,601,201,401,801$.
+Multiplying the entries for the five nonzero binary digits gives $7$.
+The invariant is $\texttt{result}\cdot\texttt{base}^{\texttt{e}}
+\congr7^{181}\pmod{1000}$; extracting an odd factor and halving the
+remaining exponent preserves it.
+\end{samepage}
+
+\textbf{2.} $2^{10}=3\cdot341+1$, hence $2^{340}\congr1$.
+But $340=2^2\cdot85$, and the Miller--Rabin residues are $32,1$.
+They contain neither an initial $1$ nor a $-1$. The gcds with
+$32-1$ and $32+1$ are $31$ and $11$, respectively.
+
+\textbf{3.} The numbers $2,10,16$ all divide $560$, so Fermat
+modulo $3,11,17$ and CRT prove the claim. There are
+$\varphi(561)=2\cdot10\cdot16=320$ units. For $1\le a<561$,
+a nonunit gives $1<\gcd(a,561)<561$, a proper factor, without
+exponentiation.
+
+\textbf{4.} The units modulo $9$ are $1,2,4,5,7,8$. Their Jacobi
+symbols are all $+1$, while their fourth powers are
+$1,7,4,4,7,1$. Thus only $1,8$ pass Solovay--Strassen.
+For Miller--Rabin, $8=2^3\cdot1$ and the same two bases pass;
+each other unit reaches a cycle that contains neither an initial
+$1$ nor a $-1$. Nonunits fail both tests. The counts are
+$2\le8/2$ and $2=8/4$.
+
+\textbf{5.} $a=16$ and $t=22$. Since $16\congr1\pmod3$ and
+$16\congr1\pmod5$, the Jacobi symbol is $+1$. Modulo $9$,
+$16^{22}\congr1+22\cdot15\congr7$, not $1$.
+
+\textbf{6.} Take $a=11$: it is $2$ modulo $3$ and $1$ modulo
+$5$. Its Jacobi symbol is $(-1)(1)=-1$, whereas $11^7\congr1
+\pmod5$. The required equality with $-1$ already fails modulo $5$.
+
+\textbf{7.} Since $2046=2\cdot1023$ and $2^{11}\congr1
+\pmod{2047}$, the first base passes with initial residue $1$.
+Base $3$ gives $1565$, neither $1$ nor $-1$, and there are no
+further tested squares since $s=1$. A repeated deterministic base
+has the same outcome every time; no independence multiplication
+is available.
+
+\textbf{8.} Repeated squaring gives $5^{32}\congr35$,
+$5^{48}\congr96$, and $5^{96}\congr1\pmod{97}$.
+The gcds $\gcd(34,97)=\gcd(95,97)=1$ verify the remaining conditions.
+The last power alone would say only that the order divides $96$,
+not that it equals $96$ modulo every possible prime divisor.
+
+\textbf{9.} The proof forces the order modulo a prime divisor of
+$n$ to contain the full $q_i$-power for each listed prime $q_i$.
+Only a complete list makes the resulting order equal to $n-1$.
+For a composite purported factor, failure to divide
+$(n-1)/q_i$ need not force all its prime-power contributions into
+the order. The primality assertions and the product identity must
+therefore be verified; the displayed theorem cannot simply be
+applied to an incomplete or unverified factor list.
+
+\textbf{10.} At $x=78,79,80$ the differences are $125,282,441$;
+the last is $21^2$, giving $59\cdot101$. In general
+$x=(u+v)/2$, $y=(v-u)/2$. An odd prime has only positive factors
+$1,n$, giving $x=(n+1)/2$, $y=(n-1)/2$ and no proper factor.
+
+\textbf{11.} $M=\operatorname{lcm}(1,\ldots,5)=60$.
+Modulo $299$, $2^{60}=170$, so the gcd is $13$.
+Modulo $65$, $2^{60}=1$, so the gcd is $65$ and separates nothing.
+The conditions $4\mid60$ and $12\mid60$ explain the latter outcome
+modulo $5$ and $13$. Although $16$ has only a small prime factor,
+$16\nmid60$; the full prime power matters.
+
+\textbf{12.} The pointer pairs are $(5,26)$, $(26,7474)$,
+and $(677,871)$, with gcds $1,1,97$.
+Both $677$ and $871$ are $95$ modulo $97$; their difference is
+$194=2\cdot97$. If $d=n$, restart with a different seed or
+polynomial, or report that this bounded attempt failed.
+
+\textbf{13.} $5^2\congr2^3+2+15\pmod{35}$ and
+$4+27\cdot15^2=6079\congr24\pmod{35}$. The discriminant
+$\Delta=-16\cdot6079\congr1\pmod{35}$ has gcd $1$ with $35$.
+Doubling needs the inverse of $2y=10$, whose gcd with $35$ is $5$.
+Modulo $5$, the point is $(2,0)$, giving $2P=O$.
+Modulo $7$, $13/10\congr6/3\congr2$, and the doubled coordinates
+are $2^2-4=0$ and $2(2-0)-5\congr6$.
+
+\textbf{14.} Put $z=xy^{-1}\pmod n$. Then $z^2=1$ but
+$z\ne\pm1$, so the chapter's square-root argument makes
+$\gcd(z-1,n)$ proper. Multiplication by the unit $y$ does not change
+the gcd with $n$, giving $\gcd(x-y,n)$.
+For $77$, $100\congr1024\congr23$ and the two gcds are $11,7$.
+If $y$ is not a unit, first compute $\gcd(y,n)$; a value strictly
+between $1$ and $n$ already gives a factor. The value $n$ needs
+separate handling and is not a proper factor.
+
+\textbf{15.} Results depend on the recorded parameters. Each reported
+factor must satisfy $1<d<n$ and $d\mid n$. A prime cannot yield such
+a factor, but composites may also exhaust a budget or give $d=n$.
+The birthday estimate concerns a random-sampling model; a collection
+of favorable polynomial orbits is evidence, not a proof of that model.
+
+\textbf{16.} Bayes' rule gives
+\[
+ \Pr(\text{composite}\mid\text{accept})
+ =\frac{(1-\pi)\beta}{\pi+(1-\pi)\beta}.
+\]
+For independently uniform rounds, every composite has acceptance
+probability at most $4^{-k}$, hence so does any mixture of selected
+composites whose bases are chosen this way. The displayed fraction
+increases with $\beta$, so substituting $4^{-k}$ gives an upper
+bound. The bound still depends on $\pi$; it is not generally $4^{-k}$.
+
+\begin{samepage}
+\section*{Chapter 12: cryptographic applications}\label{sol:ch12}
+\hypertarget{solutions.12}{}
+
+\textbf{1.} $n=187$, $\varphi(n)=160$, and
+$7\cdot23-160=1$, so $d=23$.
+The ciphertexts are $42^7\congr15$ and $11^7\congr88\pmod{187}$.
+Decryption gives $15^{23}\congr42$ and $88^{23}\congr11$.
+The second message is not a unit, but the prime-by-prime proof applies.
+\end{samepage}
+
+\textbf{2.} The proof needs only $p-1\mid ed-1$ and $q-1\mid ed-1$;
+these are equivalent to their lcm dividing $ed-1$.
+Here $\lambda(n)=\operatorname{lcm}(60,52)=780$ and
+$17\cdot413=1+9\cdot780$. Thus $d=413$ works, and
+$2753-413=3\cdot780$ explains the agreement of the inverse exponents.
+
+\textbf{3.} Expanding $(p-1)(q-1)$ gives
+$p+q=n+1-\varphi(n)$. Therefore $p,q$ are roots of
+\[
+ X^2-(n+1-\varphi(n))X+n=0.
+\]
+In the example the sum is $114$, the discriminant is
+$114^2-4\cdot3233=64$, and the roots are $(114\pm8)/2=61,53$.
+
+\textbf{4.} $2790\cdot2^{17}\congr3017\pmod{3233}$,
+and $3017^{2753}\congr130$. Algebraically the new ciphertext is
+$(65\cdot2)^{17}$ modulo $3233$, so correctness decrypts it to
+$130$. Anyone knowing $(n,e)$ can produce this related ciphertext;
+the attack does not use $p,q$, or $d$.
+
+\textbf{5.} Apply the known message-to-integer convention to each
+candidate, compute its public encryption, and compare with the observed
+ciphertext. Distinct message residues have distinct raw RSA ciphertexts
+because decryption is an inverse. At most twenty public operations
+identify the candidate. Randomized encoding prevents this particular
+one-ciphertext-per-message lookup.
+
+\textbf{6.} At $T=255$, the probability is $256/65536=1/256$,
+the mean is $256$, and success within $256$ trials has probability
+$1-(255/256)^{256}\approx0.6328$.
+At $T=254$, the probability is $255/65536$ and the mean is
+$65536/255\approx257.004$.
+
+\textbf{7.} At zero, precisely the zero hash succeeds: probability
+$2^{-256}$ and mean $2^{256}$. At the largest target every hash
+succeeds: probability $1$ and mean $1$. Inclusive comparison accepts
+the $T+1$ values $0,1,\ldots,T$, which explains both endpoints.
+These are model endpoints; a protocol can impose further target limits.
+
+\textbf{8.} Solve $(1-2^{-12})^k\le0.05$ to get
+\[
+ k=\left\lceil\frac{\log(0.05)}{\log(1-2^{-12})}\right\rceil
+ =12270.
+\]
+This is about three times the mean $4096$. Hashing one unchanged
+candidate repeats one deterministic result. It either succeeds on
+the first attempt or never succeeds; the geometric-trial formula
+does not describe those repeated evaluations.
+
+\textbf{9.} The notebook assembles version, previous-header hash,
+Merkle root, timestamp, compact target, and nonce with lengths
+$4,32,32,4,4,4$. The raw double-SHA-256 digest is reversed by bytes
+for its conventional hexadecimal display. The resulting integer is
+below $65535\cdot2^{208}$. This verifies this header's hash and target
+comparison, not every transaction, contextual rule, or block in a chain.
+
+\textbf{10.} The node computes the target required by the rules for
+that position in the chain. An unauthorized easier target is rejected
+even if its threshold comparison passes. Changing permitted coinbase
+data changes the transaction ID, Merkle root, and header; an allowed
+timestamp change also creates fresh candidates after nonce exhaustion.
+
+\textbf{11.} The shared prefix contributes equally, so the second
+valid chain has greater accumulated work. A block earns $W(T)$
+according to its required target, not its particular successful hash.
+Work does not override spending authorization or other validity rules.
+
+\textbf{12.} Report a count of attempted candidates, distinguishing
+that count from the successful nonce when counting begins at zero.
+Preserve failures as censored searches that exceeded the stated budget;
+discarding them would bias a sample mean downward. Small samples
+fluctuate, and deterministic hash experiments do not prove that outputs
+are independent or uniform. The geometric model is the stated assumption
+under which the probability calculations follow.

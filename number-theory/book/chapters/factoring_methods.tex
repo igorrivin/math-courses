@@ -1,0 +1,202 @@
+\section{Factoring by arranging a useful gcd}
+\label{sec:factoring-methods}\index{factorization!Fermat's method}\index{Fermat, Pierre de!difference of squares}
+
+Once a test declares $n$ composite, finding its factors may still require
+substantial work. Three elementary methods illustrate different ways to
+make a useful coincidence happen modulo an unknown prime factor.
+
+\subsection{Fermat: nearby factors and a difference of squares}
+
+For odd $n=uv$ with odd $u\le v$,
+\[
+ n=\left(\frac{u+v}{2}\right)^2-
+   \left(\frac{v-u}{2}\right)^2.
+\]
+Start at $x=\lceil\sqrt n\rceil$ and increase $x$ until $x^2-n$ is a
+square $y^2$. Then $n=(x-y)(x+y)$. The arithmetic uses integer square
+roots; floating-point rounding is unnecessary.
+
+For $n=5959$ the successive differences at $x=78,79,80$ are
+$125,282,441$. The last is $21^2$, giving
+\[
+5959=(80-21)(80+21)=59\cdot101.
+\]
+Nearby factors make $(u+v)/2$ close to $\sqrt n$, explaining the quick
+success. Very unequal factors can require many trials. Every odd prime has
+the representation $n=((n+1)/2)^2-((n-1)/2)^2$, but it yields only
+$1\cdot n$. A bounded unsuccessful search does not prove primality.
+
+\subsection{Pollard's \texorpdfstring{$p-1$}{p-1} method: exploit a favorable order}
+\label{sec:pollard-p-minus-one}\index{factorization!Pollard's $p-1$ method}
+
+Suppose an unknown prime $p\mid n$ has $p-1$ dividing a manageable
+exponent $M$. For a base $a$ relatively prime to $n$, Fermat gives
+$a^M\congr1\pmod p$. Thus
+\[
+ d=\gcd(a^M-1,n)
+\]
+contains $p$. We compute $a^M\bmod n$ by repeated squaring before
+taking the gcd. If $1<d<n$, we have found a factor. If $d=1$, that
+choice found none; if $d=n$, all prime-power contributions happened
+to be captured together and the gcd did not separate a factor.
+
+A first-stage choice is $M=\operatorname{lcm}(1,2,\ldots,B)$.
+For $n=299=13\cdot23$, take $a=2$, $B=5$, and $M=60$.
+Then $13-1=12\mid60$, while the computed residue and gcd are
+\[
+ 2^{60}\congr170\pmod{299},\qquad\gcd(169,299)=13.
+\]
+The same choices on $65=5\cdot13$ give $d=65$, an unhelpful outcome.
+
+\begin{warningbox}
+An integer is called $B$-smooth when every prime dividing it is at most
+$B$. For this particular exponent $M=\operatorname{lcm}(1,\ldots,B)$,
+we need the stronger condition that \emph{each full prime power}
+dividing $p-1$ is at most $B$. For example, $16$ is $5$-smooth but
+$16\nmid60$. The exact sufficient condition is $p-1\mid M$;
+the order of the chosen $a$ may divide $M$ even when $p-1$ does not.
+\end{warningbox}
+
+\subsection{Pollard's rho method: a collision we cannot see directly}
+\label{sec:pollard-rho}\index{factorization!Pollard's rho method}
+
+Iterate $f(x)=x^2+c\pmod n$. Modulo an unknown prime $p\mid n$,
+the same iterates move through only $p$ states, eventually forming a
+tail followed by a cycle, shaped like the Greek letter $\rho$.
+If two iterates coincide modulo $p$ but not modulo $n$, a gcd may
+reveal the hidden coincidence. Floyd's cycle search advances one
+pointer once and the other twice:
+\[
+ x\leftarrow f(x),\qquad y\leftarrow f(f(y)),\qquad
+ d=\gcd(|x-y|,n).
+\]
+Continue when $d=1$; return a factor when $1<d<n$; restart with a
+different seed or $c$ when $d=n$. A practical demonstration also sets
+an iteration limit and reports failure if it is reached.
+
+With $n=8051$, $c=1$, and $x=y=2$ initially, we get
+\[
+\begin{array}{c|r|r|r}
+\text{step}&x&y&\gcd(|x-y|,8051)\\\hline
+1&5&26&1\\
+2&26&7474&1\\
+3&677&871&97
+\end{array}
+\qquad8051=83\cdot97.
+\]
+After discovering $97$, we can look back at the hidden orbit:
+\begin{center}
+\begin{tikzpicture}[
+ every node/.style={font=\small},
+ state/.style={circle,draw=teal,fill=mist,minimum size=10mm},
+ arr/.style={-{Stealth[length=2mm]},thick,navy}]
+ \node[state] (a) at (0,0) {$2$};
+ \node[state] (b) at (2,0) {$5$};
+ \node[state] (c) at (4,0.8) {$26$};
+ \node[state] (d) at (4,-0.8) {$95$};
+ \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+ \draw[arr] (c)--(d); \draw[arr] (d)--(b);
+ \node[anchor=west,align=left,text=muted] at (5.1,0)
+ {$x\mapsto x^2+1\pmod{97}$\\tail, then a three-cycle};
+\end{tikzpicture}
+\end{center}
+The algorithm computed modulo $8051$; it did not need to know $97$
+in advance. At step three both pointers reduce to $95$ modulo $97$.
+
+Why hope for a collision early? For independent uniform samples from
+$p$ states, the probability of no repetition in $k$ samples is
+$\prod_{j=0}^{k-1}(1-j/p)$, approximately
+$\exp(-k(k-1)/(2p))$ when $k$ is small relative to $p$.
+This suggests a scale of $\sqrt p$ samples. A polynomial orbit is not
+independent random sampling: the birthday calculation motivates a
+\emph{heuristic}, not a worst-case theorem for this fixed map.
+If the smaller prime factor is about $\sqrt n$, the heuristic scale
+is $n^{1/4}$, still exponential in the number of digits of $n$.
+
+\section{A glimpse of elliptic-curve factoring}
+\label{sec:ecm-idea}\index{factorization!elliptic curves}
+
+Pollard's $p-1$ method depends on the fixed group size $p-1$.
+Lenstra's elliptic-curve method changes the group. Over a prime field
+with $p>3$, an equation
+\[
+ E:\quad y^2=x^3+Ax+B,\qquad4A^3+27B^2\not\congr0\pmod p,
+\]
+together with a point at infinity $O$, has an addition law. We will not
+develop the theory of elliptic curves here. One formula is enough to
+see how it can help factoring. For doubling a point $P=(x,y)$ with
+$y\ne0$, the tangent slope and doubled point are
+\[
+ \lambda=\frac{3x^2+A}{2y},\qquad
+ x(2P)=\lambda^2-2x,\qquad
+ y(2P)=\lambda\bigl(x-x(2P)\bigr)-y.
+\]
+These are field formulas: the denominator must be invertible.
+When $y=0$ over the field, the tangent is vertical and $2P=O$.
+
+\begin{example}[A failed inverse becomes a factor]
+Work modulo $35$ with $E:y^2=x^3+x+15$ and $P=(2,5)$.
+The point is on the curve since $25=8+2+15$. Also
+\[
+ \gcd(4+27\cdot15^2,35)=\gcd(6079,35)=1,
+\]
+so reduction modulo either prime factor is nonsingular.
+Attempting to double $P$ asks for $\lambda=13/10$.
+The denominator has no inverse modulo $35$, but
+$\gcd(10,35)=5$ reveals a proper factor immediately.
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=teal,fill=mist,rounded corners=2mm,align=center,
+             font=\small,inner sep=3mm},
+ arr/.style={-{Stealth[length=2mm]},thick,navy}]
+ \node[box] (top) at (0,0) {$P=(2,5)$ modulo $35$\\attempt to divide by $10$};
+ \node[box] (left) at (-3,-1.8) {modulo $5$: $P=(2,0)$\\vertical tangent; $2P=O$};
+ \node[box] (right) at (3,-1.8) {modulo $7$: $\lambda=2$\\ordinary doubling; $2P=(0,6)$};
+ \draw[arr] (top)--(left); \draw[arr] (top)--(right);
+\end{tikzpicture}
+\end{center}
+
+The different behavior in the two hidden fields explains the failed
+division modulo their product. In the full method one multiplies a
+point by an exponent such as $M=\operatorname{lcm}(1,\ldots,B)$.
+If the point's order modulo one unknown prime divides $M$, that
+component reaches $O$. A noninvertible denominator, or a corresponding
+projective coordinate, can expose a factor by a gcd. The gcd can also
+be $1$ or $n$, so success is not automatic. Changing the curve changes
+the finite group and its orders, giving fresh opportunities for a
+favorable order. Implementations use more efficient coordinates and
+additional stages; the small example explains the mechanism rather
+than implementing the full algorithm.
+
+\section{From isolated coincidences to many relations}
+
+There is another way to exploit a square congruence. If we assemble
+\[
+ x^2\congr y^2\pmod n,\qquad x\not\congr y,-y\pmod n,
+\]
+with $y$ a unit, then $xy^{-1}$ is a nontrivial square root of $1$ and
+a gcd gives a factor. For example,
+\[
+ 10^2\congr32^2\congr23\pmod{77},\qquad
+ \gcd(32-10,77)=11,\quad\gcd(32+10,77)=7.
+\]
+Rather than wait for one expression to be a square, one can collect
+many expressions factoring over a small set of primes. Record their
+prime exponents modulo $2$ and look for a selection whose exponent
+vectors sum to zero over $\F_2$. Their product is then a square.
+For example, the vectors of $12=2^2\cdot3$, $18=2\cdot3^2$,
+and $6=2\cdot3$ sum to zero, and $12\cdot18\cdot6=36^2$.
+The quadratic sieve and number field sieve develop this relation-building
+idea in more elaborate settings. Their construction and complexity
+are beyond our scope; the algebraic objective is the same useful gcd.
+
+\begin{labbox}[title={Notebook 8: witnesses, certificates, and factors}]
+Compute Fermat, Solovay--Strassen, and Miller--Rabin outcomes for the
+same inputs. Count passing bases for small composites and compare with
+the proved half-bound and quoted quarter-bound. Verify the certificate
+for $97$, reproduce all three elementary factoring examples, and
+inspect the failed elliptic-curve inverse. A method that returns no
+factor has reached the end of its search budget, not proved primality.
+\end{labbox}

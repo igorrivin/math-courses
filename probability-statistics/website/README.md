@@ -3,15 +3,21 @@
 This site is the interactive companion to the probability and statistics course packet.
 
 It includes ten browser-based labs, the expanded printable PDF edition,
-a student assessment library, four Python notebooks, and a SageMath
+a student assessment library, an individual-project guide, four Python notebooks, and a SageMath
 exchangeability notebook. The site uses the OpenAI Sites starter runtime.
 
-The ten-chapter PDF now includes an optional exchangeability capstone:
+The twelve-chapter PDF includes hypothesis testing, Student’s t and chi-square
+methods, and an optional exchangeability capstone:
 de Finetti's Bernoulli representation, a shared hidden coin, Pólya's urn,
 random limiting frequencies, finite counterexamples, and nine exercises.
 The optional proof connects finite sampling to the birthday-collision
 bound. A short Chapter 3 preview prepares the distinction from independence.
 The core Python labs are joined by an exchangeability lab and Sage notebook.
+
+Section 11.2 of the PDF distinguishes p-values, exact-data likelihoods, and
+posterior hypothesis probabilities. Its Bayes' rule examples compare priors
+and distinguish an exact count from a threshold report. Link directly with
+`/course-packet.pdf#nameddest=subsection.11.2.1`.
 
 The early-course labs cover permutations and combinations, Pascal's triangle,
 cardinality and probabilistic inclusion-exclusion, and the birthday paradox.
@@ -65,9 +71,42 @@ without a strong law, and the shared hidden coin. Three seeded trajectories and
 80 repeated experiments contrast paths with fixed-time errors. Nine exercises
 have worked answers. The downloadable book PDF is unchanged.
 
+## Individual probability projects
+
+`/projects` is the student-facing project page, linked from the homepage and
+the assessment library. It offers nine individual projects, mathematical
+requirements, suggested milestones, a proposed 100-point rubric, and six
+version-pinned datasets. The guide, rubric, and checked dataset manifest are
+downloadable from `public/projects/`.
+
+`content/projects.json` supplies the web summaries. Keep these aligned with
+the canonical documents in `../projects/`; copy the rebuilt PDFs and manifest
+into `public/projects/` after changes. Dates, course weights, and the number of
+projects remain instructor choices; the page explicitly labels suggestions.
+
 ## Local development
 
 Run `npm run dev` and open the printed local URL. Run `npm run build` for a deployment build.
+
+For a repeatable browser preview, run `npm run preview:check` with Obscura on
+`PATH` (or set `OBSCURA_BIN` to its executable). The command starts a temporary
+loopback-only server, captures the new chapters and callouts at desktop and
+phone widths, checks the rendered DOM and border widths, and stops its server.
+Screenshots and `report.json` are written to the ignored
+`outputs/browser-preview/` directory; inspect the screenshots as well as the
+automated results. The mobile menu capture includes a real button click.
+On this page, Obscura 0.2.5's font and sticky-header rendering differ from
+Chrome's. Use these captures for DOM and layout checks, and Chrome for the
+final visual comparison; do not change the site merely to match a renderer
+artifact. Desktop Chrome inspection was also completed on 2026-11-17.
+
+Obscura blocks private-network addresses by default. This helper uses the
+documented `--allow-private-network` flag only for its preview subprocesses;
+it does not change global MCP settings. The flag is required even when the
+local website itself is healthy. If the built-in browser reports "browser
+access host is unavailable", that is a separate browser-connection failure;
+the Obscura command works independently of that connection. See the
+[Obscura local-development documentation](https://github.com/h4ckf0r0day/obscura#testing-against-localhost--lan-dev-servers).
 
 ## Problem sets, quizzes, and instructor editions
 

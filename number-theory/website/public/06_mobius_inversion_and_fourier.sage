@@ -325,7 +325,7 @@ print("Injective four-color assignments:", actual[bottom])
 
 # %%
 def gaussian(a=0, b=0):
-    return (Fraction(a), Fraction(b))
+    return (Fraction(str(a)), Fraction(str(b)))
 
 
 def qadd(u, v):
@@ -363,7 +363,7 @@ roots = [gaussian(1), gaussian(0, 1), gaussian(-1), gaussian(0, -1)]
 def dft4(values, inverse=False):
     assert len(values) == 4
     sign = -1 if inverse else 1
-    scale = gaussian(Fraction(1, 4) if inverse else 1)
+    scale = gaussian(Fraction('1/4') if inverse else 1)
     return [qmul(scale, qsum(qmul(values[k], roots[(sign * j * k) % 4]) for k in range(4))) for j in range(4)]
 
 
@@ -399,7 +399,7 @@ assert dft4(coefficients) == samples
 assert dft4(samples, inverse=True) == coefficients
 bases = [lagrange_basis(roots, j) for j in range(4)]
 for j, basis in enumerate(bases):
-    assert basis == [qmul(gaussian(Fraction(1, 4)), roots[(-j * k) % 4]) for k in range(4)]
+    assert basis == [qmul(gaussian(Fraction('1/4')), roots[(-j * k) % 4]) for k in range(4)]
     assert [qpoly_evaluate(basis, x) for x in roots] == [gaussian(int(j == r)) for r in range(4)]
 interpolated = [qsum(qmul(samples[j], bases[j][k]) for j in range(4)) for k in range(4)]
 assert interpolated == dft4(samples, inverse=True) == coefficients

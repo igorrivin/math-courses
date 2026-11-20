@@ -59,6 +59,8 @@ By the end, students should be able to:
   \item explain the law of large numbers and central limit theorem through both mathematics and simulation;
   \item evaluate estimators by bias, standard error, and mean squared error;
   \item construct and interpret basic confidence intervals and hypothesis tests;
+  \item distinguish one-sample, paired, and independent-sample mean procedures,
+  use chi-square methods for counts, and explain the roles of power and multiplicity;
   \item perform a simple Bayesian update and compare credible and confidence intervals;
   \item distinguish exchangeability from independence and explain how a shared random parameter produces dependence and a random limiting frequency.
 \end{enumerate}
@@ -85,15 +87,22 @@ Week & Core mathematics & Suggested lab or assessment \\
 10 & Covariance, correlation, conditional expectation & Correlation counterexamples \\
 11 & Laws of large numbers; Monte Carlo & Running-average experiment \\
 12 & Central limit theorem; sampling distributions & Visual CLT; Problem Set 5 \\
-13 & Estimation, confidence intervals, tests & Coverage and power simulation \\
-14 & Bayesian inference and synthesis & Prior-to-posterior capstone \\
+13 & Estimation and testing foundations (Chapters 8, 11) & Coverage, power, and project checkpoint \\
+14 & Student's $t$, chi-square, and synthesis (Chapter 12) & Individual project presentations \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \section*{Assessment design}
 
-\textbf{Optional synthesis.} Chapter~\ref{ch:exchangeability} follows Bayesian inference as an exchangeability capstone. Its coin and urn examples can anchor a week-14 synthesis session; the optional proof is extension reading, not an added prerequisite for the first weeks. A short preview in Chapter~3 plants the distinction between symmetry and independence.
+\textbf{Testing route.} After Chapters 7--8, read
+Chapters~\ref{ch:hypothesis-testing}--\ref{ch:t-chi-square}. They add a full
+development of tests, $p$-values, power, Student's $t$, and chi-square,
+with 26 exercises and worked solutions. In a probability-focused offering,
+the final weeks can instead emphasize Chapters 9--10 and selected testing
+sections; the project question determines which additional methods are needed.
+
+\textbf{Optional synthesis.} Chapter~\ref{ch:exchangeability} follows Bayesian inference as an exchangeability capstone. Its coin and urn examples can anchor a synthesis session; the optional proof is extension reading, not an added prerequisite for the first weeks. A short preview in Chapter~3 plants the distinction between symmetry and independence.
 
 \textbf{Early-course companion.} Chapters 1 and 2 now provide a fuller
 development of permutations, combinations, binomial coefficients, both forms
@@ -105,12 +114,20 @@ next sequence of distribution examples. The calculus refresher can be
 assigned in short sections as its tools become needed. Assignment solutions are
 supplied separately through the instructor library.
 
-One workable balance is 35\% problem sets, 20\% short quizzes, 20\% computational labs, and 25\% a modeling capstone. Exercises use three labels:
-\begin{itemize}
-  \item \textbf{Fluency}: calculations and translations that make later reasoning automatic.
-  \item \textbf{Reasoning}: derivations, short proofs, and careful interpretation.
-  \item \textbf{Exploration}: simulation, visualization, model criticism, or open-ended comparison.
-\end{itemize}
+This offering uses \textbf{individual projects} for assessment. The separate
+\emph{Probability projects} guide offers nine bounded questions spanning
+machine learning, classical inference, simulation, and data collection, with
+specific OpenML/UCI sources. Its companion rubrics propose 100 points per
+project: proposal 10, checkpoint 15, final report 60, and oral explanation 15.
+The instructor announces dates, the number of projects, and their weights
+in the course grade. Statistical reasoning, validity, reproducibility, and
+interpretation determine the score; high predictive accuracy or a small
+$p$-value is not required.
+
+Exercises are labeled \textbf{Fluency} for calculations and translations,
+\textbf{Reasoning} for derivations, proofs, and interpretation, or
+\textbf{Exploration} for simulation, visualization, model criticism, and
+open-ended comparison.
 
 \section*{Dependency map}
 

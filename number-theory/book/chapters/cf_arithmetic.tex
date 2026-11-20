@@ -48,7 +48,7 @@ The original algorithm appeared as Item 101B of the 1972 MIT memo
 intervals themselves to appear in the output stream, resolving boundary cases
 in which no next digit can be certified after finite time.
 
-\section{What the unread tail means}
+\section{What the unread tail means}\index{continued fraction!arithmetic}\index{Gosper's algorithm}
 
 The subscript on a tail records the \emph{next} digit, not the first digit of
 the original number.  After the prefix $a_0,\dots,a_{j-1}$ has been read, write
@@ -57,21 +57,32 @@ the original number.  After the prefix $a_0,\dots,a_{j-1}$ has been read, write
   \qquad
   t_j=[a_j;a_{j+1},\dots].                         \label{eq:tail-invariant}
 \end{equation}
-Here $t_j$ is the complete unread remainder of the continued fraction, used as
-the last entry in the first expression.  Before $a_j$ is known, the only
-universal information is
-\[
-  1\leq t_j\leq\infty
-\]
-for a positive simple continued fraction.  When the next digit $a_j=m$ arrives,
+At the very beginning $t_0=x$. Its integer part can be zero. For
+example $\sqrt2-1$ is a positive input smaller than one. Read $a_0$
+before using the usual tail bounds. For an infinite input its fractional
+part lies strictly between zero and one, so the reciprocal $t_1$ is
+strictly greater than one. The same argument applies to every later tail.
+
+What exactly does a newly read digit tell us? Since $m=\floor{t_j}$,
+we know $m\le t_j<m+1$. If another digit follows, the fractional part
+is positive, and
 \begin{equation}
-  t_j=m+\frac1{t_{j+1}},
-  \qquad t_{j+1}=[a_{j+1};a_{j+2},\dots]\in[1,\infty].
-  \label{eq:tail-shift}
+ t_j=m+\frac1{t_{j+1}},\qquad t_{j+1}>1
+ \label{eq:tail-shift}
 \end{equation}
-Thus knowing the single digit $m$ restricts the old tail to
-$t_j\in(m,m+1]$; absorbing $m$ replaces it by the new unknown tail
-$t_{j+1}\in[1,\infty]$.
+for an infinite input. For a rational input we use the usual finite
+expansion with last digit at least two after the integer part.
+A final digit gives $t_j=m$ exactly. We may write the missing next tail
+as the endpoint $\infty$ because $1/\infty=0$ in this formula.
+Thus $[1,\infty]$ is a convenient closed \emph{bound} after a digit
+has been absorbed. Which endpoints can actually occur depends on what
+the input stream has told us.
+
+For instance, after reading $[2;3]$ in an infinite expansion, the value
+is $2+t/(3t+1)$ for some finite $t>1$. Its limiting values are $9/4$
+and $7/3$. The fraction $7/3$ itself sends the same two digits followed
+by an end-of-input signal. That signal determines whether the upper
+endpoint is a possible answer.
 
 \begin{labbox}[title={Known prefix versus unknown tail}]
 At the start, $t_0=x$ and no input digits have been absorbed.  After $a_0$ is
@@ -104,13 +115,16 @@ For a general certified tail interval $I=[b_0,b_1]$, consider
 \[
   F_M(t)=\frac{At+B}{Ct+D}.
 \]
-Provided $Ct+D$ never vanishes on $I$, the derivative
+For $b_0\le u<v\le b_1$, direct subtraction gives
 \begin{equation}
-  F_M'(t)=\frac{AD-BC}{(Ct+D)^2}                    \label{eq:mobius-derivative-b}
+ F_M(v)-F_M(u)=\frac{(AD-BC)(v-u)}{(Cv+D)(Cu+D)}.
+ \label{eq:mobius-derivative-b}
 \end{equation}
-has constant sign.  Hence $F_M$ is monotone, and the image $F_M(I)$ is simply
-the interval whose endpoints are $F_M(b_0)$ and $F_M(b_1)$, in the appropriate
-order.  No point between them can escape those endpoint bounds.
+If $Ct+D$ never vanishes on $I$, the two denominator factors have the
+same sign. The determinant decides whether the values increase,
+decrease, or stay constant. It is therefore enough to evaluate the two
+endpoints, reversing their order when the map decreases. For an open
+endpoint use its one-sided limit and retain whether the limit is attained.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -137,17 +151,18 @@ order.  No point between them can escape those endpoint bounds.
 there is no pole between them, every possible output has floor $k$.
 \end{center}
 
-For the universal interval $[1,\infty]$, the two endpoint values are
+For a tail bounded between $1$ and infinity, if $C\ne0$ and the
+denominator stays nonzero, the finite endpoint value and the limit are
 \[
   F_M(1)=\frac{A+B}{C+D},
   \qquad
   F_M(\infty)=\frac AC.
 \]
-An endpoint at infinity may be open, and a finite continued fraction may end;
-exact implementations retain this endpoint information.  The essential test is
-unchanged:
+If $C=0$ and $D\ne0$, the map is affine. Read its limit at infinity
+from the slope $A/D$. An unbounded image cannot yet certify a floor.
+In all cases the digit test uses containment
 \[
-  F_M(I)\subseteq[k,k+1)quad\Longrightarrow\quad
+  F_M(I)\subseteq[k,k+1)\quad\Longrightarrow\quad
   \text{the next output digit is }k.
 \]
 If the image crosses an integer boundary, or if a pole is possible, no digit is
@@ -183,9 +198,14 @@ $t_j\in I$.''
 \begin{enumerate}
   \item Map the current certified interval $I$ through $F_M$ by evaluating its
   endpoints.
+  \item If the image is the single integer $k$, emit $k$ as the last
+  digit and stop. If a finite input ends, evaluate the state at that
+  endpoint and finish the exact rational output by Euclid's algorithm.
+  A pole at that endpoint means that the requested value is undefined.
   \item If the image lies in one floor cell $[k,k+1)$, emit $k$, apply
   $M\leftarrow\mathcal E_k(M)$, and replace the output interval by
-  $1/(F_M(I)-k)$.
+  $1/(F_M(I)-k)$. If equality to $k$ is still possible, retain
+  that endpoint as a possible termination before requesting another digit.
   \item Otherwise read $a_j=m$, use $t_j=m+1/t_{j+1}$, apply
   $M\leftarrow\mathcal I_m(M)$, and return to the universal interval
   $t_{j+1}\in[1,\infty]$.
@@ -206,8 +226,10 @@ $t_2=[15;1,292,\dots]\in[1,\infty]$, and
 \[
  M_2=M_0D(3)D(7)=\begin{pmatrix}22&3\\14&2\end{pmatrix}.
 \]
-The first row below maps the endpoint tails $1$ and $\infty$.  Each following
-row applies \eqref{eq:unary-emit}; no further input digit is read.
+The input $\pi$ is irrational. The unread tail therefore lies in
+$(1,\infty)$, and neither endpoint is attained. In the first row both
+one-sided limits have floor $1$. Writing that digit changes the output
+map, while the available input information stays exactly the same.
 
 \begin{center}
 \small
@@ -216,13 +238,13 @@ row applies \eqref{eq:unary-emit}; no further input digit is read.
 event & current matrix $M$ & image of the possible tail interval \\
 \midrule
 read $3,7$ & $\begin{psmallmatrix}22&3\\14&2\end{psmallmatrix}$
- & $[25/16,\,11/7)$: emit $1$ \\
+ & $(25/16,\,11/7)$: emit $1$ \\
 emit $1$ & $\begin{psmallmatrix}14&2\\8&1\end{psmallmatrix}$
- & $(7/4,\,16/9]$: emit $1$ \\
+ & $(7/4,\,16/9)$: emit $1$ \\
 emit $1$ & $\begin{psmallmatrix}8&1\\6&1\end{psmallmatrix}$
- & $[9/7,\,4/3)$: emit $1$ \\
+ & $(9/7,\,4/3)$: emit $1$ \\
 emit $1$ & $\begin{psmallmatrix}6&1\\2&0\end{psmallmatrix}$
- & $(3,\,7/2]$: emit $3$ \\
+ & $(3,\,7/2)$: emit $3$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -237,7 +259,7 @@ them maps the new unknown tail into $[31,32)$ and certifies $31$.  Therefore
 The calculation has used exact rational endpoints throughout.  The decimal
 digits of $\pi$ never entered.
 
-\section{Two inputs: rectangles replace intervals}
+\section{Two inputs: rectangles replace intervals}\index{Gosper's algorithm!two inputs}
 
 Now suppose prefixes of two inputs have been read.  Their unread tails, say
 $u_j$ and $v_\ell$, range independently over certified intervals $I$ and $J$.
@@ -271,18 +293,31 @@ Thus the possible input is a rectangle $I\times J$, not a line segment.
 \end{tikzpicture}
 \end{center}
 
-Assume the denominator has no zero on the rectangle.  For a fixed $v$, the
+First take a finite closed rectangle on which the denominator never vanishes.  For a fixed $v$, the
 map is linear fractional in $u$, so its extrema along that horizontal segment
 occur at the two ends.  On either vertical edge it is linear fractional in
 $v$, so the remaining extrema occur at the edge endpoints.  Consequently the
-entire range is bounded by the images of the four corners.  In particular, for
-$I=J=[1,\infty]$ these values are
+entire range is bounded by the images of the four corners. For unbounded
+tails, compactify the rectangle by writing $s=1/u$, $t=1/v$. The expression
+becomes $(a+bt+cs+dst)/(e+ft+gs+hst)$ on the unit square. When this
+new denominator is nonzero on the closed square, the same proof gives
 \begin{equation}
  \frac ae,\qquad \frac{a+b}{e+f},\qquad
  \frac{a+c}{e+g},\qquad
  \frac{a+b+c+d}{e+f+g+h},                         \label{eq:four-corners}
 \end{equation}
-with the usual interpretation of infinite and open endpoints.
+as corner values. A bilinear denominator with all four corner values
+strictly positive is positive throughout the square, since each value
+is a weighted average of the four corners. The same holds with all signs
+reversed.
+
+Division gives a useful warning. For $u/v$ the denominator is positive
+at every finite positive input. At the corner $(\infty,\infty)$ the
+formula gives $0/0$. Along $u=v$ the ratio stays at $1$, and along
+$u=2v$ it stays at $2$. An indeterminate corner supplies no certificate.
+Read further digits to enclose the two current variables in finite
+intervals, then apply the finite-rectangle rule. A known pole in the
+actual inputs must be handled as division by zero.
 
 The four basic operations differ only in their starting coefficients:
 \[
@@ -366,9 +401,10 @@ partial quotients and recover Gosper's original stream.
 
 \begin{exercisebox}
 \begin{enumerate}
-  \item Suppose only the prefix $[2;3]$ of $x$ is known.  Write
-  $x=[2;3,t_2]$ with $t_2\in[1,\infty]$, evaluate the two endpoint values,
-  and prove that $x\in[9/4,7/3)$. \exlevel{Fluency}
+  \item An \emph{infinite} continued fraction begins $[2;3,\dots]$.
+  Write $x=[2;3,t_2]$ with $1<t_2<\infty$ and prove that
+  $9/4<x<7/3$. What do the same two digits represent if the stream
+  ends immediately after the $3$? \exlevel{Fluency}
 
   \item Prove the endpoint-image rule using
   \eqref{eq:mobius-derivative-b}.  Apply it to
@@ -395,9 +431,10 @@ partial quotients and recover Gosper's original stream.
   straddle the boundary $2$ forever when computing $\sqrt2\sqrt2$.  State the
   extra algebraic information that resolves the equality. \exlevel{Reasoning}
 
-  \item Design a lazy implementation whose output type is either
-  \texttt{Digit(k)} or \texttt{Bound(lo,hi)}.  State invariants that make every
-  emitted item a certificate, then test all four operations on rational and
-  quadratic inputs. \exlevel{Project}
+  \item Design a lazy implementation that emits \texttt{Digit(k)} or
+  \texttt{Bound(lo,hi)} and can end a finite digit stream. State the
+  invariant that certifies each output. Test the four operations on
+  rational and quadratic inputs. For division, use a nonzero divisor and
+  explain how the implementation reports a known zero divisor. \exlevel{Project}
 \end{enumerate}
 \end{exercisebox}

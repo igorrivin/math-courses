@@ -1,0 +1,454 @@
+\chapter{Squares, signs, and reciprocity}
+\label{chap:reciprocity}
+\chaptertag{Three proofs of quadratic reciprocity, then an algorithm}
+
+\begin{bigidea}
+Is $p$ a square modulo $q$? The answer is almost unchanged when we
+interchange two distinct odd primes $p$ and $q$. A single sign accounts
+for the difference. We will find that sign three ways: by rearranging
+a rectangular array, by counting points on opposite sides of a line,
+and by adding complex roots of unity. Finally we turn reciprocity into
+a computation that never asks for a prime factorization.
+\end{bigidea}
+
+The elementary proofs need congruences, Fermat's theorem, and CRT.
+The Gauss-sum proof revisits the Fourier transform from
+Section~\ref{sec:fourier-interpolation}; its short linear-algebra toolkit
+is supplied below. The three proofs can be read separately after the
+first two sections. For a shorter course, use one grid proof and then
+proceed to Jacobi symbols.
+
+\section{Which residues are squares?}
+\label{sec:legendre-symbol}
+
+Modulo $7$, the squares of $1,2,3,4,5,6$ are $1,4,2,2,4,1$.
+Exactly half of the nonzero residues occur. This is not an accident:
+over $\F_p$ with $p$ odd, $x^2=y^2$ means $(x-y)(x+y)=0$, so the
+two square roots of a nonzero square are precisely $x$ and $-x$.
+The $p-1$ nonzero inputs therefore give $(p-1)/2$ distinct squares.
+
+\begin{definition}[Legendre symbol]\index{Legendre symbol}\index{Legendre, Adrien-Marie!symbol}\index{quadratic residues}
+For an odd prime $p$ and an integer $a$, set
+\[
+ \qrsym ap=
+ \begin{cases}
+  0,&p\mid a,\\
+  1,&a\text{ is a nonzero square modulo }p,\\
+  -1,&a\text{ is not a square modulo }p.
+ \end{cases}
+\]
+The symbol depends only on $a\pmod p$. It is a sign (or zero),
+not a fraction.
+\end{definition}
+
+\begin{theorem}[Euler's criterion]
+\label{thm:euler-criterion}\index{Euler's criterion}
+For an odd prime $p$,
+\[
+ a^{(p-1)/2}\congr\qrsym ap\pmod p.
+\]
+Consequently $\qrsym{ab}p=\qrsym ap\qrsym bp$.
+\end{theorem}
+\begin{proof}
+Put $m=(p-1)/2$. For a nonzero square $a=x^2$, Fermat gives
+$a^m=x^{p-1}=1$ in $\F_p$. The polynomial $X^m-1$ has at most $m$
+roots in a field, and we have already found $m$ of them. Thus its
+roots are exactly the nonzero squares. For any other nonzero $a$,
+Fermat gives $(a^m)^2=1$, hence $a^m=-1$. The case $p\mid a$ gives
+zero. Multiplying the two congruences for $a$ and $b$ proves
+multiplicativity: the values $-1,0,1$ are distinct modulo an odd prime.
+\end{proof}
+
+For example, $\qrsym 37=-1$, $\qrsym 57=-1$, but
+$\qrsym{15}7=\qrsym 17=1$: two nonsquares multiply to a square.
+
+Before reading the formula, try reversing one of those questions. Is
+$7$ a square modulo $3$? Reducing first gives $7\congr1\pmod3$, so
+the answer is yes. The reverse question, whether $3$ is a square
+modulo $7$, had answer no. The same experiment with $5$ and $7$
+behaves differently. Modulo $5$ the nonzero squares are $1,4$, so
+$7\congr2$ is a nonsquare. Modulo $7$ we already found that $5$ is
+also a nonsquare. Why does switching flip the first answer and preserve
+the second? In the pair $3,7$ both primes leave remainder $3$ on
+division by $4$. In the pair $5,7$ only one does. This small
+distinction predicts what happens for every pair of distinct odd primes.
+
+\begin{theorem}[Quadratic reciprocity]
+\label{thm:quadratic-reciprocity}\index{quadratic reciprocity!statement and supplements}
+For distinct odd primes $p$ and $q$,
+\[
+ \boxed{\qrsym pq\qrsym qp
+       =(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.}
+\]
+Thus the symbols are opposite when $p\congr q\congr3\pmod4$,
+and equal otherwise. The supplementary laws are
+\[
+ \boxed{\qrsym{-1}p=(-1)^{(p-1)/2},\qquad
+        \qrsym2p=(-1)^{(p^2-1)/8}.}
+\]
+\end{theorem}
+
+The symmetry concerns \emph{two different moduli}; it is stronger than
+reducing the numerator. For instance, $11\congr4\pmod7$, so
+$\qrsym{11}7=1$. Since $7$ and $11$ are both $3\pmod4$,
+reciprocity predicts $\qrsym7{11}=-1$.
+
+For a first calculation with the law, ask whether $7$ is a square
+modulo $19$. Interchange the primes. Both are $3$ modulo $4$, so
+the interchange costs one minus sign. Reduce $19$ modulo $7$ to
+get $5$. A second interchange costs no sign because $5$ is $1$
+modulo $4$. We are down to the supplement for $2$.
+\[
+ \qrsym7{19}=-\qrsym{19}7=-\qrsym57
+            =-\qrsym75=-\qrsym25=1.
+\]
+As a check, $8^2=64=3\cdot19+7$. The calculation answered the
+existence question before we found a square root. Notice how the
+denominator shrank each time. This is the idea we will keep when
+we turn the law into an algorithm.
+
+\begin{historicalnote}{Carl Friedrich Gauss}{1777--1855}
+\historicalimage{gauss}{https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg}{Painted by Christian Albrecht Jensen, 1840.}
+\tcblower
+\index{Gauss, Carl Friedrich}\phantomsection\label{bio:gauss}
+Gauss was eighteen when he opened a mathematical diary in March 1796.
+The first entry records his discovery that a regular seventeen-sided
+polygon can be constructed with straightedge and compass. A few entries
+later comes a proof of quadratic reciprocity. Both discoveries eventually
+appeared in his \emph{Disquisitiones arithmeticae}. Reciprocity kept
+drawing him back even after he had proved it. The sign-counting lemma
+below helps explain the attraction. Who would expect a question about
+squares to turn on how many entries in a list are negative?
+\historicalreading{Gauss}{\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0057/LOG_0009.pdf}{Gauss's diary for 1796}}
+\end{historicalnote}
+
+\section{Gauss's lemma: record the minus signs}
+\label{sec:gauss-lemma}
+
+Fix $p\nmid a$ and $m=(p-1)/2$. Reduce $a,2a,\ldots,ma$ to the
+\emph{balanced} representatives
+\[
+ b_j\in\{-m,\ldots,-1,1,\ldots,m\},\qquad b_j\congr aj\pmod p.
+\]
+Their absolute values are a permutation of $1,\ldots,m$. Indeed,
+$|b_j|=|b_k|$ would give $j\congr\pm k\pmod p$; in this range
+only $j=k$ is possible, since $0<j+k<p$.
+
+\begin{lemma}[Gauss]
+\label{lem:gauss}\index{Gauss, Carl Friedrich!sign-counting lemma}\index{Gauss's lemma}
+If $N$ of the balanced representatives are negative, then
+$\qrsym ap=(-1)^N$.
+\end{lemma}
+\begin{proof}
+Multiply all $m$ congruences. The absolute values contribute $m!$, so
+\[
+ a^m m!\congr\prod_{j=1}^m b_j=(-1)^N m!\pmod p.
+\]
+Cancel the unit $m!$ and apply Euler's criterion.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.5cm,y=1cm,>=Stealth]
+ \foreach \k/\top/\mid/\bot in {0/3/3/3,1/6/6/{-1},2/9/2/2}{
+  \node at (\k,2) {$\top$};
+  \node at (\k,1) {$\mid$};
+  \node[draw=teal,fill=mist,rounded corners,minimum width=12mm] at (\k,0) {$\bot$};
+  \draw[->,muted] (\k,1.75)--(\k,1.25);
+  \draw[->,muted] (\k,.75)--(\k,.3);
+ }
+ \node[anchor=east,font=\small] at (-.45,2) {multiples of $3$};
+ \node[anchor=east,font=\small] at (-.45,1) {modulo $7$};
+ \node[anchor=east,font=\small] at (-.45,0) {balanced};
+\end{tikzpicture}
+\caption{For $a=3$ and $p=7$, one residue crosses the midpoint
+and becomes negative. Thus $\qrsym37=-1$. The absolute values
+$3,1,2$ use each of $1,2,3$ once.}
+\label{fig:balanced-residues}
+\end{figure}
+
+\subsection*{The two supplements}
+
+Euler's criterion applied to $-1$ immediately gives
+$\qrsym{-1}p=(-1)^{(p-1)/2}$. For $a=2$, the least positive
+residues are simply $2,4,\ldots,p-1$. The negative balanced
+representatives correspond to $2j>p/2$, so
+\[
+ N=\frac{p-1}{2}-\floor{\frac p4}.
+\]
+Its parity, and the parity of $(p^2-1)/8$, are both as follows:
+\[
+\begin{array}{c|rrrr}
+ p\pmod8&1&3&5&7\\\hline
+ N\pmod2&0&1&1&0\\
+ \qrsym2p&1&-1&-1&1
+\end{array}
+\]
+This proves the supplements without using reciprocity.
+
+\section{Zolotarev's proof: three fillings of a grid}
+\label{sec:zolotarev}\index{Zolotarev, Egor Ivanovich!permutation proof}\index{quadratic reciprocity!Zolotarev's proof}
+
+\subsection*{A small toolkit for permutation signs}
+
+For a permutation $\sigma$ of an ordered finite set, an
+\emph{inversion} is a pair $u<v$ with $\sigma(u)>\sigma(v)$.
+Define $\operatorname{sgn}(\sigma)=(-1)^{\#\text{inversions}}$.
+An adjacent swap changes this parity; sorting by adjacent swaps
+therefore shows that a composition multiplies signs. In particular,
+the sign is independent of how the underlying set is labeled, because
+conjugating a permutation does not change its sign.
+A cycle of length $r$ is a product of $r-1$ transpositions and has
+sign $(-1)^{r-1}$.
+
+Two consequences will do almost all the work:
+\begin{itemize}
+ \item Translation on $\Z/d\Z$ is even when $d$ is odd. All its
+ cycles have odd length: for translation by $b$ the length is
+ $d/\gcd(b,d)$ (and the identity has one-element cycles).
+ \item Exchanging two blocks of size $r$ has sign $(-1)^r$:
+ pair the $r$ elements of one block with the corresponding elements
+ of the other. Permuting blocks of size two is therefore even.
+\end{itemize}
+
+\begin{lemma}[Zolotarev]
+\label{lem:zolotarev}
+Multiplication by $a$ permutes $\Z/p\Z$ when $p\nmid a$, and
+\[
+ \operatorname{sgn}(x\mapsto ax)=\qrsym ap.
+\]
+\end{lemma}
+\begin{proof}
+Zero is fixed. Arrange the other residues into the ordered pairs
+$(1,-1),(2,-2),\ldots,(m,-m)$. Multiplication by $a$ permutes
+these pairs, an even operation. Within a target pair it reverses the
+order precisely when the balanced representative of $aj$ is negative.
+Thus its sign is $(-1)^N$, which Gauss's lemma identifies with
+$\qrsym ap$.
+\end{proof}
+
+This is already the link between the two elementary proofs: the same
+negative balanced residues become the odd pair reversals in a permutation.
+
+\subsection*{Rows, columns, and the CRT diagonal}
+
+Take a grid of $p$ rows and $q$ columns, indexed by
+$0\le i<p$, $0\le j<q$. Fill it with the labels $0,1,\ldots,pq-1$
+in three ways:
+\[
+ \begin{aligned}
+ R_{ij}&=qi+j &&\text{(read by rows)},\\
+ C_{ij}&=i+pj &&\text{(read by columns)},\\
+ D_{ij}&\congr i\pmod p,\quad D_{ij}\congr j\pmod q
+       &&\text{(CRT)},\qquad 0\le D_{ij}<pq.
+ \end{aligned}
+\]
+Each is a bijective labeling. In $D$, label $k$ occupies cell
+$(k\bmod p,k\bmod q)$: as $k$ increases, move one row down and
+one column right, wrapping at the edges. Coprimality ensures that
+all cells are visited before returning to $(0,0)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.48cm,y=.58cm]
+ \foreach \offset/\title in {0/{Rows $R$},8.2/{Columns $C$},16.4/{CRT diagonal $D$}}{
+  \begin{scope}[shift={(\offset,0)}]
+   \node[font=\small\bfseries] at (3.5,1) {\title};
+   \foreach \j in {0,...,7}{\draw[navy!35] (\j,0)--(\j,-3);}
+   \foreach \i in {0,...,3}{\draw[navy!35] (0,-\i)--(7,-\i);}
+  \end{scope}
+ }
+ \foreach \i in {0,1,2}{
+  \foreach \j in {0,...,6}{
+   \pgfmathtruncatemacro{\rval}{7*\i+\j}
+   \pgfmathtruncatemacro{\cval}{\i+3*\j}
+   \pgfmathtruncatemacro{\dval}{mod(7*\i+15*\j,21)}
+   \node[font=\small] at (\j+.5,-\i-.5) {\rval};
+   \node[font=\small] at (8.7+\j,-\i-.5) {\cval};
+   \node[font=\small] at (16.9+\j,-\i-.5) {\dval};
+  }
+ }
+ \foreach \i/\j in {0/0,1/1,2/2,0/3}{
+  \draw[teal,thick] (16.4+\j,-\i) rectangle (17.4+\j,-\i-1);
+ }
+\end{tikzpicture}
+\caption{The three fillings for $p=3$, $q=7$. Outlined cells in
+$D$ contain $0,1,2,3$, illustrating the diagonal walk and its first
+wrap. For example $D_{1,2}=16$, since $16\congr1\pmod3$ and
+$16\congr2\pmod7$.}
+\label{fig:zolotarev-grid}
+\end{figure}
+
+For fillings $A,B$, let $\sigma_{AB}$ send the label in each cell
+of $A$ to the label in the same cell of $B$. This convention makes
+the composition unambiguous:
+\[
+ \sigma_{RD}=\sigma_{CD}\circ\sigma_{RC},\qquad
+ \operatorname{sgn}(\sigma_{RC})
+ =\operatorname{sgn}(\sigma_{RD})\operatorname{sgn}(\sigma_{CD}).
+\]
+We compute these three signs.
+
+\textbf{Row filling to CRT filling.}
+Both $R_{ij}$ and $D_{ij}$ are $j\pmod q$, so each column is
+permuted separately. Identify its labels by their residues $t$ modulo
+$p$. The map on this column is
+\[
+ t=qi+j\longmapsto i=q^{-1}(t-j)\pmod p.
+\]
+Translation has sign $+1$, while multiplication by $q^{-1}$ has sign
+$\qrsym{q^{-1}}p=\qrsym qp$. There are $q$ columns, an odd number,
+so $\operatorname{sgn}(\sigma_{RD})=\qrsym qp$.
+
+\textbf{Column filling to CRT filling.}
+Interchanging the roles of $p$ and $q$ gives
+$\operatorname{sgn}(\sigma_{CD})=\qrsym pq$.
+
+\textbf{Row filling to column filling.}
+Two cells reverse their order exactly when one lies above and to the
+right of the other: $i<i'$ and $j>j'$. Choose the two rows and the
+two columns; they specify exactly one such inversion. Hence
+\[
+ \operatorname{sgn}(\sigma_{RC})
+ =(-1)^{\binom p2\binom q2}
+ =(-1)^{\frac{p-1}{2}\frac{q-1}{2}},
+\]
+since $pq$ is odd. Substitution into the composition identity proves
+quadratic reciprocity.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=1cm]
+ \draw[muted,dashed] (0,0) rectangle (2,1.5);
+ \fill[coral] (2,1.5) circle(3pt) node[right=4pt,ink] {$A=(i,j)$};
+ \fill[teal] (0,0) circle(3pt) node[left=4pt,ink] {$B=(i',j')$};
+ \node[left,font=\small] at (0,1.5) {row $i$};
+ \node[right,font=\small] at (2,0) {row $i'$};
+ \node[below,font=\small] at (0,-.15) {column $j'$};
+ \node[below,font=\small] at (2,-.15) {column $j$};
+ \node[align=left,font=\small,anchor=west] at (3,.8)
+   {Rows read $A$ before $B$.\\Columns read $B$ before $A$.};
+\end{tikzpicture}
+\caption{Every choice of two rows and two columns contributes one
+inversion. For the $3\times7$ grid there are $3\cdot21=63$,
+an odd number, agreeing with $\qrsym73\qrsym37=1\cdot(-1)$.}
+\label{fig:grid-inversion}
+\end{figure}
+
+\begin{historicalnote}{Egor Ivanovich Zolotarev}{1847--1878}
+\historicalimage{zolotarev}{https://commons.wikimedia.org/wiki/File:Yegor_Ivanovich_Zolotarev.jpg}{Portrait reproduced in the Brockhaus and Efron encyclopaedia.}
+\tcblower
+\index{Zolotarev, Egor Ivanovich}\phantomsection\label{bio:zolotarev}
+The son of a St Petersburg watchmaker, Zolotarev studied with Chebyshev
+and Korkin. Later he worked with Korkin on quadratic forms and travelled
+to Paris to discuss mathematics with Hermite. For his 1872 paper on
+reciprocity, look for a slightly different spelling of his name.
+It appeared under \emph{Zolotareff}. His device was to write the residues in
+a row and watch multiplication rearrange them. The sign of that
+rearrangement remembers whether the multiplier is a square.
+\historicalreading{Zolotarev}{\href{https://www.numdam.org/item/NAM_1872_2_11__354_0/}{Zolotarev's 1872 proof}}
+\end{historicalnote}
+
+\section{Eisenstein's proof: split a rectangle by a line}
+\label{sec:eisenstein}\index{Eisenstein, Ferdinand Gotthold Max!lattice-point proof}\index{quadratic reciprocity!Eisenstein's proof}
+
+\begin{lemma}[The floor-sum form of Gauss's lemma]
+\label{lem:eisenstein-floor}
+For an odd prime $p$ and a positive odd integer $q$ coprime to $p$,
+\[
+ \qrsym qp=(-1)^{S_p(q)},\qquad
+ S_p(q)=\sum_{j=1}^{(p-1)/2}\floor{\frac{qj}{p}}.
+\]
+\end{lemma}
+\begin{proof}
+Write $qj=p\floor{qj/p}+r_j$ with $1\le r_j<p$.
+Replace each $r_j>p/2$ by the positive number $p-r_j$.
+The resulting numbers are a permutation of $1,\ldots,m$,
+where $m=(p-1)/2$. If $N$ replacements were made, then modulo $2$
+\[
+ \sum r_j\congr\sum_{j=1}^m j+N,
+ \qquad
+ q\sum_{j=1}^m j\congr pS_p(q)+\sum r_j.
+\]
+Because $p$ and $q$ are odd, canceling the common sum gives
+$S_p(q)\congr N\pmod2$. Apply Gauss's lemma.
+\end{proof}
+
+Now let $p,q$ be distinct odd primes and put
+$m=(p-1)/2$, $n=(q-1)/2$. Consider the $mn$ points
+\[
+ (x,y),\qquad 1\le x\le m,\quad1\le y\le n.
+\]
+None lies on $qx=py$: otherwise $p\mid x$, impossible for
+$1\le x<p$. In column $x$, exactly $\floor{qx/p}$ points lie
+below the line. This count fits inside the rectangle since
+$qx/p<q/2$. In row $y$, exactly $\floor{py/q}$ points lie above
+the line (they are the points with $x<py/q$).
+Every point is on exactly one side, so
+\[
+ S_p(q)+S_q(p)=mn=\frac{p-1}{2}\frac{q-1}{2}.
+\]
+Take $(-1)$ to these powers and use the floor-sum lemma. This is
+quadratic reciprocity again.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.73cm,>=Stealth]
+ \fill[teal!7] (0,0)--(3.5,0)--(3.5,5.5)--cycle;
+ \fill[coral!7] (0,0)--(0,5.5)--(3.5,5.5)--cycle;
+ \draw[navy!35] (0,0) rectangle (3.5,5.5);
+ \draw[->,muted] (0,0)--(4,0) node[right] {$x$};
+ \draw[->,muted] (0,0)--(0,6) node[above] {$y$};
+ \foreach \x in {1,2,3}{
+  \draw[navy!12] (\x,0)--(\x,5.5);
+  \node[below,font=\small] at (\x,0) {$\x$};
+  \foreach \y in {1,...,5}{
+   \pgfmathtruncatemacro{\belowline}{11*\x>7*\y}
+   \ifnum\belowline=1
+    \fill[teal] (\x,\y) circle(3pt);
+   \else
+    \draw[coral,thick,fill=paper] (\x-.07,\y-.1) rectangle (\x+.07,\y+.1);
+   \fi
+  }
+ }
+ \foreach \y in {1,...,5}{\node[left,font=\small] at (0,\y) {$\y$};}
+ \draw[navy,thick] (0,0)--(3.5,5.5);
+ \node[anchor=west,align=left,font=\small] at (4.4,4.7)
+   {$11x=7y$\\No integer point on the line};
+ \node[anchor=west,align=left,font=\small,text=teal] at (4.4,3)
+   {Filled circles: $1+3+4=8$ below\\$\qrsym{11}7=(-1)^8=1$};
+ \node[anchor=west,align=left,font=\small,text=coral] at (4.4,1.2)
+   {Open squares: $0+1+1+2+3=7$ above\\$\qrsym7{11}=(-1)^7=-1$};
+\end{tikzpicture}
+\caption{Eisenstein's rectangle for $p=7$, $q=11$. The bounding
+box ends at $(p/2,q/2)=(3.5,5.5)$; only the $3\cdot5=15$
+positive integer points are counted. Shapes as well as colors
+distinguish the two sides.}
+\label{fig:eisenstein-grid}
+\end{figure}
+
+\begin{checkpoint}
+Zolotarev counts order reversals in the full $p\times q$ array;
+Eisenstein divides the half-sized lattice rectangle into two parts.
+Both reduce the product of two Legendre symbols to a parity count,
+and both connect to the minus signs in Gauss's lemma. The pictures
+are related, but they count different objects.
+\end{checkpoint}
+
+\begin{historicalnote}{Ferdinand Gotthold Max Eisenstein}{1823--1852}
+\historicalimage{eisenstein}{https://commons.wikimedia.org/wiki/File:Gotthold_Eisenstein.jpeg}{Portrait from about 1850, artist unknown.}
+\tcblower
+\index{Eisenstein, Ferdinand Gotthold Max}\phantomsection\label{bio:eisenstein}
+On a visit to Dublin in 1843, Eisenstein met William Rowan Hamilton,
+who gave him a paper on equations of the fifth degree. Back in Berlin,
+Eisenstein brought Hamilton's paper to the Academy along with a paper
+of his own. By the end of 1844 more than twenty of his papers had
+appeared in Crelle's journal. The geometric proof of reciprocity was
+one of them. It takes up three printed pages, and its essential idea
+fits in the rectangle we have just drawn.
+\historicalreading{Eisenstein}{\href{https://doi.org/10.1515/crll.1844.28.246}{Eisenstein's three-page proof}}
+\end{historicalnote}
+
+\input{chapters/reciprocity_gauss_sums}
+\input{chapters/reciprocity_jacobi}
+\input{chapters/reciprocity_exercises}

@@ -4,7 +4,7 @@
   --resource-highlight: var(--amber, var(--gold));
 }
 .resource-topbar { gap: 24px; }
-.resource-nav { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 650; }
+.resource-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 14px; font-weight: 650; }
 .resource-nav a { padding: 12px 0; }
 .resource-nav a[aria-current="page"] { color: var(--resource-accent); border-bottom: 2px solid currentColor; }
 .resource-skip { position: absolute; left: 16px; top: -100px; padding: 12px; background: var(--white); z-index: 100; }
@@ -67,7 +67,7 @@
   .topbar:not(.resource-topbar) .navlinks.open { display: flex; }
 }
 @media (max-width: 600px) {
-  .resource-topbar { height: auto; min-height: 76px; padding: 16px 22px; flex-wrap: wrap; gap: 14px; }
+  .topbar.resource-topbar { height: auto; min-height: 76px; padding: 16px 22px; flex-wrap: wrap; gap: 14px; }
   .resource-nav { width: 100%; gap: 24px; font-size: 13px; }
   .resource-nav a { padding: 8px 0; }
   .resource-hero { padding-top: 44px; padding-bottom: 44px; }

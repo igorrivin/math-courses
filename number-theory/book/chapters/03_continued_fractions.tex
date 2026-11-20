@@ -5,33 +5,53 @@ The quotients from Euclid's algorithm are not bookkeeping debris. Read them forw
 
 \section{Euclid, folded up}
 
-From
+Take the same divisions you would use to find the gcd of $415$ and $93$.
 \[
 415=4\cdot93+43,\quad 93=2\cdot43+7,\quad
-43=6\cdot7+1,\quad 7=7\cdot1,
+43=6\cdot7+1,\quad 7=7\cdot1.
 \]
-we obtain
+Divide the first equality by $93$. It says that $415/93$ is $4$ plus
+the reciprocal of $93/43$. The next equality says that $93/43$ is
+$2$ plus the reciprocal of $43/7$. Feeding each new expression into
+the preceding one gives
 \[
 \frac{415}{93}=4+\cfrac1{2+\cfrac1{6+\cfrac1{7}}}=[4;2,6,7].
 \]
 
 \begin{definition}
-A finite simple continued fraction is
+A finite simple continued fraction\index{continued fraction!definition} is
 \[
 [a_0;a_1,\dots,a_n]
-=a_0+\cfrac1{a_1+\cfrac1{\ddots+\cfrac1{a_n}}},
+=a_0+\cfrac1{a_1+\cfrac1{\ddots+\cfrac1{a_n}}}.
 \]
-where $a_0\in\Z$ and $a_i\in\N$ for $i\ge1$.
+Here $a_0$ can be any integer and all later digits $a_i$ are positive
+integers. A rational has two finite spellings if we allow a final $1$,
+since $m+1/1=m+1$. For its standard spelling we take the final digit
+at least $2$ whenever there is a digit after $a_0$.
 \end{definition}
 
-The truncations $[a_0;\dots,a_k]=p_k/q_k$ are called \emph{convergents}. They can be computed without rebuilding the nested fraction:
+The truncations $[a_0;\dots,a_k]=p_k/q_k$ are called \emph{convergents}\index{convergents}. They can be computed without rebuilding the nested fraction:
 \[
 p_k=a_kp_{k-1}+p_{k-2},\qquad q_k=a_kq_{k-1}+q_{k-2},
 \]
 with $p_{-2}=0,p_{-1}=1,q_{-2}=1,q_{-1}=0$.
+For the example above, stop after $4$, then after $2$, then after $6$.
+The resulting fractions are $4/1$, $9/2$ and $58/13$. To attach the
+last digit $7$, work separately on the two rows of numbers. The new
+numerator is $7\cdot58+9=415$, and the new denominator is
+$7\cdot13+2=93$. The recurrence recovers the number we started with.
+
+On a first reading, follow the convergents through the alternating bounds
+and Legendre's criterion in Section~3.5. To see what a repeating expansion
+tells us about the number itself, continue through Sections~3.6--3.10.
+The calendar and the experiments on typical digits can be read independently.
 
 \section{Linear fractional transformations}
-\label{sec:mobius}
+\label{sec:mobius}\index{Mobius transformation@Möbius transformation}
+
+Appendix~\ref{app:matrices} introduces matrix multiplication for readers
+seeing it for the first time. Here a matrix records four coefficients that
+would otherwise have to be carried through every substitution.
 
 A \emph{linear fractional transformation}, also called a M\"obius
 transformation, is a function of the form
@@ -145,7 +165,7 @@ then
 \[
   \boxed{r_k=(-1)^k(q_kA-p_kB)}\qquad(0\le k\le n).
 \]
-In particular, the penultimate convergent gives a B\'ezout identity for the gcd.
+When $n\ge1$, the penultimate convergent gives a B\'ezout identity for the gcd. In the one-digit case $B$ divides $A$ and the gcd is $B$.
 \end{theorem}
 
 \begin{proof}
@@ -244,7 +264,7 @@ Its first convergents are
 They alternately fall below and above $\sqrt2$.
 \end{example}
 
-\begin{theorem}[The alternating squeeze]
+\begin{theorem}[The alternating squeeze]\index{convergents!alternating bounds}
 Let $c_k=p_k/q_k$ be the zero-indexed convergents of an irrational number
 $x=[a_0;a_1,a_2,\dots]$. Then
 \[
@@ -255,29 +275,30 @@ ones increase and stay below $x$, while the even-numbered ones decrease and
 stay above $x$.
 \end{theorem}
 
-\begin{proof}[The M\"obius derivative trick]
-Fix $k$ and leave the tail variable. The continued fraction with prefix through
-$a_k$ is the fractional linear, or M\"obius, map
+\begin{proof}
+Keep the first $k+1$ digits fixed, and imagine sliding the tail $t$ up
+the positive number line. The value traced out by the continued fraction is
 \[
-  M_k(t)=[a_0;a_1,\dots,a_k,t]
-  =\frac{p_kt+p_{k-1}}{q_kt+q_{k-1}}.
+ M_k(t)=[a_0;a_1,\ldots,a_k,t]=\frac{p_kt+p_{k-1}}{q_kt+q_{k-1}}.
 \]
-The determinant identity gives
+Which way does it move? Take two possible tails $0<u<v$. Subtracting
+the fractions and cancelling the terms containing $uv$ gives
 \[
-  M_k'(t)=
-  \frac{p_kq_{k-1}-p_{k-1}q_k}{(q_kt+q_{k-1})^2}
-  =\frac{(-1)^{k+1}}{(q_kt+q_{k-1})^2}.
+ M_k(v)-M_k(u)=
+ \frac{(p_kq_{k-1}-p_{k-1}q_k)(v-u)}
+ {(q_kv+q_{k-1})(q_ku+q_{k-1})}.
 \]
-The complete tail $\alpha_{k+1}=[a_{k+1};a_{k+2},\dots]$ is finite and positive,
-and
-\[
-  x=M_k(\alpha_{k+1}),\qquad c_k=M_k(\infty).
-\]
-When $k$ is even, $M_k$ is decreasing, so $c_k<x$; when $k$ is odd,
-$M_k$ is increasing, so $x<c_k$. The same comparison with
-$c_{k+2}=M_k([a_{k+1};a_{k+2}])$ shows that $c_k<c_{k+2}$ for even $k$ and
-$c_{k+2}<c_k$ for odd $k$. These are exactly the two monotone chains displayed
-above.
+Both factors in the denominator are positive. The determinant in the
+numerator is $(-1)^{k+1}$. Thus increasing the tail decreases the value
+when $k$ is even and increases it when $k$ is odd.
+
+The actual tail $\alpha_{k+1}=[a_{k+1};a_{k+2},\ldots]$ gives
+$M_k(\alpha_{k+1})=x$. Letting the tail tend to infinity gives
+$M_k(\infty)=p_k/q_k=c_k$. The direction we just found places $c_k$
+below $x$ for even $k$ and above it for odd $k$. To place $c_{k+2}$,
+feed the finite positive tail $[a_{k+1};a_{k+2}]$ into the same map.
+Its value is greater than $c_k$ for even $k$ and smaller for odd $k$.
+Since $k+2$ has the same parity as $k$, both are on the same side of $x$.
 \end{proof}
 
 \begin{bigidea}
@@ -303,17 +324,51 @@ bounds and a falling sequence of upper bounds.
 \small Schematic, not to scale: both parity subsequences move inward toward $\sqrt2$.
 \end{center}
 
-\begin{theorem}[Approximation by convergents]
+How much can the value still move after we have written down a
+convergent? Consecutive convergents lie on opposite sides of $x$.
+Their distance is especially easy to compute. The cross-products differ
+by one, so the whole interval has length $1/(q_kq_{k+1})$.
+
+\begin{theorem}[Approximation by convergents]\label{thm:convergent-approximation}\index{convergents!approximation error}
 If $p_k/q_k$ is a convergent of an irrational $x$, then
 \[
-\abs{x-\frac{p_k}{q_k}}<\frac1{q_kq_{k+1}}<\frac1{q_k^2}.
+ \abs{x-\frac{p_k}{q_k}}<\frac1{q_kq_{k+1}}\le\frac1{q_k^2}.
 \]
-Moreover, if $0<q<q_{k+1}$, then no fraction $p/q$ is closer to $x$ than both neighboring convergents in the appropriate interval. In this precise sense, convergents are best approximations with small denominators.
+Among all integers $p,q$ with $0<q<q_{k+1}$, the errors satisfy
+$\abs{qx-p}\ge\abs{q_kx-p_k}$.
 \end{theorem}
 
-The determinant identity is the engine: distinct reduced fractions $a/b,c/d$ are at least $1/(bd)$ apart. There is simply not enough room for another small-denominator fraction between a convergent and $x$.
+\begin{proof}
+The interval argument gives the first strict inequality. The denominator
+recurrence gives $q_{k+1}\ge q_k$, with strict increase for $k\ge1$.
+Equality really occurs at the start of $\sqrt3=[1;1,2,1,2,\ldots]$.
+Its first two convergents are $1/1$ and $2/1$.
 
-\begin{theorem}[Legendre's approximation criterion]
+For the second assertion put $E_j=q_jx-p_j$. Think of $E_j$ as the signed
+distance from $q_jx$ to the chosen integer. The signs of $E_k$ and
+$E_{k+1}$ alternate. The determinant identity tells us something else
+about the same pair of convergents. Their column vectors form an integer
+basis, so for some integers $a,b$ we have
+\[
+ (p,q)=a(p_k,q_k)+b(p_{k+1},q_{k+1}).
+\]
+If $b=0$, positivity of $q$ gives $a\ge1$ and $qx-p=aE_k$.
+If $b>0$, then $a<0$, since otherwise $q$ would be at least $q_{k+1}$.
+If $b<0$, then $a>0$, since otherwise $q$ would be negative.
+In both remaining cases $aE_k$ and $bE_{k+1}$ have the same sign.
+Their absolute values add. In particular,
+$\abs{qx-p}=\abs{aE_k+bE_{k+1}}\ge\abs{E_k}$.
+\end{proof}
+
+Try this with $x=\sqrt2$ and the convergent $7/5$. The next denominator
+is $12$. The distance from $5\sqrt2$ to $7$ is about $0.0711$.
+For $q=7$, the nearest integer to $7\sqrt2$ is $10$, at distance about
+$0.1005$. One can check all eleven denominators in a minute. The theorem
+explains in advance why none can beat the distance at $q=5$.
+Dividing a signed error $qx-p$ by $q$ gives the ordinary error of $p/q$.
+Remember which error is being compared as the denominator varies.
+
+\begin{theorem}[Legendre's approximation criterion]\index{Legendre's approximation criterion}\index{Legendre, Adrien-Marie!continued-fraction criterion}\index{convergents!recognizing}
 Let $x$ be irrational and let $p/q$ be in lowest terms with $q>0$. If
 \[
   \abs{x-\frac pq}<\frac{1}{2q^2},
@@ -321,13 +376,42 @@ Let $x$ be irrational and let $p/q$ be in lowest terms with $q>0$. If
 then $p/q$ is a convergent of $x$.
 \end{theorem}
 
-The theorem is a partial converse to the approximation theorem: an
-\emph{exceptionally} good rational approximation cannot have arisen by
-accident. A standard proof chooses the two consecutive convergents whose
-denominators surround $q$ and writes the integer vector $(p,q)$ in their
-unimodular basis. If $(p,q)$ is not one of the basis vectors, the determinant
-$\pm1$ forces it to be at least $1/(2q^2)$ away from $x$. This is another place
-where the integral inverse of the convergent matrix does real work.
+\begin{proof}
+Choose the largest $k$ with $q_k\le q$. Such a $k$ exists because
+$q_0=1$ and the recurrence forces the denominators to grow without bound.
+Then $q<q_{k+1}$, even when the first two denominators coincide. The
+best-approximation assertion just proved gives $\abs{E_k}\le\abs{qx-p}$.
+
+Suppose $p/q$ differs from $p_k/q_k$. Their cross-product difference is
+a nonzero integer. Insert $q q_k x$ between the two cross-products to get
+\[
+ 1\le\abs{p q_k-q p_k}
+ \le q_k\abs{qx-p}+q\abs{q_kx-p_k}
+ \le(q_k+q)\abs{qx-p}.
+\]
+Our hypothesis gives $\abs{qx-p}<1/(2q)$, and $q_k+q\le2q$.
+The right side is therefore less than one. This contradiction proves
+that the two fractions agree.
+\end{proof}
+
+\begin{historicalnote}{Adrien-Marie Legendre}{1752--1833}
+\historicalimage{legendre}{https://commons.wikimedia.org/wiki/File:Legendre.jpg}{Caricature by Julien-Léopold Boilly, 1820.}
+\tcblower
+\index{Legendre, Adrien-Marie}\phantomsection\label{bio:legendre}
+In 1791 Legendre joined the French commission charged with giving the
+metre a physical definition. The plan required measuring part of a
+meridian of the Earth, a rather different problem of approximation
+from replacing a real number by a fraction. Legendre also wrote a
+book on geometry and another on number theory. In the latter he
+attempted to prove quadratic reciprocity. When he prepared a second
+edition, he included a proof by his younger contemporary Gauss.
+We shall meet them both again in Chapter~10.
+\historicalreading{Legendre}{\href{https://www.hist-math.fr/textes/Legendre1798_TheorieNombres.pdf}{The 1798 \emph{Essai sur la théorie des nombres}}}
+\end{historicalnote}
+
+The factor $2$ comes from paying for two errors, one for each fraction.
+We will use the criterion in Section~\ref{sec:pell} to show that every
+positive Pell solution occurs among the convergents of $\sqrt D$.
 
 \begin{labbox}[title={Aside: continued fractions keep the calendar},breakable=false]
 A calendar must use whole days. Write the tropical year as $365+\alpha$ days,
@@ -339,7 +423,7 @@ asks for $p/q\approx\alpha$. Now
  \frac14,\ \frac7{29},\ \frac8{33},\ \frac{31}{128},\
  \frac{163}{673},\dots
 \]
-The first convergent is the Julian rule: one leap day every four years. The
+The first nonzero convergent is the Julian rule: one leap day every four years. The
 convergent $31/128=0.2421875$ is remarkably accurate, but a $128$-year civil
 cycle is awkward.
 
@@ -364,18 +448,32 @@ denominators an application permits.
 \end{labbox}
 
 \begin{labbox}[title={Aside: continued fractions are roughly ``base 11''}]
-Khinchin's theorem says that for almost every real number,
+Choose the fractional part of $x$ uniformly in $(0,1)$. A statement
+holds for \emph{almost every} $x$ if its exceptions form a set of measure
+zero, a set one can cover by intervals of arbitrarily small total length.
+Khinchin's theorem\index{Khinchin's constant} says that for almost every real number,
 \[
   (a_1a_2\cdots a_n)^{1/n}\longrightarrow
   K_0\approx2.685452,
 \]
-the universal \emph{Khinchin constant}. For efficiency, L\'evy's companion
+the universal \emph{Khinchin constant}. For efficiency, L\'evy's\index{Levy's constant@Lévy's constant} companion
 theorem is more direct:
 \[
  q_n^{1/n}\longrightarrow
  L=e^{\pi^2/(12\log2)}\approx3.275823.
 \]
-Since convergent error is on the scale $q_n^{-2}$, it follows that
+How does denominator growth translate into accuracy? Subtract $p_n/q_n$
+from $M_n(\alpha_{n+1})$. The absolute error is exactly
+$1/[q_n(q_n\alpha_{n+1}+q_{n-1})]$. Because the next complete quotient
+lies strictly between $a_{n+1}$ and $a_{n+1}+1$, this gives
+\[
+ \frac1{q_n(q_{n+1}+q_n)}
+ < \abs{x-p_n/q_n} < \frac1{q_nq_{n+1}}.
+\]
+A large next digit can buy considerable extra accuracy. On taking $n$th
+roots, both bounding reciprocal errors tend to $L^2$ wherever L\'evy's
+limit holds. Indeed $q_{n+1}^{1/n}\to L$ as well, and replacing $q_{n+1}$
+by $q_{n+1}+q_n$ introduces at most a factor $2^{1/n}$. Thus
 \[
  \abs{x-p_n/q_n}^{-1/n}\longrightarrow
  L^2=e^{\pi^2/(6\log2)}\approx10.731.
@@ -499,7 +597,7 @@ only eventually periodic.
   \item Find the continued fraction of $355/113$. List all convergents. \exlevel{Fluency}
   \item Compute the first six convergents of $[1;\overline{1}]$. What familiar sequence appears? \exlevel{Fluency}
   \item Prove the determinant identity by induction. Use it to prove $\gcd(p_k,q_k)=1$. \exlevel{Reasoning}
-  \item Show that $[a_0;\dots,a_n]=[a_0;\dots,a_n-1,1]$ when $a_n>1$. Explain the only ambiguity in finite expansions. \exlevel{Reasoning}
+  \item Show that $[a_0;\dots,a_n]=[a_0;\dots,a_n-1,1]$ when $n\ge1$ and $a_n>1$. How can an integer have two expansions as well? Explain why these are the only ambiguities. \exlevel{Reasoning}
   \item Derive $\sqrt3=[1;\overline{1,2}]$ and compute four convergents. \exlevel{Reasoning}
   \item Write the tropical year as $365+\alpha$ with
   $\alpha\approx0.2421988$. Compute the first four nonzero convergents of
@@ -512,8 +610,8 @@ only eventually periodic.
   recover a B\'ezout identity for $\gcd(527,341)$. \exlevel{Reasoning}
   \item For $x=\sqrt3$, compute enough convergents to display three lower
   bounds and three upper bounds. Verify that the lower bounds increase and the
-  upper bounds decrease, then explain why the M\"obius derivative has the sign
-  needed for each chain. \exlevel{Reasoning}
+  upper bounds decrease, then use the sign of $M_k(v)-M_k(u)$ for
+  $0<u<v$ to explain the direction of each chain. \exlevel{Reasoning}
   \item Prove the matrix product formula \eqref{eq:cf-matrix-product} by
   induction. Explain why its inverse always has integer entries. \exlevel{Reasoning}
   \item Long-divide $1/7$ and $5/12$ in base $10$, recording the remainder at
@@ -521,18 +619,20 @@ only eventually periodic.
   \exlevel{Fluency}
   \item Prove directly from a geometric series that every eventually periodic
   base-$b$ expansion is rational. \exlevel{Reasoning}
-  \item After studying Euler's theorem, return to prove that $\gcd(q,b)=1$
-  implies the base-$b$ expansion of $m/q$ is purely periodic. Give an explicit
-  upper bound for a period length. \exlevel{Reasoning}
-  \item Verify that $355/113$ satisfies Legendre's inequality for $\pi$ using
-  a calculator value of $\pi$. What conclusion does the theorem certify?
+  \item Let $0<m<q$ and $b\ge2$ be integers with $\gcd(q,b)=1$.
+  Use Euler's theorem to prove that the base-$b$ digits of $m/q$ repeat
+  from the first fractional digit. Give an explicit upper bound for the period. \exlevel{Reasoning}
+  \item You may use the enclosure $3.14159<\pi<3.14160$. Use rational
+  arithmetic to show that $355/113$ satisfies Legendre's inequality for
+  $\pi$. What does the theorem certify about this fraction?
   \exlevel{Exploration}
   \item Let $t=[\overline{1,2}]$. Use the matrix $D(1)D(2)$ to find a quadratic
   equation for $t$, and identify the positive root. \exlevel{Reasoning}
   \item Check Galois's inequalities for $1+\sqrt2$ and
   $(1+\sqrt5)/2$. Explain why their continued fractions are purely periodic.
   \exlevel{Reasoning}
-  \item Let $p^2-Dq^2=\pm1$ with $p,q>0$. Derive
+  \item Let $D\ge2$ be a nonsquare integer and $p,q$ positive integers
+  satisfying $p^2-Dq^2=\pm1$. Derive
   \eqref{eq:pell-error}, verify its strict Legendre bound, and conclude that
   $p/q$ is a convergent of $\sqrt D$. \exlevel{Reasoning}
   \item Compute the period of $\sqrt3$. Use its length to predict whether one
@@ -555,9 +655,9 @@ only eventually periodic.
   \exlevel{Reasoning}
   \item Prove that an invertible rational linear fractional transformation
   sends every irrational real number to an irrational real number.
-  Explain why a pole cannot occur at an irrational input. Then identify
-  the missing hypothesis in the assertion that $t=T_M(t)$ always makes
-  $t$ quadratic. Give a counterexample. \exlevel{Reasoning}
+  Explain why a pole cannot occur at an irrational input. Which hypotheses
+  on $t$ and $M$ make a fixed point $t=T_M(t)$ a quadratic irrational?
+  Give examples showing why each hypothesis is needed. \exlevel{Reasoning}
   \item Use Galois's criterion to decide which of
   \[
    \sqrt2,\quad 1+\sqrt2,\quad \frac{1+\sqrt5}{2},\quad

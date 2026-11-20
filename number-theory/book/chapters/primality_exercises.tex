@@ -1,0 +1,66 @@
+\section{Exercises}
+\label{sec:primality-exercises}
+\begin{exercisebox}
+\small
+\begin{enumerate}
+ \item Use repeated squaring to find $7^{181}\bmod1000$. Give the
+ binary expansion of $181$ and explain the algorithm's invariant.
+ \exlevel{Fluency}
+ \item Verify that $341$ passes Fermat's base-$2$ test and fails the
+ corresponding Miller--Rabin round. Extract both factors from the
+ nontrivial square root of $1$. \exlevel{Fluency}
+ \item Prove that $561$ passes Fermat's test for every unit base.
+ How many of the integers $1\le a<561$ are units? What does a
+ nonunit base supply before any exponentiation? \exlevel{Reasoning}
+ \item For $n=9$, list every base passing Solovay--Strassen and every
+ base passing Miller--Rabin. Check both counting bounds directly.
+ \exlevel{Fluency}
+ \item In the repeated-factor case of Theorem~\ref{thm:ss-bound},
+ take $n=45$, $p=3$, and $a=1+n/p$. Calculate the Jacobi symbol and
+ the power modulo $9$ that makes this base fail. \exlevel{Reasoning}
+ \item In the squarefree case, construct by CRT a base for $n=15$
+ that is a nonsquare modulo $3$ and $1$ modulo $5$. Explain its
+ Solovay--Strassen failure without computing a large power.
+ \exlevel{Reasoning}
+ \item Explain why $2047$ passes base $2$ but fails base $3$ in
+ Miller--Rabin. Can testing base $2$ a hundred times justify the
+ bound $4^{-100}$? \exlevel{Reasoning}
+ \item Verify the displayed primality certificate for $97$. Explain
+ why checking only $a^{96}\congr1\pmod{97}$ would be insufficient
+ as an instance of Lucas's criterion. \exlevel{Fluency}
+ \item Suppose only some prime factors of $n-1$ are known. Locate
+ exactly where the proof of Lucas's criterion requires the complete
+ factorization. Explain why assuming that the listed factors are
+ prime is part of the certificate, not a cosmetic condition.
+ \exlevel{Reasoning}
+ \item Factor $5959$ by Fermat's method. Express its stopping value
+ $x$ in terms of the factors, and explain why an odd prime input eventually
+ gives a trivial factorization. \exlevel{Fluency}
+ \item Carry out Pollard's $p-1$ calculation on $299$ with $a=2$
+ and $B=5$. Repeat on $65$. Explain both gcd outcomes, and explain
+ why $5$-smoothness alone does not guarantee $p-1\mid60$.
+ \exlevel{Fluency}
+ \item Reproduce the three steps of the rho table for $8051$.
+ Reduce both pointers modulo $97$ at the third step. If the
+ algorithm instead returns $d=n$, what should happen next?
+ \exlevel{Fluency}
+ \item Check that $P=(2,5)$ lies on $y^2=x^3+x+15$ modulo $35$,
+ compute the discriminant gcd, and analyze doubling separately
+ modulo $5$ and $7$. Which attempted modular inverse reveals a factor?
+ \exlevel{Reasoning}
+ \item Prove the square-congruence factoring claim when $y$ is a
+ unit, and verify the example modulo $77$. What useful operation
+ should be tried first if $y$ is not a unit? \exlevel{Reasoning}
+ \item Implement a bounded rho search on a mixture of primes and
+ composites. Report the seed, polynomial, iteration limit, successful
+ factors, and failures. Explain why these experiments neither prove
+ the birthday heuristic nor turn failure into a primality test.
+ \exlevel{Exploration}
+ \item Suppose a candidate-selection procedure produces a prime
+ with probability $\pi$, where $0<\pi<1$. A test always accepts
+ primes and accepts a selected composite with probability $\beta$.
+ Use Bayes' rule to compute the probability of compositeness given
+ acceptance. Where does the bound $\beta\le4^{-k}$ enter for
+ independent uniform Miller--Rabin rounds? \exlevel{Reasoning}
+\end{enumerate}
+\end{exercisebox}

@@ -1,0 +1,111 @@
+\section{Exercises}
+\label{sec:reciprocity-exercises}
+
+\begin{exercisebox}
+\begin{enumerate}
+ \item List the nonzero squares modulo $11$ and $13$. Use your
+ lists to evaluate $\qrsym7{11}$, $\qrsym{11}7$,
+ $\qrsym{13}{17}$, and $\qrsym{17}{13}$; for the third, use
+ reciprocity or exhibit a square root. \exlevel{Fluency}
+
+ \item Use Euler's criterion to prove that the product of two
+ nonsquares modulo an odd prime is a square. Explain why the proof
+ does not assert that the sum of two nonsquares is a square.
+ Give a counterexample modulo $7$. \exlevel{Reasoning}
+
+ \item Apply Gauss's lemma to $a=5$, $p=13$. List the six least
+ positive residues and their balanced representatives. Compute the
+ symbol by counting negative entries. \exlevel{Fluency}
+
+ \item Derive the supplement for $2$ by writing $p=8k+r$ for
+ $r=1,3,5,7$ in $N=(p-1)/2-\floor{p/4}$. Then compute
+ $\qrsym{-2}{17}$ and $\qrsym{-2}{19}$. \exlevel{Reasoning}
+
+ \item Write multiplication by $3$ modulo $7$ in disjoint cycles,
+ including the fixed zero, and find its sign. Match the answer to
+ Figure~\ref{fig:balanced-residues}. \exlevel{Fluency}
+
+ \item Construct $R,C,D$ for the $3\times5$ grid. Verify the CRT
+ conditions entry by entry. Count the inversions from row order to
+ column order, and compute both Legendre symbols. \exlevel{Fluency}
+
+ \item Prove that translation by $b$ on $\Z/d\Z$ consists of
+ $\gcd(b,d)$ cycles, each of length $d/\gcd(b,d)$. Explain why
+ oddness is essential to the translation step of the grid proof by
+ examining translation by $1$ modulo $4$. \exlevel{Reasoning}
+
+ \item For $p=5$, $q=13$, draw Eisenstein's rectangle and compute
+ both floor sums. Justify that no lattice point lies on the dividing
+ line. Explain where coprimality enters. \exlevel{Reasoning}
+
+ \item Show that the floor-sum lemma need not hold for even $q$:
+ try $p=5$, $q=2$. Identify the exact cancellation in its proof
+ that used oddness. \exlevel{Reasoning}
+
+ \item Compute $G(3)$ and $G(5)$ directly from their square
+ residues. For $G(5)$, use the pentagon or
+ $2\cos(2\pi/5)=(\sqrt5-1)/2$. \exlevel{Fluency}
+
+ \item Prove $|G(n)|^2=n$ for odd $n$ by the change of variables
+ in Lemma~\ref{lem:gauss-magnitude}. Explain why this change is
+ not invertible for even $n$, and compute $G(2)$. \exlevel{Reasoning}
+
+ \item For $n=5$ and $n=7$, find the multiplicities of
+ $1,-1,i,-i$ in the normalized Fourier matrix. Check its trace,
+ determinant, and the dimensions of the two eigenspaces of its
+ square. \exlevel{Reasoning}
+
+ \item Derive the CRT factorization of $G(15)$ and verify it
+ using the exact evaluations of $G(3)$ and $G(5)$ and the two
+ Legendre symbols. Why would a formula for $|G(n)|$ alone be
+ insufficient for this proof of reciprocity? \exlevel{Reasoning}
+
+ \item Compute $\qrsym2{15}$ and $\qrsym2{9}$ from the
+ definition. Show that $2$ is a square modulo neither modulus.
+ Explain the two different ways information was lost.
+ \exlevel{Reasoning}
+
+ \item Use only reduction, the supplements, and reciprocity to
+ compute $\qrsym{12345}{67891}$ and $\qrsym{-17}{101}$.
+ Record every sign change; do not factor either input.
+ \exlevel{Fluency}
+
+ \item Trace the algorithm on $(a,n)=(6,15),(0,9),(0,1)$.
+ Why must the final denominator be checked? Explain what goes
+ wrong if the routine returns the accumulated sign unconditionally.
+ \exlevel{Reasoning}
+
+ \item Prove the ``at most two rounds to halve the denominator''
+ assertion. Distinguish arithmetic rounds from bit operations.
+ Compare Jacobi descent with Euler's criterion for a known prime;
+ explain why neither method needs a factorization of $p-1$.
+ \exlevel{Reasoning}
+
+ \item \textbf{Zolotarev beyond primes.} For odd $n$ and
+ $\gcd(a,n)=1$, prove that the sign of multiplication by $a$
+ on \emph{all} residues modulo $n$ is $\qrsym an$.
+ First treat $n=p^e$ by grouping residues according to their
+ remainder modulo $p^{e-1}$; each fiber has $p$ elements.
+ Then combine prime powers by CRT. Test $a=2$, $n=9$ and
+ compare with the sign on the units alone. \exlevel{Exploration}
+\end{enumerate}
+\end{exercisebox}
+
+\subsection*{Sources and further directions}
+
+Zolotarev's original paper appeared in 1872:
+\href{https://www.numdam.org/item/NAM_1872_2_11__354_0/}{
+\emph{Nouvelle d\'emonstration de la loi de r\'eciprocit\'e de Legendre}}.
+The grid presentation is also developed in
+\href{https://mattbaker.blog/2013/07/03/quadratic-reciprocity-and-zolotarevs-lemma/}{Matt Baker's exposition},
+which credits a formulation by Jerry Shurman.
+\href{https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html}{Ben Lynn's notes}
+give the floor-count route and the transition to Jacobi symbols.
+For the Fourier-matrix evaluation, see Schur's 1921 paper,
+\emph{\"Uber die Gau\ss schen Summen}, and
+\href{https://mattbaker.blog/2015/04/30/the-sign-of-the-quadratic-gauss-sum-and-quadratic-reciprocity/}{Baker's account of the sign of the Gauss sum}.
+
+For a project beyond the chapter, investigate the generalized
+permutation statement in Exercise~18, compare a fourth proof of
+reciprocity with these three, or study how much more information is
+needed to \emph{find} a square root rather than compute its symbol.

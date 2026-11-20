@@ -1,0 +1,167 @@
+\section*{Chapter 10: quadratic reciprocity}
+\phantomsection\label{sol:reciprocity}
+
+\textbf{1.} The nonzero squares modulo $11$ are $1,3,4,5,9$;
+modulo $13$ they are $1,3,4,9,10,12$. Thus $\qrsym7{11}=-1$.
+Reciprocity changes the sign when $7$ and $11$ are interchanged,
+so $\qrsym{11}7=1$ (also $11\congr4\pmod7$).
+Since $17\congr4\pmod{13}$, $\qrsym{17}{13}=1$; both primes
+are $1\pmod4$, so $\qrsym{13}{17}=1$ as well. Indeed
+$8^2\congr13\pmod{17}$.
+
+\textbf{2.} If $a,b$ are nonsquares, then with $m=(p-1)/2$,
+$(ab)^m=a^mb^m=(-1)(-1)=1$ in $\F_p$. Euler's criterion makes
+$ab$ a square. Exponentiation does not distribute over addition
+in this way. Modulo $7$, both $3$ and $6$ are nonsquares and their
+sum $2$ is a square, but the two nonsquares $5,5$ have sum $3$,
+a nonsquare; thus no analogous assertion holds for sums.
+
+\textbf{3.} The positive representatives are $5,10,2,7,12,4$;
+the balanced ones are $5,-3,2,-6,-1,4$. Three are negative, so
+$\qrsym5{13}=-1$.
+
+\textbf{4.} For $p=8k+1,8k+3,8k+5,8k+7$, respectively,
+$N=2k,2k+1,2k+1,2k+2$. These give signs $+,-,-,+$.
+At $17$, both supplements are $+1$, so $\qrsym{-2}{17}=1$.
+At $19$, both are $-1$, so their product is again $1$.
+
+\textbf{5.} The cycles are $(0)(1\ 3\ 2\ 6\ 4\ 5)$.
+The six-cycle has sign $(-1)^5=-1$. This agrees with the one
+negative balanced representative for $3,6,9\pmod7$.
+
+\textbf{6.} The three matrices are
+\[
+ R=\begin{pmatrix}0&1&2&3&4\\5&6&7&8&9\\10&11&12&13&14\end{pmatrix},
+ \quad
+ C=\begin{pmatrix}0&3&6&9&12\\1&4&7&10&13\\2&5&8&11&14\end{pmatrix},
+\]
+\[
+ D=\begin{pmatrix}0&6&12&3&9\\10&1&7&13&4\\5&11&2&8&14\end{pmatrix}.
+\]
+In $D$, row $i$ is constant modulo $3$ and column $j$ is constant
+modulo $5$, with those residues $i,j$. There are
+$\binom32\binom52=30$ inversions, giving sign $+1$.
+Both $\qrsym53$ and $\qrsym35$ equal $-1$, so their product is $+1$.
+
+\textbf{7.} A point returns after $k>0$ translations exactly when
+$d\mid kb$. Dividing by $g=\gcd(b,d)$ shows the least such
+$k$ is $d/g$. The $d$ elements therefore split into $g$ cycles of
+that length. For odd $d$ every cycle is odd and has sign $+1$.
+For $d=4$, translation by $1$ is a four-cycle of sign $-1$.
+
+\textbf{8.} The floor sums are
+\[
+ S_5(13)=2+5=7,\qquad S_{13}(5)=0+0+1+1+1+2=5.
+\]
+They add to $2\cdot6=12$. Each symbol is $-1$ and their product
+is $+1$. A point on $13x=5y$ would have $5\mid x$, impossible
+for $x=1,2$. Coprimality is what lets $5\mid13x$ imply $5\mid x$;
+without it, points on the line can interrupt the partition.
+
+\textbf{9.} For $p=5,q=2$, both floors are zero, but
+$\qrsym25=-1$. In the parity proof the terms
+$q\sum j$ and $\sum j$ can be canceled against one another only
+when $q$ is odd. Here $\sum_{j=1}^2j=3$ is odd and $q\sum j$
+is even.
+
+\textbf{10.} $G(3)=1+2\zeta_3=i\sqrt3$.
+Modulo $5$, the squares are $0,1,4,4,1$, so
+\[
+ G(5)=1+2\zeta_5+2\zeta_5^{-1}
+ =1+4\cos(2\pi/5)=\sqrt5.
+\]
+
+\textbf{11.} In the expansion of $|G(n)|^2$, set
+$u=x-y$, $v=x+y$. For odd $n$ the inverse is
+$x=(v+u)/2$, $y=(v-u)/2$ modulo $n$. The inner sum over $v$
+vanishes unless $u=0$, giving $n$. For even $n$, $2$ is not a
+unit and $(x,y)$ and $(x+n/2,y+n/2)$ have the same image.
+Indeed $G(2)=1+e^{\pi i}=0$, whose squared magnitude is not $2$.
+
+\textbf{12.} In the order $1,-1,i,-i$, the multiplicities are
+$(2,1,1,1)$ at $n=5$ and $(2,2,2,1)$ at $n=7$.
+Their traces are $1$ and $i$; their determinants are $-1=i^{10}$
+and $i=i^{21}$. Squaring eigenvalues gives dimensions $(3,2)$
+and $(4,3)$ for the $+1,-1$ eigenspaces, as required.
+
+\textbf{13.} The CRT change $x=5u+3v$ gives
+\[
+ G(15)=G(5;3)G(3;5)
+      =\qrsym53\qrsym35 G(3)G(5)
+      =i\sqrt{15}.
+\]
+Both Legendre symbols are $-1$. Magnitudes would give only
+$\sqrt{15}=\sqrt3\sqrt5$, which contains no information about
+the sign of their product. The phase distinguishes the two cases.
+
+\textbf{14.} $\qrsym2{15}=(-1)(-1)=1$ and
+$\qrsym29=\qrsym23^2=1$. Neither congruence $x^2\congr2$ is
+solvable because reduction modulo $3$ would give a square equal to
+$2$. In the first example two different primes contribute negative
+signs that cancel; in the second, an even exponent erases one
+negative sign.
+
+\textbf{15.} A sequence of symbols, using only the stated rules, is
+\[
+ \begin{aligned}
+ \qrsym{12345}{67891}
+ &=\qrsym{6166}{12345}
+  =\qrsym{3083}{12345}
+  =\qrsym{13}{3083}\\
+ &=\qrsym2{13}=-1.
+ \end{aligned}
+\]
+Removing $2$ at denominator $12345\congr1\pmod8$ changes no
+sign. None of the swaps has both entries $3\pmod4$; the final
+supplement at $13\congr5\pmod8$ supplies the minus sign.
+For the negative numerator, $-17\congr84\pmod{101}$, so
+\[
+ \qrsym{-17}{101}=\qrsym{84}{101}
+ =\qrsym{21}{101}=\qrsym{17}{21}
+ =\qrsym4{17}=1.
+\]
+Removing two factors of $2$ produces two sign flips at $101$,
+which cancel; all swaps preserve the sign. No factorization was used.
+
+\textbf{16.} For $(6,15)$, removing $2$ leaves $(3,15)$ with
+sign $+1$. Swapping two entries $3\pmod4$ flips the sign and
+gives $(0,3)$; the result is nevertheless $0$ because the final
+denominator is $3$. For $(0,9)$ there is no loop and the result
+is $0$; for $(0,1)$ there is no loop and the result is $1$.
+The sign alone cannot detect a nontrivial gcd.
+
+\textbf{17.} After removing twos, let the odd numerator be $b<n$.
+If $b\le n/2$, the next denominator already halves. Otherwise
+$n\bmod b=n-b<n/2$; removing any twos only reduces it further,
+so the denominator after the next round is less than $n/2$.
+This proves a logarithmic bound on the number of outer rounds.
+Division of large integers is not one bit operation, so this is not
+a claim of $O(\log n)$ bit complexity. Both the descent and modular
+exponentiation use integers of bounded bit length and polynomially
+many elementary operations. The exponent $(p-1)/2$ is obtained by
+subtraction and division by $2$, without factoring $p-1$.
+
+\textbf{18.} Let $s_e$ be the sign on residues modulo $p^e$.
+For $e\ge2$, write a residue uniquely as $b+p^{e-1}t$, where
+$0\le b<p^{e-1}$ and $t\pmod p$. Multiplication by $a$ sends
+the block $b$ to the block $b'=ab\bmod p^{e-1}$, and inside
+it sends
+\[
+ t\longmapsto at+c_b\pmod p,\qquad
+ c_b=(ab-b')/p^{e-1}.
+\]
+The block permutation has sign $s_{e-1}^{p}=s_{e-1}$.
+Each affine map within a block has sign $\qrsym ap$, since its
+translation is even. There are $p^{e-1}$ blocks, an odd number,
+so $s_e=s_{e-1}\qrsym ap$. Zolotarev's prime lemma starts the
+induction and gives $s_e=\qrsym ap^e$.
+
+On a product of sets of odd sizes $M,N$, permutations $\alpha,\beta$
+acting on the two coordinates have product sign
+$\operatorname{sgn}(\alpha)^N\operatorname{sgn}(\beta)^M
+=\operatorname{sgn}(\alpha)\operatorname{sgn}(\beta)$.
+CRT therefore multiplies the prime-power signs and gives $\qrsym an$.
+For $n=9,a=2$, the cycles on all residues are
+$(0)(1\ 2\ 4\ 8\ 7\ 5)(3\ 6)$, of total sign $+1$,
+agreeing with $\qrsym29$. Restricting to units keeps only the
+six-cycle and gives $-1$. The word ``all'' in the statement is essential.

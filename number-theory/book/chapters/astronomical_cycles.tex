@@ -13,7 +13,9 @@ keep the approximate observation separate from the exact calendar arithmetic.
 
 Imagine Earth and Venus as two runners circling the Sun.  Venus uses the inner
 track and completes a lap sooner, so it repeatedly catches and passes Earth.
-At the instant shown below, the Sun, Venus, and Earth lie on the same ray.
+At the instant shown below, Venus lies on the ray from the Sun to Earth,
+between the two. Astronomers call this an \emph{inferior conjunction}.
+We time the wait until the next alignment of this same kind.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.15]
@@ -47,23 +49,21 @@ $E$ & time for Earth to make one Sun-centered lap
 & Earth's \emph{sidereal period}: $365.256$ days \\
 $V$ & time for Venus to make one Sun-centered lap
 & Venus's \emph{sidereal period}: $224.7$ days \\
-$S$ & time from one Earth--Venus alignment to the next
+$S$ & time between successive inferior conjunctions
 & Venus's \emph{synodic period}: $583.92$ days \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 ``Sidereal'' means that a full lap is measured relative to the distant stars.
-A ``conjunction'' is an alignment; in the alignment drawn above, Venus lies
-between Earth and the Sun, so astronomers call it an \emph{inferior
-conjunction}.  ``Synodic period'' simply means the waiting time until the same
-kind of alignment occurs again.\footnote{For the modern mean values, see NASA,
+The \emph{synodic period} is the waiting time until the same kind of
+alignment occurs again.\footnote{For the modern mean values, see NASA,
 \href{https://eclipse.gsfc.nasa.gov/OH/transit12.html}{\emph{2012 Transit of
 Venus}} and \href{https://history.arc.nasa.gov/hist_pdfs/nasa_sp461.pdf}{NASA
 SP--461, \emph{Pioneer Venus}}.  The real orbits are neither perfectly circular
 nor perfectly uniform; rounded mean periods are all we need here.}
 
-\section{The overtaking clock}
+\section{The overtaking clock}\index{synodic period}
 
 Earth completes $1/E$ laps per day, while Venus completes $1/V$.  Because Venus
 is faster, it gains on Earth at the rate
@@ -101,7 +101,7 @@ The positive fixed point of the overtaking map $T(r)=1/(r-1)$ satisfies
 \[
   r=\frac1{r-1},\qquad r^2-r-1=0,
 \]
-so it is $\varphi=(1+\sqrt5)/2$.  More generally,
+so it is $\varphi=(1+\sqrt5)/2$.  More generally, for $n\ge2$,
 \[
   T\!\left(\frac{F_{n+1}}{F_n}\right)
   =\frac{F_n}{F_{n-1}}.
@@ -178,7 +178,7 @@ $\varphi=[1;\overline1]$.  The orbit ratio $13/8$, the difference $5$, the
 step $3/5$, and the pentagram are not independent coincidences: they are
 different consequences of one good rational approximation.
 
-\section{The Dresden Codex: an exact calendar model}
+\section{The Dresden Codex: an exact calendar model}\index{Dresden Codex}
 
 The modern calculation above starts with measured periods and obtains
 approximations.  The Maya Venus Table in the Dresden Codex instead uses chosen
@@ -199,10 +199,10 @@ that the physical Venus cycle is exactly $584$ days.\footnote{See the Saxon
 State and University Library Dresden's description of the
 \href{https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content}{Dresden
 Maya Codex}, especially the Venus pages 24 and 46--50.  For the page structure
-and cumulative day counts, see Akira Kaneko,
-\href{https://classic.scielo.org.mx/scielo.php?pid=S0185-25742010000100002&script=sci_arttext}{``Identification
+and cumulative day counts, see Changbom Park and Heajoo Chung,
+\href{https://revistas-filologicas.unam.mx/estudios-cultura-maya/index.php/ecm/article/view/22}{``Identification
 of Postclassic Maya Constellations from the Venus Pages of the Dresden
-Codex,''} \emph{Estudios de Cultura Maya} \textbf{35} (2010).}
+Codex,''} \emph{Estudios de Cultura Maya} \textbf{35} (2010), 33--62.}
 
 To make the $2920$-day block agree again with the $260$-day named-day cycle,
 take a least common multiple.  Since $\gcd(2920,260)=20$,
@@ -236,7 +236,8 @@ perfectly uniform planet.
 \begin{exercisebox}
 \begin{enumerate}
   \item In your own words, distinguish a planet's Sun-centered lap time from
-  the waiting time between two Earth--planet alignments.  Which are $E$, $V$,
+  the waiting time between successive inferior conjunctions of Venus.
+  Which are $E$, $V$,
   and $S$? \exlevel{Fluency}
 
   \item Derive \eqref{eq:venus-beat} by comparing lap rates.  Then derive
@@ -254,7 +255,7 @@ perfectly uniform planet.
   \item Factor $2920$ and $260$, compute their gcd and lcm, and recover every
   multiplier in \eqref{eq:dresden-long}. \exlevel{Fluency}
 
-  \item Prove $T(F_{n+1}/F_n)=F_n/F_{n-1}$.  Show that the positive fixed point
+  \item For $n\ge2$, prove $T(F_{n+1}/F_n)=F_n/F_{n-1}$.  Show that the positive fixed point
   of $T$ is $\varphi$, and connect this with $[1;\overline1]$.
   \exlevel{Reasoning}
 

@@ -1,5 +1,5 @@
 \section{Multiplicative functions: work one prime at a time}
-\label{sec:multiplicative-functions}
+\label{sec:multiplicative-functions}\index{multiplicative functions}
 
 The identity $\varphi(mn)=\varphi(m)\varphi(n)$ for coprime $m,n$
 suggests a useful class of functions. Many counts become products when
@@ -51,7 +51,7 @@ coprime factors have disjoint prime choices. For $72=2^3\cdot3^2$,
 \subsection*{Divisor sums and Dirichlet convolution}
 
 \begin{definition}
-The \emph{Dirichlet convolution} of arithmetic functions $f,g$ is
+The \emph{Dirichlet convolution}\index{Dirichlet convolution} of arithmetic functions $f,g$ is
 \[
  (f*g)(n)=\sum_{d\mid n}f(d)g(n/d).
 \]
@@ -118,7 +118,7 @@ $\varphi(1)+\varphi(2)+\varphi(3)+\varphi(4)+\varphi(6)+\varphi(12)
 Can we recover the individual values from their divisor sums?
 
 \section{M\"obius inversion: undo a divisor sum}
-\label{sec:mobius-inversion}
+\label{sec:mobius-inversion}\index{Mobius inversion@Möbius inversion!divisor sums}
 
 If $F(n)=\sum_{d\mid n}f(d)$, we can solve successively:
 $f(1)=F(1)$ and $f(n)=F(n)-\sum_{d\mid n,\,d<n}f(d)$.
@@ -127,8 +127,8 @@ The M\"obius function introduced here is a different object from the
 linear fractional transformations in Chapter~3.
 
 \begin{definition}
-An integer is \emph{squarefree} if no prime square divides it.
-The \emph{M\"obius function} is
+An integer is \emph{squarefree}\index{squarefree integer} if no prime square divides it.
+The \emph{M\"obius function}\index{Mobius function@Möbius function!definition} is
 \[
  \mu(n)=
  \begin{cases}
@@ -158,6 +158,19 @@ not containing $p$ with the divisor obtained by adjoining $p$.
 The two terms have opposite signs, and every nonzero term belongs
 to exactly one pair. The sum is zero.
 \end{proof}
+
+Watch the cancellation once before handling a general $n$.
+Suppose $F(n)$ adds the values of $f$ at the divisors of $n$.
+For $n=6$ this is $F(6)=f(1)+f(2)+f(3)+f(6)$. To uncover $f(6)$,
+subtract $F(3)$ and $F(2)$. Each removes a term we want to discard,
+but both remove $f(1)$. So add $F(1)$ back. We have obtained
+\[
+ f(6)=F(6)-F(3)-F(2)+F(1).
+\]
+Look at the coefficient of $f(1)$ after expansion. It is $1-1-1+1=0$.
+The coefficients of $f(2)$ and $f(3)$ also vanish, and that of $f(6)$
+is one. The signs we used are exactly $\mu(1),\mu(2),\mu(3),\mu(6)$.
+The calculation below will perform the same accounting for every divisor.
 
 \begin{theorem}[M\"obius inversion on divisors]
 For arbitrary arithmetic functions $f,F$,
@@ -201,6 +214,8 @@ with its M\"obius sign. For $n=12$, only $d=1,2,3,6$ contribute:
 CRT proved this product formula earlier; inversion explains the
 alternating subtractions behind it.
 \end{example}
+
+\input{chapters/farey_averages}
 
 \subsection*{Return to necklaces of any length}
 \label{sec:primitive-necklaces}

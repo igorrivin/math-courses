@@ -1,0 +1,362 @@
+\chapter{Cryptographic applications}
+\label{chap:cryptography}
+\chaptertag{RSA, hash puzzles, and what a computation proves}
+
+\begin{bigidea}
+Number theory can make a computation easy for someone holding special
+information and difficult for someone without it. It can also help us
+understand a different asymmetry: a puzzle may require many trials to
+solve but only a small calculation to check. RSA illustrates the first
+idea. Bitcoin's proof of work illustrates the second, using a hash
+function rather than a factoring problem.
+\end{bigidea}
+
+\section{RSA: a public operation with a private inverse}
+\label{sec:rsa}\index{RSA}
+
+Imagine that Alice wants anyone to be able to send her an encrypted
+message, while only she can recover the message. In a public-key system,
+she publishes the information needed for encryption and keeps separate
+information for decryption. The RSA construction, named for Rivest,
+Shamir, and Adleman, uses modular exponentiation.
+
+We first discuss the \emph{raw mathematical map}. Represent a message by
+an integer $m$ with $0\le m<n$. How ordinary text becomes a suitably
+encoded integer is a separate part of a cryptographic scheme.
+
+\begin{enumerate}
+ \item Choose distinct odd primes $p,q$ and set
+ $n=pq$, $\varphi(n)=(p-1)(q-1)$.
+ \item Choose $e>1$ relatively prime to $\varphi(n)$. Extended Euclid
+ gives a positive $d$ with $ed\congr1\pmod{\varphi(n)}$.
+ \item Publish $(n,e)$. Keep the factors and private exponent $d$ secret.
+ \item Encrypt by $c\congr m^e\pmod n$, choosing $0\le c<n$.
+ Decrypt by $m'\congr c^d\pmod n$, choosing $0\le m'<n$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=teal,fill=mist,rounded corners=2mm,minimum width=22mm,
+             minimum height=12mm,font=\large},
+ arr/.style={-{Stealth[length=2mm]},thick,navy}]
+ \node[box] (m) at (0,0) {$m$};
+ \node[box] (c) at (4.1,0) {$c$};
+ \node[box] (r) at (8.2,0) {$m$};
+ \draw[arr] (m)--node[above,font=\small] {$m\mapsto m^e\bmod n$}
+                    node[below,font=\small,text=muted] {public $(n,e)$} (c);
+ \draw[arr] (c)--node[above,font=\small] {$c\mapsto c^d\bmod n$}
+                    node[below,font=\small,text=muted] {private $d$} (r);
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[RSA correctness for every message]
+With the choices above, $(m^e)^d\congr m\pmod n$ for every integer
+$m$, including messages with $\gcd(m,n)>1$.
+\end{theorem}
+\begin{proof}
+Write $ed=1+k(p-1)(q-1)$. Work first modulo $p$.
+If $p\mid m$, both $m^{ed}$ and $m$ are zero modulo $p$.
+If $p\nmid m$, Fermat's theorem gives
+\[
+ m^{ed}=m(m^{p-1})^{k(q-1)}\congr m\pmod p.
+\]
+The same two cases modulo $q$ give $m^{ed}\congr m\pmod q$.
+Because $p,q$ are distinct, CRT gives the congruence modulo $pq$.
+The representatives in $[0,n-1]$ are therefore equal.
+\end{proof}
+
+Applying Euler's theorem modulo $n$ alone would cover only the units.
+The reduction to the two prime fields is what proves the full statement.
+In fact $\lambda(n)=\operatorname{lcm}(p-1,q-1)$ can replace
+$\varphi(n)$ in choosing $d$: the proof only needs both $p-1$ and
+$q-1$ to divide $ed-1$.
+
+\begin{example}[A complete small key]
+Take
+\[
+ p=61,\quad q=53,\quad n=3233,\quad\varphi(n)=3120,\quad e=17.
+\]
+Extended Euclid gives $17\cdot2753-15\cdot3120=1$, so take $d=2753$.
+For $m=65$, the repeated squares modulo $3233$ are
+\[
+\begin{array}{c|rrrr}
+\text{exponent}&2&4&8&16\\\hline
+65^{\text{exponent}}\bmod3233&992&1232&1547&789
+\end{array}
+\]
+and $65^{17}\congr789\cdot65\congr2790\pmod{3233}$.
+Decryption gives $2790^{2753}\congr65\pmod{3233}$.
+The nonunit message $m=61$ encrypts to $610$ and also decrypts correctly.
+Notebook~9 checks the round trip for all $3233$ possible residues.
+\end{example}
+
+\section{Correctness is not security}
+\label{sec:rsa-security}
+
+If an observer factors $n$, they can compute $\varphi(n)$ and recover
+$d$ by extended Euclid. This explains the relevance of factoring.
+It does not prove that every possible method of inverting RSA must
+factor $n$, or that a chosen implementation is secure. General RSA
+inversion has not been proved equivalent to factoring. Prime testing,
+meanwhile, helps the legitimate key maker find suitable $p,q$; it does
+not reveal the factors of an already constructed modulus.
+
+Raw RSA has weaknesses even if factoring is difficult:
+\begin{itemize}
+ \item \textbf{Determinism.} The same $m$ always gives the same $c$.
+ An observer can encrypt a short list of plausible messages with the
+ public key and compare the results.
+ \item \textbf{Multiplicative structure.} If $c\congr m^e\pmod n$,
+ anyone can form $c'\congr c\,r^e\pmod n$. Decrypting $c'$ gives
+ $mr\bmod n$, a predictably related message. In the small example,
+ $r=2$ changes ciphertext $2790$ to $3017$, which decrypts to $130$.
+\end{itemize}
+
+These observations motivate randomized, structured message encoding.
+The RSA specifications in \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017}
+define RSAES-OAEP for encryption and RSASSA-PSS for signatures.
+Our small integers demonstrate the algebra; the displayed raw map is
+not a complete encryption protocol.
+
+A \emph{digital signature} serves a different purpose from encryption:
+it lets others verify a message's authorization or origin rather than
+hide the message. In an RSA signature scheme, a private-key operation
+is applied to a prescribed encoding involving a hash of the message;
+the verifier applies the public operation and checks the encoding.
+It is misleading to describe this as merely ``encrypting with the
+private key.'' The message encoding, hash, and verification rules are
+part of the scheme, and confidentiality is not its goal.
+
+\section{Hashes: short fingerprints, difficult searches}
+\label{sec:hashes}\index{hash function}
+
+A hash function deterministically maps a byte string to a fixed-length
+bit string. SHA-256 produces $256$ bits. The same input always gives
+the same output; no secret key is involved. There are necessarily
+collisions because the set of possible inputs is larger than the output
+set. A cryptographic hash aims to make deliberate collisions and
+specified-output searches computationally difficult.
+
+For the calculations below we use an explicit model: the outputs for
+distinct candidate inputs behave like independent uniform samples
+from $\{0,1,\ldots,2^{256}-1\}$. This is a model of search behavior,
+not a theorem asserting that a deterministic function is random.
+Repeating an identical input never supplies a new trial.
+
+A \emph{hash puzzle} chooses a target $T$ and asks for an input whose
+hash, read as an integer $h$, satisfies
+\[
+ h\le T.
+\]
+A smaller target means fewer acceptable outputs. Searching may take
+many evaluations, while checking a proposed answer takes just the
+specified hash calculation and one comparison. This asymmetry is the
+core of proof of work.
+
+\section{What Bitcoin miners hash}
+\label{sec:bitcoin-pow}\index{Bitcoin}\index{proof of work}
+
+Bitcoin records transactions in blocks, with each block referring to
+its predecessor. The proof-of-work puzzle uses
+\[
+ H(\text{header})=\operatorname{SHA256}
+       \bigl(\operatorname{SHA256}(\text{header})\bigr).
+\]
+The \href{https://developer.bitcoin.org/reference/block_chain.html}{protocol's
+block-header format} contains exactly $80$ bytes:
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{p{.25\textwidth}rX}
+\toprule
+Field & Bytes & Role \\
+\midrule
+Version & 4 & Version information interpreted under the protocol rules. \\
+Previous header hash & 32 & Links this candidate block to its predecessor. \\
+Merkle root & 32 & A hash-tree commitment to the block's transaction IDs. \\
+Timestamp & 4 & A proposed time, subject to validation rules. \\
+\texttt{nBits} & 4 & Compact encoding of the required target. \\
+Nonce & 4 & A field varied during the search. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A byte holds eight bits. Writing two hexadecimal digits for each byte
+lets us display the order in which the bytes are sent. For example the
+integer $\mathtt{0x1234}=18\cdot256+52$ occupies two bytes. A
+\emph{little-endian} encoding writes the least significant byte first,
+so the transmitted bytes in hexadecimal are \texttt{34 12}. To recover the
+integer, compute $52+256\cdot18$. The same convention works with four
+bytes by using the weights $1,256,256^2,256^3$ in that order.
+
+The integer fields use little-endian serialization, and the two hash fields
+have their specified internal byte order. The final digest is compared
+as a little-endian integer. The conventional displayed block hash
+reverses the digest bytes. These conventions do not affect the
+probability model, but they are essential when reproducing an actual
+block hash.
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=teal,fill=mist,rounded corners=2mm,align=center,
+             font=\small,inner sep=3mm},
+ arr/.style={-{Stealth[length=2mm]},thick,navy}]
+ \node[box] (tx) at (0,0) {transaction IDs};
+ \node[box] (root) at (4,0) {pairwise hashing\\Merkle root};
+ \node[box] (header) at (4,-1.6) {80-byte header\\including a nonce};
+ \node[box] (hash) at (8,-1.6) {SHA-256 twice\\integer $h$};
+ \node[box] (check) at (8,-3.2) {$h\le T$?};
+ \draw[arr] (tx)--(root); \draw[arr] (root)--(header);
+ \draw[arr] (header)--(hash); \draw[arr] (hash)--(check);
+ \draw[arr] (check.west) -| node[pos=.5,below,font=\small]
+ {if no, vary the candidate} (header.south);
+\end{tikzpicture}
+\end{center}
+
+The nonce has only $2^{32}$ values. When they are exhausted, the miner
+can form new candidates, for example by changing extra data in the
+coinbase transaction (the special transaction claiming the block's
+allowed reward and fees), thereby changing the Merkle root. A permitted
+timestamp update also changes the header. This is a search over valid
+candidate headers, not just an endlessly increasing four-byte counter.
+
+The target is constrained by the consensus rules. Writing an easier
+value into \texttt{nBits} does not make a block acceptable. On Bitcoin's
+main network, difficulty is adjusted at intervals of $2016$ blocks,
+aiming for an average interval of ten minutes. The retarget calculation
+uses elapsed time, with bounds on the size of an adjustment; it does
+not promise exactly one block every ten minutes. These details are
+specified in \href{https://github.com/bitcoin/bitcoin/blob/master/src/pow.cpp}{Bitcoin Core's
+proof-of-work code} and its main-network parameters.
+
+\section{How much searching should we expect?}
+\label{sec:pow-probability}
+
+For $0\le T<2^{256}$ there are $T+1$ acceptable integers, including
+zero. In the uniform independent-output model, one fresh trial succeeds
+with probability
+\[
+ \theta=\frac{T+1}{2^{256}}.
+\]
+Let $X$ be the number of trials through the first success. Then
+\[
+ \Pr(X=k)=(1-\theta)^{k-1}\theta\quad(k\ge1),\qquad
+ \Pr(X>k)=(1-\theta)^k,
+\]
+and the geometric-series identity gives
+\[
+ \mathbb E[X]=\sum_{k=0}^{\infty}\Pr(X>k)=\frac1\theta
+ =\frac{2^{256}}{T+1}.
+\]
+For the expectation identity, imagine writing an integer-valued $X$
+as a sum of $X$ ones; the $(k+1)$st one is present precisely when $X>k$.
+
+Requiring at least $b$ initial zero bits corresponds to
+$T=2^{256-b}-1$ and gives $\theta=2^{-b}$, so the expected number
+of trials is $2^b$. The true Bitcoin target need not take this special
+form: ``leading zeros'' is a useful visualization of a numerical
+threshold, not the full rule.
+
+\begin{example}[A small classroom puzzle]
+For $b=12$, the expected count is $4096$. The chance of success within
+$4096$ independent trials is
+\[
+ 1-(1-2^{-12})^{4096}\approx0.6322.
+\]
+Thus the mean is neither a deadline nor a guarantee. Increasing the
+requirement to $b=16$ multiplies the expected work by $16$.
+Notebook~9 searches a small, explicitly non-Bitcoin message format,
+stopping after at most $100{,}000$ trials. It also verifies a genuine
+historical Bitcoin header without attempting real mining.
+\end{example}
+
+At an idealized constant rate of $r$ independent trials per second, the
+expected waiting time is $1/(r\theta)$ seconds. Additional hash power
+reduces expected waiting time for a fixed target; the protocol's target
+adjustment responds to changes in aggregate search power over time.
+
+\section{A historical header we can verify}
+\label{sec:genesis-header}
+
+Bitcoin's genesis block provides a reproducible check of serialization,
+hashing, and the target comparison. Its header has version $1$, a zero
+previous-header hash, timestamp $1231006505$, nonce $2083236893$, and
+\texttt{nBits = 0x1d00ffff}. In this compact encoding, the coefficient
+is \texttt{0x00ffff} and the exponent is \texttt{0x1d} (decimal $29$),
+giving the positive target
+\[
+ T=65535\cdot256^{29-3}=65535\cdot2^{208}.
+\]
+Hashing the exact $80$ bytes twice gives this conventional display,
+split into two pieces that should be concatenated:
+\begin{center}\ttfamily\small
+000000000019d6689c085ae165831e93\\
+4ff763ae46a2a6c172b3f1b60a8ce26f
+\end{center}
+The represented integer is at most $T$. Notebook~9 supplies the full
+header bytes, checks their length, reconstructs this digest, and verifies
+the inequality. These historical constants are recorded in
+\href{https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp}{Bitcoin Core's
+genesis-block construction}. This is the initial target, not a claim
+about today's mining difficulty. Verifying one hash does not establish
+how many unsuccessful attempts preceded it.
+
+\section{Why link the work into a chain?}
+\label{sec:chainwork}
+
+Changing an earlier transaction generally changes its transaction ID,
+the Merkle root, and that block's header hash. Its successor refers to
+the old hash, so a replacement history requires replacement headers and
+new proof of work for the affected descendants. This makes rewriting
+history costly; it does not make it logically impossible.
+
+Because targets can vary, ``the longest chain'' needs qualification.
+Among chains satisfying the validation rules, Bitcoin compares
+\emph{accumulated work}, not simply the count of blocks. The contribution
+assigned to a block of target $T$ is
+\[
+ W(T)=\floor{\frac{2^{256}}{T+1}},
+\]
+as implemented in \href{https://github.com/bitcoin/bitcoin/blob/master/src/chain.cpp}{Bitcoin
+Core's chain-work calculation}. This is an integer approximation to the
+expected number of trials at that target. Add the contributions along
+a chain. A particularly small successful hash does not earn extra work:
+the required target determines the contribution, not how far below it
+the lucky output falls.
+
+\begin{center}
+\begin{tikzpicture}[
+ box/.style={draw=teal,fill=mist,rounded corners=1mm,minimum width=13mm,
+             minimum height=8mm,font=\small},
+ arr/.style={-{Stealth[length=2mm]},thick,navy}]
+ \node[box] (o) at (0,0) {shared};
+ \node[box] (a) at (2,0.7) {$A_1$};
+ \node[box] (aa) at (3.8,0.7) {$A_2$};
+ \node[box] (b) at (2,-0.7) {$B_1$};
+ \node[box] (bb) at (3.8,-0.7) {$B_2$};
+ \draw[arr] (o)--(a); \draw[arr] (a)--(aa);
+ \draw[arr] (o)--(b); \draw[arr] (b)--(bb);
+ \node[anchor=west,font=\small,align=left] at (4.9,0)
+ {Compare accumulated work.\\Every block must also be valid.};
+\end{tikzpicture}
+\end{center}
+
+A threshold check is only one part of block validation. Nodes must also
+check transaction rules, spending authorization, absence of forbidden
+double spends, and the required target, among other conditions.
+Large amounts of work do not make an invalid transaction valid.
+Bitcoin's transaction authorization uses elliptic-curve signatures;
+its proof of work uses double SHA-256. Neither is RSA. For a concrete
+signature specification, see \href{https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki}{BIP 340}
+on Schnorr signatures for secp256k1.
+
+\begin{checkpoint}[title={Three different roles}]
+\textbf{RSA encryption:} a public operation and private decryption
+information protect a suitably encoded message.\\
+\textbf{Digital signatures:} verification checks authorization under
+a public key.\\
+\textbf{Proof of work:} a publicly checkable hash puzzle makes producing
+candidate history costly. It supplies neither secrecy nor permission
+to spend someone else's coins.
+\end{checkpoint}
+
+\input{chapters/cryptography_exercises}

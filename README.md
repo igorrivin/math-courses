@@ -19,14 +19,24 @@ instructor material and history.
 | Midterm study guide | Not yet prepared | [Through continuous distributions](probability-statistics/study-guides/midterm/probability_midterm_study_guide.pdf) |
 | Midterm review | [Problem bank through finite-fields Lecture 2](number-theory/problem-sets/midterm-review/number_theory_midterm_review_student.pdf) | [50-minute practice quiz](probability-statistics/quizzes/midterm-review/probability_midterm_review_quiz_student.pdf) |
 | Makeup midterm | [Student paper and instructor key](number-theory/exams/midterm-01-makeup/) | [Student paper and instructor key](probability-statistics/exams/midterm-01-makeup/) |
+| Individual projects | [Capstone menu in the book](number-theory/book/chapters/09_capstone.tex) | [Project options, datasets, and rubrics](probability-statistics/projects/) |
 | Website source | [Interactive companion](number-theory/website/) | [Interactive companion](probability-statistics/website/) |
-| Lecture presentations | [Two continued-fraction lectures](number-theory/lectures/continued-fractions/) | Not yet prepared |
+| Lecture presentations | [Continued fractions](number-theory/lectures/continued-fractions/), [finite fields](number-theory/lectures/finite-fields/), and [primality and cryptography](number-theory/lectures/primality-cryptography/) | Not yet prepared |
 
-The continued-fraction lectures each have a 50-minute route, PDF slides,
-presenter notes, and editable [LaTeX sources](number-theory/lectures/continued-fractions/source/).
+The lecture packages include PDF slides, presenter notes, and editable LaTeX
+sources. The expanded primality/factoring and RSA/Bitcoin decks have 45 and
+47 slides, including optional extensions, with detailed calculations and
+explanations. Each supports two meetings or a suggested 50-minute selection.
+Their student PDFs are linked from the public course website; teaching notes
+and editable source archives stay in the repository.
 The latest number theory book includes the elementary Lagrange/Galois proofs,
-the finite-fields lectures, existence and uniqueness of Galois fields, and
-a bonus proof that every finite division ring is a field. The probability
+the finite-fields lectures, existence and uniqueness of Galois fields,
+a bonus proof that every finite division ring is a field, and quadratic
+reciprocity through Zolotarev, Eisenstein, and Gauss sums. Jacobi symbols,
+factoring-free computation, and a seventh notebook complete that chapter.
+Two further chapters cover primality tests and certificates, elementary
+factoring with an elliptic-curve preview, RSA, and Bitcoin proof of work.
+They add 28 exercises with solutions and two executable notebooks. The probability
 book includes equal- and unequal-probability coupon collection, spaghetti
 loops and other linearity examples, distribution mechanisms, Poissonization,
 and the de Finetti exchangeability chapter.

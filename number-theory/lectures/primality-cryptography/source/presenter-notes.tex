@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,array,xcolor}
+\usepackage{hyperref,xurl,fancyhdr,needspace}
+\definecolor{ink}{HTML}{17324D}
+\definecolor{teal}{HTML}{167D82}
+\color{ink}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdftitle={Presenter notes: primality, factoring, RSA, and Bitcoin},
+pdfauthor={Igor Rivin}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Primality and cryptography: presenter notes}
+\fancyhead[R]{\small Expanded lecture notes}
+\fancyfoot[C]{\thepage}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\qrsym}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcounter{slide}
+\newcounter{elapsed}
+\newcounter{backup}
+\newcommand{\lectureNumber}{1}
+\newcommand{\expectedSlides}{42}
+\newcommand{\teachslide}[4]{%
+ \stepcounter{slide}\Needspace{8\baselineskip}
+ \subsection*{\theslide.\ #1}
+ {\small\color{teal}\textbf{Minutes \theelapsed\ to
+ \number\numexpr\value{elapsed}+#2\relax}\par}
+ \addtocounter{elapsed}{#2}#4\par}
+\let\teachcover\teachslide
+\newcommand{\backups}{%
+ \typeout{LECTURE \lectureNumber: \theelapsed\space minutes; CORE SLIDES: \theslide}
+ \ifnum\value{elapsed}=100\else\errmessage{Expanded lecture timing is not 100 minutes}\fi
+ \ifnum\value{slide}=\expectedSlides\relax\else\errmessage{Unexpected main slide count}\fi
+ \setcounter{backup}{0}
+ \Needspace{8\baselineskip}\section*{Further questions}}
+\newcommand{\backupslide}[3]{%
+ \stepcounter{backup}\Needspace{8\baselineskip}
+ \subsection*{Backup \thebackup.\ #1}#3\par}
+
+\begin{document}
+{\huge\bfseries Primality and cryptography\par}
+{\Large Expanded teaching notes and lecture routes\par}
+\vspace{10pt}
+
+These expanded decks accompany Chapters 11--12 of \emph{Patterns,
+Proofs, and Primes}. Lecture 1 has 42 main slides; Lecture 2 has 44.
+Each has three optional extensions and a suggested 100-minute main
+sequence. The tables below give two-meeting plans and 50-minute
+selections; the remaining slides can also serve as reading.
+
+\textbf{Prerequisites.} Students should know congruences, the Euclidean
+algorithm, modular inverses, Fermat's theorem, CRT, and group orders.
+The Jacobi-symbol reminder assumes the reciprocity chapter but includes
+a composite-modulus example. The Bitcoin section builds its probability
+model from a four-bit counting example before using geometric waiting
+times. No prior cryptography or elliptic-curve theory is assumed.
+
+\textbf{Proofs and previews.} The main primality sequence now includes
+the complete Solovay--Strassen half-bound proof and the complete Lucas
+order argument. Prime acceptance in Miller--Rabin is proved; Rabin's
+quarter-bound is explicitly quoted. Fermat, Pollard $p-1$, and rho are
+explained through worked calculations and their failure cases. ECM
+remains an introduction through the exact failed-inverse example and
+its two prime-field interpretations. The birthday estimate in the
+optional rho slide is heuristic. Lecture 2 proves RSA correctness for
+all residues and derives its hash-search probabilities under a stated
+independent uniform-output model.
+
+\textbf{Using the decks.} Each slide has one principal calculation or
+idea. Several consecutive slides develop one argument; additional
+slides are not an instruction to rush. Share the PDF window and keep
+these notes on another screen or on paper. Calculation questions and
+their answers are on separate pages. The PDFs can be taught offline;
+Notebooks 8--9 supply optional executable demonstrations. The timings
+are planning estimates, including discussion, not a requirement to
+advance at a fixed speed.
+
+\section*{Lecture 1: the expanded sequence}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Minutes & Slides & Focus \\
+\midrule
+0--21 & 1--10 & Gcd outcomes, power traces, Fermat, and $561$ \\
+21--39 & 11--18 & Jacobi test, error interpretation, full half-bound proof \\
+39--57 & 19--26 & CRT roots, Miller--Rabin, activity, random bases \\
+57--65 & 27--29 & Orders and a proved Lucas certificate \\
+65--78 & 30--34 & Fermat factoring and Pollard $p-1$, including failures \\
+78--90 & 35--38 & Rho, hidden cycles, and a calculation on $91$ \\
+90--100 & 39--42 & ECM mechanism, comparison, and exit questions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Splitting into two meetings.} Slides 1--22 take about 49 minutes.
+End with the prime Miller--Rabin example and assign the $341$ question
+as a preview. Start the second meeting by letting students solve it
+before revealing slide 24. Slides 23--42 have a suggested 51 minutes.
+For a shorter first meeting, defer the Bayes example or use only the
+subgroup outline, with the two properness cases as reading.
+
+\textbf{Board plan.} Keep the invariant $rb^e=a^{e_0}$ modulo $n$ visible
+while tracing repeated squaring. Then replace it with the four CRT
+sign choices for roots of one, the chain $32\mapsto1\pmod{341}$,
+and the three possible gcd outcomes. For factoring, use a two-column
+board to contrast what happens modulo each hidden prime. That is the
+common mechanism behind the $p-1$, rho, and ECM examples.
+
+\clearpage
+\section*{Lecture 1: a 50-minute selection}
+% SHORT_ROUTE_1: 1,2,4,5,7,8,9,11,12,13,14,19,20,21,22,23,24,30,35,36,42
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Minutes & Slides & Focus \\
+\midrule
+0--9 & 1--2, 4--5 & What counts as evidence; one complete power calculation \\
+9--15 & 7--9 & Fermat witnesses, pseudoprimes, and $561$ \\
+15--25 & 11--14 & Jacobi meaning, a test table, and the error bound \\
+25--39 & 19--24 & CRT roots and Miller--Rabin, with the $341$ activity \\
+39--42 & 30 & Fermat factoring \\
+42--48 & 35--36 & Rho and its hidden cycle \\
+48--50 & 42 & Exit questions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This selection has twenty-one slides and preserves a full numerical
+power example, the conceptual square-root mechanism, and the student
+Miller--Rabin calculation. It quotes the half-bound after explaining
+the subgroup idea. Assign the complete proof, certificates, Pollard
+$p-1$, and ECM as reading or use them in a second meeting. Do not
+present the selection as covering every slide in the expanded deck.
+
+\textbf{Discussion prompts.} Ask which implication is being used each
+time a test passes or fails. Ask why a gcd of one does not certify a
+prime. For the $341$ example, ask what Fermat's final power discarded
+that Miller--Rabin's intermediate power retained. In the rho example,
+ask how two unequal integers can represent the same state modulo an
+unknown prime. These questions test the mechanism, not just arithmetic.
+
+\textbf{Common difficulties.} A Jacobi sign of $+1$ need not mean a
+square modulo a composite. An error bound conditions on a fixed
+composite input; it is not automatically a posterior probability.
+Repeatedly using one chosen base does not supply independent trials.
+A whole-modulus gcd or a bounded search failure is not a primality
+certificate. The exact sufficient condition in the displayed $p-1$
+method is $p-1\mid\operatorname{lcm}(1,\ldots,B)$; prime factors at
+most $B$ alone do not ensure it.
+
+\section*{Lecture 2: the expanded sequence}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Minutes & Slides & Focus \\
+\midrule
+0--15 & 1--7 & Message residues, keys, Euclid, and the two inverse notions \\
+15--26 & 8--11 & Explicit encryption and a small complete round trip \\
+26--40 & 12--17 & Correctness, numerical CRT, and nonunit messages \\
+40--50 & 18--21 & Dictionary attack, multiplication, and encoding \\
+50--71 & 22--31 & Signatures, hashes, targets, Merkle roots, and headers \\
+71--85 & 32--38 & Waiting times, expectations, rates, and a search budget \\
+85--100 & 39--44 & Genesis target, accumulated work, validity, and exits \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Slides 1--21 form a 50-minute RSA meeting. Slides 22--44 form a second
+50-minute meeting on signatures and proof of work. The second meeting
+can also stand alone after a short reminder of public-key verification.
+Optional pages cover the smaller lcm-based private exponent, recovering
+factors from the totient, and the exact genesis-header serialization.
+
+\clearpage
+\section*{Lecture 2: a 50-minute selection}
+% SHORT_ROUTE_2: 1,2,4,5,6,8,12,15,16,19,20,21,22,24,26,27,30,32,35,36,44
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Minutes & Slides & Focus \\
+\midrule
+0--11 & 1--2, 4--6 & Public keys and the explicit private-exponent calculation \\
+11--14 & 8 & Encryption example \\
+14--22 & 12, 15--16 & Correctness and the nonunit activity \\
+22--30 & 19--22 & Two raw-RSA attacks, encoding, and distinct roles \\
+30--40 & 24, 26--27, 30 & Hash target, four-bit model, header, and search \\
+40--47 & 32, 35--36 & Geometric expectation and the twelve-bit activity \\
+47--50 & 44 & Exit questions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This twenty-one-slide selection keeps the complete RSA correctness
+proof, two tangible raw-RSA weaknesses, and the basic proof-of-work
+probability model. The numerical CRT reconstruction, Merkle tree,
+genesis verification, and accumulated-work examples remain available
+for a second meeting or follow-up reading.
+
+\textbf{Board plan.} Separate three moduli: $n$ for messages,
+$\varphi(n)$ for choosing the private exponent, and $p,q$ for the
+correctness proof. Leave the two cases $p\mid m$ and $p\nmid m$
+visible until CRT completes the argument. For proof of work, write
+the accepted integers $0,1,\ldots,T$, then the failure probability
+$1-\theta$, before introducing the geometric expectation.
+
+\textbf{Common difficulties.} The private exponent is an inverse of
+the public exponent modulo the totient, while decryption is a power
+modulo $n$. Decryption does not require a multiplicative inverse of
+the ciphertext. A signature does not hide a message. A deterministic
+hash is modeled as unpredictable on fresh inputs, not redrawn on
+each evaluation. The nonce is not the only source of candidate
+headers, and an expected trial count is not a stopping guarantee.
+The target used in the genesis example is historical. More accumulated
+work never excuses an invalid transaction or an incorrect target.
+
+\section*{Optional demonstrations and follow-up}
+Notebook 8 supplies Fermat, Miller--Rabin, certificates, and bounded
+factoring runs. Notebook 9 supplies the larger RSA example, exact
+genesis verification, and a bounded toy hash puzzle. Preload the
+notebooks from the
+\href{https://numbertheoryintro.dimensionreducers.ai/#sage}{course companion}.
+All results needed for the lecture appear on the slides, so neither
+network access nor a live kernel is required during class. The source
+scripts also run in standard Python.
+
+For individual practice, assign the $91$ rho question before its answer
+page, and ask students to change the message in the tiny RSA example.
+For a conceptual check, ask them to explain in one sentence why a
+failed factor search is different from a failed prime test, and why
+a correct raw RSA identity is different from a secure encryption scheme.
+
+\clearpage
+\section*{Lecture 1: slide-by-slide notes}
+\input{lecture-1-content}
+
+\clearpage
+\setcounter{slide}{0}\setcounter{elapsed}{0}
+\renewcommand{\lectureNumber}{2}
+\renewcommand{\expectedSlides}{44}
+\section*{Lecture 2: slide-by-slide notes}
+\input{lecture-2-content}
+
+\clearpage
+\section*{Reading and follow-up}
+
+\textbf{Course book.}
+\href{https://numbertheoryintro.dimensionreducers.ai/course-packet.pdf#nameddest=chapter.11}{Chapter 11, Primality and factoring}
+and
+\href{https://numbertheoryintro.dimensionreducers.ai/course-packet.pdf#nameddest=chapter.12}{Chapter 12, Cryptographic applications}.
+The lecture notes use the chapter and exercise numbering of the
+November 18, 2026 edition. The standalone slide PDFs and this notes
+document remain usable offline.
+
+\textbf{After Lecture 1.} Assign Chapter 11 Exercises 2, 8, 11, and 13:
+the $341$ witness, certificate verification, Pollard $p-1$, and the
+elliptic-curve example. For a proof assignment add Exercises 5--6,
+which instantiate the two cases of the Solovay--Strassen proof.
+
+\textbf{After Lecture 2.} Assign Chapter 12 Exercises 1, 4, 6, and 10:
+a small RSA key, multiplicative modification of a ciphertext, a finite
+hash model, and target/nonce interpretation. Add Exercise 9 for the
+genesis-header verification and Exercise 8 for a search quantile.
+
+\textbf{Primary references.}
+\begin{itemize}
+ \item R. Solovay and V. Strassen,
+ \href{https://doi.org/10.1137/0206006}{``A Fast Monte-Carlo Test for Primality,''}
+ \emph{SIAM Journal on Computing} 6 (1977), 84--85; erratum 7 (1978), 118.
+ \item M. O. Rabin,
+ \href{https://math.nyu.edu/~goodman/teaching/Algebra_2_2021/MillerRabinTest.pdf}{``Probabilistic Algorithm for Testing Primality,''}
+ \emph{Journal of Number Theory} 12 (1980), 128--138.
+ \item H. W. Lenstra, Jr.,
+ \href{https://annals.math.princeton.edu/1987/126-3/p09}{``Factoring integers with elliptic curves,''}
+ \emph{Annals of Mathematics} 126 (1987), 649--673.
+ \item M. Agrawal, N. Kayal, and N. Saxena,
+ \href{https://annals.math.princeton.edu/2004/160-2/p12}{``PRIMES is in P,''}
+ \emph{Annals of Mathematics} 160 (2004), 781--793.
+ \item K. Moriarty et al.,
+ \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017, PKCS \#1: RSA Cryptography Specifications, version 2.2} (2016).
+ \item S. Nakamoto,
+ \href{https://bitcoin.org/bitcoin.pdf}{\emph{Bitcoin: A Peer-to-Peer Electronic Cash System}} (2008).
+ \item Bitcoin's
+ \href{https://developer.bitcoin.org/reference/block_chain.html}{block-header reference},
+ \href{https://github.com/bitcoin/bitcoin/blob/master/src/pow.cpp}{target rules},
+ \href{https://github.com/bitcoin/bitcoin/blob/master/src/chain.cpp}{chain-work calculation},
+ \href{https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp}{genesis constants},
+ and \href{https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki}{BIP 340}.
+ Protocol details were checked for the accompanying book on November 18, 2026.
+\end{itemize}
+\end{document}

@@ -1,0 +1,487 @@
+\chapter{Student's t and chi-square methods}
+\label{ch:t-chi-square}
+\chaptermark{Student's t and chi-square}
+\chaptertag{Sampling distributions for means, variances, and counts}
+
+\begin{question}
+What changes when we estimate a standard error from the same observations,
+and why does a sum of squared discrepancies lead to a chi-square law?
+\end{question}
+
+This chapter develops the distributions, their assumptions, and complete
+worked tests. Chapter~\ref{ch:hypothesis-testing} supplies the language of
+level, $p$-values, power, and planned comparisons. In every example the
+statistic, reference distribution, and interpretation are separate steps.
+
+\section{The chi-square distribution}
+\begin{definition}
+For independent standard normal variables $Z_1,\ldots,Z_\nu$, with
+integer $\nu\ge1$, the sum
+\[
+ Q=Z_1^2+\cdots+Z_\nu^2
+\]
+has a \emph{chi-square distribution with $\nu$ degrees of freedom}, written
+$Q\sim\chi^2_\nu$.
+\end{definition}
+Because $\E Z_i^2=1$ and $\E Z_i^4=3$, independence gives
+\[
+ \E Q=\nu,\qquad \Var(Q)=\nu(3-1)=2\nu.
+\]
+For one square, changing variables through $z=\pm\sqrt q$ gives
+\[
+ f_{Z^2}(q)=\frac{e^{-q/2}}{\sqrt{2\pi q}},\qquad q>0.
+\]
+The general density is
+\[
+ f_\nu(q)=\frac{q^{\nu/2-1}e^{-q/2}}{2^{\nu/2}\Gamma(\nu/2)},\quad q>0,
+ \qquad \Gamma(a)=\int_0^\infty x^{a-1}e^{-x}\,dx.
+\]
+Thus $\chi^2_\nu$ is a gamma law with shape $\nu/2$ and \emph{rate} $1/2$.
+One way to obtain the density for sums is to compute
+$\E e^{tZ^2}=(1-2t)^{-1/2}$ for $t<1/2$ by a Gaussian integral, multiply
+these transforms, and recognize the gamma density's transform
+$(1-2t)^{-\nu/2}$. The same density defines $\chi^2_\nu$ for any real
+$\nu>0$, a convention useful in Welch's approximation below.
+
+\begin{center}
+\begin{tikzpicture}[x=.36cm,y=6cm]
+\draw[->] (0,0)--(16,0) node[right] {$q$};
+\draw[->] (0,0)--(0,.57) node[above] {density};
+\draw[mint,thick,domain=0:15,samples=90] plot (\x,{.5*exp(-\x/2)});
+\draw[indigo,thick,domain=0:15,samples=90] plot (\x,{\x/4*exp(-\x/2)});
+\draw[rose,thick,domain=0:15,samples=90] plot (\x,{\x^3/96*exp(-\x/2)});
+\foreach \x in {0,4,8,12,16}{\draw (\x,0)--(\x,-.015) node[below] {\small\x};}
+\node[right,mint] at (5,.45) {$\nu=2$};
+\node[right,indigo] at (5,.36) {$\nu=4$};
+\node[right,rose] at (5,.27) {$\nu=8$};
+\end{tikzpicture}
+\end{center}
+Chi-square laws are nonnegative and asymmetric. Their upper and lower
+quantiles are not symmetric about the mean.
+
+\section{Why estimating a mean costs one degree of freedom}
+Let $X_1,\ldots,X_n$ be independent $\Normal(\mu,\sigma^2)$ observations,
+with $n\ge2$ and $\sigma>0$. Define
+\[
+ \bar X=\frac1n\sum_iX_i,\qquad S^2=\frac1{n-1}\sum_i(X_i-\bar X)^2.
+\]
+The identity
+\[
+ \sum_i(X_i-\mu)^2=\sum_i(X_i-\bar X)^2+n(\bar X-\mu)^2
+\]
+follows by expanding the squares and using $\sum_i(X_i-\bar X)=0$.
+Taking expectations shows $\E S^2=\sigma^2$; this unbiasedness calculation
+only needs i.i.d. observations with finite variance, not normality.
+
+\begin{theorem}[Normal-sample mean and variance]
+Under the independent normal model,
+\[
+ Z=\frac{\sqrt n(\bar X-\mu)}{\sigma}\sim\Normal(0,1),\qquad
+ Q=\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1},
+\]
+and $Z$ and $Q$ are independent.
+\end{theorem}
+\begin{proof}[Geometric proof, using elementary linear algebra]
+The standardized vector $Y_i=(X_i-\mu)/\sigma$ has density proportional
+to $\exp(-\sum_i y_i^2/2)$. Make an orthogonal change of coordinates whose
+first row is $(1,\ldots,1)/\sqrt n$. Orthogonal transformations preserve
+the sum of squares and have Jacobian determinant of absolute value one.
+The transformed density is again the product of $n$ standard normal
+densities. Its first coordinate is $Z$; the sum of squares of the other
+$n-1$ independent coordinates is
+$\sum_iY_i^2-Z^2=Q$. This proves both the chi-square law and independence.
+\end{proof}
+The residuals sum to zero, so they occupy an $(n-1)$-dimensional subspace.
+They are not themselves independent: the proof uses independent coordinates
+\emph{within} that subspace. For nonnormal samples, the sample mean and
+variance are generally not independent, and this exact chi-square law need
+not hold.
+
+\section{Student's t distribution}
+\begin{definition}
+If $Z\sim\Normal(0,1)$ and $Q\sim\chi^2_\nu$ are independent, then
+\[
+ T=\frac{Z}{\sqrt{Q/\nu}}
+\]
+has Student's $t$ distribution with $\nu>0$ degrees of freedom, denoted $t_\nu$.
+\end{definition}
+The random denominator represents uncertainty in the scale estimate. Its
+occasional small values make the tails heavier than those of a standard normal.
+Integrating the conditional normal density over the gamma density gives
+\[
+ f_{t_\nu}(t)=\frac{\Gamma((\nu+1)/2)}{\sqrt{\nu\pi}\Gamma(\nu/2)}
+ \left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2},\qquad t\in\R.
+\]
+For example, the integrand is
+$\sqrt{q/\nu}\,\phi(t\sqrt{q/\nu})f_\nu(q)$; combining its powers of $q$
+and its exponential and evaluating a gamma integral gives the displayed formula.
+
+The distribution is symmetric about zero. Its mean is zero for $\nu>1$;
+for $0<\nu\le1$ the expectation does not exist. For $\nu>2$,
+\[
+ \Var(T)=\E Z^2\,\E(\nu/Q)=\frac{\nu}{\nu-2},
+\]
+where the inverse moment follows from the gamma integral. For $\nu\le2$
+the second moment is infinite. The case $\nu=1$ is the standard Cauchy law.
+As integer $\nu\to\infty$, $Q/\nu\to1$ in probability by the LLN, giving
+$T\Rightarrow\Normal(0,1)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=6cm]
+\draw[->] (-4.5,0)--(4.5,0) node[right] {$t$};
+\draw[->] (-4.5,0)--(-4.5,.47) node[above] {density};
+\draw[indigo,thick,domain=-4.3:4.3,samples=100]
+ plot (\x,{exp(-\x*\x/2)/sqrt(2*pi)});
+\draw[rose,thick,domain=-4.3:4.3,samples=100]
+ plot (\x,{2/(sqrt(3)*pi)*(1+\x*\x/3)^(-2)});
+\node[right,indigo] at (1.8,.36) {standard normal};
+\node[right,rose] at (1.8,.28) {$t_3$};
+\foreach \x in {-4,-2,0,2,4}{\draw (\x,0)--(\x,-.012) node[below] {\small\x};}
+\end{tikzpicture}
+\end{center}
+
+Write $t_{\nu,q}$ for the $q$-quantile of $t_\nu$. Useful 97.5th percentiles
+are $2.571$ ($\nu=5$), $2.262$ ($\nu=9$), $2.093$ ($\nu=19$), and
+$2.045$ ($\nu=29$), approaching the normal value $1.960$.
+There is no universal sample size at which arbitrary nonnormal data become
+safe for a normal or $t$ approximation.
+
+\section{One mean: the one-sample t procedure}
+Under the independent normal model, substitution into the preceding ratio
+gives, under $H_0:\mu=\mu_0$,
+\[
+ T=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}.
+\]
+Let $F_\nu$ denote the $t_\nu$ CDF. For a two-sided alternative, report
+$p=2[1-F_{n-1}(|t_{\rm obs}|)]$; for an upper alternative report
+$1-F_{n-1}(t_{\rm obs})$. The corresponding two-sided confidence interval is
+\[
+ \bar x\ \pm\ t_{n-1,1-\alpha/2}\frac{s}{\sqrt n}.
+\]
+This interval is exact for a normal sample. For i.i.d. observations with
+finite positive variance, a studentized CLT can justify a large-sample
+approximation; skewness and outliers can make it poor at modest sample sizes.
+Neither the letter $t$ nor a software default checks the assumptions.
+
+\begin{example}[Unknown scale makes a difference]
+Ten independent measurements from a normal population have $\bar x=12$
+and $s=3$. Test $H_0:\mu=10$ against a two-sided alternative.
+The standard error is $3/\sqrt{10}\approx.9487$, so
+\[
+ t_{\rm obs}=\frac{2}{3/\sqrt{10}}\approx2.1082,\qquad \nu=9,
+ \qquad p\approx.06426.
+\]
+At level $.05$ we do not reject. The matching 95\% interval is
+$12\pm2.2622(3/\sqrt{10})\approx(9.854,14.146)$.
+Using a normal critical value of 1.96 would ignore scale-estimation
+uncertainty and would give a different decision in this example.
+The data support an estimated increase of 2, with uncertainty that still
+includes zero change.
+\end{example}
+
+\section{Paired observations: analyze the differences}
+If each unit is measured twice, define $D_i=Y_i-X_i$ with a stated sign
+convention. The unit is the pair. If the differences are independent
+normal observations with mean $\mu_D$, then
+\[
+ T=\frac{\bar D-\delta_0}{S_D/\sqrt n}\sim t_{n-1}
+ \quad\text{under }H_0:\mu_D=\delta_0.
+\]
+The observations \emph{within} a pair may be dependent; their covariance is
+why pairing matters:
+\[
+ \Var(Y-X)=\Var(Y)+\Var(X)-2\Cov(X,Y).
+\]
+Treating the two lists as unrelated samples discards that covariance and
+does not estimate the same standard error. Exact normal calibration needs
+normal differences, not separate normality tests on the two lists.
+
+\begin{example}[Eight pairs]
+Suppose the observed differences are $2,1,3,2,4,0,3,1$.
+Then $\bar d=2$, $s_D^2=12/7$, and $s_D/\sqrt8=\sqrt{3/14}$.
+For $H_0:\mu_D=0$, the statistic is $\sqrt{56/3}\approx4.3205$ with
+7 degrees of freedom. The two-sided $p$-value is about $.00348$ and the
+95\% interval is $(.905,3.095)$. These are exact under the independent
+normal-difference model; for eight discrete differences that model is an
+approximation whose plausibility must be discussed.
+\end{example}
+
+Before-and-after observations alone do not establish a treatment effect:
+time trends and other changes may explain the difference. For ML, two
+losses on the same held-out case are paired, but independence across cases
+and the interpretation conditional on the fitted models still matter.
+
+\section{Two independent means: Welch and pooled procedures}
+For two independent samples with sizes $n_1,n_2\ge2$, use
+\[
+ \widehat\Delta=\bar X_1-\bar X_2,\qquad
+ \widehat{\operatorname{SE}}=\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}.
+\]
+The population variances need not be equal. Welch's method compares
+$T=(\widehat\Delta-\Delta_0)/\widehat{\operatorname{SE}}$ with a
+$t$ distribution having estimated degrees of freedom
+\[
+ \widehat\nu=
+ \frac{(S_1^2/n_1+S_2^2/n_2)^2}
+ {(S_1^2/n_1)^2/(n_1-1)+(S_2^2/n_2)^2/(n_2-1)}.
+\]
+Retain the noninteger value in software. The two-sided interval is
+$\widehat\Delta\pm t_{\widehat\nu,1-\alpha/2}\widehat{\operatorname{SE}}$.
+Welch's reference law is generally an \emph{approximation}, even for normal
+populations with unequal variances. It matches the variability of the
+estimated variance to a scaled chi-square law.
+
+\begin{example}[A Welch calculation]
+Suppose $(n_1,\bar x_1,s_1)=(10,12,4)$ and
+$(n_2,\bar x_2,s_2)=(15,9,3)$. For a null difference of zero,
+\[
+ \widehat\Delta=3,\qquad \widehat{\operatorname{SE}}=\sqrt{2.2},\qquad
+ t\approx2.0226,\qquad \widehat\nu\approx15.6049.
+\]
+The approximate two-sided $p$-value is $.06060$, and the 95\% Welch
+interval is approximately $(-.151,6.151)$. The data neither establish
+equality nor exclude a substantial positive difference.
+\end{example}
+
+If two independent normal populations are modeled as having a common
+variance, the pooled estimator and exact null statistic are
+\[
+ S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2},\qquad
+ T_p=\frac{\bar X_1-\bar X_2-\Delta_0}{S_p\sqrt{1/n_1+1/n_2}}
+ \sim t_{n_1+n_2-2}.
+\]
+This exact result uses the common-variance assumption. A failed variance
+test does not establish that assumption, and pretesting variances before
+choosing a mean test adds a selection step. Welch is a sensible default
+for independent means when a common variance has not been justified.
+
+\section{An exact test and interval for a normal variance}
+For independent normal observations, under $H_0:\sigma^2=\sigma_0^2$,
+\[
+ Q=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}.
+\]
+An upper alternative $\sigma^2>\sigma_0^2$ rejects for large $Q$ and uses
+$p=\P(\chi^2_{n-1}\ge q_{\rm obs})$. Write $\chi^2_{\nu,q}$ for the
+$q$-quantile. A two-sided equal-tail level-$\alpha$ test rejects below
+$\chi^2_{n-1,\alpha/2}$ or above $\chi^2_{n-1,1-\alpha/2}$.
+Its two-sided $p$-value is twice the smaller chi-square tail, capped at one.
+Other two-sided orderings are possible; identify the equal-tail convention.
+Inverting gives the exact interval
+\[
+ \left[\frac{(n-1)s^2}{\chi^2_{n-1,1-\alpha/2}},\,
+       \frac{(n-1)s^2}{\chi^2_{n-1,\alpha/2}}\right]
+ \quad\text{for }\sigma^2.
+\]
+Notice the reversal of the quantiles when taking reciprocals. Square roots
+of the endpoints give an interval for $\sigma$.
+
+\begin{example}
+For $n=16$, $s^2=9$, and $\sigma_0^2=4$, $q=33.75$ with 15 degrees of
+freedom. For the upper alternative, $p\approx.00369$; the 5\% upper
+critical value is about 24.996. The 95\% variance interval is approximately
+$(4.911,21.558)$. Normality is crucial here: this variance procedure can be
+quite sensitive to nonnormal tails, even when a mean procedure is fairly stable.
+\end{example}
+
+\section{Pearson goodness of fit for categorical counts}
+\label{sec:chi-gof}
+Suppose $n$ independent observations fall into $k$ fixed, mutually
+exclusive and exhaustive categories. Under a fully specified null, their
+probabilities are $p_1,\ldots,p_k>0$ with sum one. The observed counts
+$(O_1,\ldots,O_k)$ are multinomial. Set $E_i=np_i$ and calculate
+\[
+ X^2=\sum_{i=1}^k\frac{(O_i-E_i)^2}{E_i}.
+\]
+Large discrepancies produce large $X^2$. For fixed $k$ and adequate
+expected counts, the null reference distribution is approximately
+$\chi^2_{k-1}$; report its upper-tail probability. The approximation is
+\emph{not} an assertion that each count is normal or that the squared
+terms are independent.
+
+\textbf{Where $k-1$ comes from.} Let
+$R_i=(O_i-np_i)/\sqrt{np_i}$ and $u_i=\sqrt{p_i}$. Then
+$\sum_i u_iR_i=0$ exactly and
+$\Cov(R)=I-uu^\mathsf{T}$. This is the orthogonal projection onto a
+$(k-1)$-dimensional subspace. The multivariate CLT gives a limiting normal
+vector on that subspace; in orthonormal coordinates its squared length
+$\sum_iR_i^2$ is the sum of $k-1$ independent standard-normal squares.
+This argument explains the asymptotic law and its single total-count constraint.
+
+\begin{example}[A die with 120 recorded throws]
+The counts are $(18,22,16,24,20,20)$. Under a fair independent-throw model,
+each expected count is 20 and
+\[
+ X^2=\frac{4+4+16+16+0+0}{20}=2.
+\]
+Using 5 degrees of freedom gives $p\approx.84915$.
+These counts are not unusually discrepant under the null. That conclusion
+does not prove fairness or independence; many alternatives have positive
+probability of producing such a table.
+\end{example}
+
+A useful conservative classroom screen is to require every expected count
+to be at least 5. This is a heuristic for the approximation, not a theorem
+guaranteeing a good test. Merge substantively compatible categories using
+a rule fixed before inspecting discrepancies, or use an exact multinomial
+calculation or null simulation when counts are sparse. An observed zero is
+allowed when its expected count is positive. If the null assigns probability
+zero to an observed category, that observation is impossible under that null;
+do not divide by a zero expected count.
+
+\textbf{Fitted null parameters.} If $r$ identifiable parameters are estimated
+from the same multinomial counts by suitable maximum-likelihood or
+minimum-chi-square fitting, regularity conditions typically give
+$k-1-r$ degrees of freedom. They must be positive. Do not automatically
+subtract the number of parameters after any fitting procedure: parameters
+fitted from unbinned observations, adaptive binning, boundaries, or model
+selection can change the calibration. A parametric bootstrap must reproduce
+the fitting and binning steps. For the core course, fully specified
+probabilities and fixed bins avoid this additional complication.
+
+\section{Contingency tables: testing independence}
+Suppose each independent observational unit supplies two categorical
+measurements, with $r$ row categories and $c$ column categories.
+Under independence, $p_{ij}=a_i b_j$. With observed counts $O_{ij}$, row
+totals $O_{i+}$, column totals $O_{+j}$, and grand total $n$, the fitted
+expected counts are
+\[
+ E_{ij}=\frac{O_{i+}O_{+j}}{n},\qquad
+ X^2=\sum_{i=1}^r\sum_{j=1}^c\frac{(O_{ij}-E_{ij})^2}{E_{ij}}.
+\]
+For positive row and column probabilities and adequate expected counts,
+the asymptotic null law is $\chi^2_{(r-1)(c-1)}$.
+There are $rc-1$ free joint probabilities, and independence fits
+$(r-1)+(c-1)$ marginal parameters. Subtracting gives $(r-1)(c-1)$.
+The same statistic can test homogeneity of categorical distributions across
+independently sampled groups; the sampling design and interpretation differ.
+
+\begin{example}[Two groups and three responses]
+Suppose two independent samples give
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule & Response 1 & Response 2 & Response 3 & Total\\\midrule
+Group A & 30 & 20 & 10 & 60\\
+Group B & 20 & 30 & 10 & 60\\\midrule
+Total & 50 & 50 & 20 & 120\\\bottomrule
+\end{tabular}
+\end{center}
+Under equal response distributions, both expected rows are $(25,25,10)$.
+Four cells each contribute 1 and two contribute 0, so $X^2=4$.
+With $(2-1)(3-1)=2$ degrees of freedom,
+$p=\P(\chi^2_2\ge4)=e^{-2}\approx.13534$.
+The test does not reject at level $.05$. Report the row proportions too:
+for example, the first-response rates are $.50$ and $1/3$, an observed
+difference of about .167. Non-rejection is compatible with an imprecisely
+estimated difference.
+\end{example}
+
+For a descriptive association summary, Cram\'er's
+$V=\sqrt{X^2/[n\min(r-1,c-1)]}$ is about $.183$ in this table.
+It gives neither a direction nor a causal interpretation; the proportions
+show what the association looks like. Its substantive importance depends
+on context, not a universal cutoff.
+
+Check \emph{expected}, not merely observed, cell counts. With sparse $2\times2$
+tables, Fisher's exact test conditions on the margins and uses a
+hypergeometric null distribution; larger tables can use a justified exact
+or fixed-margin Monte Carlo procedure. Structural zeros, where a cell is
+impossible by design, require a modified model and degrees of freedom.
+Do not enter percentages as though they were counts or enter several
+responses from one person as independent units.
+
+\begin{warningbox}[title={Two classifiers on the same cases are paired}]
+The two lists of correct/incorrect predictions on the same test cases
+are not independent groups. For two fixed binary classifiers, an exact
+McNemar comparison uses only the discordant cases. If $b$ cases are correct
+only for A and $c$ only for B, a null of equal marginal error probabilities
+gives a conditional $\Bin(b+c,1/2)$ count for one discordance direction
+under an i.i.d. paired-case model. This is different from applying a generic
+independence test to the two prediction vectors. For $b=20,c=8$, the
+two-sided exact value is $2\P(\Bin(28,1/2)\le8)\approx.03570$.
+If there are no discordant pairs, the conditional comparison gives no
+evidence of a difference.
+\end{warningbox}
+
+\section{Choose a procedure by its sampling unit}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.29\textwidth}X}
+\toprule Question & Reference distribution & Essential distinction\\\midrule
+One normal mean, unknown variance & $t_{n-1}$, exact & Independent observations; sample SD in standard error\\[3pt]
+Mean paired difference & $t_{n-1}$ for normal differences & Independent pairs; use differences, not two unpaired lists\\[3pt]
+Two independent means & Welch $t_{\widehat\nu}$, approximate & Separate variances; no overlap between groups\\[3pt]
+One normal variance & $\chi^2_{n-1}$, exact & Strong normality requirement; asymmetric tails\\[3pt]
+Fixed categorical probabilities & $\chi^2_{k-1}$, asymptotic & Independent trials; fixed exhaustive categories\\[3pt]
+Association in an $r\times c$ table & $\chi^2_{(r-1)(c-1)}$, asymptotic & Independent units; expected counts and structural zeros checked\\
+\bottomrule
+\end{tabularx}
+\end{center}
+There is no command that chooses the observational unit for you. Inspect
+plots, count independent units, and record the scientific question before
+selecting a reference distribution. For a project report, include the
+statistic, degrees of freedom, tail, effect estimate, uncertainty, and
+the assumptions that give the calculation meaning.
+
+\section{Exercises}
+\label{sec:t-chi-exercises}
+\begin{exercisebox}
+\begin{enumerate}
+\item Derive the density of $Z^2$ for standard normal $Z$, accounting for
+both square roots. Compute the mean and variance of $\chi^2_6$.
+\exlevel{Reasoning}
+\item Prove the centered sum-of-squares identity and use it to show
+$\E S^2=\sigma^2$ for i.i.d. finite-variance observations. Which additional
+assumption gives the exact chi-square law? \exlevel{Reasoning}
+\item Use the defining ratio to derive the $t$ statistic for a normal
+sample. Explain why independence of its numerator and variance estimate
+is needed. \exlevel{Reasoning}
+\item Ten measurements are $8,9,10,11,12,12,13,13,14,18$. Compute $\bar x$,
+$s^2$, a two-sided test of $\mu=10$, and a 95\% interval using $t_{9,.975}
+\approx2.2622$. State the assumption for exact calibration.
+\exlevel{Fluency}
+\item For the eight differences in the paired example, verify the sum of
+squared deviations, standard error, statistic, and degrees of freedom.
+Explain why 16 is not the sample size for this procedure.
+\exlevel{Fluency}
+\item Reconstruct the Welch standard error and degrees of freedom in the
+two-sample example. Explain why replacing them with $s_p$ and 23 degrees
+of freedom needs an additional assumption. \exlevel{Reasoning}
+\item For $n=16$ and $s^2=9$, reproduce the upper-tail variance test of
+$\sigma^2=4$ and the 95\% interval. Explain the order of the quantiles
+and why a nonnormal population changes the problem. \exlevel{Fluency}
+\item A die produces counts $(18,22,16,24,20,20)$. Compute all six Pearson
+contributions. Explain why $X^2$ is compared with $\chi^2_5$ rather than
+$\chi^2_6$. \exlevel{Reasoning}
+\item Eight predeclared bins are used in a regular grouped multinomial
+model. Two parameters are estimated by maximum likelihood from the bin
+counts. What is the usual asymptotic degrees of freedom? Why can fitting
+to unbinned data require a different calibration? \exlevel{Reasoning}
+\item Compute the uncorrected Pearson statistic, expected counts,
+degrees of freedom, $p$-value, and Cram\'er's $V$ for the table with rows
+$(36,24)$ and $(24,36)$. State the independence assumption.
+\exlevel{Fluency}
+\item A $2\times3$ table has positive margins but an expected cell count
+of 1.2. Explain why a software-generated chi-square $p$-value needs scrutiny,
+and describe a defensible alternative. \exlevel{Reasoning}
+\item Two classifiers disagree in correctness on 28 test cases: A alone
+is correct on 20 and B alone on 8. Write the exact conditional comparison
+and explain why a test for two independent proportions is inappropriate.
+\exlevel{Reasoning}
+\item Simulate the one-sample $t$-test of mean zero for normal data and
+centered exponential data at $n=10,30,100$. Use at least 2,000 independent
+replications per condition. Report rejection frequencies and Monte Carlo
+error, separating exact theory from observed robustness. \exlevel{Exploration}
+\item Under a two-sided normal-sample mean test, show algebraically that
+rejection at level $\alpha$ is equivalent to the null mean lying outside
+the matching $t$ interval. Explain why the same statement does not turn
+non-rejection into proof of equivalence. \exlevel{Reasoning}
+\end{enumerate}
+\end{exercisebox}
+
+\section*{Further reading}
+The NIST/SEMATECH handbook provides separate references for the
+\href{https://www.itl.nist.gov/div898/handbook/eda/section3/eda3664.htm}{$t$ distribution},
+\href{https://www.itl.nist.gov/div898/handbook/eda/section3/eda3666.htm}{chi-square distribution},
+\href{https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm}{two-sample mean tests}, and
+\href{https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm}{goodness of fit}.
+Its grouped-data fitting discussion is particularly useful when estimating
+parameters before a chi-square test.

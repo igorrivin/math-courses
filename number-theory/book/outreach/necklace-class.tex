@@ -1,0 +1,87 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.80in,top=.67in,bottom=.66in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{cochineal,tgheros,microtype,amsmath,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{20313B}
+\definecolor{sea}{HTML}{20535A}
+\definecolor{rust}{HTML}{A83D26}
+\hypersetup{pdfauthor={Igor Rivin},pdftitle={A theorem you can rotate},
+  pdfsubject={A one-class sample from Patterns, Proofs, and Primes},
+  colorlinks=true,urlcolor=sea}
+\pagestyle{empty}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\color{ink}
+\newcommand{\stage}[3]{\par\vspace{8pt}\noindent
+  \makebox[.175\linewidth][l]{\sffamily\small\textcolor{rust}{#1}}%
+  \parbox[t]{.825\linewidth}{\raggedright\strut\textbf{#2}\enspace #3\strut}\par}
+
+\begin{document}
+{\sffamily\small\textcolor{sea}{PATTERNS, PROOFS, AND PRIMES}\hfill Igor Rivin}\par
+\vspace{5pt}{\color{sea}\hrule height .6pt}\vspace{13pt}
+{\fontsize{33}{36}\selectfont\bfseries A theorem you can rotate\par}
+\vspace{4pt}
+{\large A 50-minute introduction to Fermat's little theorem}\par
+\vspace{8pt}
+Five beads, each dark or light, go on a ring. Two necklaces are alike if one can be
+rotated to look like the other. Keep the same face up throughout. How many different
+necklaces can you make?
+
+\vspace{10pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \turn in {0,...,4}{
+    \begin{scope}[xshift=\turn*2.85cm]
+      \draw[sea!65,line width=.9pt] (0,0) circle (.57);
+      \draw[ink,line width=.85pt] (0,.75)--(0,.88);
+      \foreach \position in {0,...,4}{
+        \pgfmathtruncatemacro{\darkbead}{mod(\position-\turn+5,5)==0 || mod(\position-\turn+5,5)==2}
+        \ifnum\darkbead=1\relax\def\beadfill{sea}\else\def\beadfill{white}\fi
+        \filldraw[fill=\beadfill,draw=ink,line width=.85pt] (90-72*\position:.57) circle (.11);
+      }
+    \end{scope}
+  }
+\end{tikzpicture}\par
+{\small\itshape Five readings of one necklace. Start at the mark and read clockwise.}
+\end{center}
+
+\stage{0--10 min}{Make a list.}{Have pairs draw examples. With a marked starting
+position there are $2^5=32$ colorings. Ask which of those give just one reading
+no matter where you start.}
+\stage{10--25 min}{Count the rotations.}{How many distinct readings can a necklace
+give if both colors occur? Ask students to justify their answer and use it to
+count all the necklaces, including the two solid colors.}
+\stage{25--40 min}{Replace five by a prime.}{Use $p$ positions and $a$ colors.
+If a rotation through $k$ places fixes a coloring, follow one bead through
+$0,k,2k,\ldots$ modulo $p$. When $0<k<p$, which positions does it visit?
+Use the answer to find something $p$ must divide.}
+\stage{40--47 min}{Try six beads.}{Ask students to exhibit a nonconstant
+necklace with only two distinct readings. Have them identify the step of their
+proof that fails at six.}
+\stage{47--50 min}{Exit question.}{With seven beads and three colors, how many
+necklaces have seven distinct readings? Ask for an answer and one sentence
+explaining the division.}
+
+\vspace{12pt}
+{\sffamily\bfseries\color{sea} What to listen for}\par\vspace{3pt}
+At five beads there are two constant colorings. The other 30 fall into six groups
+of five, giving eight necklaces altogether. At a prime length, every nonzero
+step modulo $p$ visits every position since $\gcd(k,p)=1$. A coloring fixed by
+that step must be constant. The $a^p-a$ nonconstant colorings therefore come in
+groups of $p$, which proves $a^p\equiv a\pmod p$ for positive $a$, and hence for
+every integer by reducing modulo $p$. At length six, alternating dark and light
+gives just two readings. For the exit question, the $3^7-3=2184$ nonconstant
+colorings fall into groups of seven, giving 312 necklaces.
+
+\vfill
+{\color{sea}\hrule height .6pt}\vspace{5pt}
+{\sffamily\small
+\href{https://numbertheoryintro.dimensionreducers.ai/\#necklaces}{Try the necklace explorer}\quad
+\textcolor{sea}{\textbar}\quad
+\href{https://numbertheoryintro.dimensionreducers.ai/02_modular_necklaces_and_groups.ipynb}{SageMath notebook 2, section 5}\quad
+\textcolor{sea}{\textbar}\quad
+\href{https://cst.temple.edu/directory/igor-rivin}{Contact Igor Rivin}\par}
+\vspace{2pt}{\small\itshape From Chapter 5 of \emph{Patterns, Proofs, and Primes}.\hfill
+\url{https://numbertheoryintro.dimensionreducers.ai/}}
+\end{document}

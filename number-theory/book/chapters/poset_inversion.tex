@@ -1,5 +1,5 @@
 \section{Bonus: M\"obius inversion on partially ordered sets}
-\label{sec:poset-inversion}
+\label{sec:poset-inversion}\index{Mobius inversion@Möbius inversion!partially ordered sets}
 
 For ordinary running totals $G(j)=F(0)+\cdots+F(j)$, subtraction
 recovers $F(j)=G(j)-G(j-1)$ for $j\ge1$, with $F(0)=G(0)$.
@@ -19,7 +19,7 @@ an integer ordered by divisibility, and subsets of a set ordered
 by inclusion. The symbol $\le$ below always means the chosen order.
 
 The \emph{interval} $[x,y]$ is $\{z:x\le z\le y\}$.
-In a \emph{Hasse diagram}, larger elements appear higher; join $x$
+In a \emph{Hasse diagram}\index{Hasse diagram}, larger elements appear higher; join $x$
 to $y$ when $x<y$ and there is no element strictly between them.
 Transitive comparisons are represented by upward paths.
 
@@ -134,7 +134,7 @@ Uniqueness in the recursive definition therefore gives
 $\mu_P(r,s)=\mu(s/r)$. The poset theorem becomes precisely the
 divisor-sum formula from Section~\ref{sec:mobius-inversion}.
 
-\textbf{Subset inclusion gives inclusion--exclusion.}
+\textbf{Subset inclusion gives inclusion--exclusion.}\index{inclusion--exclusion}
 For subsets $S\subseteq T$ of a fixed finite set,
 \[
  \mu_P(S,T)=(-1)^{|T\setminus S|}.
@@ -229,7 +229,10 @@ For functions $A,B$ on comparable pairs of a finite poset, define
 These functions, with pointwise addition and this convolution, form
 the \emph{incidence algebra}. The identity is $\delta(x,y)=\delta_{xy}$;
 associativity follows by summing over $x\le z\le w\le y$.
-The \emph{zeta function} is $\zeta(x,y)=1$ for $x\le y$.
+The \emph{zeta function of the poset}\index{zeta function!of a poset}
+is $\zeta(x,y)=1$ for $x\le y$. Its arguments are two elements of the
+poset. Euler's product in Section~\ref{sec:euler-product} uses
+$\zeta(s)$ for the Riemann zeta function of one real variable.
 The recurrence and inversion theorem say
 \[
  \mu_P*\zeta=\zeta*\mu_P=\delta.

@@ -11,10 +11,21 @@ Finally, a reversible recurrence will explain why Fibonacci residues repeat.
 \end{bigidea}
 
 \begin{definition}
-For $n\ge2$, we write $a\congr b\pmod n$ if $n\divides(a-b)$. The equivalence class of $a$ is written $[a]$ or $\bar a$.
+For $n\ge2$, we write $a\congr b\pmod n$ if $n\divides(a-b)$. The \emph{residue class}\index{residue class}\index{congruences!definition} of $a$ is the set of all integers congruent to
+$a$. We write it $[a]_n$, or simply $[a]$ or $\bar a$ when $n$ is clear.
 \end{definition}
 
-Congruence remembers the remainder and forgets the number of complete turns around the clock.
+For example $[2]_5=\{\ldots,-8,-3,2,7,12,\ldots\}$. We could have named
+the same set $[7]_5$. Any integer in the set tells us where to begin,
+and adding or subtracting five takes us through all its members.
+
+This is an example of an \emph{equivalence relation}\index{equivalence relation}. Every integer is
+related to itself (reflexivity). If $a$ is related to $b$, then $b$ is
+related to $a$ (symmetry). Two successive relations, from $a$ to $b$
+and from $b$ to $c$, give one from $a$ to $c$ (transitivity).
+For the last assertion, add $a-b$ and $b-c$. If both are multiples of
+$n$, so is $a-c$. These three properties explain why a residue class
+has many names and why two different classes have no members in common.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
@@ -29,7 +40,7 @@ Congruence remembers the remainder and forgets the number of complete turns arou
 \end{tikzpicture}
 \end{center}
 
-\section{Legal arithmetic}
+\section{Legal arithmetic}\index{congruences!arithmetic}
 
 If $a\congr b\pmod n$ and $c\congr d\pmod n$, then
 \[
@@ -44,10 +55,10 @@ well-defined operations on the residue classes $\Z/n\Z$. Reduce after
 each step or at the end: the resulting residue class is the same.
 
 \section{Extended gcd: division comes with a certificate}
-\label{sec:modular-egcd}
+\label{sec:modular-egcd}\index{Euclidean algorithm!extended}\index{inverse!modular}
 
 \begin{definition}
-A residue $a$ is a \emph{unit modulo $n$} if there exists $b$ with $ab\congr1\pmod n$. Such a $b$ is an inverse of $a$.
+A residue $a$ is a \emph{unit modulo $n$}\index{unit modulo $n$} if there exists $b$ with $ab\congr1\pmod n$. Such a $b$ is an inverse of $a$.
 \end{definition}
 
 \begin{theorem}[Invertibility criterion]
@@ -113,12 +124,12 @@ Cancellation can fail. Modulo $6$, $2\cdot1\congr2\cdot4$, but $1\not\congr4$. Y
 \end{warningbox}
 
 For a prime $p$, every nonzero residue is a unit. We write
-$\F_p=\Z/p\Z$ and call it a \emph{field}: addition and multiplication obey
+$\F_p=\Z/p\Z$ and call it a \emph{field}\index{field!prime field}. Here addition and multiplication obey
 the usual commutative arithmetic laws, and every nonzero element permits
 division. The rational and real numbers are other examples of fields.
 For composite $n$, $\Z/n\Z$ need not permit division by a nonzero residue.
 
-\section{Solving a linear congruence with the same algorithm}
+\section{Solving a linear congruence with the same algorithm}\index{congruences!linear}
 
 \begin{proposition}[Linear congruence]
 The congruence $ax\congr b\pmod n$ has a solution exactly when $d=\gcd(a,n)$ divides $b$. When it does, there are exactly $d$ incongruent solutions modulo $n$.
@@ -151,7 +162,7 @@ $14x\congr20\pmod{35}$, because $7\ndivides20$.
 \end{example}
 
 \section{Reassembling remainders}
-\label{sec:crt}
+\label{sec:crt}\index{Chinese remainder theorem}
 
 Suppose a number leaves remainder $2$ modulo $3$ and remainder $3$ modulo $5$. Listing possibilities gives $8$ modulo $15$. The Chinese remainder theorem says this always works for coprime clocks.
 
@@ -228,11 +239,23 @@ the common multiples of $m$ and $n$.
 
 \section{Fast powers and patterns}
 
-Modular reduction prevents numbers from exploding. To compute $7^{222}\pmod{13}$, square and reduce:
+Would you rather multiply seven by itself $221$ times or do seven
+squarings and a handful of multiplications? Squaring keeps the answer
+to an earlier question and doubles its exponent. To compute $7^{222}\pmod{13}$, square and reduce:
 \[
 7^2\congr10,\quad 7^4\congr9,\quad7^8\congr3,\quad7^{16}\congr9\pmod{13},
 \]
-then use the binary expansion $222=128+64+16+8+4+2$. Later, Fermat's theorem will make this even faster.
+The last two residues cycle under squaring. Thus $7^{32},7^{64},7^{128}$
+have residues $3,9,3$, respectively. We can now assemble the exponent.
+Its binary expansion is $222=128+64+16+8+4+2$, so we keep exactly
+those six entries. In descending order their product reduces to
+\[
+ 3\cdot9\cdot9\cdot3\cdot9\cdot10
+ \congr 1\cdot1\cdot90\congr12\pmod{13}.
+\]
+Here each neighboring $3\cdot9$ or $9\cdot3$ contributed $27\congr1$.
+Try changing $222$ to $223$. Only the last multiplication changes,
+since you already have the powers you need.
 
 \begin{labbox}
 Make a multiplication table modulo $n$ and highlight the rows that are permutations of all residues. Conjecture which row labels have inverses. Then compare with the gcd criterion.
@@ -272,7 +295,7 @@ Make a multiplication table modulo $n$ and highlight the rows that are permutati
   \item Prove that no polynomial over $\Z/8\Z$ can satisfy
   $f(0)=0$, $f(2)=1$. Which hypothesis of the interpolation theorem
   fails? \exlevel{Reasoning}
-  \item List the Fibonacci pair orbits modulo $2$ and $3$. Why is the
+  \item Starting from $(F_0,F_1)=(0,1)$, list the successive Fibonacci pairs until the starting pair returns, first modulo $2$ and then modulo $3$. Why is the
   first positive zero of $F_n\pmod3$ not the period? \exlevel{Fluency}
   \item Use CRT and $\pi(2)=3$, $\pi(3)=8$, $\pi(5)=20$ to find
   $\pi(6)$ and $\pi(15)$. Explain why the least common multiple,
@@ -283,7 +306,10 @@ Make a multiplication table modulo $n$ and highlight the rows that are permutati
   Locate the failure of the Fibonacci reversibility proof.
   \exlevel{Reasoning}
   \item List the squares modulo $7$ and show that $X^2-X-1$ has no
-  root in $\F_7$. Explain why the real Binet formula cannot simply
+  root in $\F_7$. Over the reals Binet's formula is
+  $F_n=(\alpha^n-\beta^n)/(\alpha-\beta)$ with
+  $\alpha=(1+\sqrt5)/2$ and $\beta=(1-\sqrt5)/2$.
+  Explain why this formula cannot simply
   be reduced modulo $7$ without first enlarging the arithmetic system.
   \exlevel{Bridge}
 \end{enumerate}

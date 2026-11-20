@@ -153,7 +153,7 @@ def is_prime(n):
 
 
 def polynomial_product(f, g):
-    result = [0] * (len(f) + len(g) - 1)
+    result = [int(0)] * (len(f) + len(g) - 1)
     for i, a in enumerate(f):
         for j, b in enumerate(g):
             result[i + j] += a * b
@@ -161,7 +161,7 @@ def polynomial_product(f, g):
 
 
 def polynomial_value(coefficients, x):
-    value = 0
+    value = int(0)
     for coefficient in reversed(coefficients):
         value = value * x + coefficient
     return value
@@ -178,13 +178,13 @@ def lagrange_polynomial(points, values, p=None):
     xs, ys = list(map(convert, points)), list(map(convert, values))
     if len(set(xs)) != len(xs):
         raise ValueError("Interpolation points must be distinct in the field.")
-    result = [0] * len(xs)
+    result = [int(0)] * len(xs)
     basis = []
     for i, c in enumerate(xs):
-        numerator, denominator = [1], 1
+        numerator, denominator = [int(1)], int(1)
         for j, other in enumerate(xs):
             if i != j:
-                numerator = polynomial_product(numerator, [-other, 1])
+                numerator = polynomial_product(numerator, [-other, int(1)])
                 denominator *= c - other
         scale = Fraction(int(1)) / denominator if p is None else inverse_mod(denominator, p)
         selector = [coefficient * scale for coefficient in numerator]

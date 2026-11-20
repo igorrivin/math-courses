@@ -12,6 +12,10 @@ Number theory is an unusually good place to learn what proof feels like. The obj
 
 This packet is designed for a first proof-oriented course: strong secondary students, first- or second-year undergraduates, or mathematically mature non-majors. Students should be comfortable with algebra, functions, and mathematical induction. No calculus or abstract algebra is required. A short ``proof studio'' in the first week can supply any missing experience with direct proof, contradiction, and induction.
 
+The biographical boxes can be read on their own. To return to a person,
+a definition, or a particular proof, use the
+\hyperlink{book-index}{index of people and subjects} at the back.
+
 \section*{Learning goals}
 
 By the end, students should be able to:
@@ -29,6 +33,12 @@ By the end, students should be able to:
   \item prove Fermat and Euler, and use multiplicative functions and M\"obius inversion;
   \item prove basic identities and divisibility statements for binomial coefficients;
   \item understand why central binomial coefficients control the density of primes;
+  \item prove quadratic reciprocity using permutations, lattice points,
+  or Gauss sums, and compute Legendre and Jacobi symbols without factoring;
+  \item distinguish primality witnesses, probable primes, certificates,
+  and factors; prove the Solovay--Strassen error bound and Lucas's criterion;
+  \item prove RSA correctness for all message residues and explain
+  Bitcoin's hash puzzle, its probability model, and accumulated work;
   \item write short proofs that clearly separate evidence, claim, and justification.
 \end{enumerate}
 
@@ -60,6 +70,14 @@ Week & Core mathematics & Suggested studio or assessment \\
 \end{tabularx}
 \end{center}
 
+Readers working on their own can begin with Chapters~1 and 2. After that
+there are two natural paths. Follow Chapter~3 through its approximation
+theorem if you want to know what makes a fraction unusually good.
+Follow Chapters~4--6 if you want to understand how arithmetic changes
+around a clock and why Fermat's and Euler's theorems hold. The paths
+meet again in the applications. A first reading of one path does not
+require finishing the other.
+
 Chapter~3 proves Lagrange and Galois through fixed points, conjugation,
 bounded states, and unique predecessors; use Exercises~20--26 for practice.
 Section~\ref{sec:pell} and Exercises~27--31 cover square-root symmetry
@@ -83,6 +101,31 @@ fields; then study matrix counts, Frobenius, subfields, and Fibonacci
 periods. A final bonus proves Wedderburn's theorem on finite division rings.
 Its class equation and cyclotomic-polynomial lemmas are developed there.
 
+Chapter~\ref{chap:reciprocity} is an additional module that can follow
+Chapter~6. Allow three meetings for Legendre symbols and Gauss's lemma,
+the Zolotarev and Eisenstein grid proofs, and Jacobi descent. The Gauss-sum
+route can occupy a further meeting after the Fourier-inversion section;
+it includes the needed matrix facts and the exact phase evaluation.
+There are eighteen exercises with worked solutions and an executable
+Notebook~7. The fourteen-week table above is a core route: choose among
+the extensions to fit the available meetings.
+
+Chapter~\ref{chap:primality} continues the Jacobi-symbol module with
+primality tests and factoring. Allow two meetings for repeated squaring,
+Solovay--Strassen, Miller--Rabin, and certificates, and one for elementary
+factoring and the optional elliptic-curve preview. The full
+Solovay--Strassen bound and Lucas criterion are proved; Rabin's stronger
+quarter-bound and the AKS complexity theorem are explicitly quoted.
+Notebook~8 and sixteen exercises accompany this chapter.
+
+Chapter~\ref{chap:cryptography} is a separate applications module.
+RSA needs only Chapters~4--6; the Bitcoin section develops its own
+elementary probability model. Allow one meeting for RSA and one for
+hash puzzles, target comparisons, and chain work. Twelve exercises and
+Notebook~9 include a complete small RSA example and verification of
+Bitcoin's genesis header. Select these modules in place of other
+extensions rather than treating them as extra weeks in the core route.
+
 \section*{Assessment design}
 
 One workable balance is 45\% problem sets, 20\% two short proof interviews, 15\% computational or visual labs, and 20\% capstone. Problem sets should mix three modes:
@@ -92,7 +135,7 @@ One workable balance is 45\% problem sets, 20\% two short proof interviews, 15\%
   \item \textbf{Exploration}: generate data, state a conjecture, then test its limits.
 \end{itemize}
 
-The exercises in each chapter carry these labels. A typical weekly assignment is two fluency problems, two reasoning problems, and one exploration. The appendices supply a short matrix toolkit, continued-fraction arithmetic, an astronomical Venus case study, finite fields and division rings with Fibonacci applications, selected hints and solutions, and reference sheets. An instructor can remove the solution pages when distributing assignments.
+The exercises in each chapter carry these labels. A typical weekly assignment is two fluency problems, two reasoning problems, and one exploration. The appendices supply a short matrix toolkit, continued-fraction arithmetic, an astronomical Venus case study, finite fields and division rings with Fibonacci applications, hints and solutions to the numbered exercises, and reference sheets. An instructor can remove the solution pages when distributing assignments.
 
 \section*{Teaching principles}
 
@@ -100,7 +143,7 @@ The exercises in each chapter carry these labels. A typical weekly assignment is
   \item \textbf{Let the picture precede the notation.} Tiling, winding around a clock, rotating a necklace, and counting lattice paths give students something to reason about before symbols compress the idea.
   \item \textbf{Prove a theorem twice.} Fermat and Euler connect the course: necklace rotations and CRT give concrete proofs, while finite groups reveal the reusable structure.
   \item \textbf{Make proof choices visible.} Ask not only ``Is this correct?'' but ``Why did this definition unlock that step?''
-  \item \textbf{Use computation as a microscope, not an oracle.} The optional Sage notebook helps students find examples and conjectures; written work must still explain why a pattern continues.
+  \item \textbf{Use computation as a microscope, not an oracle.} The Sage notebooks help students find examples and conjectures. Written work explains why a pattern continues.
 \end{itemize}
 
 \section*{Dependency map}
@@ -132,6 +175,56 @@ The exercises in each chapter carry these labels. A typical weekly assignment is
 \draw[arr] (fta) to[bend left=18] (cheb);
 \end{tikzpicture}
 \end{center}
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Continue to} & \textbf{Bring from the earlier chapters} \\
+\midrule
+10. Quadratic reciprocity & Congruences, CRT and Fermat. One grid proof leads
+directly to the Jacobi algorithm. The Fourier proof is an optional second route.\\
+11. Primality and factoring & Modular powers and Jacobi symbols for testing.
+Subgroups and cosets explain how often a composite can pass.\\
+12. Cryptography & Modular inverses and CRT for RSA. The hash-search section
+introduces the probability it uses.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\section*{Working with the notebooks}
+All nine notebooks are available from the
+\href{https://numbertheoryintro.dimensionreducers.ai/\#sage}{SageMath companion}.\\
+\url{https://numbertheoryintro.dimensionreducers.ai/}
+
+Open a notebook with
+the SageMath kernel in Jupyter and run the cells in order. Each file
+includes its own definitions. You can start Notebook~7 without first
+running the other six.
+
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Notebook} & \textbf{Where it fits}\\
+\midrule
+1 & Chapters 1--3. Euclid, the sieve, convergents, and Pell equations.\\
+2 & Chapters 4--6 and Appendix D. Congruences, interpolation, necklaces,
+and Fibonacci periods.\\
+3 & Chapters 2 and 7--9. Pascal's triangle, carries, prime counts,
+finite Euler products, and the logarithmic-integral experiment.\\
+4 and 5 & Chapter 3, second reading. Periodicity and Galois in 4,
+then Pell and the cattle problem in 5.\\
+6 & Chapter 5. M\"obius inversion and the finite Fourier transform.\\
+7 & Chapters 10--11. Three approaches to reciprocity, Jacobi descent,
+and a complete Solovay--Strassen test.\\
+8 and 9 & Chapters 11--12. Prime tests, certificates, and factoring in 8,
+then RSA and proof of work in 9.\\
+\bottomrule
+\end{tabularx}
+
+For a first experiment with Notebook~7, write down the nonzero squares
+modulo $7$. Use them to decide whether $3$ is a square, then reverse
+the question and ask whether $7$ is a square modulo $3$. Compare your
+two answers with the first cell. At the end of the notebook you can
+choose a candidate and a base yourself. For $561$, predict whether
+bases $2$ and $5$ will give the same verdict before running them.
 
 \begin{checkpoint}
 \textbf{Opening prompt.} What is the largest square tile that covers a

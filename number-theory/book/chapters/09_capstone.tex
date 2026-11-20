@@ -16,12 +16,17 @@ Projects E--N introduce further applications, history, and theory.
 Each of the new options has a required core and an optional extension.
 The core should fit the four-to-six page exposition described below;
 an extension is an opportunity to go further after completing it.
+For Projects A--D, the main tools already appear in Chapters~3, 5,
+7 and 8, respectively. For Project L, read Chapter~10 and run Notebook~7
+first. For Project E, Chapter~12 supplies a worked RSA calculation
+that you can use as a model for one of your own.
+
 Preparation notes identify useful background, including material that
 can be learned as part of the project. Programming is optional unless
 you choose an extension that calls for it.
 
 \subsection*{A. Rational approximation and Pell equations}
-Choose a nonsquare $d$. Compute the continued fraction of $\sqrt d$, identify convergents that solve $x^2-dy^2=\pm1$, and prove at least one recurring pattern. Include a number-line or lattice illustration.
+Choose a positive nonsquare integer $d$. Compute the continued fraction of $\sqrt d$, identify convergents that solve $x^2-dy^2=\pm1$, and prove at least one recurring pattern. Include a number-line or lattice illustration.
 
 \subsection*{B. Symmetry, orbits, and divisibility}
 Generalize necklace counting to length $n$. Classify possible orbit sizes for one composite $n$, explain stabilizers in concrete language, and derive a divisibility identity. Section~\ref{sec:mobius-inversion} supplies a formula for every length. As a bonus extension, choose another poset from Section~\ref{sec:poset-inversion} and explain what its inverse counts.
@@ -30,7 +35,18 @@ Generalize necklace counting to length $n$. Classify possible orbit sizes for on
 Visualize Pascal's triangle modulo $p$. Develop and prove a digit rule (Lucas's theorem is the natural destination), then explain how Kummer's carry rule and the visual pattern encode the same arithmetic.
 
 \subsection*{D. Prime-counting laboratory}
-Compare $\pi(x)$ with $x/\log x$, $\operatorname{Li}(x)$, and the Chebyshev bounds over a range your computer can handle. Explain which plots are evidence and which claims are proved. Reconstruct one link in Chebyshev's proof in full detail.
+Read Chapter~8 and use Notebook~3. Compare $\pi(x)$ with $x/\log x$,
+the logarithmic integral, and the Chebyshev bounds over a range your
+computer can handle. Here the logarithmic integral\index{logarithmic integral} means the area under
+$1/\log t$ from $2$ to $x$, written $\operatorname{Li}(x)=\int_2^x
+dt/\log t$. Its starting value is zero. You can estimate the area
+without calculus. On each unit interval $[j,j+1]$ use a rectangle of
+height $1/\log(j+1/2)$, then add the areas. Since the curve decreases,
+the rectangles using the right endpoints give a lower bound and those
+using the left endpoints give an upper bound. Halve the width and see
+how much the estimate changes. Explain which plots are evidence and which claims are proved. Reconstruct one link in Chebyshev's proof in full detail. For an optional
+comparison, use the finite Euler product in Section~\ref{sec:euler-product}
+to explain what lower bound it gives at each power of two on your graph.
 
 \begin{capstoneproject}
 \subsection*{E. RSA: construction, correctness, and weaknesses}
@@ -55,6 +71,14 @@ from an argument about the difficulty of recovering a message.
 \textbf{Extension.} Implement the example using repeated squaring, or
 explain why $\operatorname{lcm}(p-1,q-1)$ can replace $\varphi(n)$ when
 choosing $d$.
+
+Chapters~\ref{chap:primality}--\ref{chap:cryptography} now develop this
+background. If these chapters have been taught, choose a new numerical
+example and add an argument beyond their worked examples: for instance,
+prove how two RSA moduli sharing a prime can both be factored by one
+gcd, or reconstruct a broadcast attack with a small public exponent
+using CRT and an exact integer root. State every hypothesis needed
+for the attack; a summary of the chapter alone is not a final project.
 
 \textbf{Starting point.}
 \href{https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/resources/mit18_781s12_lec6/}{MIT 18.781 notes on primality, factoring, and RSA}.
@@ -176,7 +200,7 @@ cyclicity of $\F_p^\times$ is useful for the main criterion.
 and define a Carmichael number as a composite $n>1$ for which
 $a^{n-1}\congr1\pmod n$ for every $a$ relatively prime to $n$.
 Prove that $561=3\cdot11\cdot17$ has this property. Prove Korselt's
-criterion: a composite integer $n$ is Carmichael exactly when it is
+criterion\index{Korselt's criterion}: a composite integer $n$ is Carmichael exactly when it is
 squarefree and $p-1\divides n-1$ for every prime divisor $p$ of $n$.
 Use the criterion to check further examples and explain why passing a
 Fermat test does not certify primality.
@@ -191,7 +215,7 @@ for other Carmichael numbers.
 \end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{K. Gaussian integers and sums of two squares}
+\subsection*{K. Gaussian integers and sums of two squares}\index{Gaussian integers}\index{sums of two squares}
 \textbf{Preparation.} Complex-number arithmetic, the Euclidean algorithm,
 and unique factorization in the ordinary integers.
 
@@ -214,20 +238,26 @@ factorizations yield different representations of the same integer.
 
 \begin{capstoneproject}
 \subsection*{L. Quadratic reciprocity}
-\textbf{Preparation.} Congruences modulo primes and Euler's criterion.
-This is an ambitious option centered on a substantial proof.
+\textbf{Preparation.} Congruences modulo primes and
+Chapter~\ref{chap:reciprocity}, which develops three proofs and the
+Jacobi algorithm.
 
-\textbf{Core.} Define the Legendre symbol and state quadratic reciprocity
-for distinct odd primes. Present one complete proof, developing the
-lemmas it needs; a route through Gauss's lemma and lattice-point counting
-is a natural choice. Explain the roles of the supplementary laws for
-$-1$ and $2$, and use reciprocity to decide several explicitly chosen
-quadratic-residue questions. Make clear which results are proved in the
-project and which established facts are being quoted.
+\textbf{Core.} Compare two proofs by identifying what each counts or
+transforms, and supply a new, fully labeled worked example for each.
+Develop one further result with a complete proof. One possibility is
+to count the passing Solovay--Strassen bases for $n=p^2$, for an odd
+prime $p$, using the reduction map from units modulo $p^2$ to units
+modulo $p$. Check your formula in Notebook~7. A fourth proof of
+reciprocity from an additional source is another option.
+The generalized Zolotarev lemma is available as a course result in
+Exercise~10.18 and its solution in Appendix~E. Explain
+precisely which lemmas come from the course and where the project's
+new argument begins. Include a factorization-free symbol computation
+and explain why Jacobi $+1$ alone does not certify a square.
 
-\textbf{Extension.} Compare the main idea with a second proof, or explain
-the Jacobi symbol and why a Jacobi symbol of $1$ does not always imply
-that a number is a square modulo a composite modulus.
+\textbf{Extension.} Investigate the distinction between deciding a
+Legendre symbol and finding a square root modulo a prime. State the
+hypotheses and prove the correctness of any root-finding procedure used.
 
 \textbf{Starting point.}
 \href{https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/resources/mit18_781s12_lec9/}{MIT 18.781 notes on quadratic residues and reciprocity}.
@@ -259,6 +289,7 @@ has more than one lift.
 
 \begin{capstoneproject}
 \subsection*{N. Farey fractions and Ford circles}
+\index{Farey fractions!neighbors and mediants}\index{Ford circles}
 \textbf{Preparation.} Reduced fractions, B\'ezout's identity, and
 elementary coordinate geometry. This is a particularly visual option.
 
@@ -274,7 +305,9 @@ arithmetic and the geometry.
 
 \textbf{Extension.} Connect the construction to continued fractions,
 or prove that the Stern--Brocot tree contains every positive rational
-number exactly once.
+number exactly once. For an analytic direction, try the
+\hyperref[aside:farey-averages]{Farey averages} from Chapter~5 on a
+function of your choice.
 
 \textbf{Starting point.}
 \href{https://www.maths.ed.ac.uk/~v1ranick/papers/ford.pdf}{L. R. Ford,

@@ -1,0 +1,55 @@
+\section{Exercises}
+\label{sec:cryptography-exercises}
+\begin{exercisebox}
+\small
+\begin{enumerate}
+ \item For $p=11$, $q=17$, and $e=7$, compute $n$, $\varphi(n)$,
+ and the least positive private exponent $d$ modulo $\varphi(n)$.
+ Encrypt and decrypt $m=42$ and the nonunit message $m=11$.
+ \exlevel{Fluency}
+ \item Prove RSA correctness using
+ $ed\congr1\pmod{\operatorname{lcm}(p-1,q-1)}$. For $p=61,q=53,e=17$,
+ find the least positive $d$ under this condition and compare it
+ with $2753$. \exlevel{Reasoning}
+ \item If $n=pq$ with distinct primes, show that knowledge of both
+ $n$ and $\varphi(n)$ gives $p+q$ and hence the factorization of $n$
+ by a quadratic equation. Apply this to $n=3233$, $\varphi(n)=3120$.
+ \exlevel{Reasoning}
+ \item Starting with ciphertext $2790$ in the chapter's small RSA
+ example, verify the change to $3017$ and the decrypted message $130$.
+ Explain why this is a weakness of raw RSA even without a factoring
+ algorithm. \exlevel{Fluency}
+ \item An encrypted message is known to be one of twenty specified
+ short messages. Describe an attack on deterministic raw RSA and
+ explain why the public encryption exponent is enough to carry it out.
+ \exlevel{Reasoning}
+ \item A toy $16$-bit hash puzzle accepts integers $h\le255$.
+ Calculate the success probability, expected number of trials, and
+ chance of at least one success in $256$ independent trials. Repeat
+ the first two calculations for target $254$. \exlevel{Fluency}
+ \item In the $256$-bit model, what happens at targets $T=0$ and
+ $T=2^{256}-1$? Why is replacing $T+1$ by $T$ incorrect?
+ \exlevel{Reasoning}
+ \item For a puzzle requiring $12$ initial zero bits, find the least
+ number of independent trials giving at least $95\%$ success probability.
+ Compare with the mean. What changes if the same candidate is hashed
+ repeatedly? \exlevel{Reasoning}
+ \item Reproduce the genesis-block check in Notebook~9. Identify
+ the header's six fields and explain the byte reversal used in the
+ displayed hash. Is checking this single header a verification of
+ every transaction rule or of the entire chain? \exlevel{Exploration}
+ \item A miner raises the target in \texttt{nBits} until the current
+ hash passes. Explain why this does not necessarily produce a valid
+ block. Explain also why exhausting the nonce field does not exhaust
+ the space of candidate headers. \exlevel{Reasoning}
+ \item Two valid competing chains share a prefix. One adds blocks
+ with total work $A$, the other with total work $B>A$. Which has the
+ stronger work claim? Does an unusually tiny hash at a fixed target
+ earn a larger contribution? Can work authorize an invalid spend?
+ \exlevel{Reasoning}
+ \item Run the bounded toy puzzle with several different prefixes.
+ Record first-success counts, including any budget failures. Separate
+ what your observations show from the independent-output assumption
+ used to derive the geometric distribution. \exlevel{Exploration}
+\end{enumerate}
+\end{exercisebox}

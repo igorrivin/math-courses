@@ -5,10 +5,11 @@ This folder contains an adaptable one-semester introductory number theory course
 ## Files
 
 - `main.tex`: master LaTeX source.
-- `chapters/`: course design, nine teaching chapters, appendices on matrix
+- `chapters/`: course design, twelve chapters (including the capstone menu), appendices on matrix
   algebra, Gosper's continued-fraction arithmetic, and Venus's astronomical
-  cycles, finite fields and division rings, selected solutions, and reference sheets.
-- `notebooks/`: six optional SageMath/Jupyter labs. The first includes the
+  cycles, finite fields and division rings, hints or solutions to each numbered exercise, and reference sheets.
+- `figures/portraits/` contains the ten archival illustrations for the biographical boxes. Each caption links to its source. The [illustration credits](figures/portraits/credits.toml) record the collection, rights, and exact image used.
+- `notebooks/`: nine optional SageMath/Jupyter labs. The first includes the
   sieve, extended-Euclidean/convergent correspondence, alternating bounds,
   Khinchin--Levy experiments, Gosper's homographic matrix updates, and exact
   Pell/Archimedes calculations. Its Pell and cattle cells also run unchanged
@@ -23,10 +24,29 @@ Run from this folder:
 latexmk -pdf main.tex
 ```
 
-If `latexmk` is unavailable, run `pdflatex -interaction=nonstopmode
--halt-on-error main.tex` three times to resolve the contents and references.
+For a manual build, run `pdflatex main.tex`, then `makeindex main.idx`,
+then `pdflatex main.tex` twice to resolve the contents, index, and references.
+After repagination, rerun `makeindex main.idx` and `pdflatex main.tex` if
+any index entries have moved.
 Copy the finished `main.pdf` to `patterns_proofs_primes.pdf` and to
 `../website/public/course-packet.pdf` together.
+
+## Cover
+
+The [front cover](cover/front-cover.pdf) is the first page of the reading edition. A [300 dpi PNG](cover/front-cover.png) is available for catalogs, and a [one-page paperback wrap](cover/paperback-wrap.pdf) includes the back and spine.
+
+The cover draws the Ford circles from capstone project N. The circle at a reduced fraction $a/b$ touches the number line there and has radius $1/(2b^2)$. The front shows the proper fractions with denominators through 20, cropped between $1/4$ and $2/3$. On the back, the circle at the mediant $2/5$ touches both $1/3$ and $1/2$. The circles, engraved lines and lettering are vectors. The embedded typefaces are Cochineal and TeX Gyre Heros.
+
+The paperback example uses the book’s 8.5 × 11 inch trim and standard color on white paper. The current manuscript has 193 pages, which KDP rounds to 194. This gives a 0.436888-inch spine and a 17.686888 × 11.25 inch spread, including 0.125 inch of bleed at each outer edge. The back reserves 2 × 1.2 inches for the printer’s barcode. The source reads the dimensions and page count from the interior PDF. [KDP cover dimensions](https://kdp.amazon.com/en_US/help/topic/G201953020) · [Page count](https://kdp.amazon.com/en_US/help/topic/G202145060) · [Barcode placement](https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW)
+
+To rebuild the artwork from this directory, use Python with ReportLab and pypdf, TeX Live for its fonts, and Poppler for the PNG.
+
+```sh
+python3 cover/make_cover.py --interior patterns_proofs_primes.pdf
+pdftoppm -png -singlefile -r 300 cover/front-cover.pdf cover/front-cover
+```
+
+For a new print edition, pass its final interior to the same script. The `--stock` option selects the KDP paper and ink combination. Use `--spine-inches` for a printer-supplied spine and `--trim WIDTH_IN HEIGHT_IN` when the interior includes unmarked bleed. Use `--output DIRECTORY` to keep an alternate printer’s files separately.
 
 The source uses standard TeX Live packages: TikZ, tcolorbox, amsmath, hyperref, booktabs, and related dependencies.
 
@@ -54,10 +74,100 @@ projects share the same proof requirement.
 - **Undergraduate seminar:** keep the full sequence and ask students to complete omitted estimates and Kummer's theorem details.
 - **Student edition:** remove `\input{chapters/solutions}` from `main.tex` before compiling.
 
-The notebooks use the SageMath kernel. The second and sixth run unchanged
+The notebooks use the SageMath kernel. The second, sixth, seventh, eighth, and ninth run unchanged
 in standard Python too; their marked `.sage` sources are converted and mirrored
 to the website by `python3 scripts/sync-notebooks.py` from the repository root.
 Some commands in the other notebooks require Sage.
+
+## Historical notes and index
+
+Ten illustrated notes introduce the mathematicians where their arguments enter the book. The linked index of people and subjects appears in the contents and at the back. Chapter 5 uses Möbius inversion on Farey fractions to connect smooth quadrature errors with the prime number theorem and the Riemann hypothesis. The cosine example needs only divisor sums and a regular polygon.
+
+## Euler products and prime counting
+
+Chapter 2 builds the finite Euler product from unique factorization, bounds it below by a harmonic number, and obtains a lower bound for the number of primes up to a power of two. Varying the exponent gives the zeta function and Euler’s proof of infinitude. Chapter 8 returns to the product after Chebyshev’s estimate and follows the prime-power coefficients to the prime number theorem. Notebook 3 computes the finite products and harmonic numbers with exact rational arithmetic.
+
+## Quadratic reciprocity
+
+Chapter 10 adds the Legendre symbol, Euler's criterion, Gauss's lemma,
+and both supplements, followed by three complete proofs:
+
+- Zolotarev: signs of multiplication permutations and illustrated row,
+  column, and CRT-diagonal grids, with the inversion count proved.
+- Eisenstein: the floor-sum parity lemma and an illustrated partition of
+  the lattice rectangle, including why no point lies on the diagonal.
+- Gauss sums: the canonical positive exponential, twisting, the exact
+  phase for every odd modulus via Schur's Fourier-matrix proof, and the
+  CRT deduction of reciprocity. The matrix prerequisites are developed
+  in the section; the historical attribution distinguishes Gauss's
+  evaluation from Schur's proof of it.
+
+The Jacobi section proves the extended laws, demonstrates why +1 need
+not mean a square, and supplies a factoring-free Python algorithm with
+its invariant, termination argument, and complete trace. There are 18
+exercises and worked solutions, including the generalized Zolotarev lemma.
+Notebook 7 runs in SageMath or standard Python and accompanies all three
+proofs. Its final lab builds Solovay–Strassen from the Jacobi algorithm
+and modular exponentiation. Students can choose one base, draw independent
+random bases, or count every passing base for 561. Floating-point Gauss sums are explicitly distinguished from the
+exact theorem. The capstone option now asks for work beyond the chapter.
+
+Sources: `chapters/10_quadratic_reciprocity.tex`,
+`chapters/reciprocity_gauss_sums.tex`, `chapters/reciprocity_jacobi.tex`,
+`chapters/reciprocity_exercises.tex`, `chapters/reciprocity_solutions.tex`,
+and `notebooks/07_quadratic_reciprocity.sage`.
+Run `python3 scripts/check-quadratic-reciprocity.py` from the repository
+root to check the algorithm against independent small-modulus oracles,
+grid permutations, floor counts, Fourier determinants, and Gauss sums.
+The new chapter is appended before the appendices to preserve earlier
+chapter and appendix destinations used by public links.
+
+## Primality, factoring, and cryptographic applications
+
+Chapter 11 separates compositeness witnesses, probable primes, primality
+certificates, and proper factors. It proves repeated squaring, the complete
+Solovay–Strassen half-bound, prime acceptance in Miller–Rabin, and Lucas's
+order criterion. Rabin's quarter-bound and the AKS polynomial-time theorem
+are explicitly quoted rather than presented as proved here. Fermat's
+difference-of-squares method, Pollard's p−1, and Pollard's rho have worked
+examples and bounded notebook implementations. The elliptic-curve preview
+uses one exact doubling calculation modulo 35 to show how a failed inverse
+reveals a factor; it does not attempt a full ECM treatment. Sixteen exercises
+and solutions accompany Notebook 8.
+
+Chapter 12 develops RSA, proves correctness for all residues including
+nonunits, and explains why deterministic raw RSA is not a complete secure
+encryption scheme. A separate Bitcoin treatment covers the 80-byte header,
+double SHA-256, inclusive target comparison, geometric search model, nonce
+exhaustion, target adjustment, and accumulated work versus block count.
+Notebook 9 checks every residue for the small RSA key, runs a bounded toy
+hash puzzle, and reconstructs Bitcoin's historical genesis header. Twelve
+exercises have worked solutions. The full course packet includes those
+solutions, following the existing convention; the student-edition switch
+above removes all solution sections together.
+
+Notebooks 8 and 9 use only the Python standard library. All nine numbered
+notebooks have also run from the first cell in fresh SageMath 10.9 kernels.
+To repeat the Sage check, run the following in a Sage environment from the
+repository root.
+
+```sh
+python scripts/check-sage-notebooks.py --output-dir /tmp/number-theory-notebooks \
+  number-theory/book/notebooks/[0-9][0-9]_*.ipynb
+```
+
+Generate and mirror the notebooks with
+`python3 scripts/sync-notebooks.py`. Run
+`python3 scripts/check-primality-cryptography.py` for independent small-input
+arithmetic checks, printed-code agreement, certificate checks, RSA round trips,
+and the exact genesis hash. These are implementation checks, not proofs of
+cryptographic security or the random-hash model.
+
+Editable sources: `chapters/11_primality_factoring.tex`,
+`chapters/factoring_methods.tex`, `chapters/primality_exercises.tex`,
+`chapters/12_cryptography.tex`, `chapters/cryptography_exercises.tex`,
+`chapters/primality_crypto_solutions.tex`, and Notebooks 8–9. Public links use
+`chapter.11` and `chapter.12`; earlier chapter and appendix anchors remain.
 
 ## Early-course lecture alignment
 
@@ -78,7 +188,7 @@ Some commands in the other notebooks require Sage.
   prefix conjugation, integer-state bounds, and unique reduced predecessors.
   Worked examples include the periods of square roots, a prefix that can
   be absorbed into a pure period, and reversal of a period by conjugation.
-  Exercises 20--26 and their selected solutions reinforce these arguments.
+  Exercises 20--26 and their solutions reinforce these arguments.
   The chapter then proves the square-root palindrome, the exact identity
   `p_(n-1)^2 - D*q_(n-1)^2 = (-1)^n*Q_n`, and the return condition
   `Q_n = 1` exactly at multiples of the least period length. These identify
@@ -163,7 +273,7 @@ Some commands in the other notebooks require Sage.
   size lemmas, then gives Witt's argument. Centralizers are treated as
   division rings, without assuming their commutativity. References include
   Witt's original paper, Weil's *Basic Number Theory*, Chapter I, §1, and
-  Milne's field-theory notes. There are 18 exercises with selected solutions,
+  Milne's field-theory notes. There are 18 exercises with solutions,
   retaining the original six extension/Fibonacci exercises as 1–6.
   This appendix remains an optional route following Chapters 4–7.
 - Editable sources are `chapters/finite_fields.tex` (the main route and

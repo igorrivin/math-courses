@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.8in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,fancyhdr,hyperref}
+\usepackage[most]{tcolorbox}
+\definecolor{ink}{HTML}{17243A}
+\definecolor{teal}{HTML}{2A8C82}
+\definecolor{violet}{HTML}{6750A4}
+\color{ink}
+\hypersetup{colorlinks=true,linkcolor=violet,urlcolor=teal,pdfauthor={Igor Rivin}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{leftmargin=*,itemsep=3pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Chance, Data, and Decisions}
+\fancyhead[R]{\small Individual projects}
+\fancyfoot[C]{\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtcolorbox{notebox}{colback=teal!5,colframe=teal,boxrule=.6pt,arc=1mm,breakable}
+\newcommand{\project}[2]{\subsection*{#1. #2}}
+\newcommand{\Normal}{\mathcal N}
+\newcommand{\rubricrow}[4]{#1 & #2 & #3 & #4\\[5pt]}

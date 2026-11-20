@@ -1,5 +1,5 @@
 \section{Fibonacci residues: why the pattern must repeat}
-\label{sec:fibonacci-periodicity}
+\label{sec:fibonacci-periodicity}\index{Fibonacci period $\pi(m)$}
 
 Set $F_0=0$, $F_1=1$, and $F_{n+2}=F_{n+1}+F_n$. Modulo an integer
 $m\ge2$, the next term depends on the previous \emph{two} terms.
@@ -14,6 +14,11 @@ But finiteness alone only gives eventual periodicity. Here we can do better:
  T^{-1}(u,v)=(v-u,u)\pmod m.
 \]
 Every step has a unique predecessor, using only subtraction.
+
+We will write $\pi(m)$ for the least period of the Fibonacci sequence
+modulo $m$. Here the argument is the modulus of a recurrence. Chapter~8
+uses the same traditional letter for a different function, the count of
+primes up to a given bound.
 
 \begin{theorem}[Fibonacci periodicity from the starting pair]
 For every $m\ge2$, the Fibonacci sequence modulo $m$ is periodic from

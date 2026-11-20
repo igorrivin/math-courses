@@ -1,0 +1,315 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=.72in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{xcolor,enumitem,fancyhdr,hyperref}
+
+\definecolor{ink}{HTML}{222834}
+\definecolor{indigo}{HTML}{25355D}
+\definecolor{muted}{HTML}{505A6B}
+\definecolor{keyink}{HTML}{205D52}
+\definecolor{rulegray}{HTML}{BBC2CB}
+\color{ink}
+\newcommand{\edition}{\ifanswers Instructor key\else Student quiz\fi}
+\hypersetup{colorlinks=true,linkcolor=indigo,
+  pdftitle={Hypothesis Testing | \edition},pdfauthor={Igor Rivin}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlist[enumerate]{label=(\alph*),leftmargin=1.7em,
+  itemsep=6pt,topsep=5pt,parsep=2pt}
+
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\partpts}[1]{\unskip\nobreak\hspace{.3em}%
+  \mbox{\small\color{muted}(#1 points)}}
+\newcommand{\problem}[4]{\par\addvspace{8pt}%
+  {\large\bfseries\color{indigo}#1.\ #2}\hfill
+  {\small\color{muted}\textbf{#3 points} $\cdot$ about #4 minutes}\par\nobreak}
+\newcommand{\credit}[1]{\par{\small\color{muted}\textit{Credit.} #1}}
+\newcommand{\writinglines}[1]{\par\nobreak\noindent
+  \textcolor{rulegray}{\vbox{\offinterlineskip
+    \leaders\vbox to .3in{\vfil\hrule width \linewidth height .3pt}%
+    \vskip\dimexpr .3in*#1\relax}}\par}
+\NewDocumentEnvironment{solution}{m+b}{%
+  \ifanswers
+    \par\begingroup\color{keyink}\textbf{Solution.} #2\par\endgroup
+  \else
+    \writinglines{#1}
+  \fi
+}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Hypothesis testing}
+\fancyhead[R]{\small\color{muted}Chance, Data, and Decisions}
+\fancyfoot[L]{\footnotesize\color{muted}\edition}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of \pageref*{quiz-last-page}}
+\renewcommand{\headrulewidth}{.3pt}
+
+\begin{document}
+
+{\LARGE\bfseries\color{indigo}Hypothesis Testing}\par
+{\small\color{muted}50 minutes \quad $\bullet$ \quad 50 points
+  \quad $\bullet$ \quad \edition}\par
+\ifanswers
+  \textbf{Grading.} Give method credit when a student carries an earlier
+  arithmetic error into a later part.\par
+\else
+  \smallskip
+  \textbf{Name}\ \rule{.50\linewidth}{.4pt}\hfill
+  \textbf{Date}\ \rule{.20\linewidth}{.4pt}\par
+\fi
+\textbf{Instructions.} Show your reasoning. Exact fractions are welcome.
+All needed table values are supplied. Allow five minutes to check your work.
+
+\problem{1}{Eight correct out of ten}{16}{13}
+A listener hears ten pairs of tones. In each pair, a fair coin decides which
+tone plays first. The listener correctly picks the higher tone in eight pairs.
+Under $H_0$, the listener guesses independently on every pair. The lab planned
+to test for better-than-chance performance. Let $X$ be the number correct.
+You may use $\binom{10}{8}=45$ and $2^{10}=1024$.
+\begin{enumerate}
+  \item Compute the probability of exactly the observed score under $H_0$.
+  Then compute the $p$-value for the planned test. Write the event for each
+  probability. \partpts{4}
+  \begin{solution}{3}
+    Under guessing, $X\sim\mathrm{Binomial}(10,1/2)$. Higher scores favor
+    the alternative, so scores of 8, 9, and 10 all count toward the $p$-value.
+    \[
+      \begin{aligned}
+        \Prob(X=8\mid H_0)   &=\frac{45}{1024}\approx0.04395,\\[2pt]
+        \Prob(X\ge8\mid H_0) &=\frac{45+10+1}{1024}
+                              =\frac{56}{1024}\approx0.05469.
+      \end{aligned}
+    \]
+    \credit{One point each for the two events and the two corresponding values.}
+  \end{solution}
+
+  \item At the $5\%$ level, what decision should the lab make? What can it
+  conclude about this listener's ability? \partpts{3}
+  \begin{solution}{2}
+    Since $56/1024>0.05$, fail to reject $H_0$. Eight correct answers fall
+    short of the lab's threshold for evidence of better-than-chance hearing.
+    Whether the listener can hear the difference is still an open question.
+    \credit{One point each for the comparison, the decision, and its meaning for the listener.}
+  \end{solution}
+
+  \item The listener says, “Given my score, the $p$-value is the chance I was
+  guessing.” Write the listener's proposed probability in symbols. Then give
+  an accurate one-sentence interpretation of the $p$-value in this experiment.
+  \partpts{4}
+  \begin{solution}{3}
+    The listener is describing $\Prob(H_0\mid X=8)$. If the listener guessed
+    on every pair, the chance of getting eight or more correct in ten such
+    trials would be about $5.47\%$.
+    \credit{One point each for the listener's conditional probability, the
+    guessing assumption, the inclusive tail event, and the value in context.}
+  \end{solution}
+
+  \item You now learn that this listener was drawn at random from a pool in
+  which nine in ten listeners guess. An exact score of eight is six times as
+  likely for a listener in the other group as for a guesser. Given the score
+  of eight, what is the probability this listener is a guesser? \partpts{5}
+  \begin{solution}{3}
+    The two groups start in the ratio $9:1$. If $L$ is the probability of
+    exactly eight correct for a guesser, the corresponding probability in
+    the other group is $6L$. Bayes' rule gives
+    \[
+      \Prob(H_0\mid X=8)=\frac{9L}{9L+6L}=\frac{3}{5}=60\%.
+    \]
+    \credit{Prior odds or weights, 1. Weights for the exact score, 2.
+    Normalization, 1. Final probability, 1.}
+  \end{solution}
+\end{enumerate}
+
+\newpage
+\problem{2}{The result chosen for the report}{12}{10}
+An engineer tests whether each of 20 keyboard layouts changes average typing
+speed compared with a standard layout. Each comparison uses a fresh group of
+typists. The tests are independent. Suppose
+all 20 null hypotheses are true and each test's $p$-value is uniform on
+$[0,1]$. The engineer reports only the smallest of the 20 values. It is $0.03$.
+\begin{enumerate}
+  \item Suppose layout A had been chosen before testing. What was the chance
+  its $p$-value would be $0.03$ or smaller? Across the 20 layouts, how many
+  such $p$-values would you expect? \partpts{3}
+  \begin{solution}{4}
+    The uniform null distribution gives $\Prob(p_A\le0.03)=0.03$.
+    Adding that probability over the 20 layouts gives an expected count
+    of $20(0.03)=0.6$ per batch of 20. A single batch has an integer count.
+    \credit{Single-test probability, 1. Expected-count calculation and value, 2.}
+  \end{solution}
+
+  \item For the engineer's actual reporting rule, find the probability that
+  the reported $p$-value would be $0.03$ or smaller. Show where independence
+  enters. At the $5\%$ level, would this calculation justify rejecting the
+  claim that all 20 nulls hold? You may use $0.97^{20}\approx0.544$.
+  \partpts{5}
+  \begin{solution}{5}
+    The minimum exceeds $0.03$ precisely when all 20 values exceed $0.03$.
+    Each exceeds it with probability $0.97$. By independence,
+    \[
+      \Prob\!\left(\min_{1\le j\le20}p_j\le0.03\right)
+      =1-\Prob(p_1>0.03,\ldots,p_{20}>0.03)
+      =1-0.97^{20}\approx0.456.
+    \]
+    Under the joint null, about 46\% of searches this size produce a minimum
+    at least this small. The search therefore falls short of the $5\%$ threshold.
+    \credit{Complement event, 1. Single-test probability and independence
+    product, 2. Numerical result, 1. Search-wide decision, 1.}
+  \end{solution}
+
+  \item A colleague gives the reported layout a $97\%$ chance of another
+  significant result. An independent team now repeats just that comparison
+  at the $5\%$ level. Under the assumptions above, what is the chance of
+  significance in the repeat? Explain how you obtained it. \partpts{4}
+  \begin{solution}{5}
+    The selected layout has a true null under the stated assumptions. The
+    fresh test is independent of the selection, so its $p$-value again has
+    the uniform null distribution. Its chance of being at most $0.05$ is
+    $5\%$. The colleague obtained $97\%$ by subtracting the old $p$-value
+    from one, a calculation that uses only the original data.
+    \credit{True null for the selected layout, 1. Independent repeat, 1.
+    Correct new threshold event, 1. Probability, 1.}
+  \end{solution}
+\end{enumerate}
+
+\newpage
+\problem{3}{Is the bottle filler on target?}{12}{13}
+A machine is set to fill bottles to a mean of $250$ mL. Nine fill volumes
+are independent observations from a normal population with unknown standard
+deviation. Their sample mean is $248$ mL and their sample standard deviation
+is $3$ mL. Before sampling, the lab chose to test for a departure in either
+direction at the $5\%$ level.
+
+\begin{center}
+  {\small Upper-tail probabilities for a reference variable $W$}\par
+  \small\begin{tabular}{lrr}
+    \toprule
+    Distribution of $W$ & $\Prob(W\ge1)$ & $\Prob(W\ge2)$ \\
+    \midrule
+    Standard normal & 0.1587 & 0.0228 \\
+    Student's $t$ with 8 degrees of freedom & 0.1733 & 0.0403 \\
+    Student's $t$ with 9 degrees of freedom & 0.1717 & 0.0383 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{enumerate}
+  \item State $H_0$ and $H_1$ for the population mean $\mu$. Use $s/\sqrt n$
+  to estimate the standard error of the sample mean. How many estimated
+  standard errors above or below target is the sample mean? Give the signed
+  statistic. \partpts{4}
+  \begin{solution}{4}
+    The hypotheses are $H_0\colon\mu=250$ mL and $H_1\colon\mu\ne250$ mL.
+    The estimated standard error is $3/\sqrt9=1$ mL. The sample mean is
+    two estimated standard errors below target, giving
+    \[
+      t_{\rm obs}=\frac{\bar x-250}{s/\sqrt n}=\frac{248-250}{1}=-2.
+    \]
+    \credit{One point each for the two hypotheses, estimated standard
+    error, and signed statistic.}
+  \end{solution}
+
+  \item Which row of the table gives the null distribution of this statistic?
+  Give the degrees of freedom and explain why estimating the population
+  standard deviation from the nine bottles matters here. \partpts{3}
+  \begin{solution}{4}
+    Use Student's $t$ with $n-1=8$ degrees of freedom. The denominator
+    contains the sample standard deviation, which varies across samples.
+    Under the independent normal model, this gives the statistic heavier
+    tails than the standard normal. The eight degrees of freedom arise
+    because the nine deviations from the sample mean sum to zero.
+    \credit{Student's $t$, 1. Degrees of freedom, 1. Explaining the
+    estimated scale in the denominator, 1.}
+  \end{solution}
+
+  \item After seeing that the sample mean is below target, a technician
+  reports $p=0.0403$ and declares the filler off target. What event does
+  $0.0403$ measure here? Find the $p$-value for the lab's planned test and
+  give its conclusion. \partpts{5}
+  \begin{solution}{5}
+    By symmetry, $\Prob(T_8\le-2)=0.0403$ to table precision. That is the
+    probability of a discrepancy this far below target under $H_0$. The
+    planned test counts equally extreme discrepancies in either direction, giving
+    \[
+      \Prob(|T_8|\ge2)\approx 2(0.0403)=0.0806.
+    \]
+    This exceeds $0.05$. The lab has insufficient evidence of a mean fill
+    different from $250$ mL. Choosing the lower tail after observing the sign
+    would change the test the lab had planned.
+    \credit{Meaning of the lower tail, 1. Two-sided event, 1. Doubling and
+    value, 1. Decision and conclusion in context, 2. Accept $0.0805$
+    from an unrounded table.}
+  \end{solution}
+\end{enumerate}
+
+\newpage
+\problem{4}{A three-color spinner}{10}{9}
+A game designer claims that a spinner lands on red, blue, and gold with
+equal probabilities. In 60 independent spins it lands on red 28 times, blue
+20 times, and gold 12 times. Use Pearson's chi-squared goodness-of-fit test.
+
+\begin{center}
+  {\small Cumulative probabilities $\Prob(\chi^2_\nu\le q)$}\par
+  \small\begin{tabular}{crrr}
+    \toprule
+    Degrees of freedom $\nu$ & $q=3.2$ & $q=6.4$ & $q=12.8$ \\
+    \midrule
+    2 & 0.7981 & 0.9592 & 0.9983 \\
+    3 & 0.6382 & 0.9063 & 0.9949 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{enumerate}
+  \item Find the three expected counts under the designer's claim. Calculate
+  $Q=\sum_i(O_i-E_i)^2/E_i$, where $O_i$ and $E_i$ are the observed and
+  expected counts. Give the degrees of freedom of its approximate null
+  distribution. \partpts{4}
+  \begin{solution}{4}
+    Each expected count is $60/3=20$. The three contributions give
+    \[
+      Q=\frac{(28-20)^2}{20}+\frac{(20-20)^2}{20}
+        +\frac{(12-20)^2}{20}=3.2+0+3.2=6.4.
+    \]
+    The three counts have one fixed total and all three probabilities were
+    specified, so the reference distribution has $3-1=2$ degrees of freedom.
+    The expected counts of 20 support the chi-squared approximation.
+    \credit{Expected counts, 1. Weighted sum and value, 2. Degrees of freedom, 1.}
+  \end{solution}
+
+  \item An observer wants to count two tails because red is high and gold
+  is low. Which tail of $Q$ measures the evidence against equal probabilities?
+  Explain using the formula, find the approximate $p$-value, and give your
+  $5\%$ conclusion in context. \partpts{3}
+  \begin{solution}{4}
+    Squaring makes both the excess of red and the shortage of gold contribute
+    positively to $Q$. Larger values therefore give stronger evidence.
+    The upper-tail probability is approximately $1-0.9592=0.0408$.
+    At the $5\%$ level we reject equal color probabilities.
+    \credit{Upper tail justified by squaring, 1. Approximate $p$-value, 1.
+    Decision about the spinner, 1.}
+  \end{solution}
+
+  \item A new set of 120 independent spins gives 56 red, 40 blue, and 24 gold.
+  Compare the two experiments. What happens to the observed excess of the
+  red proportion over $1/3$, to $Q$, and to the $p$-value? \partpts{3}
+  \begin{solution}{5}
+    The excess is $28/60-1/3=2/15$ in the first experiment and
+    $56/120-1/3=2/15$ in the second. Doubling all counts doubles each
+    contribution, because $(2O_i-2E_i)^2/(2E_i)=2(O_i-E_i)^2/E_i$.
+    Thus $Q$ doubles to $12.8$. With the same two degrees of freedom the
+    upper-tail probability falls to about $1-0.9983=0.0017$. The same
+    observed discrepancy in proportions gives stronger evidence in the
+    larger sample.
+    \credit{Equal excess proportions, 1. Doubled statistic, 1. Smaller $p$-value, 1.}
+  \end{solution}
+\end{enumerate}
+
+\label{quiz-last-page}
+\end{document}

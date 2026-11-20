@@ -5,7 +5,7 @@ This folder contains an adaptable one-semester introduction to probability and s
 ## Contents
 
 - `main.tex`: master LaTeX source.
-- `chapters/`: course design, ten teaching chapters, selected solutions, and reference sheets.
+- `chapters/`: course design, twelve teaching chapters, selected solutions, and reference sheets.
 - `notebooks/`: four Python labs and a SageMath exchangeability capstone.
 - `chance_data_decisions.pdf`: compiled course packet.
 
@@ -102,8 +102,8 @@ assets.
 
 Chapter 10 is an optional exchangeability capstone following Bayesian inference.
 
-- **Probability emphasis:** teach Chapters 1-7 deeply and use Chapters 8-9 as a brief finale.
-- **Statistics emphasis:** compress counting and standard distributions, then expand sampling, estimation, testing, and Bayesian comparison.
+- **Probability emphasis:** teach Chapters 1-7 deeply and use Chapters 8-9 as a brief finale, with selected testing sections from Chapters 11-12.
+- **Statistics emphasis:** follow Chapters 7-8 with Chapters 11-12; use Bayesian inference and exchangeability as optional extensions.
 - **No-calculus version:** treat densities and continuous expectation geometrically and computationally.
 - **Student edition:** remove the solutions chapter from `main.tex` before compiling.
 
@@ -120,5 +120,65 @@ birthday-collision bound. It explicitly states its compactness input,
 proves uniqueness of the mixing law, and supplies the Bernoulli strong
 law needed for the almost-sure interpretation. Chapter 3 has a short
 preview; Chapter 9, the course guide, and the reference sheets cross-link
-the capstone. The existing 14-week core, four Python notebooks, and
-SageMath capstone are retained.
+the capstone. The 14-week framework, four Python notebooks, and SageMath
+capstone are retained; the final weeks now offer a testing-and-project route.
+
+## Hypothesis testing and individual projects
+
+Chapter 11, `chapters/11_hypothesis_testing.tex`, develops null models,
+calibrated p-values, Type I/II errors, power and sample-size planning,
+confidence-set inversion, multiplicity, randomization tests, and evaluation
+of ML claims. Chapter 12, `chapters/12_t_chi_square.tex`, develops chi-square
+and Student's t distributions, the normal-sample mean/variance decomposition,
+one-sample and paired t procedures, Welch and pooled tests, normal-variance
+inference, Pearson goodness of fit, and contingency tables. Exact and
+approximate results, sparse counts, fitted parameters, and paired classifier
+comparisons are distinguished explicitly.
+
+Section 11.2 now separates the null probability of an exact observation,
+the null tail probability defining a p-value, and the posterior probability
+of a hypothesis. It derives posterior odds as Bayes factor times prior odds,
+works the 15-of-20 coin example with two priors, and distinguishes observing
+an exact count from receiving only a threshold report. It also explains
+continuous-data likelihoods and averaging within composite alternatives.
+Exercises 1 and 4 and their solutions include Bayesian calculations;
+the original exercise numbering is retained.
+
+There are 12 exercises in Chapter 11 and 14 in Chapter 12, with worked
+answers in `chapters/testing_solutions.tex`, included in the existing
+solutions appendix. New chapters follow Chapter 10 to preserve previous
+chapter and section destinations; the teaching route is 7, 8, 11, 12.
+The course guide and reference sheets have been updated accordingly.
+
+The [project guide and rubrics](../projects/) provide nine individual choices
+and six verified OpenML datasets, plus original-source alternatives. The
+proposed rubric is 10/15/60/15 for proposal/checkpoint/report/oral explanation;
+dates, number of projects, and their course-grade weights are not invented.
+Project assessment replaces the old illustrative problem-set/quiz/lab grade
+split in the course guide.
+
+Numerical examples and exercise answers can be checked from the repository
+root with `python3 scripts/check-probability-testing.py` in an environment
+with SciPy. This verifies calculations, not the sampling assumptions or
+proofs, which still require mathematical review.
+
+Validation on 2026-11-17: the expanded packet is 120 pages, with no LaTeX
+warnings or overfull/underfull boxes. All 735 named destinations in the
+117-page testing-and-project release remain present. Numerical checks
+include exact binomial likelihood ratios, prior sensitivity, and posterior
+probabilities based on threshold reports. Keep the book and website PDF
+copies identical and verify live bytes after publishing.
+The added explanation, contents entries, revised exercises, and worked
+answers were rendered and visually reviewed. Site version 11 publishes
+the expanded PDF from source commit
+`e2b27702714473fc27bca1f6cfa1797d5ca06627`; all 32 site tests pass. The live
+download returned HTTP 200 and matches the canonical PDF exactly (SHA-256
+`52ded5ef513c2d48c7340081698499d9245f35de0fafba1fe783bad9139ec1fb`).
+Browser preview was subsequently restored through a dedicated Obscura local
+process: desktop and phone captures, viewport/overflow checks, and computed
+callout borders passed. The mobile menu was opened in a browser capture,
+and the desktop course was also inspected in Chrome. The website README
+documents the repeatable preview command and renderer limitations.
+The public book remains at
+[introproba.dimensionreducers.ai/course-packet.pdf](https://introproba.dimensionreducers.ai/course-packet.pdf);
+the new explanation has destination `subsection.11.2.1`.

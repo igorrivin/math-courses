@@ -1,0 +1,389 @@
+\input{preamble}
+\hypersetup{pdftitle={Probability projects: questions, datasets, and deliverables}}
+\begin{document}
+{\LARGE\bfseries Probability projects}\par
+{\large Questions, datasets, and deliverables}\par
+\textbf{Individual work.}\quad Course draft, 17 November 2026.
+
+\begin{notebox}
+Choose a question that you can answer carefully. Explain the probability
+model, the source of uncertainty, and the limits of your conclusion.
+A simple model, an unsuccessful prediction, or a well-supported null result
+can earn full marks. Predictive accuracy and small $p$-values are not grading
+criteria.
+\end{notebox}
+
+\section*{Choose one route}
+\begin{tabularx}{\textwidth}{@{}p{.06\textwidth}p{.51\textwidth}Y@{}}
+\toprule
+ & Question & Main tools\\\midrule
+A & How reliable are a classifier's probabilities? & Penguins; classification, calibration\\
+B & What is the cost of a false spam alarm? & Spambase; conditional errors, thresholds\\
+C & How predictable is a wine-quality score? & Red wine; regression, paired losses\\
+D & Can we predict the next day's bicycle demand? & Bike sharing; time order, forecast errors\\
+E & How stable is a fuel-economy relationship? & Auto MPG; regression, missing data\\
+F & What can a difference of penguin means tell us? & Penguins; Welch intervals, confounding\\
+G & Are shellfish categories associated with ring counts? & Abalone; contingency tables, chi-square\\
+H & When do nominal 5\% tests actually reject 5\%? & Simulated data; size, power, robustness\\
+I & Does a physical randomizer fit its advertised model? & Your own rolls; multinomial counts, power\\
+\bottomrule
+\end{tabularx}
+
+A, B, and F are good starting choices. C and E suit students comfortable
+with elementary regression. D requires care with temporal dependence.
+G and I offer substantial work with little machine learning; H emphasizes
+probability and simulation. Another topic is welcome if its proposal has
+the same mathematical depth and a feasible data source.
+
+\section*{What every project must contain}
+\begin{enumerate}
+\item \textbf{One primary question and target.} Define a population or
+data-generating model, an observational unit, and a parameter, probability,
+or predictive risk. Distinguish a question about this dataset from one
+about a wider population.
+\item \textbf{An auditable analysis.} Describe sampling, missing values,
+duplicates, exclusions, and the division of data used for exploration,
+fitting, validation, and final evaluation.
+\item \textbf{Probability or statistics that you explain.} Derive a useful
+formula or justify a procedure, then work one small example by hand.
+Connect assumptions to what the procedure estimates or tests.
+\item \textbf{Uncertainty and criticism.} Include a justified uncertainty
+analysis, an informative visual, and a
+sensitivity check. A prediction project need not manufacture a null test.
+\end{enumerate}
+
+\newpage
+\section*{Deliverables and proposed milestones}
+The following are suggested scope and timing defaults. The instructor will
+announce dates, the number of projects, and how project scores combine into
+the course grade. The separate \emph{Project rubrics} scores each project
+out of 100.
+
+\begin{tabularx}{\textwidth}{@{}p{.20\textwidth}Y r@{}}
+\toprule
+Stage & Deliverable & Points\\\midrule
+Proposal & One page: question, data/version, target, analysis and validation plan & 10\\
+Checkpoint & Two pages plus a runnable draft: data audit, baseline, preliminary result and revision plan & 15\\
+Final report & Suggested 6--8 main pages, including figures; references and technical appendices extra & 60\\
+Oral explanation & Suggested 6 minutes plus 4 minutes of questions; explain one calculation or code segment & 15\\
+\bottomrule
+\end{tabularx}
+
+A workable four-week schedule is a proposal in week 1, checkpoint in week 2,
+and report and oral explanation in week 4. A concise report can receive full
+credit; do not pad it to meet the suggested length.
+
+\textbf{Submit with the report:} code or a formula-bearing spreadsheet;
+instructions that reproduce the figures and main numbers; data provenance,
+version and retrieval date; a record of transformations; package versions
+and seeds when relevant; and a short description of assistance and sources
+used. Cite reused code and text, and be ready to explain every submitted
+step. The instructor's course policy determines which forms of assistance
+are permitted.
+
+\section*{A manageable analysis plan}
+\begin{itemize}
+\item For ML work, compare a constant or majority baseline with at most two
+model families. Logistic regression and a small tree, or linear regression
+and a small tree, are ample. No GPU, paid service, or large language model
+training is required. Use a language you know; spreadsheets are acceptable
+for suitable non-ML projects if all calculations can be reproduced.
+\item For approximately independent rows, reserve an untouched test set
+before examining associations with its outcomes. Use training/validation
+data for fitting, feature selection, preprocessing, calibration, and
+threshold choice. A suggested split is 60/20/20; modest datasets may instead
+use cross-validation within the training portion and one held-out test set.
+Record counts and seeds. Keep repeated units and duplicate predictor rows
+in one partition; explain any class-balancing choices.
+\item Time series need chronological splits. Repeated measurements require
+unit-level splits. An ordinary row bootstrap or $t$ interval assumes a
+suitable independence model; it does not repair dependence or selection bias.
+\item Compare two frozen models on the \emph{same} test cases using paired
+loss differences. Cross-validation fold scores share training data and
+must not be treated as independent observations in an ordinary $t$-test.
+\item Report effect sizes and uncertainty. Fix a primary comparison in the
+proposal. Label additional searches as exploratory and account for multiple
+testing when making a family of confirmatory claims.
+\end{itemize}
+
+\newpage
+\section*{Dataset shelf: specific, small enough to inspect}
+These OpenML IDs and versions were checked on 17 November 2026. Pin the ID,
+not just a name: copies can change columns, targets, or coding. The counts
+below refer to the specified files before your exclusions. ``Predictors''
+does not include the target. The accompanying manifest records verification
+details. Follow the source's citation and license terms.
+
+\begin{tabularx}{\textwidth}{@{}L{.24\textwidth}L{.23\textwidth}Y@{}}
+\toprule
+Dataset and access & Size and target & What to check\\\midrule
+\href{https://www.openml.org/d/42585}{Penguins: 42585, v1} & 344 rows; 6 predictors; \texttt{species} & Missing measurements/sex; \texttt{culmen} names. The authors' CSV adds \texttt{year} and calls these \texttt{bill} measurements.\\[6pt]
+\href{https://www.openml.org/d/44}{Spambase: 44, v1} & 4,601 rows; 57 predictors; \texttt{class} & 1 = spam. Old, personalized email sample; audit duplicate feature vectors.\\[6pt]
+\href{https://www.openml.org/d/40691}{Red wine: 40691, v1} & 1,599 rows; 11 predictors; \texttt{class} & Target is the ordered quality score, not a generic binary label. Parse scores numerically.\\[6pt]
+\href{https://www.openml.org/d/196}{Auto MPG: 196, v1} & 398 rows; 7 predictors; \texttt{class} & Target means miles per gallon. Horsepower is missing in 6 rows; source also has car names.\\[6pt]
+\href{https://www.openml.org/d/183}{Abalone: 183, v1} & 4,177 rows; 8 predictors; \texttt{Class\_\allowbreak number\_\allowbreak of\_\allowbreak rings} & Convert ring labels to numbers. Category I means infant, not an unknown sex.\\[6pt]
+\href{https://www.openml.org/d/42712}{Bike demand: 42712, v2} & 17,379 hourly rows; 14 other columns; \texttt{count} & Drop \texttt{casual} and \texttt{registered}. For D prefer UCI's dated \texttt{day.csv}: 731 rows.\\
+\bottomrule
+\end{tabularx}
+
+The OpenML penguin file has 10 missing sex entries plus one literal
+\texttt{\_}; the authors' CSV has 11 missing sex entries. Preserve the raw
+coding and document any recoding. In Auto MPG, OpenML's \texttt{model}
+column means model year.
+
+\textbf{Original sources and accessible CSV alternatives.}
+\begin{itemize}
+\item \href{https://allisonhorst.github.io/palmerpenguins/}{Palmer Penguins authors' documentation}
+and \href{https://github.com/allisonhorst/palmerpenguins/tree/main/inst/extdata}{CSV files}.
+Use the simplified \texttt{penguins.csv}; consult the raw data for sampling context.
+\item UCI: \href{https://archive.ics.uci.edu/dataset/94/spambase}{Spambase},
+\href{https://archive.ics.uci.edu/dataset/186/wine+quality}{Wine Quality},
+\href{https://archive.ics.uci.edu/dataset/9/auto+mpg}{Auto MPG},
+\href{https://archive.ics.uci.edu/dataset/1/abalone}{Abalone}, and
+\href{https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset}{Bike Sharing}.
+Use each page's Download link; wine CSVs use semicolons, Auto MPG uses
+whitespace and quoted names, and abalone/spam data files lack header rows.
+\end{itemize}
+Record the source file you actually use. A repository's headline metadata
+can be inconsistent: count rows, missing values, labels, and columns yourself.
+Save an unmodified local raw copy and its checksum. No raw dataset needs to
+be committed to the course repository.
+
+\newpage
+\project{A}{Are a classifier's probabilities reliable?}
+\textbf{Data:} Penguins (42585, v1), or the authors' simplified CSV.
+\textbf{Scope:} use Adelie versus Gentoo (276 rows before exclusions);
+set Gentoo = 1. Use the four physical measurements. Keeping island out of
+the primary model makes the measurement question clearer.
+
+\textbf{Core.} Compare a training-prevalence predictor with logistic
+regression and, optionally, a small tree. Keep preprocessing within the
+training data. Report a confusion matrix, Brier score, and a reliability
+plot with only a few bins and the number of cases in each bin. Use a
+held-out evaluation and show how uncertain a small test-set result is.
+
+\textbf{Probability requirement.} If $Y\sim\operatorname{Bernoulli}(p)$,
+derive $\mathbb E(Y-q)^2=p(1-p)+(q-p)^2$. Explain why calibrated probabilities
+matter even when the most likely class is unchanged. Quantify uncertainty
+for the mean Brier score, stating the independence assumption and that the
+fitted model is held fixed.
+
+\textbf{Watch for:} missingness; a tiny test set; geography and sampling
+structure; interpreting this sample as all penguins. Do not tune a
+probability calibration method on the final test cases.
+\textbf{Extension:} assess sensitivity to including island or to the split;
+label reuse of the original test set as exploratory.
+
+\project{B}{How expensive is a false spam alarm?}
+\textbf{Data:} Spambase (44, v1), 4,601 email feature vectors.
+\textbf{Question:} how does a decision threshold trade missed spam against
+legitimate messages incorrectly blocked?
+
+\textbf{Core.} Compare a constant decision with logistic regression or a
+small tree. Select a threshold using validation data and an explicitly
+chosen cost ratio, then report the final confusion matrix, false-positive
+rate, false-negative rate, precision, and their denominators. Give an
+interval for at least one conditional error rate. Audit duplicate predictor
+vectors and keep each duplicate group together when splitting.
+
+\textbf{Probability requirement.} Derive expected cost
+$c_{\rm FP}(1-\pi)\operatorname{FPR}+c_{\rm FN}\pi\operatorname{FNR}$,
+where $\pi$ is spam prevalence. Use Bayes' rule to explain how precision
+changes when prevalence changes even if conditional error rates stay fixed.
+State that this transport calculation assumes those rates remain stable.
+
+\textbf{Watch for:} the original non-spam mail contains personal vocabulary
+such as ``george'' and ``650.'' This historical collection does not establish
+modern filter performance. Zero observed errors do not imply zero error
+probability. \textbf{Extension:} compare two plausible cost ratios without
+retuning on the test set.
+
+\newpage
+\project{C}{How predictable is a wine-quality score?}
+\textbf{Data:} red wine only, OpenML 40691 v1, or UCI
+\texttt{winequality-red.csv}; 1,599 rows and 11 chemical measurements.
+
+\textbf{Core.} Treat quality as an ordered numeric score. Compare the
+training median with a simple regression and, optionally, a shallow tree.
+Report mean absolute error (MAE), the distribution of residuals, and errors
+by a few preselected score ranges. Explain the limitations of treating
+ordinal distances as equal. Audit duplicates before splitting.
+
+\textbf{Probability requirement.} On the same held-out wines, define
+$D_i=|Y_i-\widehat Y_i^{\rm baseline}|-|Y_i-\widehat Y_i^{\rm model}|$.
+Estimate $\mathbb E D$ and its uncertainty. Explain why a paired analysis
+is appropriate, and which population and fixed models that interval refers
+to. Derive why a median minimizes expected absolute loss.
+
+\textbf{Watch for:} rare extreme scores, duplicated samples, fitting on the
+test set, and interpreting prediction as a causal effect of changing a
+chemical measurement. The white-wine file is a separate collection of
+4,898 rows. \textbf{Extension:} an explicitly exploratory red-to-white
+transfer study, preserving the original units and score meaning.
+
+\project{D}{Can we predict tomorrow's bicycle demand?}
+\textbf{Data:} UCI Bike Sharing, \texttt{day.csv}, 731 dated daily rows in
+2011--2012. This dated file is the recommended starting point; the OpenML
+42712 v2 alternative contains 17,379 hourly rows and needs a different plan.
+
+\textbf{Core.} Fix a next-day forecast question. Compare yesterday's count
+or the count seven days earlier with one simple model using calendar
+features and properly lagged counts. Train on an early period, validate on
+a later period, and evaluate once on the last period. Choose and record
+date cutoffs before fitting. Report MAE and errors by month or weekday.
+
+\textbf{Probability requirement.} Explain how serial dependence changes
+the variance of an average error by writing the covariance terms. Estimate
+uncertainty with a justified time-block resampling method, or use several
+nonoverlapping evaluation periods and report their variation descriptively
+without claiming an i.i.d. confidence interval.
+
+\textbf{Watch for:} \texttt{cnt = casual + registered}; neither component is
+a forecast predictor. Actual next-day weather is also unavailable at
+forecast time. Using observed weather changes the question to retrospective
+conditional prediction. \textbf{Extension:} assess a genuine archived
+weather forecast, or compare time-ordered and random-split errors as a
+demonstration of validation choices.
+
+\newpage
+\project{E}{How stable is a fuel-economy relationship?}
+\textbf{Data:} Auto MPG (196, v1), or UCI \texttt{auto-mpg.data}; 398 cars,
+including 6 missing horsepower values. The OpenML target \texttt{class}
+is numeric fuel economy.
+
+\textbf{Core.} Preselect a question about fuel economy and weight, allowing
+model year as an additional predictor. Compare a constant predictor with
+a small regression; inspect residuals and held-out errors. Examine how
+the estimated weight relationship changes when model year is included.
+Treat origin codes as categories if used, and omit car names as predictors.
+
+\textbf{Probability requirement.} Explain what conditional mean your model
+targets and derive the least-squares slope in a one-predictor model.
+Quantify uncertainty in a coefficient or in held-out mean loss, identifying
+the assumptions for the chosen interval. Report units, not just $p$-values.
+
+\textbf{Watch for:} vintage cars are not a random sample of today's fleet;
+association is not the effect of physically reducing a car's weight.
+If horsepower is included, compare complete-case analysis with an imputation
+rule learned only on training data. Neither approach proves missingness is
+harmless. \textbf{Extension:} compare random validation with validation on
+later model years.
+
+\project{F}{A difference of means, with its assumptions visible}
+\textbf{Data:} the authors' \texttt{penguins.csv} is preferred here because
+it retains year; OpenML 42585 v1 is a smaller schema.
+
+\textbf{Core.} Within Adelie penguins, estimate the male-minus-female mean
+body-mass difference. Fix the comparison before analysis. Show the two
+distributions, sample sizes, missingness, a Welch $t$ interval, and a
+two-sided test. Interpret the estimated difference in grams. Repeat the
+comparison within an adequately represented island or year as a labeled
+sensitivity analysis; do not search for the smallest $p$-value.
+
+\textbf{Probability requirement.} Derive the variance of a difference of
+independent sample means and explain Welch's standard error. Distinguish
+exact normal-sample reasoning from a large-sample approximation. Explain
+why failing to reject equality would not establish a negligible difference.
+
+\textbf{Watch for:} sex was not randomly assigned, the sampling is localized,
+and individuals can share nesting and environmental conditions. Treat
+independent observations as a modeling approximation and discuss its limits;
+a row bootstrap has the same independence issue. State which records
+were excluded and why. \textbf{Extension:} compare pooled and stratified
+contrasts without giving either an automatic causal interpretation.
+
+\newpage
+\project{G}{Do shellfish categories have the same ring-count distribution?}
+\textbf{Data:} Abalone (183, v1), 4,177 records. The categories are M, F,
+and I (infant). The target is the number of shell rings.
+
+\textbf{Core.} Before looking at associations, define ring groups
+$\leq8$, $9$--$11$, and $\geq12$. Construct the $3\times3$ table of category
+by ring group. Show observed and expected counts, Pearson's statistic,
+degrees of freedom, and an approximate $p$-value. Report row proportions
+and an association size such as Cram\'er's $V$, so the analysis has more
+than a yes/no conclusion. Check expected counts before using the approximation.
+
+\textbf{Probability requirement.} Derive the expected counts under
+independence and explain the $(r-1)(c-1)$ degrees of freedom. Compute one
+cell's contribution by hand. Discuss why bin choices affect the question.
+
+\textbf{Watch for:} I describes life stage as well as the recorded category;
+association with an age proxy is not surprising and does not identify a
+causal sex effect. UCI notes that missing records were removed before release.
+The conventional age conversion is rings plus 1.5 years; say when you use it.
+\textbf{Extension:} compare the categorical summary with a small ring-count
+prediction model, or use a fixed-margin Monte Carlo test.
+
+\project{H}{When does a 5\% test behave like a 5\% test?}
+\textbf{Data:} generate and save reproducible simulations. No external
+dataset is needed; the distributions and seeds are part of the dataset.
+
+\textbf{Core.} Study a two-sided one-sample $t$-test of mean zero for
+$n\in\{10,30,100\}$. Compare standard normal observations, a centered
+exponential $X=E-1$ with $E\sim\operatorname{Exp}(1)$, and independent
+contamination: $X\sim .95\Normal(0,1)+.05\Normal(0,25)$, where the second
+normal parameter is variance. Use at least 2,000 independent replications
+per condition, then repeat under a stated nonzero mean shift to study power.
+
+\textbf{Probability requirement.} Derive the Monte Carlo standard error
+$\sqrt{\widehat r(1-\widehat r)/B}$ for a rejection-rate estimate from $B$
+replications. Explain exact normal calibration versus approximation, size
+versus power, and why a rejection rate near .05 is not a proof of validity.
+
+\textbf{Watch for:} using dependent random streams or confusing repetitions
+with sample size. All three proposed models have mean zero; retain this
+when implementing the null. \textbf{Extension:} compare unadjusted testing
+of 20 independent true nulls with Bonferroni correction and derive the
+familywise error probabilities.
+
+\newpage
+\project{I}{Does a physical randomizer fit its model?}
+\textbf{Data:} record 300 throws of one six-sided die, or use an instructor-
+approved randomizer with a fully specified discrete null distribution.
+Record throws in order, including an unambiguous rule for invalid throws.
+
+\textbf{Core.} Write the sampling and stopping protocol before collecting
+data. Test the uniform model using six-category Pearson goodness of fit.
+Report each face's proportion, expected counts, the statistic, five degrees
+of freedom, and an approximate $p$-value. Compare with simulation from the
+specified null. Preserve the ordered raw record and inspect runs or lagged
+patterns descriptively; fair marginal counts alone do not establish independence.
+
+\textbf{Probability requirement.} Starting from independent face indicators,
+derive a count's mean and variance and the covariance of two different face
+counts. Explain why the six standardized residuals do not provide six
+independent degrees of freedom. Simulate power against the preselected
+alternative $(.10,.10,.10,.10,.10,.50)$, and against a milder alternative of
+your choosing, reporting Monte Carlo error.
+
+\textbf{Watch for:} stopping when the result looks interesting, quietly
+discarding throws, changing bins after inspection, or treating a large
+$p$-value as proof of fairness. This is a probability-model investigation,
+not a certification of a gambling device. \textbf{Extension:} compare
+different throwing protocols, with multiplicity and dependence addressed.
+
+\section*{Before you submit}
+\begin{enumerate}
+\item Can a reader find the primary question, observational unit, target,
+and main numerical conclusion in the first page?
+\item Can you reproduce the main figure and table from the saved raw data?
+\item Does each interval or test name its assumptions, target, and reference
+distribution or resampling scheme? Are exact and approximate claims distinguished?
+\item If the result changed under a reasonable modeling choice, did you
+show that change and explain it?
+\item Have you separated exploratory findings from planned comparisons,
+and predictions or associations from causal claims?
+\item Can you explain your derivation and one numerical calculation without
+reading software output aloud?
+\end{enumerate}
+
+\section*{Reading for the statistical argument}
+The expanded course book's Chapters 11--12 develop tests, $p$-values,
+power, Student's $t$, chi-square methods, and worked exercises. For another
+reference, consult the
+\href{https://www.itl.nist.gov/div898/handbook/}{NIST/SEMATECH statistical handbook}.
+The \href{https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf}{ASA statement}
+explains common interpretation errors. Use sources to support your argument,
+and distinguish quoted results from reasoning you supply yourself.
+\end{document}

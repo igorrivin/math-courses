@@ -60,12 +60,12 @@ test("new labs have addressable sections, labeled controls, and initial model re
   assert.match(html, /Predict the result, then run the experiment\./);
 });
 
-test("the ten-chapter course includes the exchangeability capstone", () => {
-  assert.equal((html.match(/<article class="chapter-card /g) ?? []).length, 10);
-  for (const text of ["10 chapters", "Exchangeability: when symmetry produces a parameter", "de Finetti", "Pólya", "Random limiting frequencies", "nine exercises", "birthday-collision proof"]) {
-    assert.ok(html.includes(text), "Missing capstone content: " + text);
+test("the twelve-chapter course includes testing and the exchangeability capstone", () => {
+  assert.equal((html.match(/<article class="chapter-card /g) ?? []).length, 12);
+  for (const text of ["12 chapters", "Exchangeability: when symmetry produces a parameter", "de Finetti", "Pólya", "Random limiting frequencies", "nine exercises", "birthday-collision proof", "Hypothesis testing: calibrating evidence", "Student’s t and chi-square methods", "Twelve exercises", "Fourteen exercises"]) {
+    assert.ok(html.includes(text), "Missing course content: " + text);
   }
-  assert.doesNotMatch(html, />9 chapters</);
+  assert.doesNotMatch(html, />(?:9|10) chapters</);
   assert.ok(html.includes('class="chapter-card violet capstone"'));
 });
 

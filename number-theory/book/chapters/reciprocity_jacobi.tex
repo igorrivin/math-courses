@@ -1,0 +1,227 @@
+\section{Jacobi symbols: composite denominators}
+\label{sec:jacobi-symbol}
+
+Reciprocity is computationally promising: swap numerator and
+denominator, then reduce the new numerator. But a reduction can
+produce a composite numerator, which becomes the next denominator.
+If we insist on Legendre symbols at every step, we seem to need
+factorization. Jacobi's extension removes that obstacle.
+
+\begin{definition}[Jacobi symbol]\index{Jacobi symbol!definition}
+For a positive odd integer $n=\prod_j p_j^{e_j}$, define
+\[
+ \qrsym an=\prod_j\qrsym a{p_j}^{e_j},\qquad
+ \qrsym a1=1.
+\]
+On the right are Legendre symbols. The empty-product convention
+includes $\qrsym01=1$. The same notation is used for both symbols;
+when the denominator is prime, the definitions agree.
+\end{definition}
+
+Unique factorization makes this definition unambiguous. Immediately,
+the Jacobi symbol depends only on $a\pmod n$, is multiplicative
+in the numerator and denominator, and is zero exactly when
+$\gcd(a,n)>1$. For example,
+\[
+ \qrsym2{15}=\qrsym23\qrsym25=(-1)(-1)=1,
+ \qquad \qrsym6{15}=0.
+\]
+Yet $2$ is not a square modulo $15$, since it is already a nonsquare
+modulo $3$.
+
+\begin{warningbox}
+For a unit $a$ modulo an odd composite $n$, being a square implies
+$\qrsym an=1$, but the converse can fail. The symbol records a
+product of local signs, not the full list of them. In fact
+$\qrsym a{p^2}=1$ for every $a$ coprime to $p$, including
+nonsquares modulo $p$. A Jacobi computation is not a square-root
+algorithm or a primality certificate.
+\end{warningbox}
+
+\begin{theorem}[Jacobi reciprocity and supplements]
+\label{thm:jacobi-reciprocity}
+For positive odd coprime $m,n$,
+\[
+ \qrsym mn\qrsym nm=(-1)^{\frac{m-1}{2}\frac{n-1}{2}}.
+\]
+For every positive odd $n$,
+\[
+ \qrsym{-1}n=(-1)^{(n-1)/2},\qquad
+ \qrsym2n=(-1)^{(n^2-1)/8}.
+\]
+In particular the swapping rule
+\[
+ \boxed{\qrsym mn=(-1)^{\frac{m-1}{2}\frac{n-1}{2}}\qrsym nm}
+\]
+holds for \emph{all} positive odd $m,n$: when they are not coprime,
+both symbols are zero.
+\end{theorem}
+\begin{proof}
+Write $m=\prod_i p_i^{e_i}$ and $n=\prod_j q_j^{f_j}$.
+If they are coprime, each $p_i$ is distinct from each $q_j$.
+Multiply prime reciprocity over all pairs, with their multiplicities.
+The resulting exponent of $-1$ is
+\[
+ \left(\sum_i e_i\frac{p_i-1}{2}\right)
+ \left(\sum_j f_j\frac{q_j-1}{2}\right).
+\]
+For odd $u,v$,
+\[
+ \frac{uv-1}{2}\congr\frac{u-1}{2}+\frac{v-1}{2}\pmod2;
+\]
+the difference is $(u-1)(v-1)/2$, an even integer. Induction
+therefore replaces the two sums by $(m-1)/2$ and $(n-1)/2$
+modulo $2$, proving reciprocity and also the $-1$ supplement.
+
+For the $2$ supplement use
+\[
+ \frac{u^2v^2-1}{8}
+ \congr\frac{u^2-1}{8}+\frac{v^2-1}{8}\pmod2.
+\]
+Here the difference is $(u^2-1)(v^2-1)/8$, divisible by $8$
+because both squares are $1\pmod8$. Multiplying the prime
+supplements proves the formula for $n$. The convention at $n=1$
+agrees with all formulas. If $m,n$ share a prime, both symbols in
+the swapping rule vanish; the product formula with a $\pm1$
+right-hand side was stated only for coprime inputs.
+\end{proof}
+
+\section{Compute the symbol without factoring}
+\label{sec:jacobi-algorithm}\index{Jacobi symbol!algorithm}
+
+The factorization in the definition was needed for the proof of the
+rules. It is \emph{not} needed to use them. For an integer $a$ and
+a positive odd integer $n$, repeat these operations:
+\begin{enumerate}
+ \item Replace $a$ by its remainder modulo $n$.
+ \item Remove factors of $2$ from $a$. Each removed factor flips
+ the sign precisely when $n\congr3$ or $5\pmod8$.
+ \item With $a,n$ now odd, swap them. Flip the sign precisely when
+ both are $3\pmod4$.
+ \item Reduce again and continue. A zero remainder ends the process.
+\end{enumerate}
+These are remainder, parity, and sign operations. No odd factor is
+ever sought, even when an intermediate denominator is composite.
+
+\subsection*{A complete implementation}
+
+This function uses standard Python integer arithmetic. It also runs
+in SageMath; there is no call to a factoring or primality routine.
+
+\begin{verbatim}
+def jacobi(a, n):
+    if n <= 0 or n % 2 == 0:
+        raise ValueError("n must be a positive odd integer")
+    a %= n
+    sign = 1
+    while a:
+        while a % 2 == 0:
+            a //= 2
+            if n % 8 in (3, 5):
+                sign = -sign
+        if a % 4 == n % 4 == 3:
+            sign = -sign
+        a, n = n % a, a
+    return sign if n == 1 else 0
+\end{verbatim}
+
+\begin{proposition}[Correctness and termination]
+The function returns $\qrsym{a_0}{n_0}$ for every integer $a_0$
+and every positive odd $n_0$.
+\end{proposition}
+\begin{proof}
+Throughout the computation maintain
+\[
+ \qrsym{a_0}{n_0}=\texttt{sign}\cdot\qrsym an,
+ \qquad \gcd(a,n)=\gcd(a_0,n_0).
+\]
+Reduction preserves both statements. Removing a $2$ preserves the
+gcd because $n$ is odd, and the supplement gives the stated sign
+update. Reciprocity, followed by reduction, gives the simultaneous
+assignment; the swapping rule is valid even for noncoprime inputs.
+
+At the start of each outer loop, $0<a<n$. After removing the twos,
+the new denominator is this smaller positive odd $a$. Thus the
+denominators strictly decrease until a remainder is zero. The final
+denominator is the original gcd. If it is $1$, the remaining symbol
+is $\qrsym01=1$; otherwise the remaining symbol is zero. These
+are exactly the two return branches. If $n_0=1$, the initial reduction
+already returns $1$, as required.
+\end{proof}
+
+The descent is fast, not just finite. Within at most two outer
+iterations the denominator falls below half its former value.
+If the odd numerator after removing twos is at most half the old
+denominator, this happens immediately. If it exceeds half, the next
+remainder is the old denominator minus that numerator, hence less
+than half. Thus the number of reciprocity rounds is at most a fixed constant
+times $\log n_0$ for sufficiently large $n_0$. This is what the
+notation $O(\log n_0)$ means here.
+Each uses ordinary arithmetic on integers no larger than $n_0$
+after the initial reduction. This gives polynomial time in the
+input bit length; it does not assume that factoring is easy.
+
+\subsection*{A trace with composite intermediate denominators}
+
+Here is the entire computation of $\qrsym{1001}{9907}$.
+Every row represents the original symbol as
+$s\qrsym an$; the last row uses $\qrsym01=1$.
+
+\begin{center}
+\small
+\begin{tabular}{r r r l}
+\toprule
+$s$ & $a$ & $n$ & Operation just performed\\
+\midrule
+$+1$&1001&9907&Start\\
+$+1$&898&1001&Swap; $9907\bmod1001=898$\\
+$+1$&449&1001&Remove $2$; $1001\congr1\pmod8$\\
+$+1$&103&449&Swap and reduce\\
+$+1$&37&103&Swap and reduce\\
+$+1$&29&37&Swap and reduce\\
+$+1$&8&29&Swap and reduce\\
+$-1$&1&29&Remove $2^3$; $29\congr5\pmod8$\\
+$-1$&0&1&Swap and reduce; stop\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\qrsym{1001}{9907}=-1$. We never factored $1001$, $9907$,
+or any intermediate integer. For noncoprime inputs the same routine
+detects zero: $\qrsym6{15}=\qrsym2{15}\qrsym3{15}$ reaches
+$(a,n)=(0,3)$ and returns $0$. Negative numerators are handled by
+the initial remainder; for example $\qrsym{-17}{101}=1$.
+
+\subsection*{Legendre symbols without factoring either input}
+
+If the denominator $p$ is known to be an odd prime,
+\texttt{jacobi(a, p)} computes the Legendre symbol directly.
+Alternatively, Euler's criterion gives a second algorithm:
+\begin{verbatim}
+r = pow(a, (p - 1) // 2, p)
+symbol = 0 if r == 0 else (1 if r == 1 else -1)
+\end{verbatim}
+Here the primality of $p$ is a hypothesis; for a composite modulus
+the last line is not a Legendre-symbol algorithm. Repeated squaring
+computes the modular power without factoring $a$, $p$, or $p-1$.
+For instance \texttt{pow(31, 51, 103)} is $102=-1\pmod{103}$,
+so $\qrsym{31}{103}=-1$.
+
+\begin{labbox}
+A prime candidate offers an application of this descent. Suppose $n=341$.
+The supplement for $2$ gives $\qrsym2{341}=-1$ immediately.
+Independently, $2^{10}=1024=3\cdot341+1$, so $2^{170}\congr1\pmod{341}$.
+If $341$ were prime, Euler's criterion would require the halfway power
+to agree with the symbol. The two calculations disagree. This is one
+round of the Solovay--Strassen test in Section~\ref{sec:solovay-strassen}.
+
+\href{https://numbertheoryintro.dimensionreducers.ai/07_quadratic_reciprocity.ipynb}{Notebook~7,
+\emph{Quadratic reciprocity and Jacobi symbols}}, supplies
+the function above, the three CRT grids, floor counts, permutation
+signs, and numerical Gauss sums. It runs in SageMath or standard
+Python. Use a brute-force square table to check small prime cases,
+and compare the two algorithms for larger known primes. Its final experiment
+turns the very same Jacobi function into a complete randomized primality
+test. Try bases $2$ and $5$ on $561$ before asking for random rounds.
+The numerical Gauss sums are illustrations subject to rounding;
+the exact proof is Theorem~\ref{thm:gauss-exact}.
+\end{labbox}

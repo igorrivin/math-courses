@@ -1,0 +1,504 @@
+\chapter{Hypothesis testing: calibrating evidence}
+\label{ch:hypothesis-testing}
+\chaptermark{Hypothesis testing}
+\chaptertag{Null models, tail probabilities, errors, and power}
+
+\begin{question}
+If a pattern could arise by chance, how surprising would it be under a
+specific model, and what would count as evidence against that model?
+\end{question}
+
+Read this chapter after Chapters 7--8. It expands the earlier introduction
+to testing; Chapter~\ref{ch:t-chi-square} then supplies the sampling
+distributions and procedures for means, variances, and counts. The Bayesian
+and exchangeability chapters are optional companions, not prerequisites
+for this testing sequence.
+
+\section{Start with a question and a sampling model}
+An experiment records 15 successes in 20 independent trials. Is the success
+probability greater than one half? Before calculating, specify
+\[
+ X\sim\Bin(20,p),\qquad H_0:p=\tfrac12,\qquad H_1:p>\tfrac12.
+\]
+The null hypothesis is a set of distributions, not a statement that
+``nothing happened.'' Here the null specifies one distribution. A null such
+as $p\le1/2$ specifies many distributions; we must control false rejection
+throughout that set. A test statistic compresses the data in a way that
+responds to the alternative. Here larger $X$ provides stronger evidence for
+the stated direction.
+
+\begin{definition}
+A nonrandomized test consists of a statistic $T$ and a rejection region
+$R$. It rejects $H_0$ when $T\in R$. Its \emph{size} is
+\[
+ \sup_{\theta\in\Theta_0}\P_\theta(T\in R),
+\]
+where $\Theta_0$ indexes the null distributions. It has \emph{level}
+$\alpha$ if this size is at most $\alpha$.
+\end{definition}
+
+Choose the direction and error tolerance before examining the result.
+Testing $p\ne1/2$ asks a different question from testing $p>1/2$.
+If a result in either direction would be reported as a discovery, use a
+two-sided procedure. Choosing the favorable direction after looking at the
+data changes the procedure and its error rate.
+
+The sampling model is part of the claim. Twenty independent coin tosses,
+twenty repeated measurements on one object, and twenty selected successes
+do not have the same null distribution. Random sampling can support
+generalization; random assignment can support a treatment comparison.
+Neither is supplied by a small tail probability.
+
+\section{What a \texorpdfstring{$p$}{p}-value measures}
+\label{sec:pvalues}
+Suppose the null distribution of $T$ is specified and large values are
+more incompatible with it. If $t_{\rm obs}$ is the observed statistic,
+define the upper-tail $p$-value by
+\[
+ p_{\rm obs}=\P_0(T\ge t_{\rm obs}).
+\]
+The random variable in this probability is a \emph{new hypothetical sample}
+under the null; the observed cutoff is fixed. For a lower-tail test use
+$\P_0(T\le t_{\rm obs})$. For a two-sided test, first define an ordering of
+extremeness, such as $|T|$ for a symmetric statistic centered at zero.
+Then $p_{\rm obs}=\P_0(|T|\ge|t_{\rm obs}|)$.
+
+\begin{example}[An exact discrete calculation]
+For the 15 successes above,
+\[
+ p_{\rm obs}=\sum_{k=15}^{20}\binom{20}{k}2^{-20}
+ =\frac{21700}{1048576}\approx0.02069.
+\]
+This includes all results at least as favorable to $p>1/2$, not just the
+probability of exactly 15 successes. The rule $X\ge15$ has size $0.02069$;
+the rule $X\ge14$ has size about $0.05766$. Thus the former is a valid
+nonrandomized level-$0.05$ upper-tail test, and its size is below $0.05$.
+For the composite null $p\le1/2$, the same bound holds: coupling trials as
+$\ind\{U_i\le p\}$ with common independent uniforms shows that the upper
+tail increases with $p$, so the worst null value is $p=1/2$.
+
+For a two-sided fair-coin test ordered by $|X-10|$, the observed $p$-value is
+$\P_{1/2}(X\le5\text{ or }X\ge15)\approx0.04139$.
+Symmetry justifies doubling here. For an asymmetric discrete null,
+``double the smaller tail'' and other definitions can give different
+valid tests; state which ordering you use.
+\end{example}
+
+\begin{theorem}[Calibration under a continuous null]
+If $T$ has a continuous CDF $F_0$ under a simple null, then
+$1-F_0(T)$ is uniform on $[0,1]$. Hence rejection when this $p$-value is
+at most $\alpha$ has probability $\alpha$ under that null.
+\end{theorem}
+\begin{proof}
+The probability integral transform gives $F_0(T)\sim\operatorname{Uniform}(0,1)$.
+For a strictly increasing CDF this follows directly by writing
+$\P(F_0(T)\le u)=\P(T\le F_0^{-1}(u))=u$; a generalized inverse gives
+the same conclusion when the continuous CDF has flat intervals.
+Subtracting a uniform variable from one preserves its distribution.
+\end{proof}
+With atoms, the inclusive-tail value $\P_0(T\ge T_{\rm obs})$ is
+\emph{superuniform}: $\P_0(p\le u)\le u$. To see the discrete case,
+the outcomes whose upper-tail probability is at most $u$ form an upper
+tail with total probability at most $u$. This is why discrete tests can be
+conservative. For a composite null, a valid $p$-value must satisfy this
+inequality for every null parameter. A null distribution with nuisance
+parameters requires a valid pivot, a worst-case construction, or another
+justified calibration; inserting arbitrary fitted values is not automatically exact.
+
+\begin{warningbox}
+A $p$-value is not $\P(H_0\mid\text{data})$, the probability that a result
+will replicate, the probability that the data arose ``by chance,'' or the
+size of an effect. A large $p$-value is not a proof of equality. All of the
+model and analysis choices enter its interpretation.
+\end{warningbox}
+
+\subsection{Three probabilities that must not be confused}
+\label{sec:pvalue-bayes}
+It is tempting to ask whether a $p$-value is ``the probability of the data
+given the null'' or ``the probability of the null given the data.''
+The direction of the first phrase is closer, but \emph{neither phrase is
+an exact definition}. A $p$-value uses a specified collection of possible
+results, including unobserved results at least as extreme as the one obtained.
+For the upper-tail coin test, distinguish:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Quantity & Question it answers\\\midrule
+$\P_0(X=15)$ & Under the fair-coin model, how probable is exactly this
+recorded count?\\[4pt]
+$\P_0(X\ge15)$ & Under that model, how probable is a count at least as
+large as the observed one? This is the upper-tail $p$-value.\\[4pt]
+$\P(H_0\mid X=15)$ & After observing this count, what probability does a
+Bayesian model assign to the fair-coin hypothesis?\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The first two probabilities describe repeated sampling \emph{assuming}
+the null model. They do not assign probabilities to hypotheses. The notation
+$\P_0$ makes this clear: in a frequentist test, $H_0$ specifies a sampling
+distribution; it is not itself a random event with an assigned prior
+probability. Writing $\P(\text{data}\mid H_0)$ is often shorthand for that
+sampling calculation, not permission to reverse the conditioning bar.
+
+There is a second reason to avoid calling a $p$-value the probability of
+the exact data. Under a continuous model, any exact observation has
+probability zero. Likelihood comparisons then use \emph{densities}, while
+$p$-values still use probabilities of regions such as tails.
+
+\subsection{Bayes' rule supplies the missing ingredients}
+To calculate a probability \emph{of} a hypothesis, specify a Bayesian
+model. For clarity, suppose $H_0$ and $H_1$ are the only two possibilities
+in this model, and put
+\[
+ \P(H_0)=q,\qquad \P(H_1)=1-q,\qquad 0<q<1.
+\]
+These are prior probabilities, assigned before the present data. For
+discrete recorded data $D=d$, let $L_j(d)=\P(D=d\mid H_j)$. Bayes' rule
+and the law of total probability give
+\[
+ \P(H_0\mid D=d)
+ =\frac{qL_0(d)}{qL_0(d)+(1-q)L_1(d)}.
+\]
+The numerator is the joint probability of $H_0$ and these data. The
+denominator adds the two ways the data can arise in the model. Thus
+reversing the conditioning requires both a prior and the distribution
+under the alternative; knowing $L_0(d)$ alone is not enough. With continuous
+data, use the corresponding densities $L_0(d)$ and $L_1(d)$ in the same formula.
+
+An equivalent and useful form is
+\[
+ \underbrace{\frac{\P(H_1\mid D=d)}{\P(H_0\mid D=d)}}_{\text{posterior odds}}
+ =\underbrace{\frac{L_1(d)}{L_0(d)}}_{\text{Bayes factor }B_{10}}
+ \quad\times\quad
+ \underbrace{\frac{1-q}{q}}_{\text{prior odds}}.
+\]
+For two fully specified sampling models, the Bayes factor is their
+likelihood ratio. A value $B_{10}=12$ multiplies the prior odds in favor
+of $H_1$ by 12; it does not mean $\P(H_1\mid d)=12/13$ unless the prior
+odds were one to one.
+
+If $H_1$ contains many parameter values, a Bayesian comparison also needs
+a prior distribution \emph{within} $H_1$. For example, with conditional
+prior density $g_1$,
+\[
+ L_1(d)=\int_{\Theta_1} f(d\mid\theta)g_1(\theta)\,d\theta.
+\]
+This averages over the alternative; it does not simply choose the
+best-fitting parameter after seeing the data. The same issue arises for
+parameters within a composite null. To give a point null such as
+$\theta=1/2$ positive posterior probability, give that point positive
+prior probability as in the two-model construction above. A wholly
+continuous prior assigns the point probability zero from the outset.
+
+\subsection{One coin experiment, three different answers}
+Write $\theta$ for the success probability here, to distinguish it from a
+$p$-value. Retain $X\sim\Bin(20,\theta)$ and $X=15$. For the Bayesian
+illustration, replace the broad alternative $\theta>1/2$ by the particular
+alternative $H_1:\theta=.7$, and compare it with $H_0:\theta=.5$.
+The two models are exhaustive \emph{within this illustration}, not a claim
+that all real coins have one of these two biases.
+
+For the recorded count $X=15$, the likelihoods are
+\begin{align*}
+ L_0(15)&=\binom{20}{15}(.5)^{20}\approx .0147858,\\
+ L_1(15)&=\binom{20}{15}(.7)^{15}(.3)^5\approx .1788631.
+\end{align*}
+The binomial coefficient cancels in their ratio, giving
+$B_{10}\approx12.097$. The same ratio results if the full ordered sequence
+of successes and failures is recorded: simply omit the binomial
+coefficient from both likelihoods under these i.i.d.\ models.
+With equal prior probabilities,
+\[
+ \P(H_0\mid X=15)=\frac{1}{1+B_{10}}\approx .07635.
+\]
+If instead $q=.9$, the posterior null probability is
+\[
+ \P(H_0\mid X=15)=\frac{.9}{.9+.1B_{10}}\approx .42660.
+\]
+Both analyses use the same observed count and the same sampling models.
+Only the prior odds changed. The upper-tail $p$-value remains $.02069$ in
+both cases: it uses neither prior. In particular, none of these posterior
+calculations is obtained by subtracting the $p$-value from one. Choosing
+a different alternative model would also change the posterior calculation.
+
+\subsection{Can a tail probability enter Bayes' rule?}
+Yes, provided we condition on that \emph{same event} on both sides.
+Suppose a reporting rule is fixed in advance: the investigator reports
+only whether $A=\{X\ge15\}$ occurred, and withholds the actual count.
+In the preceding two-model example,
+\[
+ \P(A\mid H_0)\approx .0206947,\qquad
+ \P(A\mid H_1)\approx .4163708.
+\]
+The first number equals the upper-tail $p$-value when the actual count is
+15; the second is the probability of this same reporting event under the
+specified alternative. Bayes' rule now gives
+\[
+ \P(H_0\mid A)=
+ \frac{q\,\P(A\mid H_0)}{q\,\P(A\mid H_0)+(1-q)\P(A\mid H_1)}.
+\]
+With $q=1/2$ this is about $.04735$, rather than the $.07635$ obtained
+from the exact count. There is no contradiction: ``at least 15'' and
+``exactly 15'' convey different information. The coarser report includes
+16 through 20, which favor this particular alternative more strongly.
+If the count is available, do not silently replace it by the tail event
+when describing the posterior based on the data.
+Indeed, for this fixed binomial test, the unrounded $p$-value identifies
+the count because the upper tails strictly decrease as the count increases.
+Knowing the exact $p$-value and learning only that it lies below a
+specified threshold provide different information.
+
+\begin{bigidea}
+A $p$-value describes how often a specified null model would produce a
+statistic at least as extreme as the observed one. A posterior probability
+describes uncertainty about a hypothesis after updating a stated prior
+with stated sampling models. Bayes' rule connects forward and reverse
+conditional probabilities \emph{for the same evidence}; there is no
+model-free conversion from a $p$-value to a posterior null probability.
+\end{bigidea}
+
+\section{Two errors and a power function}
+\begin{center}
+\begin{tabular}{lll}
+\toprule & $H_0$ true & Alternative true\\\midrule
+Reject $H_0$ & Type I error & Correct rejection\\
+Do not reject $H_0$ & Correct non-rejection & Type II error\\\bottomrule
+\end{tabular}
+\end{center}
+For a specified alternative parameter $\theta$, the power is
+$\pi(\theta)=\P_\theta(T\in R)$, and the Type II error probability is
+$\beta(\theta)=1-\pi(\theta)$. Power is a function of an alternative,
+not a universal property of the test. An effect near the null can be hard
+to detect; a larger sample or a larger effect often increases power.
+
+For the coin rule $X\ge15$, power at $p=.7$ is
+\[
+ \pi(.7)=\sum_{k=15}^{20}\binom{20}{k}(.7)^k(.3)^{20-k}
+ \approx .41637.
+\]
+The test misses this particular alternative more than half the time.
+Therefore non-rejection does not establish that $p$ is close to $.5$.
+Demonstrating that an effect is smaller than a scientifically chosen margin
+requires a suitable interval or equivalence procedure, not a failed equality test.
+
+\section{A normal test and planning the sample size}
+Suppose $X_1,\ldots,X_n$ are independent $\Normal(\mu,\sigma^2)$ variables,
+with $\sigma$ known. For $H_0:\mu=\mu_0$,
+\[
+ Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\sim\Normal(0,1).
+\]
+Write $\Phi$ for the standard normal CDF and $z_q$ for its $q$-quantile.
+An upper-tail level-$\alpha$ test rejects when $Z>z_{1-\alpha}$ and reports
+$p=1-\Phi(z_{\rm obs})$. A two-sided test rejects when
+$|Z|>z_{1-\alpha/2}$ and reports $p=2[1-\Phi(|z_{\rm obs}|)]$.
+These laws are exact under the stated normal model. For nonnormal data,
+a normal approximation needs a suitable limit theorem and adequate sample size.
+
+\begin{example}[An estimate that is not a rejection]
+Suppose $n=25$, $\sigma=10$, $\bar x=102.8$, and $\mu_0=100$.
+The standard error is 2, so $z=1.4$. For a preselected upper alternative,
+$p\approx.08076$, and the test does not reject at level $.05$.
+The estimate is still an increase of 2.8 units. A two-sided 95\% interval
+is $102.8\pm1.96(2)=(98.88,106.72)$; it includes both zero change and
+some appreciable increases relative to 100.
+\end{example}
+
+Under $\mu=\mu_0+\delta$ with $\delta>0$, the same statistic has mean
+$\delta\sqrt n/\sigma$ and variance one. Thus the upper test has power
+\[
+ \pi(\mu_0+\delta)=1-\Phi\left(z_{1-\alpha}-\frac{\delta\sqrt n}{\sigma}\right).
+\]
+To achieve power at least $1-\beta$ at a prespecified effect $\delta$, it
+suffices to choose
+\[
+ n\ge\left(\frac{(z_{1-\alpha}+z_{1-\beta})\sigma}{\delta}\right)^2
+\]
+and round up. With $\alpha=.05$, $1-\beta=.8$, $\sigma=10$, and
+$\delta=5$, this gives $n=25$. This calculation is for a one-sided,
+known-variance normal design; a two-sided or unknown-variance design
+requires the corresponding power calculation.
+
+\section{Intervals, significance, and effect size}
+For the same normal model, the two-sided test of $\mu=\mu_0$ rejects
+exactly when $\mu_0$ lies outside
+\[
+ C(X)=\left[\bar X-z_{1-\alpha/2}\frac{\sigma}{\sqrt n},\,
+             \bar X+z_{1-\alpha/2}\frac{\sigma}{\sqrt n}\right].
+\]
+This is algebra: divide the distance from $\bar X$ by its standard error.
+More generally, inverting a family of level-$\alpha$ point-null tests
+gives a confidence set with coverage at least $1-\alpha$.
+The interval shows which effects remain compatible with the procedure,
+whereas one $p$-value tests one specified null.
+
+With $n=400$, $\sigma=10$, and an estimated increase of only 1 unit,
+$z=2$ and the two-sided $p$-value is about $.04550$. A statistically
+detectable change can be too small to matter. Choose an important effect
+size using the application, not the observed $p$-value.
+
+\begin{bigidea}
+Report the target, estimate with units, uncertainty, assumptions, and
+substantive conclusion together. ``Reject at 5\%'' is a decision under a
+procedure; it is not a complete scientific argument.
+\end{bigidea}
+
+\section{Multiplicity and decisions made after looking}
+Suppose 20 independent tests all have true nulls and each rejects with
+probability $.05$. The probability of at least one false rejection is
+\[
+ 1-(1-.05)^{20}\approx .64151.
+\]
+The independence assumption is needed for this equality. Without it,
+the union bound still gives a useful guarantee.
+
+\begin{proposition}[Bonferroni control]
+For a family of $m$ valid $p$-values, reject hypothesis $j$ only when
+$p_j\le\alpha/m$. Then the probability of rejecting at least one true
+null is at most $\alpha$, without requiring independent tests.
+\end{proposition}
+\begin{proof}
+If $I_0$ indexes the true nulls, then
+\[
+ \P\left(\bigcup_{j\in I_0}\{p_j\le\alpha/m\}\right)
+ \le\sum_{j\in I_0}\P(p_j\le\alpha/m)
+ \le |I_0|\alpha/m\le\alpha.
+\]
+\end{proof}
+The procedure can be conservative, but its target is clear:
+\emph{familywise error}, the probability of any false rejection. It is
+different from the expected proportion of false discoveries among the
+rejections, which is the target of false-discovery-rate methods.
+
+Repeatedly checking the same experiment and stopping at the first small
+ordinary $p$-value also changes the rejection event. The checks are dependent,
+so the preceding independent-tests formula need not apply, but a fixed-time
+level guarantee does not cover the new stopping rule. Fix a sample size or
+use a procedure designed for sequential monitoring. Similarly, selecting
+features, subgroups, thresholds, or hypotheses because they look promising
+and then reporting an unadjusted test on those same data loses the original
+calibration. Exploratory analysis is useful; call it exploratory and obtain
+fresh confirmatory evidence when needed.
+
+\section{Randomization and simulation as reference distributions}
+Not every test needs a named continuous distribution. Suppose eight units
+were randomly assigned, four to each group, and the null says treatment
+changes no unit's outcome (a \emph{sharp} null). Conditional on the eight
+fixed outcomes, all $\binom84=70$ assignments are equally likely.
+If the observed groups are $1,2,3,4$ and $5,6,7,8$, their mean difference
+has magnitude 4. Only the two assignments separating the lowest four from
+the highest four attain this magnitude, so the exact two-sided
+randomization $p$-value is $2/70=1/35$.
+
+This argument uses the assignment mechanism and the sharp null. A
+permutation test for two independent random samples instead requires that
+the observations be exchangeable under the tested null, for example equal
+distributions. Equality of means alone, with unequal spreads or shapes,
+does not generally justify unrestricted label shuffling. A paired sign-flip
+test likewise needs a justified within-pair randomization or symmetry model.
+
+When enumeration is infeasible, simulate $B$ valid null reference outcomes
+or assignments, repeating all parts of the planned procedure. With $b$
+simulated statistics at least as extreme as the observed one, use
+\[
+ \widehat p=\frac{b+1}{B+1}
+\]
+for the usual exchangeable Monte Carlo test that includes the observed
+statistic. Do not report $p=0$ merely because no simulation exceeded it.
+The smallest possible value is $1/(B+1)$, and the numerical uncertainty
+matters near a threshold. The standard error of the independent simulation
+proportion $b/B$ is estimated by
+$\sqrt{(b/B)(1-b/B)/B}$ away from the boundaries; at $b=0$ a binomial upper
+bound is more informative than an estimated standard error of zero.
+
+For a \emph{parametric bootstrap} with parameters fitted from the observed
+data, simulate from the fitted null and refit in each simulated sample.
+This is generally an approximate calibration, not an exact randomization
+test. Data-driven bins, model selection, and other repeated decisions also
+belong inside the simulated procedure if they were part of the original analysis.
+
+\section{Testing claims about machine learning}
+An ML project has at least two sources of randomness: the data used to fit
+the model and new cases on which it is evaluated. Conditional on a fixed
+fitted model, independent representative test cases allow estimation of its
+predictive risk, such as the expectation of squared loss or an error indicator.
+An interval based only on those test cases describes evaluation uncertainty
+for that frozen model; it does not include variation from retraining.
+
+For two frozen predictors evaluated on the same cases, compare paired
+losses $D_i=L_i^{(A)}-L_i^{(B)}$. The sign convention determines which model
+is favored. Under an appropriate independent-case model, an interval for
+$\E D_i$ can use the paired method in Chapter~\ref{ch:t-chi-square} or a
+paired bootstrap. Highly discrete or skewed losses require care with
+small-sample approximations. A classifier's zero observed errors do not
+establish zero population error.
+
+Training, feature selection, imputation, scaling, calibration, threshold
+selection, and model comparison must respect the validation design.
+Overlapping cross-validation training sets make fold scores dependent;
+five folds are not five independent experiments for a usual $t$-test.
+For time series, future observations cannot inform earlier forecasts.
+For repeated people, animals, or devices, the sampling unit may be a group
+rather than a row. These questions come before choosing a test formula.
+
+\section{Exercises}
+\label{sec:testing-exercises}
+Numerical CDF values may be obtained from software or a table; state the
+distribution, tail, degrees of freedom when relevant, and whether the
+answer is exact or approximate.
+\begin{exercisebox}
+\begin{enumerate}
+\item For the 20-trial fair-coin example, calculate the probability of
+exactly 15 successes and the upper-tail $p$-value. Explain why they differ.
+Now compare only $H_0:\theta=.5$ and $H_1:\theta=.7$, with prior null
+probability $.9$. Calculate $\P(H_0\mid X=15)$ and explain which additional
+assumptions this calculation uses. \exlevel{Fluency}
+\item Using the tail probabilities in the worked example, identify the
+smallest integer cutoff for an upper-tail level-$.05$ test. Give its size
+and its power at $p=.7$. \exlevel{Reasoning}
+\item Write a two-sided $p$-value for 15 successes using the ordering
+$|X-10|$. Describe the corresponding level-$.05$ rejection region.
+\exlevel{Fluency}
+\item A report says, ``$p=.02$, so there is a 98\% probability the effect is
+real.'' Explain the error and give a defensible replacement sentence.
+In a separate two-model screening problem, suppose the prior null
+probability is $.9$, the test rejects with probability $.05$ under the
+null and $.8$ under the specified alternative, and you learn only that
+the test rejected. Find the posterior null probability. Explain why this
+uses the test's rejection probability, not an observed $p$-value.
+\exlevel{Reasoning}
+\item For $n=25$, $\bar x=102.8$, known $\sigma=10$, and $\mu_0=100$,
+calculate the two-sided $p$-value and 95\% confidence interval. Check their
+agreement about rejection. \exlevel{Fluency}
+\item Derive the stated one-sided power formula. With $\sigma=10$ and
+$\delta=5$, find the minimum integer $n$ giving at least 80\% power at
+level $.05$; explain why a two-sided design differs. \exlevel{Reasoning}
+\item Invert the two-sided normal rejection inequality to obtain the
+confidence interval. Explain why this is a coverage statement rather than
+a posterior probability statement. \exlevel{Reasoning}
+\item Twenty independent true-null tests each reject with probability
+$.05$. Compute the probability of at least one rejection. Give a threshold
+that controls familywise error at $.05$ without independence.
+\exlevel{Fluency}
+\item A student chooses the best of ten classifiers on the final test
+set and reports that same accuracy as an unbiased assessment of the chosen
+classifier. Identify the selection problem and propose a repair.
+\exlevel{Reasoning}
+\item Verify the randomization calculation for the eight outcomes
+$1,\ldots,8$. Would the same label-permutation argument follow merely from
+equality of two population means? \exlevel{Reasoning}
+\item In $B=1999$ random reference assignments, 19 statistics are at least
+as extreme as observed. Calculate the Monte Carlo $p$-value. What would
+you report if none were as extreme? \exlevel{Fluency}
+\item Simulate 2,000 independent repetitions of the 20-trial coin test
+under $p=.5$ and $.7$. Compare the rejection rates with the exact size and
+power, and report Monte Carlo standard errors. \exlevel{Exploration}
+\end{enumerate}
+\end{exercisebox}
+
+\section*{Further reading}
+The \href{https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf}{American
+Statistical Association's statement on $p$-values} is a short guide to
+interpretation and reporting. For procedures and examples, consult the
+\href{https://www.itl.nist.gov/div898/handbook/}{NIST/SEMATECH e-Handbook of
+Statistical Methods}. The separate project guide applies these principles
+to individual ML, data-analysis, and simulation projects.

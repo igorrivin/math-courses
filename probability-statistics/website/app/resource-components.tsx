@@ -3,14 +3,16 @@ import Link from "next/link";
 import assessments from "../content/assessments.json";
 import course from "../content/course.json";
 
-export function ResourceShell({ children, instructor = false }: { children: ReactNode; instructor?: boolean }) {
+export function ResourceShell({ children, instructor = false, current }: { children: ReactNode; instructor?: boolean; current?: "projects" | "assessments" }) {
+  const active = current ?? (instructor ? undefined : "assessments");
   return <main className="resources-page">
     <a className="resource-skip" href="#resource-content">Skip to content</a>
     <header className="topbar resource-topbar">
       <Link className="brand" href="/" prefetch={false} aria-label={`${course.title} home`}><span>{course.monogram}</span><b>{course.firstLine}<br />{course.secondLine}</b></Link>
       <nav className="resource-nav" aria-label="Course navigation">
         <Link href="/" prefetch={false}>Course & labs</Link>
-        <a href="/assessments" aria-current={instructor ? undefined : "page"}>Problem sets & quizzes</a>
+        <a href="/projects" aria-current={active === "projects" ? "page" : undefined}>Projects</a>
+        <a href="/assessments" aria-current={active === "assessments" ? "page" : undefined}>Problem sets & quizzes</a>
       </nav>
     </header>
     <div id="resource-content">{children}</div>

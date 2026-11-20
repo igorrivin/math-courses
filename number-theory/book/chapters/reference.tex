@@ -9,16 +9,21 @@
 Notation & Meaning \\
 \midrule
 $a\divides b$ & $b=ak$ for some integer $k$ \\
-$\gcd(a,b)$ & greatest positive common divisor \\
+$\gcd(a,b)$ & greatest positive common divisor when $(a,b)\ne(0,0)$ \\
 $a\congr b\pmod n$ & $n\divides(a-b)$ \\
 $(\Z/n\Z)^\times$ & invertible residue classes modulo $n$ \\
 $\F_p$ & the field $\Z/p\Z$ for prime $p$ \\
 $\F_q=\operatorname{GF}(q)$ & the field of $q=p^n$ elements, unique up to isomorphism \\
 $\varphi(n)$ & number of units modulo $n$ \\
 $v_p(m)$ & exponent of $p$ in $m$ \\
-$\pi(x)$ & number of primes at most $x$ \\
+$\pi(x)$ & number of primes at most $x$ in Chapter~8 \\
+$\pi(m)$ in the Fibonacci sections & least positive return time of $(0,1)$ modulo $m$ (Section~\ref{sec:fibonacci-periodicity}) \\
+$H_m$ & harmonic number $\sum_{n=1}^m1/n$ \\
+$\zeta(s)$ & Riemann zeta function, $\sum_{n\ge1}n^{-s}$ for real $s>1$ \\
+$\Lambda(n)$ & $\log p$ for $n=p^k$, $k\ge1$, and zero otherwise \\
 $\vartheta(x)$ & $\sum_{p\le x}\log p$ \\
 $\psi(x)$ & $\sum_{p^k\le x}\log p$ \\
+$\qrsym an$ & Legendre symbol for odd prime $n$; Jacobi symbol for positive odd $n$ \\
 $f(x)\asymp g(x)$ & their ratio stays between positive constants eventually \\
 \bottomrule
 \end{tabularx}
@@ -120,13 +125,18 @@ an input digit $m$ and emitting a certified output digit $k$ update the state by
 \]
 For two inputs use
 $(axy+bx+cy+d)/(exy+fx+gy+h)$; its eight integer coefficients are closed
-under the same absorb-or-emit operations.  Exact interval bounds certify a
-digit when every possible value has the same floor.  Interval-valued output is
-the safe fallback at integer boundaries where a digit-only process can stall.
+under the same absorb-or-emit operations. Exact interval bounds certify a
+digit when every attainable value has the same floor. A finite input can
+terminate at a prefix. After an infinite input supplies its first digit,
+the next complete quotient is strictly greater than one. On a finite
+closed rectangle with nonzero denominator the extrema occur at corners.
+An indeterminate corner such as $0/0$ requires a tighter enclosure.
+At an integer boundary the computation can still return error bounds
+when it cannot certify a digit.
 
 \textbf{Calendar design.} If a tropical year is $365+\alpha$ days, a cycle
 with $p$ leap days in $q$ years asks for $p/q\approx\alpha$. For
-$\alpha\approx0.2421988$, the convergents begin
+$\alpha\approx0.2421988$, the first nonzero convergents are
 \[
  \frac14,\quad\frac7{29},\quad\frac8{33},\quad\frac{31}{128}.
 \]
@@ -135,7 +145,7 @@ $100\alpha$; its convergent $97/4$ yields the Gregorian rate $97/400$.
 
 \textbf{Planetary lapping time.} If an inner planet takes $V$ days for one
 Sun-centered lap and Earth takes $E>V$ days, the waiting time $S$ between
-successive alignments (the \emph{synodic period}) satisfies
+successive inferior conjunctions (the \emph{synodic period}) satisfies
 \[
   \frac1S=\frac1V-\frac1E,
   \qquad \frac SE=T(E/V),\qquad T(r)=\frac1{r-1}.
@@ -320,20 +330,44 @@ $\pi(p)\ndivides p+1$. These are multiples, not always the least
 period. Remove factors while testing returns by fast doubling.
 The exceptional periods are $\pi(2)=3$ and $\pi(5)=20$.
 
+\textbf{Quadratic reciprocity.} For distinct odd primes $p,q$,
+\[
+ \qrsym pq\qrsym qp=(-1)^{(p-1)(q-1)/4},\qquad
+ \qrsym{-1}p=(-1)^{(p-1)/2},\qquad
+ \qrsym2p=(-1)^{(p^2-1)/8}.
+\]
+Zolotarev compares row, column, and CRT grid permutations;
+Eisenstein partitions a rectangle of lattice points; Gauss sums
+use the exact evaluation $G(n)=\sqrt n$ for $n\congr1\pmod4$
+and $i\sqrt n$ for $n\congr3\pmod4$, with the positive exponential.
+The chapter proves the evaluation for every odd $n$ by Schur's
+Fourier-matrix argument before using CRT to deduce reciprocity.
+
+\textbf{Jacobi descent.} The same supplements and swapping rule
+hold for positive odd denominators. Reduce the numerator, strip its
+powers of $2$, swap odd numerator and denominator, and repeat.
+Flip the sign for each removed $2$ at denominators $3$ or $5\pmod8$,
+and for a swap when both odd entries are $3\pmod4$.
+At remainder zero, return the accumulated sign if the final denominator
+is $1$, and zero otherwise. No factorization is needed. For a known
+prime denominator this is the Legendre symbol; for a composite,
+Jacobi $+1$ need not mean a square. See Chapter~\ref{chap:reciprocity}
+and Notebook~7.
+
 \section*{Proof moves worth naming}
 
 \begin{itemize}
   \item \textbf{Minimal counterexample / strong induction}: factor a composite object into smaller ones.
   \item \textbf{B\'ezout insertion}: replace $1$ by $ax+by$ to transfer divisibility.
   \item \textbf{Exponent comparison}: use unique factorization or $v_p$ to compare products and quotients.
-  \item \textbf{M\"obius monotonicity}: compute the derivative of $(at+b)/(ct+d)$ to determine how a continued-fraction tail moves its value.
+  \item \textbf{M\"obius monotonicity}: subtract the images of two positive tails. The determinant gives the sign of the difference when the denominator stays nonzero.
   \item \textbf{Conjugation}: transport a fixed-point equation through a change of variable using $MNM^{-1}$.
   \item \textbf{Finite states with reversible steps}: bound integer states to force eventual repetition, then recover predecessors to remove any initial segment.
   \item \textbf{Equal-block partition}: cosets and rotation orbits turn a count into divisibility.
   \item \textbf{Invert a cumulative count}: choose M\"obius coefficients, Lagrange selectors, or Fourier weights so that unwanted contributions cancel.
   \item \textbf{Count two ways}: binomial identities become transparent when both sides count the same set.
   \item \textbf{Logarithmic weighting}: products of primes become the sums $\vartheta$ and $\psi$.
-  \item \textbf{Dyadic decomposition}: split a range into $(x/2,x],(x/4,x/2],\dots$ and sum a geometric series.
+  \item \textbf{Induction on a prime product.} Even endpoints above two add no prime. At an odd endpoint use the two equal middle entries of Pascal's row to bound the new factors.
 \end{itemize}
 
 \section*{Fermat and Euler: two counting routes}
@@ -346,10 +380,35 @@ The exceptional periods are $\pi(2)=3$ and $\pi(5)=20$.
 \midrule
 Objects & $a^p$ labeled colorings & nonzero residues modulo $p$ \\
 Structure & cyclic rotation orbits & group $(\Z/p\Z)^\times$ \\
-Exceptional part & $a$ constant colorings & identity/powers inside cyclic subgroups \\
-Equal blocks & nonconstant orbits have size $p$ & element orders divide $p-1$ \\
+Exceptional part & $a$ constant colorings & none, every coset has $|\angles a|$ elements \\
+Equal blocks & nonconstant orbits have size $p$ & cosets of $\angles a$ partition the $p-1$ units \\
 Conclusion & $a^p\congr a\pmod p$ & $a^{p-1}\congr1\pmod p$ for $p\ndivides a$ \\
 Euler & subtract all shorter periods at $p^k$, cancel, then use CRT & apply Lagrange to the $\varphi(n)$ units modulo $n$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
+
+\begin{checkpoint}[title={Primality, factoring, and cryptography}]
+\textbf{Prime tests.} A failed necessary identity proves compositeness;
+passing needs a separate theorem. For each fixed odd composite,
+independent uniform Solovay--Strassen rounds have acceptance probability
+at most $2^{-k}$; Miller--Rabin gives $4^{-k}$ by Rabin's quoted theorem.
+These are not posterior probabilities without a candidate-selection model.
+
+\textbf{Certificates and factors.} Lucas's criterion uses a complete,
+verified factorization of $n-1$ to force order $n-1$ modulo every prime
+divisor of $n$. Factoring methods seek a gcd strictly between $1$ and $n$.
+A failed bounded search does not prove primality.
+
+\textbf{RSA.} For distinct primes $p,q$, choose $ed\congr1$ modulo
+$\operatorname{lcm}(p-1,q-1)$. Then $m\mapsto m^e\mapsto m^{ed}$
+returns every residue modulo $pq$, by Fermat and CRT. Raw RSA needs
+additional encoding to become a secure encryption scheme.
+
+\textbf{Proof of work.} In the independent uniform $256$-bit hash model,
+an inclusive target $T$ gives success probability $(T+1)/2^{256}$ and
+mean search length $2^{256}/(T+1)$. Bitcoin hashes the $80$-byte header
+twice with SHA-256 and compares accumulated target-based work among
+valid chains. Hash work, transaction authorization, and encryption
+have different roles. See Chapters~\ref{chap:primality}--\ref{chap:cryptography}.
+\end{checkpoint}

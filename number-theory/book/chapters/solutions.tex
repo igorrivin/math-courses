@@ -1,9 +1,31 @@
-\chapter{Selected hints and solutions}
-\chaptertag{For checking arguments, not replacing them}
+\chapter{Hints and solutions}
+\chaptertag{Working through the exercises}
 
-Only selected exercises are treated here. A useful routine is: write a complete attempt, mark the exact step where you are stuck, then consult only the first relevant sentence below.
+Each numbered exercise has an entry here. For an exploration you will
+often find a representative calculation or a way to check a conjecture.
+When a proof stalls, mark the first step you cannot justify. Try the
+first sentence of the entry, then return to your argument.
 
-\section*{Chapter 1}
+\begin{center}
+\begin{tabular}{@{}lr@{\hspace{2.3em}}lr@{}}
+\toprule
+Exercises from & Page & Exercises from & Page\\
+\midrule
+1.\ Euclid & \pageref{sol:ch1} & 10.\ Quadratic reciprocity & \pageref{sol:reciprocity}\\
+2.\ Factorization & \pageref{sol:ch2} & 11.\ Primality and factoring & \pageref{sol:ch11}\\
+3.\ Continued fractions & \pageref{sol:ch3} & 12.\ Cryptography & \pageref{sol:ch12}\\
+4.\ Congruences & \pageref{sol:ch4} & A.\ Two-by-two matrices & \pageref{sol:appA}\\
+5.\ Necklaces and inversion & \pageref{sol:ch5} & B.\ Streaming arithmetic & \pageref{sol:appB}\\
+6.\ Groups & \pageref{sol:ch6} & C.\ Astronomical cycles & \pageref{sol:appC}\\
+7.\ Pascal's triangle & \pageref{sol:ch7} & D.\ Finite fields & \pageref{sol:appD}\\
+8.\ Prime counting & \pageref{sol:ch8} & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Chapter~9 contains the open-ended projects. Each project gives its own
+requirements in the project menu.
+
+\section*{Chapter 1}\label{sol:ch1}
 
 \textbf{1.} Euclid gives
 \[
@@ -19,17 +41,31 @@ so the gcd is $44$.
 31=186-155=2(186)-341=2(527-341)-341=2\cdot527-3\cdot341.
 \]
 
+\textbf{3.} Write $a=du$ and $b=dv$. Then $ma+nb=d(mu+nv)$ and the expression in parentheses is an integer.
+
 \textbf{4.} One solution is $35(-5)+22(8)=1$. All solutions are
 \[
 x=-5+22t,\qquad y=8-35t\qquad(t\in\Z).
 \]
 To prove completeness, subtract two solutions and use $35(x-x')=-22(y-y')$ with $\gcd(35,22)=1$.
 
-\section*{Chapter 2}
+\textbf{5.} Every common divisor of $a,b$ divides $a+kb$. Going back, a divisor of $a+kb$ and $b$ divides $(a+kb)-kb=a$. The two sets of positive common divisors coincide. Euclid chooses $k$ so that the replacement is the smaller remainder.
+
+\textbf{6.} If $a=qb+r$, removing $q$ squares of side $b$ leaves a rectangle with sides $b,r$. Its common divisors are the same as before. Each positive remainder is smaller than the preceding one, so eventually the remaining side divides the other exactly. That side is both the side of the last square and the original gcd.
+
+\textbf{7.} From $21,13$ the successive remainders are $8,5,3,2,1,0$. Each subtraction moves back one step in the Fibonacci recurrence until the final division by $1$. In general $\gcd(F_{n+1},F_n)=\gcd(F_n,F_{n-1})$ for $n\ge1$. The last pair is $F_1,F_0=1,0$, with gcd $1$.
+
+\section*{Chapter 2}\label{sol:ch2}
+
+\textbf{1.} $7560=2^3\,3^3\,5\,7$. A divisor independently chooses exponents from four, four, two, and two possibilities. There are $4\cdot4\cdot2\cdot2=64$ divisors.
+
+\textbf{2.} The coordinatewise minima give $2^4 3^2$ for the gcd. The maxima give $2^7 3^5\cdot5\cdot11$ for the lcm. An absent prime has exponent zero.
 
 \textbf{3.} Write $c=ar=bs$. Since $a\divides bs$ and $\gcd(a,b)=1$, repeated Euclid's lemma (or B\'ezout) gives $a\divides s$. Thus $s=at$ and $c=abt$.
 
 \textbf{4.} If $\sqrt p=a/b$ in lowest terms, then $a^2=pb^2$. The exponent of $p$ on the left is even; on the right it is odd. Unique factorization forbids this.
+
+\textbf{5.} Write $n=uv$ with $1<u\le v$. Then $u\le\sqrt n$ and any prime dividing $u$ also divides $n$. For $n\ge2$, try the primes $p$ with $p^2\le n$. A divisor proves compositeness. Exhausting the list proves primality.
 
 \textbf{6.} The primes at most $100$ are
 \[
@@ -38,7 +74,9 @@ To prove completeness, subtract two solutions and use $35(x-x')=-22(y-y')$ with 
 Every composite at most $100$ has a prime factor at most $\sqrt{100}=10$, so
 sieving by the primes $2,3,5,7$ crosses out every composite.
 
-\textbf{7.} No: $5!+1=121=11^2$. Euclid's number only needs a prime divisor outside the proposed list; it need not itself be prime.
+\textbf{7.} For $n=1,2,3$ we get the primes $2,3,7$. Then $4!+1=25=5^2$, so $n=4$ is the first counterexample. The prime factor $5$ illustrates precisely what Euclid needs. It divides $4!+1$ and cannot divide $4!$.
+
+\textbf{8.} The prime $3$ starts the list. Suppose $p_1,\ldots,p_k$ were all the primes with remainder $3$ modulo $4$. The number $4p_1\cdots p_k-1>1$ is odd and has remainder $3$. A product of factors all with remainder $1$ would have remainder $1$. Some prime factor therefore has remainder $3$, and it is new because none of the listed primes divides the number.
 
 \textbf{9.} We already know that $a=\sqrt2$ is irrational. By the definition
 of the logarithm, $a^b=3$. If $b=p/q$ were rational with $q>0$, then
@@ -48,7 +86,15 @@ Unlike the proof by cases, this argument names a particular pair and proves
 that it works; it does not leave the witness dependent on an undecided
 alternative.
 
-\section*{Chapter 3}
+\textbf{10.} The factors from $2,3,5,7$ give
+\[
+ E(8,1)=2\cdot\tfrac32\cdot\tfrac54\cdot\tfrac76=\tfrac{35}{8},
+ \qquad H_8=\tfrac{761}{280},\qquad
+ \tfrac52=\tfrac{700}{280}<\tfrac{761}{280}<\tfrac{1225}{280}.
+\]
+For $1/9$ choose $1/3^2$. For $1/10$ choose both $1/2$ and $1/5$. Choose $1$ in all other factors. The denominator $11$ requires a prime outside the product.
+
+\section*{Chapter 3}\label{sol:ch3}
 
 \textbf{1.} Euclid gives
 \[
@@ -62,11 +108,20 @@ with convergents $3$, $22/7$, and $355/113$.
 \]
 Numerators and denominators are consecutive Fibonacci numbers; the recurrence with every $a_k=1$ proves it.
 
+\textbf{3.} Put $\Delta_k=p_kq_{k-1}-p_{k-1}q_k$. The initial value is $-1$. Substituting the recurrences cancels the two terms containing $a_k$ and gives $\Delta_k=-\Delta_{k-1}$ for $k\ge1$. Thus $\Delta_k=(-1)^{k+1}$. A common divisor of $p_k,q_k$ divides $\Delta_k$ and so has absolute value one.
+
 \textbf{4.} Since $a_n=(a_n-1)+1/1$ at the bottom level,
 \[
 [a_0;\dots,a_n]=[a_0;\dots,a_n-1,1].
 \]
-Requiring the last partial quotient to exceed $1$ selects a unique finite expansion.
+For a noninteger, choosing the form with final digit greater than $1$
+makes every preceding digit the floor of its complete quotient. Taking
+that floor and inverting the remainder recovers the digits uniquely.
+An integer $m$ has the standard one-digit expansion $[m]$ and the
+alternative $[m-1;1]$. In either case merging a final $1$ restores
+the standard form.
+
+\textbf{5.} After the integer part $1$, the first complete quotient is $1/(\sqrt3-1)=(\sqrt3+1)/2$. Subtracting $1$ and inverting gives $\sqrt3+1$. Subtracting $2$ and inverting returns to $(\sqrt3+1)/2$. Thus the period is $1,2$, and the first four convergents are $1,2,5/3,7/4$.
 
 \textbf{6.} With $\alpha\approx0.2421988$, the continued fraction begins
 \[
@@ -81,8 +136,8 @@ $q=100Q$, so we instead approximate
 \[
  100\alpha\approx24.21988=[24;4,1,1,4,\dots].
 \]
-Its first nonintegral convergent is $97/4$; dividing the denominator scale by
-$100$ gives $97/400$, the Gregorian rate. The corresponding mean years are
+The convergent $97/4$ counts leap days per century. Divide it by
+$100$ to return to years. This gives $97/400$, the Gregorian rate. The corresponding mean years are
 \[
  365+\frac14=365.25,
  \qquad 365+\frac{97}{400}=365.2425,
@@ -93,7 +148,14 @@ are about $7.80\times10^{-3}$, $3.01\times10^{-4}$, and
 $-1.13\times10^{-5}$, respectively. Thus $31/128$ is numerically better,
 whereas $97/400$ fits a convenient rule organized by fours and centuries.
 
-\textbf{8.} Euclid gives $527/341=[1;1,1,5]$, whose convergents are
+\textbf{7.} Write $u=1+\sqrt2$. The first two values of $p_k+q_k\sqrt2$ are $u,u^2$, and the recurrence for the remaining digits is $v_{k+2}=2v_{k+1}+v_k$. Since $u^2=2u+1$, its powers obey that same recurrence. Thus $p_k+q_k\sqrt2=u^{k+1}$. Multiplying by the conjugate gives $p_k^2-2q_k^2=(-1)^{k+1}$.
+
+\textbf{8.} Put $u_k=(-1)^k(q_kA-p_kB)$. The initial columns give
+$u_{-2}=A$ and $u_{-1}=B$. Substituting the recurrences for $p_k,q_k$
+gives $u_k=u_{k-2}-a_k u_{k-1}$. Euclid's remainders have those same
+initial values and obey that same recurrence, so $u_k=r_k$ by induction.
+
+For the example, Euclid gives $527/341=[1;1,1,5]$, whose convergents are
 $1,2,3/2,17/11$. The penultimate convergent is $p_2/q_2=3/2$, so the
 remainder formula gives
 \[
@@ -109,9 +171,10 @@ They satisfy
 1<\frac53<\frac{19}{11}<\sqrt3
 <\frac{26}{15}<\frac74<2.
 \]
-For even $k$, $M_k'(t)<0$, so the finite-tail value lies above
-$M_k(\infty)=c_k$; for odd $k$, the derivative is positive and the inequality
-reverses. Applying this once to $x$ and once to $c_{k+2}$ gives the two chains.
+For $0<u<v$, the denominator of $M_k(v)-M_k(u)$ is positive and
+its numerator has sign $(-1)^{k+1}$. For even $k$ a finite positive
+tail gives a value above $M_k(\infty)=c_k$. For odd $k$ it gives one
+below $c_k$. Applying this to $x$ and to $c_{k+2}$ gives the chains.
 
 \textbf{10.} For $k=0$ the formula is just
 $D(a_0)=\begin{psmallmatrix}p_0&p_{-1}\\q_0&q_{-1}\end{psmallmatrix}$.
@@ -122,8 +185,20 @@ is $(-1)^{k+1}$, so the inverse formula introduces no denominators.
 
 \textbf{11.} For $1/7$, the remainders are
 $1,3,2,6,4,5,1,\dots$, producing $0.\overline{142857}$. For $5/12$, they are
-$5,2,8,8,\dots$, producing $0.41\overline6$. The first repeated remainder
-marks the start and length of the repeating block.
+$5,2,8,8,\dots$, producing $0.41\overline6$. The first occurrence of the returning remainder marks the beginning of
+the repeating block. The number of steps between its two occurrences is
+the length of that block.
+
+\textbf{12.} Suppose the fractional part begins with $t$ digits representing the integer $U$ and then repeats a block of $r$ digits representing $V$. Leading zeros are allowed. Its value is
+\[
+ U/b^t+(V/b^{t+r})(1+b^{-r}+b^{-2r}+\cdots)
+ =U/b^t+V/[b^t(b^r-1)].
+\]
+Adding the integer part preserves rationality.
+
+\textbf{13.} After $j$ long-division steps the remainder is $mb^j\bmod q$. Euler's theorem gives $b^{\varphi(q)}\equiv1\pmod q$. The initial remainder therefore returns after at most $\varphi(q)$ steps. The digits repeat from the start.
+
+\textbf{14.} The fraction $355/113$ lies strictly between the given endpoints. Their separation is $1/100000$, which is less than $1/(2\cdot113^2)=1/25538$. Thus $|355/113-\pi|$ satisfies the strict bound. Euclid gives $\gcd(355,113)=1$, so Legendre's criterion certifies a convergent of $\pi$.
 
 \textbf{15.} Since
 \[
@@ -143,8 +218,10 @@ expansions are $[\overline2]$ and $[\overline1]$, respectively.
  =\frac{\abs{D-p^2/q^2}}{\sqrt D+p/q}
  =\frac{1}{q^2(\sqrt D+p/q)}.
 \]
-The denominator factor $\sqrt D+p/q$ exceeds $2$, so Legendre's criterion
-forces $p/q$ to be a convergent of $\sqrt D$.
+Since $p^2\ge Dq^2-1\ge q^2$, we have $p/q\ge1$. Hence
+$\sqrt D+p/q>2$. A common divisor of $p,q$ would have its square
+dividing $p^2-Dq^2=\pm1$, so the fraction is reduced. Legendre's
+criterion now gives the desired convergent.
 
 \textbf{18.} We have $\sqrt3=[1;\overline{1,2}]$, of even period length $2$;
 one period therefore gives the $+1$ solution $2^2-3(1)^2=1$. The first columns
@@ -203,10 +280,12 @@ if $c=0$, invertibility implies $d\ne0$. If $T_M(t)=r\in\Q$,
 then $(a-rc)t=rd-b$. The coefficient $a-rc$ cannot vanish:
 together with the equality it would force $ad-bc=0$.
 Thus $t=(rd-b)/(a-rc)$ would be rational, a contradiction.
-The fixed-point assertion must exclude scalar matrices.
-For example, $T_I(t)=t$ for every $t$, including $\sqrt[3]{2}$,
-which is not quadratic: $X^3-2$ has no rational root and is an
-irreducible cubic over $\Q$.
+For a nonscalar matrix the fixed-point equation
+$ct^2+(d-a)t-b=0$ is a nonzero polynomial of degree at most two
+over $\Q$. An irrational root forces its degree to be two.
+Both hypotheses matter. The nonscalar map $t\mapsto2t$ fixes the
+rational number $0$. The identity matrix fixes even $\sqrt[3]{2}$,
+whose minimal polynomial $X^3-2$ is cubic by the rational root test.
 
 \textbf{23.} Precisely $1+\sqrt2$, $(1+\sqrt5)/2$, and
 $(1+\sqrt3)/2$ are reduced, so those three are purely periodic.
@@ -337,7 +416,7 @@ Finally, $T$ is proportional to $Z_j^2$, while
 $Z_j=(\varepsilon^j-\varepsilon^{-j})/(2\sqrt{4\,729\,494})$.
 Squaring doubles the exponent: $2\cdot2329=4658$.
 
-\section*{Chapter 4}
+\section*{Chapter 4}\label{sol:ch4}
 
 \textbf{1.} Extended Euclid yields
 \[
@@ -347,11 +426,25 @@ so $37^{-1}\congr-30\congr71\pmod{101}$.
 
 \textbf{2.} Divide $18x\congr30\pmod{42}$ by $6$ while reducing the modulus: $3x\congr5\pmod7$. Since $3^{-1}\congr5$, $x\congr4\pmod7$. Modulo $42$ the six solutions are $4,11,18,25,32,39$.
 
+\textbf{3.} The differences $a-a=0$ and $b-a=-(a-b)$ give reflexivity and symmetry. For transitivity add $a-b$ to $b-c$. Divisibility by $n$ is preserved in each step.
+
+\textbf{4.} Write the absolute value of the integer as $\sum d_j10^j$. Since $10\equiv1\pmod9$, this has the same residue as $\sum d_j$. Taking the negative of an integer preserves divisibility by $9$.
+
 \textbf{5.} Here $N=504$. One convenient construction is
 \[
 x=2(72)(4)+3(63)(7)+4(56)(5)=3019\congr499\pmod{504}.
 \]
 The multipliers $4,7,5$ invert $72,63,56$ modulo $7,8,9$, respectively.
+
+\textbf{6.} The squares modulo $4$ are $0,1$. Modulo $25$ they are $0,1,4,6,9,11,14,16,19,21,24$ (square the residues $0$ through $12$). Each choice of a square in each list gives a square modulo $100$, since CRT also combines the two roots. The possible endings are
+\[
+ \begin{gathered}
+ 00,\ 01,\ 04,\ 09,\ 16,\ 21,\ 24,\ 25,\ 29,\ 36,\ 41,\\
+ 44,\ 49,\ 56,\ 61,\ 64,\ 69,\ 76,\ 81,\ 84,\ 89,\ 96 .
+ \end{gathered}
+\]
+
+\textbf{7.} A prime dividing $(x-1)(x+1)$ divides one factor, so $x\equiv1$ or $x\equiv-1\pmod p$. At $p=2$ these coincide. Modulo $8$, the four distinct residues $1,3,5,7$ all square to $1$.
 
 \textbf{8.} The rows $(r,s,t)$ are
 \[
@@ -427,14 +520,18 @@ satisfy $(2x-1)^2=5$, which is impossible. Binet's formula requires
 the missing roots (equivalently, a square root of $5$); the extension
 in Appendix~\ref{app:finite-fields} supplies arithmetic for them.
 
-\section*{Chapter 5}
+\section*{Chapter 5}\label{sol:ch5}
 
 \textbf{1.} The binary length-$3$ words form four orbits:
 \[
 \{000\},\quad\{111\},\quad\{001,010,100\},\quad\{011,110,101\}.
 \]
 
+\textbf{2.} Since $2026=16\cdot126+10$, Fermat reduces the exponent to $10$. Now $11^2\equiv2\pmod{17}$, so $11^{10}\equiv2^5\equiv15\pmod{17}$.
+
 \textbf{3.} If $ik\congr jk\pmod p$, then $p\divides k(i-j)$. As $p\ndivides k$, Euclid's lemma gives $p\divides i-j$. For $0\le i,j<p$, this forces $i=j$.
+
+\textbf{4.} The cyclic shift acts on the $a^p$ words of length $p$ in an alphabet of $a$ letters. There are $a$ constant words. On a nonconstant word, no shift through $1,\ldots,p-1$ places fixes it, by the prime orbit lemma. Its orbit has exactly $p$ words. Hence $p$ divides $a^p-a$. To cover arbitrary integer $a$, choose a positive alphabet size congruent to $a$ modulo $p$.
 
 \textbf{5.} Orbit sizes divide $6$, and binary examples realize $1,2,3,6$: $000000$, $010101$, $001001$, and $000001$.
 
@@ -443,6 +540,8 @@ Applying it repeatedly proves the corresponding identity for any finite
 sum. Fermat's statement about residues does not assert $u^p=u$ for
 new elements of an extension; the polynomial identity from
 Chapter~\ref{chap:binomial} proves additivity there instead.
+
+\textbf{7.} At $341$, base $2$ passes but $3^{341}\equiv168\pmod{341}$, so $3$ supplies a failure. At $561=3\cdot11\cdot17$, each of $2,10,16$ divides $560$. Modulo each prime factor $p$, Fermat gives $a^{561}\equiv a$ if $p\nmid a$, and both sides vanish if $p\mid a$. CRT gives the congruence modulo $561$ for every integer $a$.
 
 \textbf{8.} There are $2$ constant words, $2^3-2=6$ words of least
 period $3$, and $2^9-2^3=504$ of least period $9$. The latter form
@@ -587,20 +686,44 @@ The inverse formula uses $\omega^{-1}=3$ and $4^{-1}=4$:
 \]
 giving $1,2,3,4$ for $k=0,1,2,3$.
 
-\section*{Chapter 6}
+\section*{Chapter 6}\label{sol:ch6}
 
-\textbf{1.} $(\Z/12\Z)^\times=\{1,5,7,11\}$. Every nonidentity element squares to $1$, so their orders are $2$; the identity has order $1$.
+\textbf{1.} The rows and columns of the multiplication table are the four units modulo $12$.
+\[
+ \begin{array}{c|rrrr}
+ \cdot&1&5&7&11\\\hline
+ 1&1&5&7&11\\
+ 5&5&1&11&7\\
+ 7&7&11&1&5\\
+ 11&11&7&5&1
+ \end{array}
+\]
+The identity has order $1$. Each of the other three units has square $1$ and order $2$.
+
+\textbf{2.} $\varphi(20)=\varphi(4)\varphi(5)=8$. Since $\gcd(3,20)=1$, reduce $2026$ to $2$ modulo $8$ and obtain the residue $9$.
+
+\textbf{3.} If $e,f$ are identities, $ef=f$ by the left identity rule and $ef=e$ by the right identity rule. If $u,v$ are both inverses of $g$, then $u=u(gv)=(ug)v=v$.
 
 \textbf{4.} If $aH\cap bH$ contains $x$, write $x=ah_1=bh_2$. Then $a=b h_2h_1^{-1}$, so every $ah\in aH$ equals $b(h_2h_1^{-1}h)\in bH$. Thus $aH\subseteq bH$; symmetry gives equality.
 
 \textbf{5.} For $g\ne e$, the order of $g$ divides the prime $\abs G$, so it is $\abs G$. Hence $G=\angles g$.
+
+\textbf{6.} Put $H_d=\langle d\rangle$ for $d\mid12$. A subgroup lifts to a subgroup of $\mathbb Z$ containing $12$. Division by its smallest positive member $d$ shows that the lift is $d\mathbb Z$, so this gives the entire list. In order $d=1,2,3,4,6,12$, the subgroup sizes are $12,6,4,3,2,1$. Draw an edge down from $H_d$ to $H_e$ for
+\[
+ (d,e)=(1,2),(1,3),(2,4),(2,6),(3,6),(4,12),(6,12).
+\]
+Each size $12/d$ divides $12$.
 
 \textbf{7.} Reducing a product modulo $m$ or $n$ gives the product
 of the reductions. If $xy\congr1\pmod{mn}$, its reductions also
 multiply to $1$, so the CRT bijection preserves inverses. Counting
 its domain and codomain gives $\varphi(mn)=\varphi(m)\varphi(n)$.
 
-\section*{Chapter 7}
+\textbf{8.} The necklace proof partitions labeled words into rotation orbits. Prime length forces every nonconstant orbit to have size $p$. The permutation proof multiplies the nonzero residues by a fixed nonzero $a$ modulo $p$. Primality makes every one of those residues a unit, so the map permutes the list and its product can be canceled. The group proof partitions $\mathbb F_p^\times$ into cosets of $\langle a\rangle$. Its order therefore divides the size $p-1$ of the unit group. All three give the unit form of Fermat's theorem. For $p\mid a$, the form $a^p\equiv a$ follows directly.
+
+\section*{Chapter 7}\label{sol:ch7}
+
+\textbf{1.} Evaluate $(1+x)^n$ at $x=1$ and at $x=-1$. The second left side vanishes for $n>0$.
 
 \textbf{2.} Legendre gives
 \[
@@ -611,10 +734,16 @@ v_5(100!)=20+4=24.
 \]
 Each trailing zero consumes one $2$ and one $5$, so there are $24$.
 
+\textbf{3.} Count the ways to choose a committee of size $k$ and its chair. Choosing the committee first gives $k\binom nk$. Choosing the chair first leaves $\binom{n-1}{k-1}$ committees for each of $n$ possible chairs.
+
 \textbf{4.} Choose $n$ objects from two disjoint groups of $n$. If $k$ come from the first group, then $n-k$ come from the second. Summing over $k$ gives
 \[
 \sum_k\binom nk\binom n{n-k}=\binom{2n}{n}.
 \]
+
+\textbf{5.} By Kummer, $\binom nk$ is odd exactly when adding $k$ and $n-k$ requires no binary carry. This happens precisely when each $1$-bit of $k$ is a $1$-bit of $n$. For $n=2^j$ only $k=0,n$ qualify. If $n$ has two or more $1$-bits, take $k$ equal to the power of two at one of them. Then $0<k<n$ and the coefficient is odd. Thus the positive rows in question are exactly the powers of two, including row $1$. Row $0$ also has an empty interior.
+
+\textbf{6.} In base $p$, subtracting $k$ from $n$ needs no borrow exactly when each digit of $k$ is at most the corresponding digit of $n$. This is equivalent to no carries when adding $k$ and $n-k$. Kummer then gives $v_p\binom nk=0$. The same digit test explains the pattern beyond the first $p^2$ rows.
 
 \textbf{7.} Legendre gives
 \[
@@ -628,41 +757,96 @@ By contrast, expansion shows that every coefficient of
 $(X+Y)^p-X^p-Y^p$ vanishes modulo $p$. This is a polynomial identity
 and remains valid upon substitution in any field containing $\F_p$.
 
-\section*{Chapter 8}
+\section*{Chapter 8}\label{sol:ch8}
+
+\textbf{1.} At $x=10,100,1000,10000$ the counts are $4,25,168,1229$. The predictions $x/\log x$ are approximately $4.34,21.71,144.76,1085.74$. The ratios of count to prediction are approximately $0.921,1.151,1.161,1.132$. They need not move in one direction.
 
 \textbf{2.} The sum of the $2n+1$ coefficients in row $2n$ is $4^n$. The central coefficient is largest, so it is at least the average $4^n/(2n+1)$ and strictly below the whole sum.
 
 \textbf{3.} For $n<p\le2n$, the numerator $(n+1)\cdots(2n)$ contains exactly one multiple of $p$, while $n!$ contains none. Because $p^2>2n$ for $p>n\ge1$, the valuation is exactly one.
 
-\textbf{7 (hint).} Insert $x=p_n$ into both Chebyshev bounds to compare $n$ with $p_n/\log p_n$. First obtain coarse polynomial bounds on $p_n$ so that $\log p_n$ can be compared with $\log n$, then substitute back.
+\textbf{4.} At $n=5$, $\binom{10}{5}=252=2^2\,3^2\,7$ and the lcm is $2520=2^3\,3^2\,5\,7$. In general, at each level $p^j\le2n$ the binomial valuation gains either zero or one, while the lcm contains one factor of $p$ for every such level. Comparing at each prime proves divisibility.
 
-\section*{Appendix B: continued-fraction arithmetic}
+\textbf{5.} The primes up to $7$ give $P(7)=210$. The remaining
+primes up to $13$ are $11$ and $13$, and both divide
+$\binom{13}{6}=1716=12\cdot11\cdot13$. Thus
+$P(13)=210\cdot143=30030$ divides $P(7)\binom{13}{6}$.
+The middle coefficient misses $7$, which is already present in
+$P(7)$. Row $13$ has two equal central entries, so each is at most
+$2^{13}/2=4^6$. This saves exactly the factor of two that the
+odd step of the induction needs.
 
-\textbf{1.} With $t_2\in[1,\infty]$,
+\textbf{6.} Plot the ratio $\pi(x)\log x/x$ as well as the four curves. On the ratio plot the predicted value is $1$, and the two comparison curves become horizontal lines at $(\log2)/2$ and $4$. A finite plot shows fluctuations. Chebyshev proves eventual containment between the two lines. Convergence to $1$ is the prime number theorem.
+
+\textbf{7.} We have $n\le p_n$. In the other direction, Chebyshev's
+lower bound gives $\pi(n^2)\ge c\,n^2/(2\log n)>n$ for all sufficiently
+large $n$, where $c=(\log2)/2$. Thus $p_n\le n^2$, so
+$\log n\le\log p_n\le2\log n$. Now put $x=p_n$ in both Chebyshev
+bounds and use $\pi(p_n)=n$. This sandwiches $p_n$ between
+$n\log p_n/4$ and $n\log p_n/c$, and hence between constant
+multiples of $n\log n$.
+
+\textbf{8.} Bounding $u^k/k$ by $u^k$ gives $-\log(1-u)\le u/(1-u)$. At $u\le1/2$ this is at most $2u$. Therefore
 \[
- x=2+\frac1{3+1/t_2}.
+ \log(1+N/2)\le\log E(2^N,1)
+     =\sum_{p\le2^N}-\log(1-1/p)\le2\sum_{p\le2^N}1/p .
 \]
-This expression increases with $t_2$.  At $t_2=1$ it is $9/4$; as
-$t_2\to\infty$ it approaches $7/3$.  For an infinite continued fraction the
-second endpoint is not attained, so $x\in[9/4,7/3)$.
+The lower bound grows without limit. Infinitely many terms by themselves do not ensure divergence. For example, the reciprocals of the powers of two form a convergent geometric series.
 
-\textbf{2.} The denominator is positive for $t\geq1$, and
+\input{chapters/reciprocity_solutions}
+\input{chapters/primality_crypto_solutions}
+
+\section*{Appendix A: two-by-two matrices}\label{sol:appA}
+
+\textbf{1.} The columns of $D(a_0)D(a_1)D(a_2)$ are
 \[
- F'(t)=\frac{22\cdot2-3\cdot14}{(14t+2)^2}
-       =\frac2{(14t+2)^2}>0.
+ \binom{a_0a_1a_2+a_0+a_2}{a_1a_2+1},\qquad
+ \binom{a_0a_1+1}{a_1}.
 \]
-Thus the range is determined by the endpoint values
-$F(1)=25/16$ and $F(\infty)=11/7$.  The whole interval lies in $[1,2)$, so
-the certified output digit is $1$.
+Their top-to-bottom ratios are $[a_0;a_1,a_2]$ and $[a_0;a_1]$.
+
+\textbf{2.} Let the rows of $A$ be $(a,b),(c,d)$ and those of $B$
+be $(e,f),(g,h)$. Expand
+$(ae+bg)(cf+dh)-(af+bh)(ce+dg)$.
+The terms in $acef$ and $bdgh$ cancel. The others give
+$(ad-bc)(eh-fg)$.
+
+\textbf{3.} The determinant is $85-84=1$. The inverse has columns
+$(5,-12)^T$ and $(-7,17)^T$. Hence five times the first original
+column minus twelve times the second gives $(1,0)^T$. The combination
+with coefficients $-7,17$ gives $(0,1)^T$.
+
+\textbf{4.} In $T_A((et+f)/(gt+h))$, clear the common denominator.
+The resulting coefficients are the entries of $AB$ in order.
+Negating $A$ changes the sign of both numerator and denominator and
+preserves the ratio wherever defined.
+
+\textbf{5.} Reading one whole period leaves the same tail $t$, so
+$T_P(t)=t$. If $P$ has rows $(a,b),(c,d)$, clearing the denominator
+gives $ct^2+(d-a)t-b=0$. Each digit is positive and the period is
+nonempty, so $c>0$ and the equation is quadratic.
+
+\section*{Appendix B: continued-fraction arithmetic}\label{sol:appB}
+
+\textbf{1.} With $1<t_2<\infty$ the value is $2+t_2/(3t_2+1)$.
+The determinant of the map is positive, so it increases from the
+limiting value $9/4$ to the limiting value $7/3$. Neither is attained
+by an infinite input. Ending immediately after the $3$ instead gives
+$[2;3]=7/3$.
+
+\textbf{2.} For $1\le u<v$ the difference of the two images is
+$2(v-u)/[(14u+2)(14v+2)]>0$. Thus $F$ increases from
+$F(1)=25/16$ toward $11/7$ as $t$ increases. Even the closed enclosure
+$[25/16,11/7]$ fits in $[1,2)$, so the certified digit is $1$.
 
 \textbf{3.} Substituting $t=m+1/u$ into
 $F_M(t)=(At+B)/(Ct+D)$ and clearing the factor $u$ gives
 \[
  \frac{(Am+B)u+A}{(Cm+D)u+C},
 \]
-which is represented by $MD(m)$.  After emitting $k$, the unread output is
-$1/(F_M-k)$, represented by
-$\begin{psmallmatrix}0&1\\1&-k\end{psmallmatrix}M$.
+which is represented by $MD(m)$.  After emitting $k$, an exact integer output ends the expansion.
+For a positive remainder the unread output is $1/(F_M-k)$,
+represented by $\begin{psmallmatrix}0&1\\1&-k\end{psmallmatrix}M$.
 
 \textbf{4.} From $M=\begin{psmallmatrix}2&0\\0&1\end{psmallmatrix}$,
 absorption gives
@@ -682,6 +866,8 @@ global extrema are corner values.  If the denominator vanishes inside the
 rectangle, the map is not continuous there and can become unbounded, so corner
 values alone give no range certificate.
 
+\textbf{6.} In the numerator, substituting $u=m+1/u'$ and multiplying by $u'$ gives $(ma+c)u'v+(mb+d)u'+av+b$. Substituting $v=n+1/v'$ instead gives $(na+b)uv'+au+(nc+d)v'+c$. Applying the same substitutions to the denominator gives the four new denominator coefficients. For the initial states, insert the listed coefficients into $B_{\mathcal B}$. The four resulting expressions are $(u+v)/1$, $(u-v)/1$, $uv/1$, and $u/v$.
+
 \textbf{7.} Treating the two copies as independent discards the relation
 $x=y$.  Every finite continued-fraction prefix gives a nontrivial interval
 containing $\sqrt2$, so the product box permits values slightly below and
@@ -691,11 +877,13 @@ using the known equation $x^2=2$ resolves it immediately.  Without that extra
 algebraic relation, an interval-valued output can still certify arbitrarily
 small numerical error.
 
-\section*{Appendix C: Venus and astronomical cycles}
+\textbf{8.} One approach is to keep a certified interval for the unread result and return that interval whenever a digit is undecided. Absorb more input to refine it. Emit $k$ only if the entire image has floor $k$. End the digit stream when equality to $k$ is certified. Invert a certified positive remainder. While equality is undecided, keep refining the bound. For division, establish that zero lies outside the divisor interval, or report division by zero when the divisor is known to be zero. The rational inputs $3/2,2/3$ give $13/6,5/6,1,9/4$ in the four operations. With two independent copies of $\sqrt2$, verify that every product bound contains $2$ and that its width shrinks as both input intervals shrink. Equality can remain undecided from the digits alone.
+
+\section*{Appendix C: Venus and astronomical cycles}\label{sol:appC}
 
 \textbf{1.} $E$ is Earth's Sun-centered lap time and $V$ is Venus's
-Sun-centered lap time.  The quantity $S$ measures something different: the
-waiting time between successive Earth--Venus alignments.
+Sun-centered lap time.  The quantity $S$ is the waiting time between successive inferior conjunctions.
+At each one, Venus and Earth lie in the same direction as seen from the Sun.
 
 \textbf{2.} Venus and Earth move through $1/V$ and $1/E$ laps per day.
 Their relative phase therefore increases at $1/V-1/E$ revolutions per day, so
@@ -715,6 +903,8 @@ Substitution gives $T(13/8)=1/(13/8-1)=8/5$.
 then returns to $0$.  Each step skips one neighboring vertex of the regular
 pentagon, so the chronological edges are the diagonals and form a pentagram.
 
+\textbf{4.} The divisions have remainders $5,3,2,1,0$ and quotients $1,1,1,1,2$. Thus $13/8=[1;1,1,1,2]$. At the last position $2=1+1/1$, giving the alternate spelling $[1;1,1,1,1,1]$.
+
 \textbf{5.} The factorizations are
 \[
   2920=2^3\cdot5\cdot73,
@@ -724,7 +914,7 @@ Thus the gcd is $20$ and the lcm is
 $2^3\cdot5\cdot13\cdot73=37960$.  Division by $584,365,260,$ and $2920$
 gives the multipliers $65,104,146,$ and $13$.
 
-\textbf{6.} The Fibonacci recurrence gives
+\textbf{6.} For $n\ge2$, $F_{n-1}>0$. The Fibonacci recurrence gives
 \[
  T\!\left(\frac{F_{n+1}}{F_n}\right)
  =\frac{1}{F_{n+1}/F_n-1}
@@ -739,7 +929,7 @@ $[1;\overline1]$.
 \textbf{7.} The nominal count gains $0.08$ day per cycle, hence $0.4$ day
 after $5$ cycles, $5.2$ days after $65$, and $52$ days after $650$.
 
-\section*{Appendix \ref{app:finite-fields}: finite fields and division rings}
+\section*{Appendix \ref{app:finite-fields}: finite fields and division rings}\label{sol:appD}
 
 \textbf{1.} The product is $13+7s=6$. Since
 $1-5\cdot2^2=-19=2$ in $\F_7$, its inverse is
@@ -842,10 +1032,12 @@ determinant value is $1$, so every invertible matrix has that determinant.
 
 \textbf{17.} Dividing $X^6-1$ by
 $\Phi_1\Phi_2\Phi_3$ gives $\Phi_6=X^2-X+1$. Here $q=2,n=6$.
-For a noncentral element, the centralizer dimension is a proper divisor
-$d=1,2,3$ of $6$, so its class has size $63,21,9$, respectively.
-All are divisible by $\Phi_6(2)=3$. But the class equation would give
-$63=1+$ a sum of these multiples of $3$, impossible modulo $3$.
+The centralizer of a noncentral element $a$ contains both the center
+and $a$, so its dimension over the center exceeds one. It is proper
+and its dimension divides $6$, leaving only $d=2$ or $3$. The possible
+class sizes are $63/(2^2-1)=21$ and $63/(2^3-1)=9$. Each is divisible
+by $\Phi_6(2)=3$. The class equation would give $63=1+$ a sum of
+multiples of $3$, impossible modulo $3$.
 
 \textbf{18.} The cyclicity proof uses the polynomial root bound
 over a commutative field. That bound is not yet available for a

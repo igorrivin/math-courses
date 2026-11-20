@@ -1,30 +1,58 @@
 \chapter{How crowded are the primes?}
 \chaptertag{Chebyshev's estimate from the middle of Pascal's triangle}
 
-Euclid proved that the primes never end. A sharper question asks how many lie below $x$:
+Euclid proved that the primes never end. Euler's finite product gave us
+a first estimate of how many primes lie below a power of two. We now
+count the primes up to any real number $x$ by writing
 \[
 \pi(x)=\#\{p\le x:p\text{ prime}\}.
 \]
-The prime number theorem says $\pi(x)\sim x/\log x$, but its proof lies beyond this course. Chebyshev's elementary argument already captures the correct scale.
+Here $\pi(3)=2$ counts the primes $2,3$. In the Fibonacci section the
+same symbol denoted a period and had value $8$ at modulus $3$.
+Throughout this chapter $\pi$ counts primes.\index{prime-counting function $\pi(x)$}
+
+There are four primes up to $10$, twenty-five up to $100$, and
+one hundred sixty-eight up to $1000$. Multiplying the search range by ten
+keeps increasing the count, though the proportion of numbers that are
+prime falls. The prime number theorem\index{prime number theorem!statement} predicts the count $x/\log x$,
+where $\log$ denotes the natural logarithm. Its assertion is that the
+ratio of the true count to the prediction tends to one.
+
+Here we ask a question we can settle with Pascal's triangle. Can the
+prediction be too large or too small by an arbitrarily large factor
+as $x$ grows? Chebyshev showed that two fixed factors suffice. Our way
+into the proof will be to find many primes in a single integer and
+then estimate how big that integer can be.
 
 \section{The central binomial squeeze}
 
-The largest coefficient in $(1+1)^{2n}$ is central. Since there are $2n+1$ nonnegative coefficients with sum $4^n$,
+For $n\ge1$ the largest coefficient in $(1+1)^{2n}$ is central.
+Indeed $\binom{2n}{j+1}/\binom{2n}{j}=(2n-j)/(j+1)$, which is
+greater than one up to the middle and less than one afterwards. Since there are $2n+1$ nonnegative coefficients with sum $4^n$,
 \begin{equation}\label{eq:central-squeeze}
 \frac{4^n}{2n+1}\le\binom{2n}{n}<4^n.
 \end{equation}
 This elementary inequality contains surprising information about primes.
 
-Define two weighted prime counts:
+Define two weighted prime counts\index{Chebyshev functions $\vartheta$ and $\psi$}:
 \[
 \vartheta(x)=\sum_{p\le x}\log p,
 \qquad
-\psi(x)=\sum_{p^k\le x}\log p.
+\psi(x)=\sum_{\substack{k\ge1,\ p\ {\rm prime}\\p^k\le x}}\log p.
 \]
 The first logs the product of primes at most $x$; the second logs the least common multiple:
 \[
 \psi(x)=\log\operatorname{lcm}(1,2,\dots,\floor x).
 \]
+
+At $x=10$, $\pi(10)=4$ counts $2,3,5,7$ once each. Multiplying
+them gives $210$, so $\vartheta(10)=\log210$. For the least common
+multiple we need $2^3$ and $3^2$ as well as $5$ and $7$. The powers
+$2,4,8$ each contribute $\log2$ to $\psi(10)$, the powers $3,9$
+each contribute $\log3$, and $5,7$ contribute once. We get
+$\psi(10)=\log(8\cdot9\cdot5\cdot7)=\log2520$.
+On row ten of Pascal's triangle the middle entry is $252$, which divides
+$2520$. These two products are the ones we shall estimate.
 
 \begin{center}
 \begin{tikzpicture}[x=.075cm,y=1cm]
@@ -47,7 +75,13 @@ Every prime $n<p\le2n$ occurs in the numerator $(n+1)(n+2)\cdots(2n)$ and not in
 \le\log\binom{2n}{n}
 <2n\log2.
 \]
-Adding these inequalities over dyadic intervals gives the following deliberately non-optimized bound.
+The estimate covers the upper half of the primes up to the even
+endpoint $2n$. At an odd endpoint the halves have different lengths.
+For instance, when the endpoint is $11$, the new primes above $6$ are
+$7$ and $11$. Both divide $\binom{11}{5}=462$. Where did the cutoff
+$6$ come from? In this binomial coefficient the numerator runs from
+$7$ to $11$, and the denominator stops at $5$. We put everything up to
+$6$ into the smaller instance of the same problem.
 
 \begin{lemma}\label{lem:theta-upper}
 For $x\ge2$,
@@ -57,16 +91,34 @@ For $x\ge2$,
 \end{lemma}
 
 \begin{proof}
-Split $(1,x]$ into $(x/2,x],(x/4,x/2],\dots$ and apply the preceding estimate, with integer endpoints rounded outward. The resulting geometric series is bounded by
+Write $P(N)$ for the product of all primes at most $N$, with $P(1)=1$.
+We shall prove $P(N)\le4^N$ by strong induction on integers $N\ge1$.
+The bound holds at $1$ and $2$. An even $N>2$ contributes no new prime,
+so the bound at $N-1$ suffices.
+
+Suppose $N=2m+1$ with $m\ge1$. Each prime $m+1<p\le2m+1$ occurs in
+the numerator of $\binom{2m+1}{m}$ and exceeds every denominator factor.
+The product of these distinct primes therefore divides the coefficient.
+Row $2m+1$ has two equal middle entries. Together they are at most
+the whole row sum $2^{2m+1}$, so each is at most $4^m$. Consequently
 \[
-x\log2+\frac{x}{2}\log2+\frac{x}{4}\log2+\cdots=2x\log2.
+ P(2m+1)\le P(m+1)\binom{2m+1}{m}
+           \le 4^{m+1}4^m=4^{2m+1}.
 \]
-Endpoint rounding can only add primes already included in the neighboring interval.
+The induction uses $m+1<2m+1$. If $m+1$ itself is prime, it was
+already included in $P(m+1)$. For real $x$ the primes up to $x$ are
+exactly those up to $\floor x$. Taking logarithms now gives
+$\vartheta(x)\le\floor x\log4\le2x\log2$.
 \end{proof}
 
 \section{A lower bound from an lcm}
 
-The bridge exercise in the last chapter showed
+Consider the power of a fixed prime $p$ in $\binom{2n}{n}$. At level
+$p^j$ its contribution is $\floor{2n/p^j}-2\floor{n/p^j}$, either
+zero or one. Only levels with $p^j\le2n$ can contribute. The least
+common multiple up to $2n$ contains one factor of $p$ for \emph{each}
+such level. Comparing exponents prime by prime gives the bridge from
+the preceding chapter
 \[
 \binom{2n}{n}\divides\operatorname{lcm}(1,2,\dots,2n).
 \]
@@ -83,7 +135,23 @@ By Lemma~\ref{lem:theta-upper}, all terms after the first contribute at most
 \[
 2\sqrt{x}\log x
 \]
-for $x\ge4$: there are at most $\log_2x$ terms, and every argument is at most $\sqrt x$. Combining this with \eqref{eq:psi-lower} shows that, once $x$ is sufficiently large,
+for $x\ge4$. Indeed, once $k>\log_2x$ even $2^k$ exceeds $x$.
+Each contributing argument $x^{1/k}$ with $k\ge2$ is at most $\sqrt x$.
+Multiplying $2\log2\,\sqrt x$ by $\log_2x$ gives the asserted error.
+
+It remains to account for the even endpoint in \eqref{eq:psi-lower}.
+Put $n=\floor{x/2}$. Then $x-2<2n\le x$ and $\psi(x)\ge\psi(2n)$.
+Subtract the cost of the higher powers to obtain
+\[
+ \vartheta(x)\ge (x-2)\log2-\log(x+1)-2\sqrt x\log x.
+\]
+The leading term grows linearly. To see why the last error is smaller,
+choose $j$ with $2^j\le x<2^{j+1}$. Then
+$\log x/\sqrt x\le (j+1)\log2/2^{j/2}$, which tends to zero.
+The ratio of successive terms of this last bound tends to $1/\sqrt2$,
+so it eventually decreases at least geometrically. The term
+$\log(x+1)/x$ tends to zero by the same estimate. Hence for all
+sufficiently large $x$ we have
 \begin{equation}\label{eq:theta-lower}
 \vartheta(x)\ge \frac{\log2}{2}x.
 \end{equation}
@@ -108,7 +176,7 @@ Using $\pi(\sqrt x)\le\sqrt x$ and Lemma~\ref{lem:theta-upper} gives
 \]
 for all sufficiently large $x$.
 
-\begin{theorem}[Chebyshev estimate]
+\begin{theorem}[Chebyshev estimate]\index{Chebyshev's estimate}
 For all sufficiently large $x$,
 \[
 \boxed{
@@ -130,14 +198,131 @@ The symbol $\asymp$ does not mean $\sim$. Chebyshev's estimate gets the correct 
 Why did binomial coefficients see primes? Factorials contain every integer up to a boundary. Dividing $(2n)!$ by two copies of $n!$ cancels most small-scale information while exposing primes that cross the boundary from $n$ to $2n$. The central coefficient is both arithmetically rich and analytically easy to estimate.
 \end{bigidea}
 
+\section{What the zeta function records about primes}
+\label{sec:zeta-prime-distribution}\index{zeta function!distribution of primes}\index{Riemann, Bernhard!zeta function}\index{prime number theorem!weighted prime counts}\index{Euler product!prime counting}
+
+Section~\ref{sec:euler-product} gave $\pi(2^N)\ge N/2$. Compare
+this with Chebyshev's scale at the same point,
+$2^N/(N\log 2)$. How can we get closer to the distribution of primes
+using a function that sums over \emph{all} integers? The product side
+of \eqref{eq:euler-zeta-product} lets us pull the primes apart again.
+
+For real $s>1$, taking logarithms turns the product into a sum. The
+power series $-\log(1-u)=u+u^2/2+u^3/3+\cdots$ for $0<u<1$ gives
+\[
+ \log\zeta(s)=\sum_p\sum_{k\ge1}\frac{1}{k\,p^{ks}}.
+\]
+One can expand the logarithm of each finite product first and pass
+to the limit, since all terms are positive. Look at the term with
+denominator $8^s$. Only $8=2^3$ contributes, with coefficient $1/3$.
+There is a term for $9=3^2$, but none for $6$, which is not a prime
+power. Thus taking the logarithm has separated the contributions of
+individual primes and their powers.
+
+Can we recover an ordinary integer from these prime powers? Write
+$\Lambda(p^k)=\log p$ for $k\ge1$ and put $\Lambda(n)=0$ at every
+other positive integer, including $1$. This is the
+\emph{von Mangoldt function}.\index{von Mangoldt function} Among the
+divisors of $12$, only $2,3,4$ have nonzero weight. Their weights
+add to $\log2+\log3+\log2=\log12$. In general, if $p$ occurs in
+$m$ with exponent $e$, its powers $p,p^2,\ldots,p^e$ each contribute
+$\log p$. Unique factorization therefore gives
+\[
+  \sum_{d\mid m}\Lambda(d)=\log m .
+\]
+
+\subsection*{A closer look, for readers who know derivatives}
+Differentiating $1/(k p^{ks})$ brings down $-k\log p$, so the $k$
+cancels. For real $s>1$ this gives
+\[
+ -\frac{\zeta'(s)}{\zeta(s)}
+      =\sum_{p\ {\rm prime}}\sum_{k\ge1}\frac{\log p}{p^{ks}}
+      =\sum_{n=1}^\infty\frac{\Lambda(n)}{n^s},
+ \qquad
+ \psi(x)=\sum_{1\le n\le x}\Lambda(n).
+\]
+Here the first sum runs over primes $p$ and positive integers $k$.
+Termwise differentiation is justified on $s\ge1+\delta$ for every
+$\delta>0$ by the convergent majorant
+$\sum_{n\ge2}(\log n)n^{-1-\delta}$. At $x=10$, the coefficient
+from $8$ contributes $\log 2$ to $\psi(10)$, the one from $9$
+contributes $\log 3$, and $6$ contributes zero. These are exactly
+the weights we extracted from the least common multiple in this chapter.
+
+Chapter~2 showed that $\zeta(s)$ grows without bound as $s$ decreases
+to $1$. With a little calculus we can even see how fast. For the
+decreasing function $t^{-s}$, compare the area under the curve with
+rectangles of width one. This gives
+\[
+ \frac{1}{s-1}=\int_1^\infty t^{-s}\,dt
+       \ \le\ \zeta(s)\ \le\ 1+\int_1^\infty t^{-s}\,dt .
+\]
+Hence $(s-1)\zeta(s)\to1$. This is the real-variable glimpse of what
+is called a \emph{simple pole} at $1$. In the complex extension,
+subtracting $1/(s-1)$ leaves a function analytic near $1$.
+
+Riemann allowed $s$ to be complex and studied the zeros, the points
+where the extended function vanishes. The classical analytic proof
+of the prime number theorem uses two facts about the line with real
+part $1$. There is the pole at $1$, and $\zeta(1+it)\ne0$ at every
+other point on that line. Complex analysis turns these facts into
+the estimate $\psi(x)/x\to1$. This is the step for which we refer
+the reader to Sutherland's lecture in the further reading. The
+\hyperref[aside:farey-averages]{Farey-fraction average} in Chapter~5
+gives another way to recognize what information about the primes
+is at stake.
+
+\begin{historicalnote}{Bernhard Riemann}{1826--1866}
+\historicalimage{riemann}{https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg}{Photograph of Riemann, 1863.}
+\tcblower
+\index{Riemann, Bernhard}\phantomsection\label{bio:riemann}
+At school in Lüneburg, Riemann borrowed Legendre's number theory book
+from the headmaster's library. He went to Göttingen to study theology,
+attended mathematics lectures, and wrote home to ask his father whether
+he might change subjects. In 1859 Riemann sent the Berlin Academy a
+short paper on counting primes. The manuscript survives. In the midst
+of a calculation he pauses over the zeros of his function and records
+the conjecture we call the Riemann hypothesis today.
+\historicalreading{Riemann}{\href{https://www.claymath.org/collections/riemanns-1859-manuscript/}{Riemann's manuscript and translation}}
+\end{historicalnote}
+
+Once we know that estimate, we can finish the count using inequalities
+from this chapter. The contribution of higher prime powers is at most
+$2\sqrt{x}\log x$, so $\vartheta(x)/x\to1$ as well. To remove the
+logarithmic weights, choose $y=x/(\log x)^2$. At most $y$ primes lie
+below $y$, and each prime between $y$ and $x$ has weight at least
+$\log y$. For sufficiently large $x$ this gives
+\[
+ \frac{\vartheta(x)}{\log x}\ \le\ \pi(x)\
+       \le\ y+\frac{\vartheta(x)}{\log y}.
+\]
+Divide through by $x/\log x$. The contribution of $y$ is $1/\log x$,
+and $\log y=\log x-2\log\log x$ has ratio tending to $1$ with
+$\log x$. Both bounds therefore tend to $1$. That is the prime number
+theorem, $\pi(x)\sim x/\log x$.
+
+\newpage
 \begin{exercisebox}
 \begin{enumerate}
   \item Compute $\pi(10^k)$ and $10^k/\log(10^k)$ for $k=1,2,3,4$. Track the ratio. \exlevel{Fluency}
   \item Prove both sides of the central binomial squeeze \eqref{eq:central-squeeze}. \exlevel{Reasoning}
   \item Prove that every prime $p$ with $n<p\le2n$ divides $\binom{2n}{n}$ exactly once. \exlevel{Reasoning}
-  \item Fill in the valuation proof that $\binom{2n}{n}$ divides $\operatorname{lcm}(1,\dots,2n)$. \exlevel{Reasoning}
-  \item Starting from the dyadic inequality, write a fully detailed proof of Lemma~\ref{lem:theta-upper}, including floors and ceilings. \exlevel{Challenge}
-  \item Use a computer to graph $\pi(x)$, $x/\log x$, and the two Chebyshev bounds. Which statement is visible at moderate $x$, and which remains too coarse? \exlevel{Exploration}
+  \item Compare the exponents of $2$ and $3$ in $\binom{10}{5}$ and
+  $\operatorname{lcm}(1,\dots,10)$. Explain for general $n\ge1$ why
+  $\binom{2n}{n}$ divides $\operatorname{lcm}(1,\dots,2n)$. \exlevel{Reasoning}
+  \item At the odd endpoint $13$, compare $P(13)$ with $P(7)\binom{13}{6}$ in the proof of Lemma~\ref{lem:theta-upper}. Where does the prime $7$ enter? Explain why using the two equal middle coefficients preserves the constant in the bound. \exlevel{Challenge}
+  \item On $3\le x\le10^4$, plot $\pi(x)$, $x/\log x$, and the two
+  comparison curves in Chebyshev's estimate. What does the graph
+  suggest about the ratio? What does the theorem guarantee for all
+  sufficiently large $x$? \exlevel{Exploration}
   \item Show that Chebyshev's estimate implies the $n$th prime $p_n$ has order of magnitude $n\log n$. \exlevel{Synthesis}
+  \item Use the logarithm series to show that
+  $-\log(1-u)\le u/(1-u)\le2u$ for $0<u\le1/2$.
+  Take logarithms in \eqref{eq:euler-harmonic-bound} and deduce
+  \[
+    \sum_{p\le2^N}\frac1p \ \ge\ \frac12\log(1+N/2).
+  \]
+  Explain why this proves that the sum of the reciprocals of the primes
+  diverges. Would infinitude alone have told us this? \exlevel{Synthesis}
 \end{enumerate}
 \end{exercisebox}

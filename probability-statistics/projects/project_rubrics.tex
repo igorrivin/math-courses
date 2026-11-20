@@ -1,0 +1,118 @@
+\input{preamble}
+\hypersetup{pdftitle={Probability projects: assessment rubrics}}
+\newcommand{\rubrichead}{\toprule Criterion & Full evidence & Partial evidence & Weak or missing\\\midrule}
+\begin{document}
+{\LARGE\bfseries Project rubrics}\par
+{\large Individual probability and statistics projects}\par
+\textbf{Proposed assessment scheme.} Each project is marked out of 100:
+proposal 10, checkpoint 15, final report 60, oral explanation 15. The instructor
+sets dates and how multiple projects combine into the course grade.
+
+\begin{notebox}
+\textbf{How to assign points.} For each row, use its maximum $w$.
+Full evidence earns $0.85w$--$w$; partial evidence earns $0.50w$--$0.84w$;
+weak evidence earns $0.01w$--$0.49w$; absent evidence earns 0.
+Use half-point increments and round the final total only once if needed.
+The descriptors below identify the evidence, not an automatic numerical
+penalty for each mistake. Record a short reason for each deduction.
+\end{notebox}
+
+\section*{1. Proposal: 10 points}
+\small
+\begin{tabularx}{\textwidth}{@{}L{.17\textwidth}Y Y Y@{}}
+\rubrichead
+\rubricrow{Question and target\newline\textbf{4 points}}{One answerable primary question; unit, population/model, and target quantity defined.}{Question is plausible; a target or population needs clarification.}{Broad topic or model list; no measurable question or target.}
+\rubricrow{Data and feasibility\newline\textbf{3 points}}{Specific source/version, variables, access and manageable scope; a likely data-quality issue identified.}{Usable source, but variables, access, or scope partly unresolved.}{No usable data source or generation plan; scope infeasible.}
+\rubricrow{Analysis plan\newline\textbf{3 points}}{Suitable statistical method, baseline where relevant, uncertainty plan, and validation/sampling plan.}{Methods broadly suitable; uncertainty or validation underspecified.}{Software names replace a plan; no defensible link to the question.}
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{2. Checkpoint: 15 points}
+\small
+\begin{tabularx}{\textwidth}{@{}L{.17\textwidth}Y Y Y@{}}
+\rubrichead
+\rubricrow{Data audit\newline\textbf{5 points}}{Counts, labels, missingness, duplicates and exclusions documented; unit and split are appropriate.}{Most checks done; one material gap or unclear decision remains.}{Unexamined data; serious split or unit problem is unrecognized.}
+\rubricrow{Initial evidence\newline\textbf{5 points}}{Working baseline or initial statistical analysis, informative visual, and a correct preliminary calculation.}{A working result with incomplete diagnostics or a repairable calculation error.}{Only setup or output screenshots; no interpretable analysis.}
+\rubricrow{Reproducibility and revision\newline\textbf{5 points}}{Draft reruns; records sources/seeds; states what the evidence changes in the plan.}{Draft largely reruns; documentation or revision plan has gaps.}{Result cannot be reproduced; no concrete path to completion.}
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\newpage
+\section*{3. Final report: 60 points}
+The report should make a defensible statistical argument. A correct and
+well-explained elementary analysis can earn the full 60 points.
+
+\small
+\begin{tabularx}{\textwidth}{@{}L{.17\textwidth}Y Y Y@{}}
+\rubrichead
+\rubricrow{Mathematical reasoning\newline\textbf{20 points}}{Defines random quantities and assumptions; derives or justifies the main method; gives a correct worked calculation and coherent interpretation.}{Core method mostly understood; derivation, assumptions, or interpretation have substantive but repairable gaps.}{Method is a black box; central formula or interpretation is seriously incorrect or unexplained.}
+\rubricrow{Design and validity\newline\textbf{15 points}}{Sampling, dependence, preprocessing and validation match the claim; planned/exploratory work distinguished; relevant multiplicity and leakage addressed.}{Design mostly supports the question but an important limitation is incompletely handled.}{Results rely on invalid independence, leakage, unreported selection, or an unsupported causal/generalization claim.}
+\rubricrow{Results and uncertainty\newline\textbf{10 points}}{Reports effects or predictive risks with units, denominators and appropriate uncertainty; useful baseline and sensitivity analysis; conclusion follows the evidence.}{Main results are interpretable, but uncertainty, baseline, or sensitivity is incomplete.}{Only accuracy or $p$-values; misleading denominators, unsupported certainty, or no meaningful comparison.}
+\rubricrow{Reproducibility and provenance\newline\textbf{10 points}}{Raw-source/version record, transformations and runnable code or transparent spreadsheet reproduce main results; dependencies and assistance credited.}{Most results reproduce; some steps or provenance are undocumented.}{Main results cannot be reconstructed; sources, transformations or reused work are obscured.}
+\rubricrow{Exposition and figures\newline\textbf{5 points}}{Clear question-to-conclusion structure; readable labeled figures; notation, units and references let another student follow the argument.}{Argument is understandable but organization, labels or explanations need work.}{Disorganized output dump; figures or notation prevent assessment of the argument.}
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{Equivalent standards across project types}
+\begin{itemize}
+\item \textbf{ML:} reward the probability model, loss, calibration or error
+analysis, and honest validation. Do not award points for winning a benchmark,
+using more model families, or buying computing resources.
+\item \textbf{Classical inference:} reward the design, estimand, sampling
+distribution, assumptions, effect size and interval/test interpretation.
+A significant result is not required.
+\item \textbf{Simulation or theory:} reward explicit hypotheses, correct
+derivations, a controlled experiment, Monte Carlo error, and a distinction
+between numerical evidence and proof. A real-world dataset is not required.
+\end{itemize}
+
+\newpage
+\section*{4. Oral explanation: 15 points}
+Suggested format: six minutes of explanation, followed by four minutes of
+questions. Ask comparable questions across students and allow a student to
+work through a calculation; speed and polished slides are not mathematical
+understanding.
+
+\small
+\begin{tabularx}{\textwidth}{@{}L{.17\textwidth}Y Y Y@{}}
+\rubrichead
+\rubricrow{Question and design\newline\textbf{5 points}}{Explains the target, units, design and why the chosen method answers the question.}{Explains the main idea but needs prompts to connect design and target.}{Cannot identify the target or justify the analysis design.}
+\rubricrow{Mathematical ownership\newline\textbf{5 points}}{Explains one derivation/calculation and a code or spreadsheet step; answers a modest variation on the problem.}{Understands routine steps but struggles with a variation or key assumption.}{Cannot explain the submitted calculation or the meaning of its output.}
+\rubricrow{Interpretation and limits\newline\textbf{5 points}}{States the main result with uncertainty and a concrete limitation; explains a useful next check.}{Result is mostly correct; uncertainty, limitation, or next check is vague.}{Overclaims the result or cannot distinguish evidence from assumption.}
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{A common set of oral prompts}
+Choose two or three, matched to the project.
+\begin{enumerate}
+\item What is one random observational unit, and what quantity are you estimating?
+\item Where does the standard error, reference distribution, or simulation error come from?
+\item Which observations were unavailable when the model or hypothesis was chosen?
+\item What would change if observations shared a household, nest, day, or training set?
+\item What does your $p$-value or interval say, and what does it not say?
+\item Show how one reported number follows from the raw data or a small example.
+\end{enumerate}
+
+\section*{Marking record}
+\begin{tabularx}{\textwidth}{@{}Y r r@{}}
+\toprule Stage & Maximum & Awarded\\\midrule
+Proposal & 10 & \rule{1.5cm}{.3pt}\\
+Checkpoint & 15 & \rule{1.5cm}{.3pt}\\
+Final report & 60 & \rule{1.5cm}{.3pt}\\
+Oral explanation & 15 & \rule{1.5cm}{.3pt}\\\midrule
+\textbf{Total} & \textbf{100} & \rule{1.5cm}{.3pt}\\\bottomrule
+\end{tabularx}
+\textbf{Feedback:} one strength; the most important mathematical or design
+issue; one concrete next step.
+
+Score the evidence in the relevant row. Avoid deducting repeatedly for the
+same error merely because it appears in several outputs; distinct effects
+on validity and interpretation can be explained separately. A checkpoint
+mistake that is corrected should improve the final-report score. Missing
+work receives no points for missing evidence; any separate academic-integrity
+or late-work policy must be the instructor's announced policy.
+\end{document}

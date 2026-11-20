@@ -31,7 +31,7 @@ and there are $a^p$ such words. Rotation by one step sends it to
 \end{tikzpicture}
 \end{center}
 
-Group words together when one is a rotation of another. Such a group is called a rotational \emph{orbit}. How large can an orbit be?
+Group words together when one is a rotation of another. Such a group is called a rotational \emph{orbit}\index{orbit of a word}\index{necklaces}. How large can an orbit be?
 
 \begin{lemma}[Prime orbit dichotomy]
 For $p$ prime, a length-$p$ word has either $1$ or $p$ distinct rotations. It has one exactly when it is constant.
@@ -43,7 +43,7 @@ If rotation by $k$ positions, with $1\le k<p$, fixes the word, then entries $i$ 
 
 There are $a$ constant words, one for each color. The remaining $a^p-a$ words split into orbits of exactly $p$ words.
 
-\begin{theorem}[Fermat's little theorem, necklace form]
+\begin{theorem}[Fermat's little theorem, necklace form]\index{Fermat's little theorem}
 If $p$ is prime, then for every integer $a$,
 \[
 a^p\congr a\pmod p.
@@ -59,6 +59,21 @@ For $a\ge0$, the orbit count above shows $p\divides a^p-a$. This congruence depe
 Divisibility by $p$ appears because symmetry packages nonexceptional objects into groups of $p$. The exceptions are exactly the colorings fixed by rotation. This pattern -- count, isolate fixed points, divide the rest into orbits -- reaches far beyond number theory.
 \end{bigidea}
 
+\begin{historicalnote}{Pierre de Fermat}{died 1665}
+\historicalimage{fermat}{https://commons.wikimedia.org/wiki/File:Pierre_de_Fermat.jpg}{Seventeenth-century portrait, artist unknown.}
+\tcblower
+\index{Fermat, Pierre de}\phantomsection\label{bio:fermat}
+Fermat spent his working life as a magistrate in southern France.
+He found a mathematical correspondent even among his fellow councillors
+in Toulouse, Pierre de Carcavi. Much of Fermat's mathematics travelled
+by letter. In October 1640 he wrote to Bernard Frénicle de Bessy about
+the powers of a number modulo a prime. The assertion in that letter
+is the one we have just proved by rotating necklaces. A modern reader
+has an advantage over Frénicle here. Fermat sent him the theorem and
+left the proof for another occasion.
+\historicalreading{Fermat}{\href{https://www.wilbourhall.org/pdfs/Fermat_VOL2.pdf}{Correspondence, 18 October 1640}}
+\end{historicalnote}
+
 \section{A subtle choice: labeled words or necklaces?}
 
 A physical necklace usually ignores where position $0$ is. Here we first count \emph{labeled} circular words, then use rotation to partition them. Calling each orbit a necklace is convenient, but the proof depends on keeping those two levels distinct.
@@ -71,7 +86,7 @@ To extend the counting proof, we must account for these shorter periods.
 
 \input{chapters/necklaces_euler}
 
-\section{Using Fermat for a prime modulus}
+\section{Using Fermat for a prime modulus}\index{Fermat, Pierre de!little theorem}
 
 To compute $3^{1000}\pmod7$, note that $3^6\congr1$ and $1000=6\cdot166+4$:
 \[

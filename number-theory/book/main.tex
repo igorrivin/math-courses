@@ -12,6 +12,8 @@
 \usepackage{booktabs,tabularx,array,multicol}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
+\usepackage[noautomatic]{imakeidx}
+\makeindex[title={Index of people and subjects},intoc]
 \usepackage{hyperref}
 
 \definecolor{ink}{HTML}{162332}
@@ -25,7 +27,7 @@
 
 \pagecolor{paper}
 \color{ink}
-\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=coral,citecolor=teal,pdfauthor={Course design by OpenAI Codex},pdftitle={Patterns, Proofs, and Primes}}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=coral,citecolor=teal,pdfauthor={Igor Rivin},pdfsubject={An introduction to number theory. With acknowledgements to Codex.},pdftitle={Patterns, Proofs, and Primes}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlist{itemsep=2pt,topsep=5pt}
@@ -56,6 +58,19 @@
 \newtcolorbox{labbox}[1][]{enhanced,breakable,colback=navy!4,colframe=navy,boxrule=.7pt,arc=2mm,title={Explore},fonttitle=\bfseries,#1}
 \newtcolorbox{exercisebox}[1][]{enhanced,breakable,colback=white,colframe=navy!45,boxrule=.6pt,arc=1mm,title={Exercises},fonttitle=\bfseries\color{navy},#1}
 
+\newtcolorbox{historicalnote}[2]{enhanced,colback=gold!5!paper,
+  colframe=navy!68,boxrule=.6pt,arc=1mm,
+  title={#1\hfill{\normalfont\small #2}},fonttitle=\bfseries,
+  sidebyside,sidebyside align=center seam,lefthand width=.205\linewidth,
+  sidebyside gap=4mm,lower separated=false,fontlower=\small,
+  before lower={\raggedright},before skip=9pt,after skip=9pt}
+\newcommand{\historicalimage}[4][]{\centering\hypersetup{urlcolor=teal!65!black}
+  \includegraphics[width=\linewidth,height=25mm,keepaspectratio,#1]{figures/portraits/#2.jpg}\par
+  \smallskip{\scriptsize\itshape\href{#3}{#4}\par}}
+\newcommand{\historicalreading}[2]{\par\smallskip
+  {\footnotesize\hypersetup{urlcolor=teal!65!black}\href{https://mathshistory.st-andrews.ac.uk/Biographies/#1/}{MacTutor biography}%
+  \enspace$\cdot$\enspace#2\par}}
+
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\N}{\mathbb N}
 \newcommand{\Q}{\mathbb Q}
@@ -67,6 +82,7 @@
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 \newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\angles}[1]{\left\langle #1\right\rangle}
+\newcommand{\qrsym}[2]{\left(\frac{#1}{#2}\right)}
 \newcommand{\exlevel}[1]{\hfill\textcolor{teal}{\small[#1]}}
 \newcommand{\chaptertag}[1]{\par\vspace{-1.4em}{\color{teal}\large\sffamily #1}\par\vspace{1em}}
 
@@ -75,24 +91,10 @@
 \hypersetup{pageanchor=false}
 \begin{titlepage}
 \begin{tikzpicture}[remember picture,overlay]
-  \fill[navy] (current page.south west) rectangle (current page.north east);
-  \foreach \r in {1.2,2.0,2.8,3.6,4.4}{
-    \draw[teal!55,line width=1.2pt] ($(current page.north east)+(-3.2,-3.0)$) circle (\r cm);
-  }
-  \foreach \a in {0,30,...,330}{
-    \fill[gold] ($(current page.north east)+(-3.2,-3.0)+(\a:2.8)$) circle (2.2pt);
-  }
-  \draw[coral,line width=3pt] ($(current page.south west)+(0,2.0)$) -- ($(current page.south east)+(0,2.0)$);
+  \node[anchor=south west,inner sep=0pt,outer sep=0pt] at (current page.south west)
+    {\includegraphics{cover/front-cover.pdf}};
 \end{tikzpicture}
-\vspace*{4.2cm}
-{\color{gold}\sffamily\bfseries\Large AN INTRODUCTION TO NUMBER THEORY\par}
-\vspace{.5cm}
-{\color{white}\fontsize{36}{42}\selectfont\bfseries Patterns, Proofs,\par and Primes\par}
-\vspace{1cm}
-{\color{white!78}\Large A visual, inquiry-driven course with exercises\par}
-\vfill
-{\color{white!75}\large One-semester course packet\par}
-{\color{white!55}\normalsize Euclid $\to$ continued fractions $\to$ congruences $\to$ groups $\to$ prime counting\par}
+\null
 \end{titlepage}
 
 \hypersetup{pageanchor=true}
@@ -110,6 +112,9 @@
 \input{chapters/07_binomial}
 \input{chapters/08_chebyshev}
 \input{chapters/09_capstone}
+\input{chapters/10_quadratic_reciprocity}
+\input{chapters/11_primality_factoring}
+\input{chapters/12_cryptography}
 
 \appendix
 \input{chapters/matrix_algebra}
@@ -121,12 +126,66 @@
 
 \backmatter
 \chapter*{Further reading}
+% Preserve the destination used by the previously published PDF.
+\hypertarget{appendix*.66}{}
 \addcontentsline{toc}{chapter}{Further reading}
 \markboth{Further reading}{}
 \begin{itemize}[parsep=0pt,itemsep=2pt,topsep=4pt]
   \item G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}.
   \item I. Niven, H. Zuckerman, and H. Montgomery, \emph{An Introduction to the Theory of Numbers}.
+  \item L. Euler, \href{https://scholarlycommons.pacific.edu/euler-works/72/}{\emph{Variae observationes circa series infinitas}} (E72, written 1737, published 1744).
+  The Euler Archive supplies the original paper and an English translation.
+  \item B. Riemann, \href{https://www.claymath.org/collections/riemanns-1859-manuscript/}{\emph{On the Number of Primes Less Than a Given Magnitude}} (1859).
+  The Clay Mathematics Institute supplies the manuscript and a translation.
+  \item A. V. Sutherland,
+  \href{https://math.mit.edu/classes/18.785/2025/LectureNotes16.pdf}{\emph{Riemann's zeta function and the prime number theorem}},
+  MIT 18.785, Lecture 16 (2025). An analytic proof of the prime-counting result in Chapter~8.
+  \item J. Franel, \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1924/LOG_0032.pdf}{\emph{Les suites de Farey et le problème des nombres premiers}},
+  \emph{Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen,
+  Mathematisch-Physikalische Klasse}, 198--201 (1924).
+  Franel measures the distances of ordered Farey fractions from equally spaced points.
+  \item M. Mikolás, \href{https://acta.bibl.u-szeged.hu/13662/1/math_013_fasc_002_093-117.pdf}{\emph{Farey series and their connection with the prime number problem, I}},
+  \emph{Acta Scientiarum Mathematicarum (Szeged)} \textbf{13}, 93--117 (1950).
+  For the analytic criteria involving $M(x)$ in the
+  \hyperref[aside:farey-averages]{Farey aside}, see also
+  \href{https://math.berkeley.edu/~moorxu/oldsite/notes/155/155main.pdf}{Moor Xu's notes on K.~Soundararajan's lectures in analytic number theory}, Sections~3.1 and 4.
   \item J. Stillwell, \emph{Elements of Number Theory}.
+  \item R. Solovay and V. Strassen,
+  \href{https://doi.org/10.1137/0206006}{``A Fast Monte-Carlo Test for Primality,''}
+  \emph{SIAM Journal on Computing} \textbf{6} (1977), 84--85;
+  erratum \textbf{7} (1978), 118.
+  \item M. O. Rabin,
+  \href{https://math.nyu.edu/~goodman/teaching/Algebra_2_2021/MillerRabinTest.pdf}{``Probabilistic Algorithm for Testing Primality,''}
+  \emph{Journal of Number Theory} \textbf{12} (1980), 128--138
+  (the quarter-bound quoted in Chapter~\ref{chap:primality}).
+  \item M. Agrawal, N. Kayal, and N. Saxena,
+  \href{https://annals.math.princeton.edu/2004/160-2/p12}{``PRIMES is in P,''}
+  \emph{Annals of Mathematics} \textbf{160} (2004), 781--793.
+  \item H. W. Lenstra, Jr.,
+  \href{https://annals.math.princeton.edu/1987/126-3/p09}{``Factoring integers with elliptic curves,''}
+  \emph{Annals of Mathematics} \textbf{126} (1987), 649--673
+  (the full method behind our introductory failed-inverse example).
+  \item A. Kumar,
+  \href{https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/resources/mit18_781s12_lec6/}{MIT 18.781, Lecture 6: Primality, Factoring, RSA, Hensel's Lemma}
+  (2012).
+  \item K. Moriarty et al.,
+  \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017: PKCS \#1, RSA Cryptography Specifications, version 2.2}
+  (2016; encryption and signature schemes beyond the raw RSA map).
+  \item S. Nakamoto,
+  \href{https://bitcoin.org/bitcoin.pdf}{\emph{Bitcoin: A Peer-to-Peer Electronic Cash System}}
+  (2008). For the concrete protocol, see the
+  \href{https://developer.bitcoin.org/reference/block_chain.html}{Bitcoin block-header reference},
+  \href{https://github.com/bitcoin/bitcoin/blob/master/src/pow.cpp}{Bitcoin Core's target rules},
+  \href{https://github.com/bitcoin/bitcoin/blob/master/src/chain.cpp}{chain-work calculation},
+  and \href{https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp}{genesis constants}
+  (checked November 18, 2026).
+  \item E. Zolotareff,
+  \href{https://www.numdam.org/item/NAM_1872_2_11__354_0/}{\emph{Nouvelle d\'emonstration de la loi de r\'eciprocit\'e de Legendre}},
+  \emph{Nouvelles annales de math\'ematiques}, series 2, 11 (1872), 354--362.
+  \item I. Schur,
+  \href{https://www.digizeitschriften.de/download/pdf/252457811_1921/log28.pdf}{\emph{\"Uber die Gau\ss schen Summen}},
+  \emph{Nachrichten von der Gesellschaft der Wissenschaften zu G\"ottingen,
+  Mathematisch-Physikalische Klasse} (1921), 147--153.
   \item R. P. Stanley,
   \href{https://math.mit.edu/~rstan/ec/ec1.pdf}{\emph{Enumerative Combinatorics}, volume 1, second edition},
   Chapter~3, especially Sections~3.6--3.8 (incidence algebras, M\"obius
@@ -179,17 +238,20 @@
   \href{https://www.eso.org/public/outreach/eduoff/vt-2004/Education/edu1app5.html}{``The Pentagram of Venus''}.
   \item Saxon State and University Library Dresden,
   \href{https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content}{``The Dresden Maya Codex: Content''}.
-  \item A. Kaneko, ``Identification of Postclassic Maya Constellations from
+  \item Changbom Park and Heajoo Chung, ``Identification of Postclassic Maya Constellations from
   the Venus Pages of the Dresden Codex,'' \emph{Estudios de Cultura Maya}
-  \textbf{35} (2010), 33--74.
+  \textbf{35} (2010), 33--62. \href{https://doi.org/10.19130/iifl.ecm.2010.35.22}{Journal article}.
   \item J.-P. Serre, \emph{A Course in Arithmetic} (for a more advanced next step).
 \end{itemize}
 
 \vfill
 \begin{center}\color{muted}\small
-Course packet designed as an adaptable teaching draft. Classical results
-and examples are attributed where appropriate; exposition, exercises, and
-diagrams prepared for this packet.
+\textbf{Acknowledgements}\par
+I thank Codex for assistance in preparing this book.\par
+Igor Rivin
 \end{center}
+
+\indexprologue{\hypertarget{book-index}{}Look under a surname for a biographical note. Indented entries lead to particular proofs and applications.}
+\printindex
 
 \end{document}

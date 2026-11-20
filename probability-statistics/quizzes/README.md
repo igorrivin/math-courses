@@ -21,6 +21,10 @@ exponential, and continuous uniform distributions. A guided coupon-collector
 problem accounts for 20 points; the worked key includes separate credit for
 each step, and the README explains how to interpret common errors.
 
+The standalone [hypothesis-testing quiz](hypothesis-testing/README.md) is a
+50-minute, 50-point quiz on interpreting p-values, with a guided one-sample
+Student's t test and a Pearson chi-squared goodness-of-fit test.
+
 The weekly bundle contains ten 20-minute quizzes, each worth 10 points.
 
 - `student.tex` builds the student edition, with writing space.

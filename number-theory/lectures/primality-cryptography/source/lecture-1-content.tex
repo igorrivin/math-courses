@@ -1,0 +1,1162 @@
+\teachcover{Primality testing\\and factoring}{1}{
+Powers, orders, and useful failures
+\[
+ 341:\qquad 2^{340}\equiv1\pmod{341}
+\]
+}{
+Open with $341$ without revealing its factors. Ask what would count as
+convincing evidence that it is composite, and whether that evidence
+must exhibit a divisor. This number will connect Fermat, Miller--Rabin,
+and square-root factoring. The expanded sequence includes calculation breaks and a shorter
+selection described in the route guide. Sources throughout: course book, Chapter 11; Notebook 8.
+}
+
+\teachslide{A test, a certificate, or a factor}{3}{
+\begin{tabular}{@{}ll@{}}
+\toprule
+Output & What we can conclude \\
+\midrule
+Proper factor $d$ & $1<d<n$, and $d\mid n$ \\
+Compositeness witness & A necessary prime property fails \\
+Probable prime & Specified tests passed \\
+Primality certificate & A theorem and checkable data prove primality \\
+\bottomrule
+\end{tabular}
+\spacer
+Trial division through $\sqrt n$ is complete.
+
+For an $L$-bit input, that can mean about $2^{L/2}$ divisions.
+}{
+Have a student give the factor-pair argument: if $n=uv$ with both
+factors greater than one, one is at most $\sqrt n$. Define a proper
+factor, then separate deciding primality from finding factors.
+The complexity statement concerns trying every integer through the
+square-root bound; trying only primes helps but does not make this
+polynomial in the input length. A successful necessary-condition check
+does not supply its own converse. Do not call a probable prime a proof.
+Book 11.1.
+}
+
+\teachslide{What a gcd tells us}{2}{
+For $n=299$, compare three possible outcomes:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Calculation & Result & Meaning \\
+\midrule
+$\gcd(2,299)$ & $1$ & $2$ is invertible modulo $299$ \\
+$\gcd(13,299)$ & $13$ & A proper factor has been found \\
+$\gcd(299,299)$ & $299$ & No separation of factors \\
+\bottomrule
+\end{tabular}
+\end{center}
+\spacer
+\key{A gcd of $1$ says that this base is a unit.}
+
+It does not say that the modulus is prime.
+}{
+Recall the extended Euclidean algorithm before using a gcd as an
+algorithmic primitive. If the gcd is one, a Bezout identity supplies
+an inverse. For example $2\cdot150-299=1$, so the inverse of two is
+$150$ modulo $299$, even though $299=13\cdot23$ is composite.
+If the gcd is strictly between one and the modulus, divide to obtain
+the complementary factor. A gcd equal to the modulus is not evidence
+of primality: the chosen integer may simply be divisible by all its
+prime factors. Keep these three outcomes on the board for Pollard's
+methods. Book 11.1 and 11.6.
+}
+
+\teachslide{Repeated squaring}{3}{
+\[
+ 17=(10001)_2=16+1
+\]
+\[
+ a\ \longrightarrow\ a^2\ \longrightarrow\ a^4
+ \ \longrightarrow\ a^8\ \longrightarrow\ a^{16}
+ \quad\pmod n
+\]
+Then multiply $a^{16}$ by $a$ and reduce again.
+\spacer
+The loop preserves
+\[
+ \key{r\,b^e\equiv a^{e_0}\pmod n.}
+\]
+Halving $e$ each round uses $O(\log(e_0+1))$ modular multiplications.
+}{
+At the board initialize $r=1$, $b=a\bmod n$, $e=e_0$.
+If $e$ is odd, multiply $r$ by $b$ modulo $n$. Then square $b$ and
+replace $e$ by $\lfloor e/2\rfloor$. Check the invariant separately
+for $e=2k$ and $e=2k+1$. When $e=0$, $r$ is the answer.
+Distinguish the count of modular multiplications from a bit-operation
+count. Intermediate residues have at most the bit length of $n$.
+The full executable loop is in Book 11.2 and Notebook 8; no live code
+is needed in class. Students will reuse the $17=16+1$ chain for RSA.
+}
+
+\teachslide{A complete power calculation}{2}{
+Compute $7^{13}\bmod55$. Since $13=8+4+1$:
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Power & Calculation & Residue modulo $55$ \\
+\midrule
+$7^1$ & $7$ & $7$ \\
+$7^2$ & $49$ & $49$ \\
+$7^4$ & $49^2=2401=43\cdot55+36$ & $36$ \\
+$7^8$ & $36^2=1296=23\cdot55+31$ & $31$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ 7^{13}\equiv31\cdot36\cdot7\equiv16\cdot7
+ \equiv\key{2}\pmod{55}.
+\]
+Reduce after every multiplication; never construct the enormous power.
+}{
+Ask students to locate the three powers used in the binary expansion
+$13=(1101)_2$. The unused square $7^2$ was still needed to reach
+$7^4$. Check the last reductions explicitly: $31\cdot36=1116$ leaves
+$16$, and $16\cdot7=112$ leaves two. No primality assumption was
+used: repeated squaring works in every modulus. This small example
+is a model for every large power displayed later, including RSA.
+Book 11.2; all displayed equalities can be checked with integer arithmetic.
+}
+
+\teachslide{The repeated-squaring loop}{2}{
+Start with $(r,b,e)=(1,7,13)$.
+
+If $e$ is odd, multiply $r$ by $b$; then square $b$ and set $e\gets\lfloor e/2\rfloor$.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$r$ & $b$ & $e$ & Action before the next row \\
+\midrule
+1 & 7 & 13 & Multiply, square, halve \\
+7 & 49 & 6 & Square, halve \\
+7 & 36 & 3 & Multiply, square, halve \\
+32 & 31 & 1 & Multiply, square, halve \\
+2 & 26 & 0 & Stop: the answer is $r=2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row satisfies $r b^e\equiv7^{13}\pmod{55}$.
+}{
+All entries in the first two columns are reduced modulo $55$; halving
+means integer division. For an even exponent $e=2k$, replace
+$rb^{2k}$ by $r(b^2)^k$. For an odd exponent $e=2k+1$, replace it
+by $(rb)(b^2)^k$. These are the two reasons the invariant survives.
+At the last row $b^0=1$, so the invariant identifies $r$ with the
+desired answer. The final square of $b$ is harmless and can be omitted
+in an implementation that exits immediately at zero. Ask students to
+explain the update from $(7,36,3)$ to $(32,31,1)$.
+}
+
+\teachslide{Fermat's test can be fooled}{2}{
+For a prime $n$ and $1\le a<n$,
+\[
+ a^{n-1}\equiv1\pmod n.
+\]
+But
+\[
+ 341=11\cdot31,\qquad 2^{10}=3\cdot341+1,
+\]
+so
+\[
+ \key{2^{340}\equiv1\pmod{341}.}
+\]
+$341$ is a Fermat pseudoprime to base $2$.
+}{
+Emphasize the direction of the implication. A failed Fermat test
+proves compositeness, but a passed round may be a pseudoprime.
+Since $340=34\cdot10$, the displayed small congruence proves the
+large one without a calculator. The factors are shown to establish
+the counterexample, not because the test needed them as input.
+Book 11.2.
+}
+
+\teachslide{A Fermat witness without a divisor}{2}{
+Try $a=2$ with $n=15$. First, $\gcd(2,15)=1$.
+\[
+ 2^4\equiv1\pmod{15},\qquad
+ 2^{14}=2^{12}2^2\equiv\key{4}\pmod{15}.
+\]
+A prime modulus would have given $1$.
+\spacer
+Therefore $15$ is composite, even before we exhibit $3$ or $5$.
+\[
+ \text{failed necessary condition}\quad\Longrightarrow\quad
+ \text{proof of compositeness}.
+\]
+Passing the same test gives a weaker conclusion.
+}{
+This is the simplest way to distinguish a compositeness witness
+from a factor. The input pair $(15,2)$ and a short power computation
+are a checkable proof that the modulus is not prime. No search for
+a divisor is logically required to reach that conclusion.
+Contrast it with $341$, which passed the same base-two test.
+The contrast is about the direction of Fermat's theorem, not about
+the size of the base or the amount of arithmetic. Book 11.2.
+}
+
+\teachslide{A Carmichael number}{2}{
+\[
+ 561=3\cdot11\cdot17
+\]
+\[
+ 2\mid560,\qquad10\mid560,\qquad16\mid560
+\]
+If $\gcd(a,561)=1$, Fermat and CRT give
+\[
+ \key{a^{560}\equiv1\pmod{561}.}
+\]
+Every unit base passes.
+
+A nonunit base may expose a factor immediately by a gcd.
+}{
+Ask what the numbers $2,10,16$ have in common: each is one less than
+a prime factor. Fermat gives the congruence in each prime modulus;
+CRT combines them. This is stronger than one unlucky base.
+All $\varphi(561)=320$ unit bases pass. If $1\le a<561$ is a
+nonunit, its gcd with $561$ is already a proper factor. Therefore
+the claim is about all units, not all integers. Book 11.2.
+}
+
+\teachslide{Why all unit bases pass at $561$}{2}{
+Suppose $\gcd(a,561)=1$.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Prime modulus & Fermat gives & Raise to this power \\
+\midrule
+$3$ & $a^2\equiv1$ & $280$ \\
+$11$ & $a^{10}\equiv1$ & $56$ \\
+$17$ & $a^{16}\equiv1$ & $35$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $3$, $11$, and $17$ all divide $a^{560}-1$.
+\[
+ \key{561\mid a^{560}-1.}
+\]
+The failure is structural: changing to another unit base cannot fix it.
+}{
+Give the proof one prime at a time. Coprimality to $561$ implies
+coprimality to each prime factor, so each use of Fermat is legal.
+Since the three primes are distinct, divisibility by all three
+implies divisibility by their product. This is also the uniqueness
+part of CRT. The factorization is used to explain the counterexample,
+not as an input that a Fermat test needs. A nonunit base is different:
+its preliminary gcd already supplies a proper factor. Book 11.2.
+}
+
+\teachslide{A Jacobi sign is not a square-root test}{2}{
+Modulo a prime, a Legendre value $+1$ means a nonzero square.
+
+For a composite denominator, the Jacobi symbol multiplies signs:
+\[
+ \qrsym{2}{15}=\qrsym23\qrsym25=(-1)(-1)=\key{+1}.
+\]
+Yet $2$ is not a square modulo $15$: it is not a square modulo $3$.
+\spacer
+We can compute the same sign \emph{without factoring}:
+\[
+ \qrsym{2}{15}=(-1)^{(15^2-1)/8}=(-1)^{28}=1.
+\]
+The symbol is useful, but its meaning changes at a composite modulus.
+}{
+Recall the supplement for two and the distinction established in
+Chapter 10. The factorization $15=3\cdot5$ explains why two negative
+Legendre signs cancel. The supplement computes the answer directly
+from the denominator, so the test need not factor it.
+If a residue were a square modulo $15$, reducing its square root
+modulo three would make it a square there. The only nonzero square
+modulo three is one, which rules out two. Students should not turn
+the Jacobi computation into a square-root existence claim.
+Books 10.7 and 11.3.
+}
+
+\teachslide{The Jacobi-symbol test}{3}{
+For odd $n>2$, choose $a\in\{1,\ldots,n-1\}$.
+\spacer
+First check $\gcd(a,n)=1$. Then test
+\[
+ \key{a^{(n-1)/2}\equiv\qrsym an\pmod n.}
+\]
+For prime $n$, this is Euler's criterion.
+
+For composite $n$, the Jacobi symbol is still computable
+\emph{without factoring}.
+\spacer
+Compare the sign $-1$ with the residue $n-1$.
+}{
+Recall that the Jacobi symbol has values $0,1,-1$ and agrees with the
+Legendre symbol at a prime denominator. The gcd precheck removes zero
+symbols. The preceding reciprocity chapter supplies the efficient
+algorithm. Name this the Solovay--Strassen test.
+As a quick check, $n=9,a=2$ has Jacobi symbol $+1$ but
+$2^4\equiv7\pmod9$, so it fails. Do not equate a Jacobi value of
+$+1$ with existence of a square root modulo a composite.
+Books 10.7 and 11.3. The complete error-bound proof is in the
+three detailed proof slides in this sequence and Book 11.3.
+}
+
+\teachslide{Solovay--Strassen on $n=9$}{2}{
+The exponent is $(9-1)/2=4$. For every unit, $\qrsym a9=1$.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$a$ & 1 & 2 & 4 & 5 & 7 & 8 \\
+\midrule
+$a^4\bmod9$ & 1 & 7 & 4 & 4 & 7 & 1 \\
+Pass? & yes & no & no & no & no & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+Bases $3$ and $6$ fail the gcd check.
+\spacer
+Only $2$ of the $8$ possible bases pass.
+
+Even this stronger test has passing bases for a composite.
+}{
+Explain the constant symbol: $(a/9)=(a/3)^2=1$ for every unit.
+Work out one entry, $2^4=16\equiv7\pmod9$, then let students
+check $4^4\equiv4$. The bases $1$ and $8=-1$ pass, so a single
+passed round remains inconclusive. If a base is chosen uniformly
+from $1,\ldots,8$, this particular composite has acceptance probability
+$1/4$. The general Solovay--Strassen theorem promises at most $1/2$,
+not equality for every composite. Book 11.3 and Exercise 4.
+}
+
+\teachslide{What the error bound means}{3}{
+For each fixed odd composite $n$, at most half the bases pass.
+\[
+ \Pr(\text{all $k$ rounds pass}\mid n\text{ composite})\le2^{-k}
+\]
+Bases must be chosen independently and uniformly.
+\spacer
+\textbf{Proof idea:} passing units form a proper subgroup of
+$(\Z/n\Z)^\times$.
+\spacer
+This is not automatically
+$\Pr(n\text{ composite}\mid\text{all rounds pass})$.
+}{
+State the half-bound precisely, including the fixed input and the
+source of randomness. Multiplicativity makes the passing units a
+subgroup. Showing it is proper requires the two cases in the detailed
+proof slides: a repeated prime factor or a squarefree composite. Lagrange
+then gives at most half the units, hence at most half of all bases.
+This main slide is a proof outline, not the entire argument.
+For ten independent rounds the bound is $1/1024$. Repeating a chosen
+base ten times does not justify multiplying probabilities.
+The posterior conditional needs a candidate-selection model; with
+prime prior $\pi$ and composite acceptance probability $\beta$, it is
+$(1-\pi)\beta/[\pi+(1-\pi)\beta]$. Book 11.3 and Exercise 16.
+}
+
+\teachslide{Reversing the conditional needs a prior}{2}{
+Suppose a candidate is prime with probability $1/10$.
+
+Imagine a test that accepts every prime and $1/16$ of composites.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input type & Prior probability & Accepted probability mass \\
+\midrule
+Prime & $1/10$ & $1/10=16/160$ \\
+Composite & $9/10$ & $(9/10)(1/16)=9/160$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \key{\Pr(\text{composite}\mid\text{passes})=\frac9{16+9}=36\%.}
+\]
+The conditional error rate $1/16$ is not the posterior $9/25$.
+}{
+This is a stipulated probability model, not a claim about a particular
+candidate generator or the exact acceptance rate of Solovay--Strassen.
+Of the probability mass that reaches the accepted pool, $16/160$
+came from primes and $9/160$ from composites. Bayes' rule normalizes
+by their sum. More generally, with prime prior $\pi$ and composite
+acceptance probability $\beta$, the posterior is
+$(1-\pi)\beta/[\pi+(1-\pi)\beta]$. If $1/16$ is only an upper
+bound on $\beta$, the displayed $36\%$ becomes an upper bound too.
+Book 11 Exercise 16. This connects the two courses' discussion of
+conditional probabilities without identifying a primality test with
+a statistical p-value.
+}
+
+\teachslide{Solovay--Strassen: the subgroup}{2}{
+Put $t=(n-1)/2$ and $U=(\Z/n\Z)^\times$.
+\[
+ L=\{a\in U:a^t\equiv\qrsym an\pmod n\}.
+\]
+Multiplicativity makes $L$ a subgroup of $U$.
+\spacer
+If $L\ne U$, Lagrange gives
+\[
+ \key{|L|\le\frac{\varphi(n)}2\le\frac{n-1}2.}
+\]
+It remains to construct one unit outside $L$.
+}{
+These three slides supply the full half-bound proof. The short
+route may use the subgroup idea and assign the two cases as reading. Check that $1$ belongs to $L$,
+products stay in $L$, and inverses do too. For inverses, use the
+multiplicativity of the Jacobi symbol and the fact that unit symbols
+are $\pm1$. Nonunits fail the gcd check and need not be counted in
+$L$. The next two slides establish properness in all composite cases.
+Book 11.3; Solovay--Strassen, SIAM Journal on Computing 6 (1977),
+84--85, with erratum 7 (1978), 118.
+}
+
+\teachslide{A repeated prime factor}{2}{
+Suppose $p^e\mid n$, $p^{e+1}\nmid n$, and $e\ge2$.
+Set $a=1+n/p$.
+\spacer
+It is $1$ modulo every prime factor of $n$, so
+\[
+ \qrsym an=1.
+\]
+But, with $t=(n-1)/2$,
+\[
+ \key{a^t\equiv1+t\frac np\not\equiv1\pmod{p^e}.}
+\]
+Higher binomial terms vanish; $p\nmid t$.
+}{
+Write $n=p^e m$ with $p\nmid m$. Then $n/p$ has $p$-adic
+valuation $e-1$. Each binomial term of degree at least two is divisible
+by $p^{2(e-1)}$, hence by $p^e$. The linear term has valuation exactly
+$e-1$, because $2t=n-1$ and $p$ is odd, so $p\nmid t$.
+The chosen $a$ is a unit and its Jacobi symbol is one, yet its power
+is not one modulo $p^e$. Thus it cannot satisfy the required
+congruence modulo $n$. For a concrete check take $n=45$, $p=3$,
+$a=16$: $16^{22}\equiv7\pmod9$. Book 11.3.
+}
+
+\teachslide{A squarefree composite}{2}{
+Now $n$ has at least two distinct odd prime factors.
+\spacer
+By CRT, choose a unit $a$ that is
+
+\quad a nonsquare modulo one prime $p$;
+
+\quad $1$ modulo every other prime factor.
+\[
+ \qrsym an=-1,\qquad a^{(n-1)/2}\equiv1\pmod q
+ \quad(q\mid n,\ q\ne p).
+\]
+Since $q$ is odd, $1\ne-1$ modulo $q$: $a\notin L$.
+}{
+Use $n=15$, $a=11$ if a concrete CRT example is helpful.
+Modulo $3$ it is the nonsquare $2$, while modulo $5$ it is $1$.
+Its Jacobi symbol is minus one, but its seventh power is one modulo
+$5$. Both composite cases now supply a unit outside the subgroup.
+This completes the half-bound proof. The existence proof uses the
+factorization to explain why a bad base exists; the actual test
+computes the Jacobi symbol without finding those factors. Book 11.3.
+}
+
+\teachslide{Four square roots of one modulo $15$}{2}{
+CRT lets us choose signs independently modulo $3$ and $5$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Modulo $3$ & Modulo $5$ & $x\bmod15$ & $x^2\bmod15$ \\
+\midrule
+$+1$ & $+1$ & 1 & 1 \\
+$+1$ & $-1$ & 4 & 1 \\
+$-1$ & $+1$ & 11 & 1 \\
+$-1$ & $-1$ & 14 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The mixed sign choices give roots other than $\pm1$.
+\[
+ \key{\gcd(4-1,15)=3,\qquad\gcd(4+1,15)=5.}
+\]
+}{
+Have students check $4\equiv1\pmod3$ and $4\equiv-1\pmod5$.
+Each coordinate has exactly two choices because it lies in a prime
+field. CRT combines those choices, producing four different roots
+in the product ring. The two mixed choices are what a prime field
+cannot have. The gcds separate the prime factors according to which
+sign they see. This is the conceptual explanation for the later
+$32\pmod{341}$ calculation. Book 11.4; CRT from Chapter 4.
+}
+
+\teachslide{Square roots of one}{3}{
+Over a prime field,
+\[
+ x^2=1\ \Longrightarrow\ (x-1)(x+1)=0
+ \ \Longrightarrow\ \key{x=\pm1.}
+\]
+Modulo a composite $n$, there can be extra roots.
+\spacer
+If $x^2\equiv1\pmod n$ but $x\not\equiv\pm1\pmod n$, then
+\[
+ \key{1<\gcd(x-1,n)<n.}
+\]
+A failed prime property can produce an actual factor.
+}{
+Prove both inequalities. The gcd cannot be $n$ because $x\ne1$.
+If it were $1$, invert $x-1$ in the congruence
+$(x-1)(x+1)\equiv0\pmod n$ to get $x\equiv-1$, a contradiction.
+This is the mechanism behind the forthcoming example and a recurring
+theme in factoring. We use a field to rule out extra roots for primes;
+we do not assume the composite residue ring is a field. Book 11.4.
+}
+
+\teachslide{A Miller--Rabin round}{3}{
+For odd $n>2$, write $n-1=2^s d$ with $d$ odd.
+After the gcd check, compute
+\[
+ x_0=a^d,\quad x_1=x_0^2,\quad\ldots,\quad x_{s-1}=x_{s-2}^2
+ \pmod n.
+\]
+Pass if $x_0=1$ or some tested $x_j=-1$.
+
+Otherwise, $n$ is composite.
+\spacer
+\textbf{Why a prime passes:} append $x_s=a^{n-1}=1$.
+If $x_0\ne1$, the predecessor of the first $1$ must be $-1$.
+}{
+Make the indexing explicit: the tested list has $s$ entries, indexed
+zero through $s-1$. The final Fermat power $x_s$ is appended only
+for the correctness argument. If the first $1$ is not the initial
+entry, its predecessor is a root of one other than $1$, so over
+a prime field it is $-1$. This proves that primes never fail.
+The quarter-bound on composite passing bases is a separate theorem,
+not a consequence of this argument alone. Book 11.4.
+}
+
+\teachslide{A prime example: $n=17$, $a=3$}{2}{
+Here $16=2^4\cdot1$, so $s=4$ and $d=1$.
+\[
+ \underbrace{3\ \longrightarrow\ 9\ \longrightarrow\ 13
+ \ \longrightarrow\ \key{16}}_{\text{the four tested residues}}
+ \ \longrightarrow\ 1\pmod{17}.
+\]
+The arrows are squaring:
+\[
+ 9^2=81\equiv13,\qquad13^2=169\equiv16,\qquad16^2\equiv1.
+\]
+The tested residue $16=-1$ makes this round pass.
+\spacer
+We look for $-1$ \emph{before} the final Fermat power becomes $1$.
+}{
+This is a concrete instance of the preceding prime-acceptance proof.
+The initial power is $3^1$, and the last tested power is $3^8$.
+The extra $3^{16}$ entry illustrates the proof but is not another
+tested position. Ask what happens at $a=4$: the chain begins
+$4\to16\to1$, so it passes earlier. The test permits either an
+initial one or a minus one at any tested position; it does not
+require minus one to be in the final tested position. Book 11.4.
+}
+
+\teachslide{Try it: revisit $341$}{2}{
+\[
+ 340=4\cdot85,\qquad2^{85}\equiv32\pmod{341}.
+\]
+Work with a neighbor:
+\spacer
+1. Compute $32^2\bmod341$.
+
+2. Does base $2$ pass Miller--Rabin?
+
+3. Use a gcd to recover a proper factor.
+}{
+Keep the answer hidden on the next slide. Give sixty to ninety
+seconds of quiet work, then invite a response. Supply the initial
+power so the task tests the new idea rather than a long computation.
+Students need only $32^2=1024$ and division by $341$.
+If they compute the gcd with $33$ instead of $31$, that is also useful.
+The notes contain the answer on the following entry. Book 11.4.
+}
+
+\teachslide{The failed round gives both factors}{2}{
+\[
+ 32^2=1024=3\cdot341+1.
+\]
+The tested list is $32,1$: no initial $1$ and no $-1$.
+\[
+ \key{\gcd(32-1,341)=31,\qquad\gcd(32+1,341)=11.}
+\]
+\spacer
+Fermat accepted the base; Miller--Rabin rejected it.
+
+The intermediate square root explains why.
+}{
+The residue $32$ is a nontrivial square root of $1$ modulo $341$.
+Ask where the information was lost in the plain Fermat test: it
+examined only the final power, after this intermediate residue had
+already squared to one. The two gcds yield $341=11\cdot31$.
+Do not imply every Miller--Rabin rejection directly returns a factor;
+this particular rejection does because we found a nontrivial root.
+Book 11.4 and Exercise 2.
+}
+
+\teachslide{Strong pseudoprimes and repeated rounds}{2}{
+\[
+ 2047=23\cdot89,\qquad2046=2\cdot1023.
+\]
+Base $2$ passes: $2^{11}\equiv1$, so $2^{1023}\equiv1\pmod{2047}$.
+
+Base $3$ fails: $3^{1023}\equiv1565\not\equiv\pm1\pmod{2047}$.
+\spacer
+\textbf{Rabin's theorem (quoted):} at most one quarter of bases pass
+for any fixed odd composite.
+\[
+ \key{\Pr(\text{all $k$ independent uniform rounds pass})\le4^{-k}.}
+\]
+}{
+Here $s=1$, so only the initial power is tested. Since $1023=93\cdot11$,
+the base-two claim follows from the small power. The base-three
+residue is supplied, not intended as a hand calculation.
+Explain that the quarter-bound is quoted, while prime acceptance was
+proved in the prime-acceptance argument. Twenty independent rounds give $2^{-40}$ for each
+fixed composite. The same warning about reversed conditionals applies.
+Source: M. O. Rabin, Journal of Number Theory 12 (1980), 128--138,
+\href{https://math.nyu.edu/~goodman/teaching/Algebra_2_2021/MillerRabinTest.pdf}{original paper};
+Book 11.4. A fixed list of bases requires a separately proved range
+before it becomes a deterministic test on that range.
+}
+
+\teachslide{Choosing bases and reporting the result}{2}{
+For a fixed odd composite and independent uniform bases:
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Miller--Rabin rounds & Upper bound on acceptance \\
+\midrule
+1 & $1/4$ \\
+5 & $1/1024$ \\
+10 & $1/1048576$ \\
+20 & $2^{-40}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Repeating one base supplies no new random trial.
+
+A fixed list of bases needs a proved input range to certify primality.
+}{
+There are two different uses of a base list. Uniform independent
+sampling gives the probability guarantee for every fixed composite.
+A prescribed finite list can instead give a deterministic guarantee
+on a bounded range, but only if a separate theorem establishes that
+range. We do not claim such a range here. On arbitrary-size inputs,
+report the number as a probable prime after the specified rounds,
+unless a certificate or other proof is available. Random sampling
+may be with replacement; repeated values can occur by chance, but
+deliberately copying one already chosen base is not independent sampling.
+Book 11.4; Rabin's theorem, cited in the preceding notes.
+}
+
+\teachslide{Orders contain more information than one power}{2}{
+The order of $a$ is the first positive exponent giving $1$.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Exponent & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+$2^j\bmod7$ & 2 & 4 & 1 & 2 & 4 & 1 \\
+$3^j\bmod7$ & 3 & 2 & 6 & 4 & 5 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \ord_7(2)=3,\qquad\ord_7(3)=6.
+\]
+Both sixth powers equal $1$, but only $3$ has the full order $6$.
+
+Lucas's criterion forces a full order modulo \emph{every} prime factor.
+}{
+Recall that the order divides any exponent whose power is one.
+In a prime field it also divides the size of the multiplicative
+group. The sixth-power equation alone cannot distinguish the two
+rows. To force order six, rule out orders dividing three or two:
+check the exponents $6/2$ and $6/3$. Lucas generalizes this idea to
+$n-1$, with gcd conditions ensuring that the smaller powers fail
+modulo every possible prime divisor of the unknown modulus.
+Books 5 and 11.5.
+}
+
+\teachslide{A primality certificate for $97$}{4}{
+\textbf{Lucas's criterion:} completely factor $n-1$ into known primes.
+Find $a$ such that
+\[
+ a^{n-1}\equiv1\pmod n,\qquad
+ \gcd\bigl(a^{(n-1)/q}-1,n\bigr)=1\quad\text{for every prime }q\mid n-1.
+\]
+Then $n$ is prime.
+\spacer
+For $n=97$, use $96=2^5\cdot3$ and $a=5$:
+\[
+ 5^{96}\equiv1,\quad5^{48}\equiv96,\quad5^{32}\equiv35\pmod{97},
+\]
+\[
+ \key{\gcd(95,97)=\gcd(34,97)=1.}
+\]
+}{
+In the condition, $q$ ranges over prime divisors of $n-1$, not all
+integer divisors. Say this aloud and point to the complete prime
+factorization. The values $2,3$ in this example are independently known
+to be prime. Outline the proof: for every prime $\ell\mid n$, the
+order of $a$ modulo $\ell$ must contain every full prime power in $n-1$.
+It is therefore $n-1$, which divides $\ell-1$, forcing $\ell=n$.
+The next proof slide gives the complete order argument.
+Factoring $n-1$ can be expensive; this criterion does not eliminate
+that work or require a factorization of $n$ itself. AKS supplies a
+different, deterministic polynomial-time primality theorem, beyond
+this lecture. Book 11.5.
+}
+
+\teachslide{Why Lucas's certificate works}{2}{
+Let $\ell$ be any prime divisor of $n$, and let
+$r=\ord_\ell(a)$.
+\[
+ r\mid n-1,\qquad r\mid\ell-1.
+\]
+For each prime $q\mid n-1$, the gcd condition gives
+\[
+ r\nmid\frac{n-1}{q}.
+\]
+Thus $r$ contains every full prime power in $n-1$:
+\[
+ \key{r=n-1\mid\ell-1\quad\Longrightarrow\quad\ell=n.}
+\]
+}{
+The initial congruence $a^{n-1}\equiv1\pmod n$ ensures that $a$
+is a unit modulo every $\ell\mid n$. If $q^e$ exactly divides
+$n-1$ and $r$ contained a smaller power of $q$, then $r$ would
+divide $(n-1)/q$, contradicting the gcd condition. Completeness
+of the known prime factorization is what forces $r=n-1$.
+Finally $\ell\le n$ and $n-1\le\ell-1$ imply equality.
+For a large certificate the smaller primes need their own proofs,
+possibly recursive certificates ending at $2$. Book 11.5.
+}
+
+\teachslide{Fermat's factoring method}{3}{
+For odd $n$, search from $x=\lceil\sqrt n\rceil$ until
+\[
+ \key{x^2-n=y^2,\qquad n=(x-y)(x+y).}
+\]
+\begin{center}
+\begin{tabular}{@{}rr@{}}
+\toprule
+$x$ & $x^2-5959$ \\
+\midrule
+78 & 125 \\
+79 & 282 \\
+80 & $441=21^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ 5959=(80-21)(80+21)=59\cdot101.
+\]
+}{
+Ask why close factors help. If $n=uv$ with odd $u\le v$, the target
+is $x=(u+v)/2$, $y=(v-u)/2$. Close factors put $x$ near $\sqrt n$;
+widely separated factors can make the search long. A prime eventually
+gives only $1\cdot n$. Use exact integer square roots in code.
+The same name Fermat appears in a primality test and a factoring
+method, but these are different procedures. Book 11.6.1.
+}
+
+\teachslide{Why close factors help Fermat}{2}{
+If $n=uv$ with odd $u\le v$, the target pair is
+\[
+ x=\frac{u+v}{2},\qquad y=\frac{v-u}{2},\qquad x^2-n=y^2.
+\]
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n$ & Factors & Start at $\lceil\sqrt n\rceil$ & Target $x$ \\
+\midrule
+143 & $11\cdot13$ & 12 & 12: one trial \\
+141 & $3\cdot47$ & 12 & 25: fourteen trials \\
+\bottomrule
+\end{tabular}
+\end{center}
+Similar-sized inputs can require very different amounts of work.
+
+The gap between the factors controls this method's usefulness.
+}{
+Derive the formula by adding and subtracting $u=x-y$ and $v=x+y$.
+For $143$, $12^2-143=1$ immediately gives $11\cdot13$.
+For $141$, the only nontrivial positive factor pair is $3,47$,
+so the first nontrivial success is $25^2-141=484=22^2$.
+The trial count includes both endpoints: $25-12+1=14$.
+The exact identity $x^2-uv=(v-u)^2/4$ explains why a small factor
+gap puts the successful $x$ near the square-root starting point.
+Book 11.6.1.
+}
+
+\teachslide{Pollard's $p-1$ method}{4}{
+Choose $M=\operatorname{lcm}(1,2,\ldots,B)$ and a unit base $a$.
+\[
+ p\text{ prime},\quad p\mid n,\quad p-1\mid M
+ \quad\Longrightarrow\quad p\mid a^M-1.
+\]
+Compute $g=\gcd(a^M-1,n)$ using modular exponentiation.
+\spacer
+\[
+ n=299,\quad a=2,\quad B=5,\quad M=60,
+\]
+\[
+ 2^{60}\equiv170\pmod{299},\qquad\key{\gcd(169,299)=13.}
+\]
+$g=1$ or $g=n$ means this attempt did not separate a factor.
+}{
+Recall $299=13\cdot23$ after the gcd calculation. The sufficient condition
+$12\mid60$ explains why $13$ is captured. We do not compute
+$2^{60}$ as an enormous ordinary integer; a modular residue suffices.
+If the initial base has a proper gcd with $n$, use that factor first.
+The condition is $p-1\mid M$. It requires each full prime power
+in $p-1$ to fit within $B$; merely having all prime factors at most
+$B$ is not enough. The optional smoothness slide explains $16\nmid60$.
+For the same base and bound at $n=65$, the gcd is $65$, showing the
+unhelpful whole-modulus outcome. Book 11.6.2.
+}
+
+\teachslide{The two hidden groups in $299$}{2}{
+After finding the factors, we can explain the successful gcd:
+\[
+ 299=13\cdot23,\qquad M=60.
+\]
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Modulus & Order of $2$ & $2^{60}$ & $2^{60}-1$ \\
+\midrule
+13 & 12 & $1$ & $0$ \\
+23 & 11 & $2^5\equiv9$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+$60$ is a multiple of $12$, but not of $11$.
+\[
+ \key{\gcd(2^{60}-1,299)=13.}
+\]
+The gcd detects divisibility by one hidden prime but not the other.
+}{
+Verify the orders without assuming more than needed: modulo 13,
+$2^6=-1$ and $2^4=3$, ruling out the maximal proper divisors six
+and four of twelve. Modulo 23, $2^{11}=1$ and $2\ne1$, so the
+order is eleven. The original algorithm used neither order nor
+factorization as input: it computed one modular power and one gcd.
+The split table explains afterward why that choice worked.
+Emphasize that $p-1\mid M$ is sufficient, whereas the exact condition
+for a particular unit base is $\ord_p(a)\mid M$. Book 11.6.2.
+}
+
+\teachslide{When Pollard's $p-1$ attempt fails}{2}{
+\textbf{Too little divisibility:} use $n=299$, $a=2$, $M=2$.
+\[
+ \gcd(2^2-1,299)=\gcd(3,299)=1.
+\]
+\textbf{Too much divisibility:} use $n=65$, $a=2$, $M=60$.
+\[
+ 4\mid60,\quad12\mid60,\qquad2^{60}\equiv1\pmod{5\cdot13},
+\]
+\[
+ \gcd(2^{60}-1,65)=65.
+\]
+Only $1<g<n$ separates a proper factor.
+
+Increase a bound, change the attempt, or use another method.
+}{
+The first calculation is unsuccessful because neither hidden prime
+divides three. The second is unsuccessful because both hidden prime
+groups have orders dividing the chosen exponent. A larger bound may
+help in the first situation and hurt by capturing all factors at
+once. Therefore increasing the bound is not a monotone guarantee of
+a useful gcd. Neither outcome proves primality. In practical bounded
+experiments record the bound, base, gcd, and failure as well as
+successful factorizations. Book 11.6.2 and Exercise 11.
+}
+
+\teachslide{Pollard's rho method}{4}{
+Iterate $f(x)=x^2+1\pmod n$ with one slow and one fast pointer:
+\[
+ x\leftarrow f(x),\qquad y\leftarrow f(f(y)),\qquad
+ g=\gcd(|x-y|,n).
+\]
+Starting at $x=y=2$ modulo $8051$:
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Step & $x$ & $y$ & $g$ \\
+\midrule
+1 & 5 & 26 & 1 \\
+2 & 26 & 7474 & 1 \\
+3 & 677 & 871 & 97 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \key{8051=83\cdot97,\qquad677\equiv871\equiv95\pmod{97}.}
+\]
+}{
+Explain the hidden state space: the same recurrence exists modulo
+every unknown prime factor. Matching modulo one factor can happen
+before matching modulo the whole modulus. A gcd detects that event
+without knowing the prime first. After finding $97$, reconstruct the
+orbit $2\to5\to26\to95\to5$ modulo $97$: a tail and a cycle.
+The table is supplied; students need not calculate $7474^2$ by hand.
+Continue if $g=1$, return a factor if $1<g<n$, and restart with a
+different seed or polynomial if $g=n$. A time limit gives another
+failure outcome, never a primality verdict. The optional birthday
+slide labels the runtime reasoning as heuristic. Book 11.6.3.
+}
+
+\teachslide{The hidden cycle modulo $97$}{2}{
+Reduce the recurrence $f(x)=x^2+1$ modulo the factor $97$:
+\[
+ 2\longrightarrow
+ \underbrace{5\longrightarrow26\longrightarrow95\longrightarrow5}
+ _{\text{the cycle repeats}}.
+\]
+At step three, the slow and fast pointers agree modulo $97$:
+\[
+ 677\equiv871\equiv95\pmod{97}.
+\]
+They do not agree modulo $83$:
+\[
+ 677\equiv13,\qquad871\equiv41\pmod{83}.
+\]
+\key{The gcd sees the hidden collision without knowing $97$ in advance.}
+}{
+The arrows follow $2^2+1=5$, $5^2+1=26$,
+$26^2+1\equiv95$, and $95^2+1\equiv5\pmod{97}$.
+There is one step before entering a three-cycle. The slow pointer
+has taken three steps while the fast pointer has taken six; both
+are at 95 in this hidden state space. Their difference is not zero
+modulo the other prime. Consequently its gcd with $8051$ is exactly
+$97$. The computation itself runs modulo $8051$; reduction modulo
+the factors is our explanation after the fact. Book 11.6.3.
+}
+
+\teachslide{Try rho by hand on $91$}{3}{
+Take $f(x)=x^2+1\pmod{91}$ and start at $x=y=2$.
+\spacer
+1. Move $x$ once and $y$ twice.
+
+2. Compute $\gcd(|x-y|,91)$.
+
+3. Does this first step produce a proper factor?
+\spacer
+\key{Only two small squares and one gcd are needed.}
+}{
+Give two minutes of independent calculation, then compare in pairs.
+This example removes the large residues in the $8051$ table so that
+students can execute the algorithm themselves. Remind them that
+the fast pointer takes two applications of $f$, not one application
+followed by doubling its value. Do not reveal the factorization of
+91 until the next page. If a student starts from the new slow
+pointer to calculate the fast pointer's second step, this happens
+to work on the first round, but emphasize that the pointers retain
+separate states in later rounds. Book 11.6.3.
+}
+
+\teachslide{A factor after one rho step}{3}{
+\[
+ x=f(2)=5,\qquad y=f(f(2))=f(5)=26.
+\]
+\[
+ |x-y|=21,\qquad91=4\cdot21+7,
+\]
+\[
+ \key{\gcd(21,91)=7,\qquad91=7\cdot13.}
+\]
+The two pointers agree modulo $7$ but not modulo $13$.
+\spacer
+One quick success illustrates the mechanism; it gives no universal runtime bound.
+}{
+Ask students to check the collision directly: both five and
+twenty-six are five modulo seven; modulo thirteen they are five
+and zero. The gcd is detecting exactly that split.
+This tiny input was chosen to make the arithmetic visible, not
+to represent typical performance. Contrast the one-step success
+here with the three steps for 8051 and possible bounded-search
+failures. The optional birthday slide gives the heuristic for
+larger instances while keeping it separate from a worst-case theorem.
+Book 11.6.3.
+}
+
+\teachslide{An elliptic-curve glimpse}{4}{
+Modulo $35$, take
+\[
+ E:y^2=x^3+x+15,\qquad P=(2,5).
+\]
+Doubling $P$ asks for a tangent slope
+\[
+ \lambda=\frac{3x^2+1}{2y}=\frac{13}{10}.
+\]
+But $10$ has no inverse modulo $35$:
+\[
+ \key{\gcd(10,35)=5.}
+\]
+Modulo $5$ the tangent is vertical; modulo $7$ it is ordinary.
+}{
+This is a mechanism demonstration, not a development of elliptic-curve
+theory or a complete factoring algorithm. Check the point equation:
+$25=8+2+15$. The curve is nonsingular modulo both hidden primes,
+since $\gcd(4+27\cdot15^2,35)=1$.
+Over a prime field of characteristic greater than three, the group
+law doubles a point with slope $(3x^2+A)/(2y)$ when $y\ne0$.
+Modulo $5$, the point is $(2,0)$ and doubles to the point at infinity.
+Modulo $7$, the slope is $2$ and the double is $(0,6)$.
+ECM changes the curve, hence the finite group and possible point
+orders; this gives more opportunities than the fixed group order
+$p-1$. Multiplication by a suitable $M$ may reveal a nonunit denominator
+or projective coordinate. Success is not automatic. Book 11.7;
+\href{https://annals.math.princeton.edu/1987/126-3/p09}{Lenstra (1987)}.
+}
+
+\teachslide{The failed inverse in two prime fields}{2}{
+For $E:y^2=x^3+x+15$ and $P=(2,5)$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Modulo $5$ & Modulo $7$ \\
+\midrule
+$P$ & $(2,0)$ & $(2,5)$ \\
+Denominator $2y$ & $0$ & $3$, inverse $5$ \\
+Numerator $3x^2+1$ & $3$ & $6$ \\
+Tangent slope & Vertical & $6\cdot5\equiv2$ \\
+$2P$ & Point at infinity & $(0,6)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Modulo $35$, the single attempted inverse of $10$ exposes the split:
+\[
+ \key{\gcd(10,35)=5.}
+\]
+}{
+The point at infinity is the identity for the elliptic-curve group.
+A vertical tangent at a point with $y=0$ doubles to that identity.
+Modulo seven the usual doubling formulas give
+$x'=2^2-2\cdot2=0$ and $y'=2(2-0)-5=-1\equiv6$.
+This is enough group-law detail to see what the failed inverse means;
+we do not develop the full theory. The curve is nonsingular modulo
+both primes, as the discriminant gcd in the preceding notes checks.
+Book 11.7 and Exercise 13.
+}
+
+\teachslide{Why vary the elliptic curve?}{2}{
+\begin{tabular}{@{}lp{8.4in}@{}}
+\toprule
+Pollard $p-1$ & Powers of a unit in a group of fixed size $p-1$ \\
+Elliptic curves & Multiples of a point in a group that changes with the curve \\
+\bottomrule
+\end{tabular}
+\spacer
+Choose an exponent $M$ containing many small prime powers.
+
+One hidden prime may make $[M]P$ the identity while another does not.
+
+An attempted inverse or a projective coordinate can then reveal a factor.
+\spacer
+\key{A new curve gives a new group and a new opportunity.}
+}{
+In Pollard's method, changing the base can change its order, but
+the ambient group still has size $p-1$. In ECM, changing the curve
+also changes the group available modulo the same hidden prime.
+One hopes that the chosen point order divides the smooth exponent
+in one prime modulus and not in another. The affine denominator
+failure in our example is a small illustration of this idea;
+efficient implementations commonly use projective coordinates and
+bounded stages. The opportunity is probabilistic, not a guarantee.
+Book 11.7; Lenstra's original paper is linked in the references.
+}
+
+\teachslide{Exit questions}{2}{
+1. Why does $2^{340}\equiv1\pmod{341}$ fail to prove primality?
+\spacer
+2. What extra information did the residue $32$ supply?
+\spacer
+3. Does a bounded rho search returning no factor prove primality?
+\spacer
+\key{Next: use primes to build RSA, then compare with hash-based work.}
+}{
+Expected answers: (1) Fermat's theorem gives a necessary condition,
+not a sufficient one, and $341$ is composite; (2) a nontrivial square
+root of one, so gcds reveal $11$ and $31$; (3) no, composites can also
+exhaust a budget or produce a whole-modulus gcd.
+Collect the third answer from everyone; it is the most important
+distinction to retain for computational projects.
+Assign Book 11 Exercises 2, 8, 11, and 13, with Notebook 8 for the
+calculation-heavy parts. This ends the expanded main sequence.
+Three optional extensions follow; the route guide gives a 50-minute selection.
+}
+
+\backups
+
+\backupslide{The prime-power condition in $p-1$}{
+For $M=\operatorname{lcm}(1,\ldots,B)$, a sufficient condition is
+\[
+ \key{p-1\mid M.}
+\]
+Every full prime power dividing $p-1$ must be at most $B$.
+\spacer
+For $B=5$, $M=60$:
+\[
+ 12\mid60,\qquad16\nmid60.
+\]
+$16$ is $5$-smooth, but that is not enough for this $M$.
+}{
+Define $B$-smooth as having no prime factor greater than $B$.
+The lcm contains only the largest power of each prime that does
+not exceed $B$. At $B=5$ it contains $2^2$, not $2^4$.
+This is why the stronger prime-power condition appears. It is a
+sufficient condition based on the whole group order; a particular
+base may have a smaller order dividing $M$ even when $p-1$ does not.
+This distinction matters when interpreting experiments. Book 11.6.2.
+}
+
+\backupslide{Why rho suggests a square-root scale}{
+For $k$ independent uniform samples from $p$ states, $1\le k\le p$,
+\[
+ \Pr(\text{no collision in $k$ samples})
+ =\prod_{j=0}^{k-1}\left(1-\frac jp\right)
+ \approx e^{-k(k-1)/(2p)}.
+\]
+Collisions become likely around $k\asymp\sqrt p$.
+\spacer
+A polynomial orbit is not independent random sampling.
+
+The birthday calculation motivates a \key{heuristic}, not a
+worst-case guarantee for $x^2+1$.
+}{
+For $k\ll p$, take logarithms and use $\log(1-u)\approx-u$.
+Sum $j/p$ to get $k(k-1)/(2p)$. The heuristic concerns the size of
+a small prime factor, not directly the whole modulus. For balanced
+semiprimes, $p$ is about $\sqrt n$, suggesting $n^{1/4}$ modular
+steps, still exponential in the bit length. Keep the model and the
+deterministic recurrence separate. Book 11.6.3.
+}
+
+\backupslide{Congruences of squares}{
+Suppose $y$ is a unit and
+\[
+ x^2\equiv y^2\pmod n,\qquad x\not\equiv\pm y\pmod n.
+\]
+Then $xy^{-1}$ is a nontrivial square root of $1$.
+\[
+ 10^2\equiv32^2\equiv23\pmod{77},
+\]
+\[
+ \key{\gcd(32-10,77)=11,\qquad\gcd(32+10,77)=7.}
+\]
+Sieve methods assemble many factorization relations to produce squares.
+}{
+This connects the Miller--Rabin example to the quadratic sieve and
+number field sieve without attempting those algorithms.
+Represent prime exponents modulo two. A collection whose exponent
+vectors sum to zero has a square product; finding such a collection
+is linear algebra over $\F_2$. For example,
+$12\cdot18\cdot6=36^2$. The gcd remains the final extraction step.
+If $y$ is not a unit, first try $\gcd(y,n)$ directly; only a proper
+gcd is a factor. Book 11.8 and Exercise 14.
+}
+

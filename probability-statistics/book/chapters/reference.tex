@@ -189,6 +189,46 @@ of $m$ independent uniform points has Beta$(k,m+1-k)$ law. Normal limits of
 sums require the central limit theorem's hypotheses; they are approximations
 unless normality is separately part of the model.
 
+\clearpage
+\section*{Testing, Student's t, and chi-square}
+For an upper-tail statistic with a specified null law,
+$p_{\rm obs}=\P_0(T\ge t_{\rm obs})$. For a symmetric two-sided $t$ test,
+$p=2[1-F_\nu(|t_{\rm obs}|)]$. A valid $p$-value satisfies
+$\P_\theta(p\le\alpha)\le\alpha$ for every null parameter $\theta$.
+It does not give a posterior probability of the null.
+
+For independent normal observations,
+\[
+ S^2=\frac{\sum_i(X_i-\bar X)^2}{n-1},\qquad
+ \frac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1},\qquad
+ \frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}.
+\]
+Use a $t$ interval $\bar x\pm t_{n-1,1-\alpha/2}s/\sqrt n$ for a mean.
+For paired observations apply this to the independent pair differences.
+For independent samples with potentially unequal variances, Welch uses
+\[
+ \operatorname{SE}=\sqrt{s_1^2/n_1+s_2^2/n_2},\qquad
+ \nu=\frac{(s_1^2/n_1+s_2^2/n_2)^2}
+ {(s_1^2/n_1)^2/(n_1-1)+(s_2^2/n_2)^2/(n_2-1)}.
+\]
+Its $t_\nu$ calibration is approximate. The exact normal-variance interval is
+\[
+ \left[\frac{(n-1)s^2}{\chi^2_{n-1,1-\alpha/2}},
+       \frac{(n-1)s^2}{\chi^2_{n-1,\alpha/2}}\right].
+\]
+For Pearson counts, $X^2=\sum (O-E)^2/E$ uses an upper chi-square tail.
+With $k$ fixed categories and specified probabilities, $E_i=np_i$ and
+degrees of freedom $k-1$. In an $r\times c$ independence table,
+$E_{ij}=O_{i+}O_{+j}/n$ and degrees of freedom $(r-1)(c-1)$.
+These are asymptotic laws requiring an appropriate independent-unit model
+and adequate expected counts. Fitting parameters or changing bins requires
+additional care. See Chapters~\ref{ch:hypothesis-testing}--\ref{ch:t-chi-square}.
+
+Bonferroni compares each of $m$ valid $p$-values with $\alpha/m$ to control
+the probability of any false rejection by $\alpha$. Independent simulation
+replications give a rejection-rate standard error approximately
+$\sqrt{\widehat r(1-\widehat r)/B}$ away from the boundaries.
+
 \needspace{14\baselineskip}
 \section*{Inference checklist}
 \begin{enumerate}

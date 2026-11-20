@@ -84,12 +84,15 @@ adding a finite prefix to a periodic continued fraction preserves
 quadratic irrationality. Section~\ref{sec:galois} then proves the precise
 criterion for pure periodicity.
 
-When $ct+d\ne0$, the quotient rule gives
+For $u<v$ on an interval where $ct+d$ stays nonzero, subtraction gives
 \[
-  T_A'(t)=\frac{ad-bc}{(ct+d)^2}.
+ T_A(v)-T_A(u)=\frac{(ad-bc)(v-u)}{(cv+d)(cu+d)}.
 \]
-Therefore the determinant tells us whether the map is increasing or decreasing.
-This is the M\"obius derivative trick used to locate alternating convergents.
+The two denominator factors have the same sign. A positive determinant
+therefore makes the map increasing on that interval, and a negative
+one makes it decreasing. Try $T(t)=1/t$ on the positive half-line.
+Doubling a positive input halves its image, as its determinant $-1$
+predicts. This is the comparison used for the alternating convergents.
 
 \section{Continued fractions as iterated products}
 
