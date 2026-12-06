@@ -7,18 +7,37 @@ To obtain packets of nine words, we must remove all words with a shorter
 period. The following elementary fact tells us exactly which periods
 can occur.
 
+\begin{samepage}
 \begin{lemma}[A rotation period divides the length]
+\label{lem:period-divides}\index{period of a word}
 For a circular word of length $N$, let $d$ be the least positive number
-of one-step rotations that returns the word to itself. Then $d\divides N$,
-and the word has exactly $d$ distinct rotations.
+of one-step rotations that returns the word to itself. Call $d$ the
+\emph{least period} of the word, or simply its \emph{period}. The word
+has \emph{full period} when $d=N$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item Rotating $k\ge0$ times returns the word to itself exactly when
+  $d\divides k$.
+  \item $d\divides N$.
+  \item The word has exactly $d$ distinct rotations.
+\end{enumerate}
 \end{lemma}
+\end{samepage}
 \begin{proof}
-Write $N=qd+r$ with $0\le r<d$. Rotating $N$ times does nothing, and
-rotating $qd$ times also returns the word. Hence rotating $r$ times
-returns it, so minimality forces $r=0$.
+Rotating $d$ times returns the word, so rotating any multiple of $d$
+times does too. Conversely, suppose that rotating $k$ times returns the
+word. Write $k=qd+r$ with $0\le r<d$. Rotating $qd$ times returns the
+word, so the remaining $r$ rotations must return it as well. Minimality
+of $d$ forces $r=0$. This proves (i). Rotating $N$ times does nothing,
+so (i) with $k=N$ gives (ii).
 The first $d$ rotations are distinct: equality at steps $i<j<d$ would
 give a return after $j-i$ steps. All later rotations repeat these.
 \end{proof}
+
+For example, $ABCABCABC$ has period $3$. Rotating it $6$ times returns
+it; rotating it $4$ times gives $CABCABCAB$, a different word. By (i), a
+word is fixed by $k$ rotations exactly when its period divides $k$. For
+$k\divides N$ these are the words made of $N/k$ copies of one block of
+length $k$.
 
 \begin{example}[Nine positions, one subtraction]
 Use $a\ge1$ colors on nine labeled positions. The possible least
@@ -45,6 +64,7 @@ $8\cdot8-7\cdot9=1$.
 \end{example}
 
 \begin{proposition}[The prime-power necklace congruence]
+\label{prop:prime-power-necklace}
 For every prime $p$, integer $k\ge1$, and integer $a$,
 \[
  a^{p^k}\congr a^{p^{k-1}}\pmod{p^k}.
@@ -52,7 +72,9 @@ For every prime $p$, integer $k\ge1$, and integer $a$,
 \end{proposition}
 \begin{proof}
 First take $a\ge1$ colors. Every proper divisor of $p^k$ divides
-$p^{k-1}$. Therefore the words of length $p^k$ with a shorter period
+$p^{k-1}$. By Lemma~\ref{lem:period-divides}, a word of length $p^k$
+therefore has a shorter period exactly when rotating it $p^{k-1}$ times
+returns it. Those words
 are exactly $p$ repetitions of a block of length $p^{k-1}$.
 The first block determines the whole labeled word uniquely, even when
 that block itself repeats. There are exactly $a^{p^{k-1}}$ such words.
@@ -132,8 +154,10 @@ If $n\ge2$ and $\gcd(a,n)=1$, then
 \]
 \end{theorem}
 \begin{proof}
-Factor $n=\prod_i p_i^{k_i}$. For each prime-power factor, the necklace
-argument and cancellation give
+Factor $n=\prod_i p_i^{k_i}$ with distinct primes $p_i$. No $p_i$
+divides $a$, because $\gcd(a,n)=1$. So for each prime-power factor,
+Proposition~\ref{prop:prime-power-necklace} and the cancellation that
+follows it give
 \[
  a^{\varphi(p_i^{k_i})}\congr1\pmod{p_i^{k_i}}.
 \]
@@ -152,8 +176,10 @@ $2^{24}\congr1\pmod{45}$. Since $2026=24\cdot84+10$,
 \[
  2^{2026}\congr2^{10}=1024\congr34\pmod{45}.
 \]
-Check the remainder on the component clocks: $34\congr7\pmod9$
-and $34\congr4\pmod5$.
+Check the remainder on the component clocks. Modulo $9$, the exponent
+reduces modulo $6$: $2^{10}\congr2^4=16\congr7$, and indeed
+$34\congr7\pmod9$. Modulo $5$, it reduces modulo $4$:
+$2^{10}\congr2^2=4$, and indeed $34\congr4\pmod5$.
 \end{example}
 
 \begin{warningbox}
@@ -165,10 +191,77 @@ one for a particular unit. Modulo $8$, $3^2\congr1$ although
 $\varphi(8)=4$.
 \end{warningbox}
 
+\subsection*{An application: digits that repeat from the start}
+\index{repeating digits in base $b$}
+
+Which fractions have a base-$b$ expansion that repeats from the very
+first digit, and how long is the repeating block?
+Theorem~\ref{thm:base-b-pure} answered the first question by running
+long division backwards. Euler's theorem answers both at once, and the
+argument below does not rely on that theorem. Recall the long
+division of $m/q$ in base $b\ge2$, for $0<m<q$. It produces digits
+$d_1,d_2,\ldots$ and remainders $r_0,r_1,\ldots$ by
+\[
+ r_0=m,\qquad br_n=qd_{n+1}+r_{n+1},\qquad 0\le r_{n+1}<q.
+\]
+Each remainder determines the next digit and the next remainder.
+
+\begin{samepage}
+\begin{proposition}[A denominator coprime to the base]
+\label{prop:pure-periodic-converse}\index{order!of a unit modulo $q$}
+Let $b\ge2$ and $0<m<q$ with $\gcd(q,b)=1$. Then there is a least
+integer $k\ge1$ with $b^k\congr1\pmod q$, called the \emph{order of $b$
+modulo $q$}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item The order $k$ divides $\varphi(q)$.
+  \item The base-$b$ expansion of $m/q$ is purely periodic: its first
+  $k$ digits repeat forever, so $d_{n+k}=d_n$ for every $n\ge1$.
+  \item If also $\gcd(m,q)=1$, then no shorter block repeats from the
+  first digit. The least period is exactly $k$.
+\end{enumerate}
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Theorem~\ref{thm:euler-necklaces} gives $b^{\varphi(q)}\congr1\pmod q$,
+so some positive exponent works and there is a least one, $k$.
+
+(i) Write $\varphi(q)=sk+t$ with $0\le t<k$. Then
+$b^t\congr(b^k)^s\,b^t=b^{\varphi(q)}\congr1\pmod q$. Since $k$ is the
+least positive exponent with this property, $t=0$.
+
+(ii) Modulo $q$ the long-division rule reads $r_{n+1}\congr br_n$, so
+$r_n\congr mb^n\pmod q$ for every $n\ge0$. Therefore
+$r_{n+k}\congr mb^n\,b^k\congr r_n\pmod q$. Both remainders lie between
+$0$ and $q-1$, so $r_{n+k}=r_n$. Equal remainders produce equal next
+digits, so $d_{n+k+1}=d_{n+1}$ for every $n\ge0$.
+
+(iii) Suppose a block of $\ell\ge1$ digits repeats from the first digit,
+and let $N$ be the integer that block spells in base $b$. The geometric
+series $N/b^\ell+N/b^{2\ell}+\cdots$ has sum $N/(b^\ell-1)$
+(Section~\ref{sec:base-b-periodicity}), so
+$m/q=N/(b^\ell-1)$, that is, $m(b^\ell-1)=qN$. So $q$ divides
+$m(b^\ell-1)$. Since $\gcd(m,q)=1$,
+Lemma~\ref{lem:coprime-toolkit}(i) shows that $q$ divides $b^\ell-1$.
+Thus $b^\ell\congr1\pmod q$, and $\ell\ge k$ because $k$ is least.
+\end{proof}
+
+\begin{example}[Thirteenths in decimal]
+The powers of $10$ modulo $13$ are $10,9,12,3,4,1$, so $10$ has order
+$6$ modulo $13$. This divides $\varphi(13)=12$ without being equal to
+it. Long division confirms a block of six digits, with a leading zero:
+\[
+ \frac1{13}=0.\overline{076923},\qquad 76923\cdot13=999999=10^6-1.
+\]
+The hypothesis in (iii) matters. Modulo $21$ the order of $10$ is also
+$6$, and $7/21=0.\overline{333333}$ does repeat in blocks of six. But
+$7/21=1/3$ is not reduced, and its least period is $1$.
+\end{example}
+
 \begin{checkpoint}
 The proof uses three familiar moves: count full rotation orbits at a
 prime power, cancel using a modular inverse, and reassemble congruences
 using CRT. The totient formula records the number of units in the same
 prime-power decomposition. Chapter~\ref{chap:groups} will give another
-proof using finite groups.
+proof using finite groups. The order of a unit, met here through
+repeating digits, returns there as the order of a group element.
 \end{checkpoint}

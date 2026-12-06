@@ -6,7 +6,7 @@ solutions on separate paper.
 
 Designed to follow the lecture on Chebyshev's order-of-growth estimate for
 pi(x), including factorial and binomial valuations (course packet Chapters
-7–8). The introduction to p-adic analysis takes place entirely on the
+9–10). The introduction to p-adic analysis takes place entirely on the
 rational numbers; no metric-space background or construction of Q_p is
 required. Definitions of a metric, convergence, and the Cauchy condition
 are supplied in the relevant problems. The prime-product upper bound from

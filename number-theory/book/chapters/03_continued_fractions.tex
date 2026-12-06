@@ -1,9 +1,25 @@
 \chapter{Fractions inside fractions}
+\label{chap:continued-fractions}
 \chaptertag{Continued fractions and best approximations}
 
 The quotients from Euclid's algorithm are not bookkeeping debris. Read them forward and they produce a new numerical language.
 
+This chapter develops that language as far as approximation requires.
+Sections~\ref{sec:cf-euclid}--\ref{sec:cf-extended-euclid} treat finite
+continued fractions, with $2\times2$ matrices doing the bookkeeping.
+Section~\ref{sec:infinite-cf} passes to irrational numbers and proves the
+two theorems to aim for on a first reading. The convergents close in on
+their target from alternating sides
+(Theorem~\ref{thm:alternating-squeeze}), and every unusually good
+rational approximation is one of them
+(Theorem~\ref{thm:legendre-criterion}). The calendar aside and
+Section~\ref{sec:typical-digits} are optional.
+Chapter~\ref{chap:periodic} returns to continued fractions to ask which
+numbers have a repeating expansion, and uses the answer to solve Pell's
+equation.
+
 \section{Euclid, folded up}
+\label{sec:cf-euclid}
 
 Take the same divisions you would use to find the gcd of $415$ and $93$.
 \[
@@ -24,27 +40,28 @@ A finite simple continued fraction\index{continued fraction!definition} is
 [a_0;a_1,\dots,a_n]
 =a_0+\cfrac1{a_1+\cfrac1{\ddots+\cfrac1{a_n}}}.
 \]
-Here $a_0$ can be any integer and all later digits $a_i$ are positive
-integers. A rational has two finite spellings if we allow a final $1$,
-since $m+1/1=m+1$. For its standard spelling we take the final digit
-at least $2$ whenever there is a digit after $a_0$.
+Here $a_0$ can be any integer and all later $a_i$ are positive
+integers. The $a_i$ are called \emph{partial quotients}\index{partial quotient};
+we shall usually just say \emph{digits}. A rational has two finite
+spellings if we allow a final $1$, since $m+1/1=m+1$. For its standard
+spelling we take the final digit at least $2$ whenever there is a digit
+after $a_0$.
 \end{definition}
 
-The truncations $[a_0;\dots,a_k]=p_k/q_k$ are called \emph{convergents}\index{convergents}. They can be computed without rebuilding the nested fraction:
-\[
+The truncations $[a_0;\dots,a_k]$ are called \emph{convergents}\index{convergents}.
+They can be computed without rebuilding the nested fraction. Define two
+sequences of integers by
+\begin{equation}\label{eq:convergent-recurrence}
 p_k=a_kp_{k-1}+p_{k-2},\qquad q_k=a_kq_{k-1}+q_{k-2},
-\]
+\end{equation}
 with $p_{-2}=0,p_{-1}=1,q_{-2}=1,q_{-1}=0$.
+Proposition~\ref{prop:convergent-recurrence} will show that
+$[a_0;\dots,a_k]=p_k/q_k$ for every $k\ge0$.
 For the example above, stop after $4$, then after $2$, then after $6$.
 The resulting fractions are $4/1$, $9/2$ and $58/13$. To attach the
 last digit $7$, work separately on the two rows of numbers. The new
 numerator is $7\cdot58+9=415$, and the new denominator is
 $7\cdot13+2=93$. The recurrence recovers the number we started with.
-
-On a first reading, follow the convergents through the alternating bounds
-and Legendre's criterion in Section~3.5. To see what a repeating expansion
-tells us about the number itself, continue through Sections~3.6--3.10.
-The calendar and the experiments on typical digits can be read independently.
 
 \section{Linear fractional transformations}
 \label{sec:mobius}\index{Mobius transformation@Möbius transformation}
@@ -109,28 +126,70 @@ integer. The nesting of a continued fraction has become a product of
 matrices.
 
 \section{The matrix engine}
+\label{sec:cf-matrix-engine}
 
-Package one continued-fraction digit into the matrix
-\[
-  D(a)=\begin{pmatrix}a&1\\1&0\end{pmatrix}.
-\]
-Repeated matrix multiplication stores every convergent at once:
+The digit matrices $D(a)$ do more than record one step. Their products
+store every convergent at once, and they prove the recurrence
+\eqref{eq:convergent-recurrence}.
+
+\begin{proposition}[Convergents from matrix products]\label{prop:convergent-recurrence}\index{convergents!recurrence}
+Let $a_0$ be an integer and $a_1,\dots,a_k$ positive integers, and let
+$p_j,q_j$ be defined by \eqref{eq:convergent-recurrence}. Then
 \begin{equation}\label{eq:cf-matrix-product}
  D(a_0)D(a_1)\cdots D(a_k)
  =\begin{pmatrix}p_k&p_{k-1}\\q_k&q_{k-1}\end{pmatrix}.
 \end{equation}
-Indeed, multiplying the right-hand side by $D(a_{k+1})$ produces exactly the
-two convergent recurrences. The first column advances to the next convergent,
-while the old first column becomes the second.
+Consequently, for every real number $t>0$,
+\begin{equation}\label{eq:cf-tail}
+ [a_0;a_1,\ldots,a_k,t]=\frac{p_kt+p_{k-1}}{q_kt+q_{k-1}},
+\end{equation}
+and the convergents are $[a_0;a_1,\ldots,a_k]=p_k/q_k$.
+\end{proposition}
 
-Each digit matrix has determinant $-1$, not $+1$. Thus it lies in
-$\operatorname{GL}_2(\Z)$, and a product with an even number of factors lies
-in $\operatorname{SL}_2(\Z)$. More important than the sign is
-\emph{unimodularity}: every product has determinant $\pm1$ and therefore has
-an inverse with integer entries. Appendix~\ref{app:matrices} develops the
-small amount of matrix algebra behind this observation.  Appendix~\ref{app:gosper}
-then uses the same M\"obius machinery to perform exact arithmetic directly on
-continued-fraction streams.
+\begin{proof}
+For $k=0$ the product is $D(a_0)$, whose columns are $(a_0,1)$ and
+$(1,0)$. These are $(p_0,q_0)$ and $(p_{-1},q_{-1})$. If the formula
+holds for $k$, multiply on the right by $D(a_{k+1})$:
+\[
+ \begin{pmatrix}p_k&p_{k-1}\\q_k&q_{k-1}\end{pmatrix}
+ \begin{pmatrix}a_{k+1}&1\\1&0\end{pmatrix}
+ =\begin{pmatrix}a_{k+1}p_k+p_{k-1}&p_k\\a_{k+1}q_k+q_{k-1}&q_k\end{pmatrix}.
+\]
+The first column advances by the recurrence, while the old first column
+becomes the second. This proves \eqref{eq:cf-matrix-product} by
+induction.
+
+The last section showed that $[a_0;\ldots,a_k,t]$ is the value at $t$ of
+the transformation attached to this product, which is
+\eqref{eq:cf-tail}. The denominator is positive, because $q_{-1}=0$ and
+$q_j\ge1$ for $j\ge0$. Finally, $[a_0]=a_0=p_0/q_0$, and for $k\ge1$ put
+$t=a_k$ in the formula for $k-1$:
+\[
+ [a_0;\ldots,a_{k-1},a_k]
+ =\frac{a_kp_{k-1}+p_{k-2}}{a_kq_{k-1}+q_{k-2}}=\frac{p_k}{q_k}.\qedhere
+\]
+\end{proof}
+
+Try it on the first two digits of $415/93$:
+\[
+ D(4)D(2)
+ =\begin{pmatrix}4&1\\1&0\end{pmatrix}\begin{pmatrix}2&1\\1&0\end{pmatrix}
+ =\begin{pmatrix}4\cdot2+1\cdot1&4\cdot1+1\cdot0\\
+                 1\cdot2+0\cdot1&1\cdot1+0\cdot0\end{pmatrix}
+ =\begin{pmatrix}9&4\\2&1\end{pmatrix}.
+\]
+The columns hold $9/2=[4;2]$ and $4/1=[4]$.
+
+Each digit matrix has determinant $-1$. A product of digit matrices
+therefore has determinant $+1$ or $-1$, according to whether the number
+of factors is even or odd. More important than the sign is
+\emph{unimodularity}\index{unimodular matrix}: an integer matrix with
+determinant $\pm1$ has an inverse with integer entries
+(Proposition~\ref{prop:integer-inverse}). Appendix~\ref{app:matrices}
+develops the small amount of matrix algebra behind this observation;
+there the set of such matrices is called $\operatorname{GL}_2(\Z)$.
+Appendix~\ref{app:gosper} then uses the same M\"obius machinery to
+perform exact arithmetic directly on continued-fraction streams.
 
 For example,
 \[
@@ -144,12 +203,13 @@ $1=13\cdot415-58\cdot93$. This is the first payoff of invertibility; the next
 section explains why it is exactly the extended Euclidean algorithm.
 
 \section{Extended Euclid in the convergents}
+\label{sec:cf-extended-euclid}
 
 The convergents do not merely reuse Euclid's quotients: their numerators and
 denominators are exactly the coefficients produced by the extended Euclidean
 algorithm.
 
-\begin{theorem}[Remainders from convergents]
+\begin{theorem}[Remainders from convergents]\label{thm:remainders-from-convergents}
 Let $A>B>0$, and write the Euclidean divisions as
 \[
  r_{-2}=A,\qquad r_{-1}=B,\qquad
@@ -223,14 +283,15 @@ arrow/.style={-{Stealth},navy!65,thick}}
 \end{tikzpicture}
 \end{center}
 
-\begin{theorem}[Determinant identity]
+\begin{theorem}[Determinant identity]\label{thm:determinant-identity}\index{convergents!determinant identity}
 Consecutive convergents satisfy
 \[
-p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}.
+p_kq_{k-1}-p_{k-1}q_k=(-1)^{k-1}\qquad(k\ge0).
 \]
 Consequently, each $p_k/q_k$ is in lowest terms and
 \[
-\abs{\frac{p_k}{q_k}-\frac{p_{k-1}}{q_{k-1}}}=\frac1{q_kq_{k-1}}.
+\frac{p_k}{q_k}-\frac{p_{k-1}}{q_{k-1}}=\frac{(-1)^{k-1}}{q_kq_{k-1}}
+\qquad(k\ge1).
 \]
 \end{theorem}
 
@@ -238,18 +299,71 @@ Consequently, each $p_k/q_k$ is in lowest terms and
 Take determinants in \eqref{eq:cf-matrix-product}. The determinant on the
 left is $(-1)^{k+1}$, while the determinant on the right is
 $p_kq_{k-1}-p_{k-1}q_k$. Since $(-1)^{k+1}=(-1)^{k-1}$, the identity follows.
+A common divisor of $p_k$ and $q_k$ divides the left side, hence $1$.
+Dividing by $q_kq_{k-1}$, which is nonzero for $k\ge1$, gives the
+second display.
 \end{proof}
 
 \section{Infinite continued fractions}
+\label{sec:infinite-cf}
 
-For an irrational real number $x$, repeatedly take integer parts:
+A rational number has a finite continued fraction, because Euclid's
+algorithm stops. For an irrational real number $x$ the same two moves,
+take the integer part and flip what is left, never stop:
 \[
-a_0=\floor{x},\qquad x_1=\frac1{x-a_0},\qquad a_1=\floor{x_1},\quad\dots
+x_0=x,\qquad a_n=\floor{x_n},\qquad x_{n+1}=\frac1{x_n-a_n}
+\qquad(n=0,1,2,\dots).
 \]
-This produces $x=[a_0;a_1,a_2,\dots]$.
+Every $x_n$ is irrational, since a rational $x_{n+1}$ would make
+$x_n=a_n+1/x_{n+1}$ rational. So $x_n-a_n$ is never $0$ and the division
+is always legal. For $n\ge1$ we have $x_n>1$, because
+$0<x_{n-1}-a_{n-1}<1$, and therefore $a_n\ge1$. The integers $a_n$ are
+again the partial quotients, or digits. The real numbers $x_n$ are the
+\emph{complete quotients}\index{complete quotient}, or \emph{tails}.
+Unwinding the definition $n$ times and applying \eqref{eq:cf-tail} gives
+an exact identity:
+\begin{equation}\label{eq:cf-exact-tail}
+ x=[a_0;a_1,\ldots,a_{n-1},x_n]
+  =\frac{p_{n-1}x_n+p_{n-2}}{q_{n-1}x_n+q_{n-2}}\qquad(n\ge1).
+\end{equation}
+This is a finite continued fraction whose last entry is the tail. We write
+\[
+ x=[a_0;a_1,a_2,\dots]
+\]
+and call the right side the continued fraction of $x$. The notation
+suggests that the convergents $p_k/q_k=[a_0;\ldots,a_k]$ approach $x$.
+They do, and Proposition~\ref{prop:infinite-cf} makes this precise.
+
+\begin{example}[Floor and flip]\label{eg:sqrt7-table}
+Let $x=\sqrt7=2.6457\ldots$. Each row of the table comes from the one
+above by subtracting $a_n$ and rationalizing the reciprocal. For
+instance $x_1=1/(\sqrt7-2)=(\sqrt7+2)/3$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $x_n$ & decimal & $a_n$ & $p_n/q_n$\\
+\midrule
+$0$ & $\sqrt7$ & $2.6458$ & $2$ & $2/1$\\
+$1$ & $(\sqrt7+2)/3$ & $1.5486$ & $1$ & $3/1$\\
+$2$ & $(\sqrt7+1)/2$ & $1.8229$ & $1$ & $5/2$\\
+$3$ & $(\sqrt7+1)/3$ & $1.2153$ & $1$ & $8/3$\\
+$4$ & $\sqrt7+2$ & $4.6458$ & $4$ & $37/14$\\
+$5$ & $(\sqrt7+2)/3$ & $1.5486$ & $1$ & $45/17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The decimal column alone produces the digits. The exact column shows
+something more: $x_5=x_1$, so the block $1,1,1,4$ repeats forever. We
+write
+\[
+ \sqrt7=[2;\overline{1,1,1,4}]=[2;1,1,1,4,1,1,1,4,\dots].
+\]
+The convergents $2$, $3$, $2.5$, $2.667$, $2.6429$, $2.6471$ fall
+alternately below and above $\sqrt7$.
+\end{example}
 
 \begin{example}[The silver staircase]
-Let $x=\sqrt2$. Since
+Sometimes a trick replaces the table. Let $x=\sqrt2$. Since
 \[
 \frac1{\sqrt2-1}=\sqrt2+1=2+(\sqrt2-1),
 \]
@@ -264,20 +378,20 @@ Its first convergents are
 They alternately fall below and above $\sqrt2$.
 \end{example}
 
-\begin{theorem}[The alternating squeeze]\index{convergents!alternating bounds}
-Let $c_k=p_k/q_k$ be the zero-indexed convergents of an irrational number
+\begin{theorem}[The alternating squeeze]\label{thm:alternating-squeeze}\index{convergents!alternating bounds}
+Let $c_k=p_k/q_k$ be the convergents of an irrational number
 $x=[a_0;a_1,a_2,\dots]$. Then
 \[
   c_0<c_2<c_4<\cdots<x<\cdots<c_5<c_3<c_1.
 \]
-Thus, when the convergents are counted starting with the first, the odd-numbered
-ones increase and stay below $x$, while the even-numbered ones decrease and
-stay above $x$.
+Thus the even-indexed convergents increase and stay below $x$, while
+the odd-indexed ones decrease and stay above $x$.
 \end{theorem}
 
 \begin{proof}
-Keep the first $k+1$ digits fixed, and imagine sliding the tail $t$ up
-the positive number line. The value traced out by the continued fraction is
+Keep the digits $a_0,\ldots,a_k$ fixed, and imagine sliding the tail $t$
+up the positive number line. The value traced out by the continued
+fraction is
 \[
  M_k(t)=[a_0;a_1,\ldots,a_k,t]=\frac{p_kt+p_{k-1}}{q_kt+q_{k-1}}.
 \]
@@ -290,15 +404,22 @@ the fractions and cancelling the terms containing $uv$ gives
 \]
 Both factors in the denominator are positive. The determinant in the
 numerator is $(-1)^{k+1}$. Thus increasing the tail decreases the value
-when $k$ is even and increases it when $k$ is odd.
+when $k$ is even and increases it when $k$ is odd. The same formula
+covers $k=-1$, where $M_{-1}(t)=t$ is increasing for every real $t$.
 
-The actual tail $\alpha_{k+1}=[a_{k+1};a_{k+2},\ldots]$ gives
-$M_k(\alpha_{k+1})=x$. Letting the tail tend to infinity gives
-$M_k(\infty)=p_k/q_k=c_k$. The direction we just found places $c_k$
-below $x$ for even $k$ and above it for odd $k$. To place $c_{k+2}$,
-feed the finite positive tail $[a_{k+1};a_{k+2}]$ into the same map.
-Its value is greater than $c_k$ for even $k$ and smaller for odd $k$.
-Since $k+2$ has the same parity as $k$, both are on the same side of $x$.
+Now fix $k\ge0$ and compare three tails that can follow
+$a_0,\ldots,a_{k-1}$:
+\[
+ a_k\;<\;a_k+\cfrac1{a_{k+1}+\cfrac1{a_{k+2}}}\;<\;x_k .
+\]
+The first inequality is clear. For the second, write
+$x_k=a_k+1/(a_{k+1}+1/x_{k+2})$. Since $x_{k+2}>a_{k+2}$, the inner
+denominator is smaller for $x_k$, so its reciprocal is larger. Feeding
+the three tails into $M_{k-1}$ produces $c_k$, $c_{k+2}$ and $x$, by
+Proposition~\ref{prop:convergent-recurrence} and
+\eqref{eq:cf-exact-tail}. If $k$ is even, $M_{k-1}$ is increasing, and
+$c_k<c_{k+2}<x$. If $k$ is odd, $M_{k-1}$ is decreasing, and
+$c_k>c_{k+2}>x$. Letting $k$ run through $0,1,2,\ldots$ gives both chains.
 \end{proof}
 
 \begin{bigidea}
@@ -324,10 +445,93 @@ bounds and a falling sequence of upper bounds.
 \small Schematic, not to scale: both parity subsequences move inward toward $\sqrt2$.
 \end{center}
 
+The squeeze tightens as far as we like. To say so we need one property
+of the real numbers that this book does not prove, the \emph{nested
+interval property}\index{nested interval property}: if closed intervals
+$I_0\supseteq I_1\supseteq I_2\supseteq\cdots$ have lengths that
+eventually fall below every positive number, then exactly one real
+number lies in all of them. It is the same property that lets an
+infinite decimal name a number.
+
+\begin{proposition}[Infinite continued fractions]\label{prop:infinite-cf}\index{continued fraction!infinite}\index{continued fraction!uniqueness}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \emph{Convergence.} Let $x$ be irrational with digits
+  $a_0,a_1,\ldots$ and convergents $c_k=p_k/q_k$. Then $q_k\ge k$ and
+  \[
+   0<\abs{x-c_k}<\frac1{q_kq_{k+1}}\qquad(k\ge0).
+  \]
+  So the error is eventually smaller than any positive number: the
+  convergents tend to $x$.
+  \item \emph{Every digit sequence names a number.} Let $a_0$ be an
+  integer and $a_1,a_2,\ldots$ positive integers, and put
+  $c_k=[a_0;\ldots,a_k]$. Exactly one real number $y$ lies between $c_k$
+  and $c_{k+1}$ for every $k\ge0$, and $y$ is irrational.
+  \item \emph{Uniqueness.} The number $y$ of part \textup{(ii)} has
+  digits $a_0,a_1,\ldots$. Its $n$th complete quotient is the number
+  $y_n$ that part \textup{(ii)} attaches to the digits
+  $a_n,a_{n+1},\ldots$, so $y=[a_0;\ldots,a_{n-1},y_n]$. Two different
+  digit sequences never name the same number.
+\end{enumerate}
+\end{proposition}
+
+So the symbol $[a_0;a_1,a_2,\dots]$ has a meaning for every integer
+$a_0$ and all positive integers $a_1,a_2,\ldots$: it is the number $y$ of
+part~(ii). Parts (i) and (iii) say that expanding a number and
+evaluating a digit sequence undo each other.
+
+\begin{proof}
+(i) The recurrence gives $q_0=1$, $q_1=a_1\ge1$, and
+$q_k\ge q_{k-1}+q_{k-2}\ge q_{k-1}+1$ for $k\ge2$, so $q_k\ge k$. By
+Theorem~\ref{thm:alternating-squeeze}, $x$ lies strictly between $c_k$
+and $c_{k+1}$. By Theorem~\ref{thm:determinant-identity}, these two are
+$1/(q_kq_{k+1})$ apart.
+
+(ii) The recurrence and the determinant identity never used $x$. They
+give $c_{k+1}-c_k=(-1)^k/(q_kq_{k+1})$, and adding two consecutive
+differences,
+\[
+ c_{k+2}-c_k=(-1)^k\Bigl(\frac1{q_kq_{k+1}}-\frac1{q_{k+1}q_{k+2}}\Bigr).
+\]
+The bracket is positive because $q_{k+2}>q_k$. Hence
+$c_0<c_2<c_4<\cdots$ and $c_1>c_3>c_5>\cdots$, while $c_{2j}<c_{2j+1}$.
+The intervals $I_j=[c_{2j},c_{2j+1}]$ are therefore nested, and the
+length of $I_j$ is $1/(q_{2j}q_{2j+1})$, which is at most $1/(2j+1)$
+because $q_{2j}\ge1$ and $q_{2j+1}\ge2j+1$. The nested
+interval property gives exactly one number $y$ in all of them. Since the
+endpoints move strictly inward, $y$ is never an endpoint, so $y$ lies
+strictly between $c_k$ and $c_{k+1}$ for every $k$. Conversely a number
+with that property lies in every $I_j$. In particular
+$0<\abs{y-c_k}<1/(q_kq_{k+1})$.
+
+Suppose $y=p/q$ with $q>0$. Since $y\ne c_k$, the integer $pq_k-qp_k$ is
+not zero, so $\abs{y-c_k}\ge1/(qq_k)$. Comparing with the upper bound
+gives $q_{k+1}<q$ for every $k$. That is impossible, because
+$q_{k+1}\ge k+1$.
+
+(iii) Let $y_1$ be the number attached to $a_1,a_2,\ldots$, with
+convergents $c_k'=[a_1;\ldots,a_{k+1}]$. Then $c_{k+1}=a_0+1/c_k'$ for
+$k\ge0$, and $y_1>c_0'=a_1\ge1$. The map $t\mapsto a_0+1/t$ reverses the
+order of positive numbers. Since $y_1$ lies between $c_k'$ and
+$c_{k+1}'$, the number $a_0+1/y_1$ lies between $c_{k+1}$ and $c_{k+2}$,
+for every $k\ge0$. It also lies between $c_0=a_0$ and $c_1=a_0+1/a_1$,
+because $y_1>a_1$. By the uniqueness in part (ii),
+\[
+ y=a_0+\frac1{y_1}.
+\]
+As $y_1>1$, this says $\floor y=a_0$ and that the first complete
+quotient of $y$ is $y_1$. Apply the same argument to $y_1$: its integer
+part is $a_1$ and its first complete quotient is $y_2$. Continuing, the
+$n$th digit of $y$ is $a_n$ and its $n$th complete quotient is $y_n$;
+the displayed identity is then \eqref{eq:cf-exact-tail}. Finally, the
+algorithm reads its digits off the number alone, so one number cannot
+have two digit sequences.
+\end{proof}
+
 How much can the value still move after we have written down a
-convergent? Consecutive convergents lie on opposite sides of $x$.
-Their distance is especially easy to compute. The cross-products differ
-by one, so the whole interval has length $1/(q_kq_{k+1})$.
+convergent? Consecutive convergents lie on opposite sides of $x$, and
+their cross-products differ by one, so the whole interval between them
+has length $1/(q_kq_{k+1})$.
 
 \begin{theorem}[Approximation by convergents]\label{thm:convergent-approximation}\index{convergents!approximation error}
 If $p_k/q_k$ is a convergent of an irrational $x$, then
@@ -339,16 +543,19 @@ $\abs{qx-p}\ge\abs{q_kx-p_k}$.
 \end{theorem}
 
 \begin{proof}
-The interval argument gives the first strict inequality. The denominator
+The first strict inequality is
+Proposition~\ref{prop:infinite-cf}(i). The denominator
 recurrence gives $q_{k+1}\ge q_k$, with strict increase for $k\ge1$.
 Equality really occurs at the start of $\sqrt3=[1;1,2,1,2,\ldots]$.
 Its first two convergents are $1/1$ and $2/1$.
 
 For the second assertion put $E_j=q_jx-p_j$. Think of $E_j$ as the signed
 distance from $q_jx$ to the chosen integer. The signs of $E_k$ and
-$E_{k+1}$ alternate. The determinant identity tells us something else
-about the same pair of convergents. Their column vectors form an integer
-basis, so for some integers $a,b$ we have
+$E_{k+1}$ alternate, by Theorem~\ref{thm:alternating-squeeze}. The
+determinant identity tells us something else about the same pair of
+convergents. The matrix with columns $(p_k,q_k)$ and $(p_{k+1},q_{k+1})$
+has determinant $\pm1$, so its inverse has integer entries. Applying
+that inverse to the column $(p,q)$ produces integers $a,b$ with
 \[
  (p,q)=a(p_k,q_k)+b(p_{k+1},q_{k+1}).
 \]
@@ -366,9 +573,10 @@ For $q=7$, the nearest integer to $7\sqrt2$ is $10$, at distance about
 $0.1005$. One can check all eleven denominators in a minute. The theorem
 explains in advance why none can beat the distance at $q=5$.
 Dividing a signed error $qx-p$ by $q$ gives the ordinary error of $p/q$.
-Remember which error is being compared as the denominator varies.
+Remember which error is being compared as the denominator varies
+(Exercise~\ref{ex:cf-best-approx}).
 
-\begin{theorem}[Legendre's approximation criterion]\index{Legendre's approximation criterion}\index{Legendre, Adrien-Marie!continued-fraction criterion}\index{convergents!recognizing}
+\begin{theorem}[Legendre's approximation criterion]\label{thm:legendre-criterion}\index{Legendre's approximation criterion}\index{Legendre, Adrien-Marie!continued-fraction criterion}\index{convergents!recognizing}
 Let $x$ be irrational and let $p/q$ be in lowest terms with $q>0$. If
 \[
   \abs{x-\frac pq}<\frac{1}{2q^2},
@@ -378,7 +586,7 @@ then $p/q$ is a convergent of $x$.
 
 \begin{proof}
 Choose the largest $k$ with $q_k\le q$. Such a $k$ exists because
-$q_0=1$ and the recurrence forces the denominators to grow without bound.
+$q_0=1$ and $q_k\ge k$.
 Then $q<q_{k+1}$, even when the first two denominators coincide. The
 best-approximation assertion just proved gives $\abs{E_k}\le\abs{qx-p}$.
 
@@ -405,11 +613,12 @@ from replacing a real number by a fraction. Legendre also wrote a
 book on geometry and another on number theory. In the latter he
 attempted to prove quadratic reciprocity. When he prepared a second
 edition, he included a proof by his younger contemporary Gauss.
-We shall meet them both again in Chapter~10.
+We shall meet them both again in Chapter~\ref{chap:reciprocity}.
 \historicalreading{Legendre}{\href{https://www.hist-math.fr/textes/Legendre1798_TheorieNombres.pdf}{The 1798 \emph{Essai sur la théorie des nombres}}}
 \end{historicalnote}
 
 The factor $2$ comes from paying for two errors, one for each fraction.
+It cannot simply be dropped (Exercise~\ref{ex:cf-best-approx}).
 We will use the criterion in Section~\ref{sec:pell} to show that every
 positive Pell solution occurs among the convergents of $\sqrt D$.
 
@@ -418,12 +627,13 @@ A calendar must use whole days. Write the tropical year as $365+\alpha$ days,
 where $\alpha\approx0.2421988$. A $q$-year cycle with $p$ leap days therefore
 asks for $p/q\approx\alpha$. Now
 \[
- \alpha=[0;4,7,1,3,5,\dots],
+ \alpha=[0;4,7,1,3,\dots],
  \qquad\text{with convergents}\qquad
- \frac14,\ \frac7{29},\ \frac8{33},\ \frac{31}{128},\
- \frac{163}{673},\dots
+ \frac14,\ \frac7{29},\ \frac8{33},\ \frac{31}{128},\ \dots
 \]
-The first nonzero convergent is the Julian rule: one leap day every four years. The
+The value of $\alpha$ is Newcomb's for the year 1900. The tropical year
+shortens by about half a second per century, so only these first digits
+are stable. The first nonzero convergent is the Julian rule: one leap day every four years. The
 convergent $31/128=0.2421875$ is remarkably accurate, but a $128$-year civil
 cycle is awkward.
 
@@ -447,7 +657,31 @@ about the reformers' historical method. It shows that ``best'' depends on which
 denominators an application permits.
 \end{labbox}
 
-\begin{labbox}[title={Aside: continued fractions are roughly ``base 11''}]
+\section{Optional: what is one digit worth?}
+\label{sec:typical-digits}
+
+This section is a detour, and nothing later depends on it. It quotes
+theorems of analysis without proof and uses limits freely. Here $\log$
+is the natural logarithm.
+
+How fast do the convergents approach $x$? Subtract $p_n/q_n$ from
+\eqref{eq:cf-exact-tail}, written with $n+1$ in place of $n$, and use
+the determinant identity. The error is exactly
+\[
+ \abs{x-\frac{p_n}{q_n}}=\frac1{q_n(q_nx_{n+1}+q_{n-1})}.
+\]
+Because the complete quotient $x_{n+1}$ lies strictly between $a_{n+1}$
+and $a_{n+1}+1$, this gives
+\begin{equation}\label{eq:cf-two-sided-error}
+ \frac1{q_n(q_{n+1}+q_n)}
+ < \abs{x-\frac{p_n}{q_n}} < \frac1{q_nq_{n+1}}.
+\end{equation}
+A large next digit buys considerable extra accuracy, since
+$q_{n+1}=a_{n+1}q_n+q_{n-1}$. So the speed of convergence depends on how
+large the digits typically are.
+
+\subsection*{Continued fractions are roughly ``base 11''}
+
 Choose the fractional part of $x$ uniformly in $(0,1)$. A statement
 holds for \emph{almost every} $x$ if its exceptions form a set of measure
 zero, a set one can cover by intervals of arbitrarily small total length.
@@ -462,16 +696,8 @@ theorem is more direct:
  q_n^{1/n}\longrightarrow
  L=e^{\pi^2/(12\log2)}\approx3.275823.
 \]
-How does denominator growth translate into accuracy? Subtract $p_n/q_n$
-from $M_n(\alpha_{n+1})$. The absolute error is exactly
-$1/[q_n(q_n\alpha_{n+1}+q_{n-1})]$. Because the next complete quotient
-lies strictly between $a_{n+1}$ and $a_{n+1}+1$, this gives
-\[
- \frac1{q_n(q_{n+1}+q_n)}
- < \abs{x-p_n/q_n} < \frac1{q_nq_{n+1}}.
-\]
-A large next digit can buy considerable extra accuracy. On taking $n$th
-roots, both bounding reciprocal errors tend to $L^2$ wherever L\'evy's
+Take $n$th roots in \eqref{eq:cf-two-sided-error}. Both bounding
+reciprocal errors tend to $L^2$ wherever L\'evy's
 limit holds. Indeed $q_{n+1}^{1/n}\to L$ as well, and replacing $q_{n+1}$
 by $q_{n+1}+q_n$ introduces at most a factor $2^{1/n}$. Thus
 \[
@@ -484,17 +710,17 @@ comparison exact: $N$ known decimal digits determine about
 $(6\log2\log10/\pi^2)N\approx0.97027N$ continued-fraction terms.
 
 ``Almost every'' matters: a partial quotient is not literally a fixed-base
-digit, and quadratic surds such as $\sqrt2$ have exceptional periodic growth.
-\end{labbox}
+digit, and quadratic irrationals such as $\sqrt2$ have exceptional periodic growth.
 
-\begin{checkpoint}[title={Experiment: $\pi$ looks typical; $e$ does not},breakable=false]
+\subsection*{Experiment: $\pi$ looks typical; $e$ does not}
+
 Write
 \[
  G_n(x)=(a_1a_2\cdots a_n)^{1/n},
  \qquad B_n(x)=q_n^{2/n}.
 \]
 Khinchin and L\'evy predict, for almost every $x$, that
-$G_n(x)\to2.685452\dots$ and $B_n(x)\to10.731016\dots$. For
+$G_n(x)\to K_0\approx2.68545$ and $B_n(x)\to L^2\approx10.73102$. For
 \[
  \pi=[3;7,15,1,292,1,1,1,2,1,3,\dots],
 \]
@@ -524,199 +750,93 @@ The number $e$ is a useful contrast, not a second generic-looking example:
  e=[2;1,2,1,1,4,1,1,6,1,1,8,\dots].
 \]
 For $n=3m$, its first $n$ noninitial partial quotients have product $2^m m!$.
-Stirling's formula therefore gives
+At least $m/2$ of the factors $1,2,\ldots,m$ are themselves at least
+$m/2$, so $m!\ge(m/2)^{m/2}$ and
 \[
- G_{3m}(e)=(2^m m!)^{1/(3m)}\sim(2m/e)^{1/3}\longrightarrow\infty.
+ G_{3m}(e)=(2^m m!)^{1/(3m)}\ge2^{1/3}\Bigl(\frac m2\Bigr)^{1/6}
+ \longrightarrow\infty.
 \]
+Stirling's formula gives the precise rate, $G_{3m}(e)\sim(2m/e)^{1/3}$.
 Also $q_{3m}\geq a_1\cdots a_{3m}=2^m m!$, so $B_{3m}(e)\to\infty$ as well.
 Thus $e$ is provably exceptional for both laws, while $\pi$ is numerically
 persuasive but theoretically mysterious.
-\end{checkpoint}
-
-\begin{warningbox}[breakable=false]
-Legendre, Lagrange, and Galois all appear in this subject. Legendre's theorem
-recognizes very good rational approximations. Lagrange's theorem characterizes
-eventually periodic continued fractions of quadratic irrationals; Galois's
-refinement says exactly when the period begins immediately.
-\end{warningbox}
-
-\section{A parallel periodicity: digits in base \texorpdfstring{$b$}{b}}
-
-Continued fractions are not the first place students meet repeating expansions.
-Let $0<m<q$ and write $x=m/q$ in base $b\ge2$. Long division produces digits
-$d_1,d_2,\dots$ and remainders $r_0,r_1,\dots$ by
-\[
-  r_0=m,\qquad br_n=qd_{n+1}+r_{n+1},\qquad 0\le r_{n+1}<q.
-\]
-There are only $q$ possible remainders. If a remainder becomes $0$, the
-expansion terminates; otherwise some remainder repeats, and from that point
-the deterministic long-division process repeats. Thus every rational number
-has an eventually periodic base-$b$ expansion.
-
-The converse uses only a geometric series. If a block of $\ell$ digits with
-integer value $N$ repeats immediately, then
-\[
-  0.\overline{d_1\cdots d_\ell}_b
-  =\frac{N}{b^\ell}+\frac{N}{b^{2\ell}}+\cdots
-  =\frac{N}{b^\ell-1}.
-\]
-An initial nonrepeating block only adds a rational number with denominator a
-power of $b$.
-
-\begin{theorem}[When the repeating block begins immediately]
-If the reduced fraction $m/q$ has a purely periodic base-$b$ expansion, then
-$\gcd(q,b)=1$. Conversely, if $\gcd(q,b)=1$, its expansion is purely periodic.
-\end{theorem}
-
-\begin{proof}[The direction available now]
-A purely periodic expansion has the form $N/(b^\ell-1)$. Its reduced
-denominator divides $b^\ell-1$, which is relatively prime to $b$.
-\end{proof}
-
-The reverse implication is deliberately postponed until Chapter~6. Euler's
-theorem will give
-\[
-  b^{\varphi(q)}\congr1\pmod q,
-\]
-so $q\divides b^{\varphi(q)}-1$; rewriting $m/q$ with that denominator creates
-a repeating block (possibly with leading zeros). In decimal, for example,
-\[
-  \frac17=0.\overline{142857},\qquad
-  \frac18=0.125000\dots.
-\]
-The first expansion is purely periodic because $\gcd(7,10)=1$; the second is
-only eventually periodic.
-
-\input{chapters/cf_periodicity}
-
-\input{chapters/cf_pell}
-\input{chapters/archimedes_cattle}
 
 \begin{exercisebox}
-\begin{enumerate}
-  \item Find the continued fraction of $355/113$. List all convergents. \exlevel{Fluency}
-  \item Compute the first six convergents of $[1;\overline{1}]$. What familiar sequence appears? \exlevel{Fluency}
-  \item Prove the determinant identity by induction. Use it to prove $\gcd(p_k,q_k)=1$. \exlevel{Reasoning}
-  \item Show that $[a_0;\dots,a_n]=[a_0;\dots,a_n-1,1]$ when $n\ge1$ and $a_n>1$. How can an integer have two expansions as well? Explain why these are the only ambiguities. \exlevel{Reasoning}
-  \item Derive $\sqrt3=[1;\overline{1,2}]$ and compute four convergents. \exlevel{Reasoning}
-  \item Write the tropical year as $365+\alpha$ with
-  $\alpha\approx0.2421988$. Compute the first four nonzero convergents of
-  $\alpha$ and identify the Julian rule. Then impose a century-based cycle by
-  approximating $100\alpha$; explain how $97/4$ becomes the Gregorian rule
-  $97/400$. Compare it with $31/128$. \exlevel{Exploration}
-  \item Investigate which convergents to $\sqrt2$ solve $p^2-2q^2=1$ and which solve $-1$. State and prove a pattern using the recurrence. \exlevel{Challenge}
-  \item Let $A/B=[a_0;\dots,a_n]$ and use the convergent recurrences to prove
-  $r_k=(-1)^k(q_kA-p_kB)$. Apply the penultimate convergent of $527/341$ to
-  recover a B\'ezout identity for $\gcd(527,341)$. \exlevel{Reasoning}
-  \item For $x=\sqrt3$, compute enough convergents to display three lower
-  bounds and three upper bounds. Verify that the lower bounds increase and the
-  upper bounds decrease, then use the sign of $M_k(v)-M_k(u)$ for
-  $0<u<v$ to explain the direction of each chain. \exlevel{Reasoning}
-  \item Prove the matrix product formula \eqref{eq:cf-matrix-product} by
-  induction. Explain why its inverse always has integer entries. \exlevel{Reasoning}
-  \item Long-divide $1/7$ and $5/12$ in base $10$, recording the remainder at
-  every step. Use repeated remainders to predict the preperiod and period.
-  \exlevel{Fluency}
-  \item Prove directly from a geometric series that every eventually periodic
-  base-$b$ expansion is rational. \exlevel{Reasoning}
-  \item Let $0<m<q$ and $b\ge2$ be integers with $\gcd(q,b)=1$.
-  Use Euler's theorem to prove that the base-$b$ digits of $m/q$ repeat
-  from the first fractional digit. Give an explicit upper bound for the period. \exlevel{Reasoning}
-  \item You may use the enclosure $3.14159<\pi<3.14160$. Use rational
-  arithmetic to show that $355/113$ satisfies Legendre's inequality for
-  $\pi$. What does the theorem certify about this fraction?
-  \exlevel{Exploration}
-  \item Let $t=[\overline{1,2}]$. Use the matrix $D(1)D(2)$ to find a quadratic
-  equation for $t$, and identify the positive root. \exlevel{Reasoning}
-  \item Check Galois's inequalities for $1+\sqrt2$ and
-  $(1+\sqrt5)/2$. Explain why their continued fractions are purely periodic.
-  \exlevel{Reasoning}
-  \item Let $D\ge2$ be a nonsquare integer and $p,q$ positive integers
-  satisfying $p^2-Dq^2=\pm1$. Derive
-  \eqref{eq:pell-error}, verify its strict Legendre bound, and conclude that
-  $p/q$ is a convergent of $\sqrt D$. \exlevel{Reasoning}
-  \item Compute the period of $\sqrt3$. Use its length to predict whether one
-  period solves the $+1$ or $-1$ Pell equation. Then use powers of
-  $\begin{psmallmatrix}2&3\\1&2\end{psmallmatrix}$ to generate three solutions
-  of $p^2-3q^2=1$. \exlevel{Exploration}
-  \item Define $G_n(x)=(a_1\cdots a_n)^{1/n}$ and $B_n(x)=q_n^{2/n}$.
-  Use the Sage notebook to reproduce several rows of the $\pi$ table above.
-  Explain why agreement with the Khinchin--L\'evy constants is evidence but
-  not proof. Then derive the displayed formula for $G_{3m}(e)$ directly from
-  the pattern in the continued fraction of $e$. \exlevel{Exploration}
-  \item Compute $D(1)D(2)$ and $D(2)D(1)$, and write the linear
+{\small\textbf{Where they belong.}
+Finite continued fractions and matrices
+(Sections~\ref{sec:cf-euclid}--\ref{sec:cf-extended-euclid}):
+Exercises~\ref{ex:cf-355}--\ref{ex:cf-determinant-induction}.
+Infinite continued fractions and approximation
+(Section~\ref{sec:infinite-cf}):
+\ref{ex:cf-sqrt3}--\ref{ex:cf-sqrt2-pell}.
+Optional Section~\ref{sec:typical-digits}: \ref{ex:cf-typical}.\par}
+\begin{enumerate}[ref=\arabic*]
+  \item\label{ex:cf-355} Find the continued fraction of $355/113$. List all convergents. \exlevel{Fluency}
+  \item\label{ex:cf-fibonacci} Compute the first six convergents of $[1;1,1,1,\dots]$. What familiar sequence appears? \exlevel{Fluency}
+  \item\label{ex:cf-two-spellings} Show that $[a_0;\dots,a_n]=[a_0;\dots,a_n-1,1]$ when $n\ge1$ and $a_n>1$. How can an integer have two expansions as well? Explain why these are the only ambiguities. \exlevel{Reasoning}
+  \item\label{ex:cf-order} Compute $D(1)D(2)$ and $D(2)D(1)$, and write the linear
   fractional transformation associated to each. Explain the order of
   composition and find each transformation's positive fixed point.
   \exlevel{Fluency}
-  \item Let $x=[\overline{1,2}]$ and $N=D(1)D(2)$. For $j=1,2$, set
-  $M=D(j)$ and compute $MNM^{-1}$. Use its fixed-point equation to
-  identify $y=[j;\overline{1,2}]$. Which of these numbers is purely
-  periodic? Write its period without an initial prefix.
+  \item\label{ex:cf-product-355} Compute $D(3)D(7)D(15)D(1)$ one factor at a
+  time. Which fractions appear in the columns at each stage? Write down
+  the inverse of the final product and the B\'ezout identity it
+  certifies. \exlevel{Fluency}
+  \item\label{ex:cf-bezout-527} Run Euclid's algorithm on $527$ and $341$, and
+  lay out $k$, $a_k$, $p_k/q_k$ and $r_k$ in a table like the one for
+  $415/93$. Check the formula of
+  Theorem~\ref{thm:remainders-from-convergents} in every row, and read
+  off a B\'ezout identity for $\gcd(527,341)$ from the penultimate
+  convergent. \exlevel{Fluency}
+  \item\label{ex:cf-determinant-induction} Prove the determinant identity
+  by induction, directly from the recurrence
+  \eqref{eq:convergent-recurrence} and without matrices.
   \exlevel{Reasoning}
-  \item Prove that an invertible rational linear fractional transformation
-  sends every irrational real number to an irrational real number.
-  Explain why a pole cannot occur at an irrational input. Which hypotheses
-  on $t$ and $M$ make a fixed point $t=T_M(t)$ a quadratic irrational?
-  Give examples showing why each hypothesis is needed. \exlevel{Reasoning}
-  \item Use Galois's criterion to decide which of
-  \[
-   \sqrt2,\quad 1+\sqrt2,\quad \frac{1+\sqrt5}{2},\quad
-   \frac{1+\sqrt3}{2},\quad \frac{\sqrt2}{2},\quad -\sqrt2
-  \]
-  have purely periodic continued fractions. Explain why all six are
-  eventually periodic. \exlevel{Fluency}
-  \item Starting from $D=13$ and $(P_0,Q_0)=(0,1)$, use
-  \eqref{eq:quadratic-state-recurrence} to compute the continued fraction
-  of $\sqrt{13}$. Record $(P_n,Q_n,a_n)$ until a state first repeats,
-  and verify the reduced-state bounds after the first step.
+  \item\label{ex:cf-sqrt3} Derive $\sqrt3=[1;\overline{1,2}]$ and compute four convergents. \exlevel{Reasoning}
+  \item\label{ex:cf-sqrt3-bounds} For $x=\sqrt3$, compute enough convergents to display three lower
+  bounds and three upper bounds. Verify that the lower bounds increase and the
+  upper bounds decrease. Then use the sign of $M_k(v)-M_k(u)$ for
+  $0<u<v$ to explain the direction of each chain. \exlevel{Reasoning}
+  \item\label{ex:cf-negative} The algorithm needs neither a positive number
+  nor a pure square root. Run floor-and-flip on $-\sqrt2$ and on
+  $(1+\sqrt5)/2$, keeping the tails exact. Remember that
+  $\floor{-\sqrt2}=-2$. Which earlier exercise lists the convergents of
+  the second number? \exlevel{Fluency}
+  \item\label{ex:cf-best-approx} The convergents of $\sqrt3$ begin
+  $1,\ 2,\ 5/3,\ 7/4,\ 19/11,\ 26/15$.
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item Among all fractions with denominator at most $10$, find the
+    one closest to $\sqrt3$. Is it a convergent?
+    \item Compare $\abs{q\sqrt3-p}$ for your fraction and for $7/4$.
+    Why is there no conflict with
+    Theorem~\ref{thm:convergent-approximation}?
+    \item Show that your fraction satisfies
+    $\abs{\sqrt3-p/q}<1/q^2$ but not Legendre's inequality. What does
+    this say about the factor $2$ in
+    Theorem~\ref{thm:legendre-criterion}?
+  \end{enumerate}
   \exlevel{Exploration}
-  \item Recover the unique reduced predecessor of
-  $z=(1+\sqrt3)/2$ using \eqref{eq:reduced-predecessor}.
-  For $D=3$, enumerate the integer pairs satisfying
-  \eqref{eq:reduced-state-bounds} that actually represent reduced surds
-  and satisfy $Q\divides3-P^2$. Show how the continued-fraction step
-  permutes them. Why would finiteness without reversibility not suffice
-  to prove pure periodicity? \exlevel{Reasoning}
-  \item Let $x=[\overline{1,2,3}]$. Compute its period matrix and its
-  positive fixed point. Transpose the matrix to obtain the equation for
-  $[\overline{3,2,1}]$, and verify directly that this number is $-1/x'$.
-  \exlevel{Reasoning}
-  \item Compute the integer states and least period for $\sqrt{23}$.
-  Identify the palindrome, find the fundamental Pell solution, and
-  calculate what happens if you include the final digit $2a_0$ in the
-  first candidate. \exlevel{Fluency}
-  \item For $D=6$, calculate four convergents and the corresponding
-  $Q_{k+1}$. Verify \eqref{eq:pell-remainder} in each row. Use
-  \eqref{eq:pell-state-return} to classify every convergent that solves
-  either sign of Pell. \exlevel{Reasoning}
-  \item Decide whether $p^2-Dq^2=-1$ is solvable for
-  $D=2,3,5,7,13,14$. Give the least positive solution when it exists.
-  For $D=3$, also give a one-line impossibility proof modulo $3$.
-  \exlevel{Reasoning}
-  \item Let $p^2-3q^2=1$ with $p,q>0$. Show that multiplying
-  $p+q\sqrt3$ by $2-\sqrt3$ gives $(1,0)$ from $(2,1)$,
-  and otherwise a positive solution with smaller second coordinate.
-  Use this descent to prove directly that all positive solutions are
-  powers of $2+\sqrt3$. \exlevel{Reasoning}
-  \item Use the integer-state algorithm to find the least period of
-  $\sqrt{61}$. Find the first negative and positive Pell solutions,
-  and explain why the theorem proves that each is the first of its
-  sign. Use exact integers, not a decimal approximation to $\sqrt{61}$.
+  \item\label{ex:cf-pi-legendre} You may use the enclosure $3.14159<\pi<3.14160$, and that
+  $\pi$ is irrational. Use rational
+  arithmetic to show that $355/113$ satisfies Legendre's inequality for
+  $\pi$. What does the theorem certify about this fraction?
   \exlevel{Exploration}
-  \item Verify the cattle table at $t=1$, including its gcd and total.
-  Explain why the seven linear equations have only one free scale
-  factor, and why the gcd certifies that this scale is an integer.
-  Does the table at $t=1$ solve the full problem? \exlevel{Reasoning}
-  \item For positive integers $c,r$, prove that $cr^2$ is triangular
-  exactly when $X^2-8cr^2=1$ has a positive odd solution $X$.
-  Apply this to the cattle problem, and prove both directions of the
-  passage from \eqref{eq:cattle-large-pell} to
-  \eqref{eq:cattle-small-pell}. \exlevel{Reasoning}
-  \item Reproduce the modular search for the cattle problem in the
-  first notebook. Explain why its first hit proves minimality. Using
-  $\varepsilon^{2329}\congr-1\pmod{9314}$ and the absence of an
-  earlier hit, prove that the admissible exponents are exactly the
-  positive multiples of $2329$. Why does $4658$ appear in the total's
-  compact formula? \exlevel{Exploration}
+  \item\label{ex:cf-metonic} A calendar that follows the Moon must fit
+  months into years. Take the mean month to be $29.530589$ days and the
+  year $365.24219$ days, so that a year contains
+  $x\approx12.368266$ months. Compute the continued fraction of $x$ as
+  far as the convergent $235/19$. This is the \emph{Metonic
+  cycle}\index{Metonic cycle}: $19$ years hold $235$ months. How many of
+  the $19$ years need a thirteenth month? By how much do $235$ months
+  differ from $19$ years? Which digit of the expansion explains why this
+  convergent is so good? \exlevel{Exploration}
+  \item\label{ex:cf-sqrt2-pell} Investigate which convergents to $\sqrt2$ solve $p^2-2q^2=1$ and which solve $p^2-2q^2=-1$. State and prove a pattern using the recurrence. Chapter~\ref{chap:periodic} explains the pattern for every $\sqrt D$. \exlevel{Reasoning}
+  \item\label{ex:cf-typical} Let $G_n(x)$ and $B_n(x)$ be as in
+  Section~\ref{sec:typical-digits}. Use Notebook~1 to reproduce the
+  first three rows of the $\pi$ table. Explain why agreement with the
+  Khinchin--L\'evy constants is evidence but not proof. Then verify
+  from the pattern in the continued fraction of $e$ that
+  $a_1\cdots a_{3m}=2^m m!$, and prove that $G_{3m}(e)\to\infty$.
+  \exlevel{Exploration}
 \end{enumerate}
 \end{exercisebox}

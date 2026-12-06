@@ -2,7 +2,7 @@
 
 An assignment on the new arithmetic-function material, with a review of
 extended Euclid, Euler's theorem, and CRT. Preparation: course packet
-Sections 5.3–5.9 and modular arithmetic from Chapter 4.
+Sections 6.3–6.7 and 7.1–7.2, with modular arithmetic from Chapter 4.
 
 - 8 problems, 100 points, plus a 10-point optional challenge.
 - Suggested time: 3–4 hours; solutions should be written on separate paper.

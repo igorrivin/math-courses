@@ -2,11 +2,12 @@
 \label{sec:reciprocity-exercises}
 
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
  \item List the nonzero squares modulo $11$ and $13$. Use your
  lists to evaluate $\qrsym7{11}$, $\qrsym{11}7$,
- $\qrsym{13}{17}$, and $\qrsym{17}{13}$; for the third, use
- reciprocity or exhibit a square root. \exlevel{Fluency}
+ $\qrsym{13}{17}$, and $\qrsym{17}{13}$; for the second and third,
+ reduce the numerator, use reciprocity, or exhibit a square root.
+ \exlevel{Fluency}
 
  \item Use Euler's criterion to prove that the product of two
  nonsquares modulo an odd prime is a square. Explain why the proof
@@ -46,14 +47,22 @@
  residues. For $G(5)$, use the pentagon or
  $2\cos(2\pi/5)=(\sqrt5-1)/2$. \exlevel{Fluency}
 
- \item Prove $|G(n)|^2=n$ for odd $n$ by the change of variables
- in Lemma~\ref{lem:gauss-magnitude}. Explain why this change is
- not invertible for even $n$, and compute $G(2)$. \exlevel{Reasoning}
+ \item\label{ex:gauss-even} \textbf{Even moduli.} Explain why the
+ change of variables $u=x-y$, $v=x+y$ in
+ Lemma~\ref{lem:gauss-magnitude} is not a bijection of $(\Z/n\Z)^2$
+ when $n$ is even. Then substitute $x=y+u$ instead, which is a
+ bijection for every $n$, and prove that for even $n$
+ \[
+  |G(n)|^2=n\,(1+i^n)=
+  \begin{cases}2n,&4\mid n,\\0,&n\congr2\pmod4.\end{cases}
+ \]
+ Check the formula by computing $G(2)$ and $G(4)$ directly.
+ \exlevel{Reasoning}
 
- \item For $n=5$ and $n=7$, find the multiplicities of
- $1,-1,i,-i$ in the normalized Fourier matrix. Check its trace,
- determinant, and the dimensions of the two eigenspaces of its
- square. \exlevel{Reasoning}
+ \item\label{ex:fourier-multiplicities} For $n=5$ and $n=7$, find
+ the multiplicities of $1,-1,i,-i$ in the normalized Fourier matrix.
+ Check its trace, its determinant, and the trace of its square.
+ \exlevel{Reasoning}
 
  \item Derive the CRT factorization of $G(15)$ and verify it
  using the exact evaluations of $G(3)$ and $G(5)$ and the two
@@ -65,9 +74,12 @@
  Explain the two different ways information was lost.
  \exlevel{Reasoning}
 
- \item Use only reduction, the supplements, and reciprocity to
- compute $\qrsym{12345}{67891}$ and $\qrsym{-17}{101}$.
- Record every sign change; do not factor either input.
+ \item\label{ex:jacobi-descent} Use only reduction, the supplements,
+ and reciprocity to compute $\qrsym{12345}{67891}$,
+ $\qrsym{-17}{101}$ and $\qrsym{31}{103}$.
+ Record every sign change; do not factor either input. Compare the
+ last value with the one that Euler's criterion gave in
+ Section~\ref{sec:jacobi-algorithm}.
  \exlevel{Fluency}
 
  \item Trace the algorithm on $(a,n)=(6,15),(0,9),(0,1)$.
@@ -75,19 +87,46 @@
  wrong if the routine returns the accumulated sign unconditionally.
  \exlevel{Reasoning}
 
- \item Prove the ``at most two rounds to halve the denominator''
- assertion. Distinguish arithmetic rounds from bit operations.
+ \item\label{ex:jacobi-rounds} Let $d_k$ be the denominator $n$
+ after $k$ passes through the outer loop of \texttt{jacobi}, so that
+ $d_0=n_0$. Prove that $d_{k+2}<d_k/2$ whenever the loop makes those
+ two further passes. Deduce that the outer loop runs fewer than
+ $2\log_2n_0+1$ times, and check this against the two traces in
+ Section~\ref{sec:jacobi-algorithm}.
+ Distinguish arithmetic rounds from bit operations.
  Compare Jacobi descent with Euler's criterion for a known prime;
  explain why neither method needs a factorization of $p-1$.
  \exlevel{Reasoning}
 
- \item \textbf{Zolotarev beyond primes.} For odd $n$ and
- $\gcd(a,n)=1$, prove that the sign of multiplication by $a$
+ \item\label{ex:zolotarev-general} \textbf{Zolotarev beyond primes.}
+ For positive odd $n$ and $\gcd(a,n)=1$, prove that the sign of multiplication by $a$
  on \emph{all} residues modulo $n$ is $\qrsym an$.
  First treat $n=p^e$ by grouping residues according to their
  remainder modulo $p^{e-1}$; each fiber has $p$ elements.
  Then combine prime powers by CRT. Test $a=2$, $n=9$ and
  compare with the sign on the units alone. \exlevel{Exploration}
+
+ \item\label{ex:seven-square} Let $p$ be a prime other than $2$ and
+ $7$. Use reciprocity to show that $7$ is a square modulo $p$ exactly
+ when $p\congr\pm1,\pm3$ or $\pm9\pmod{28}$. Confirm the answer for
+ $p=19$ and $p=29$ by exhibiting square roots of $7$, and for $p=5$
+ by listing the squares. \exlevel{Fluency}
+
+ \item\label{ex:primes-one-mod-four} Let $p_1,\ldots,p_k$ be primes
+ congruent to $1$ modulo $4$, and put $N=(2p_1\cdots p_k)^2+1$. Show
+ that every prime factor of $N$ is congruent to $1$ modulo $4$ and
+ differs from every $p_i$. Conclude that there are infinitely many
+ primes $p\congr1\pmod4$. Then start from primes
+ $p_i\congr1\pmod3$ and use $(2p_1\cdots p_k)^2+3$ with
+ Example~\ref{exa:reciprocity-patterns} to prove that there are
+ infinitely many primes $p\congr1\pmod3$. \exlevel{Reasoning}
+
+ \item\label{ex:quadratic-congruence} Let $p$ be an odd prime and let
+ $p\nmid a$. Put $D=b^2-4ac$. Prove that the congruence
+ $ax^2+bx+c\congr0\pmod p$ has exactly $1+\qrsym Dp$ solutions
+ modulo $p$. Then decide, without searching, whether
+ $x^2+3x+5\congr0\pmod{101}$ and $x^2+x+7\congr0\pmod{103}$ have
+ solutions. \exlevel{Reasoning}
 \end{enumerate}
 \end{exercisebox}
 
@@ -102,10 +141,16 @@ which credits a formulation by Jerry Shurman.
 \href{https://crypto.stanford.edu/pbc/notes/numbertheory/quadrecip.html}{Ben Lynn's notes}
 give the floor-count route and the transition to Jacobi symbols.
 For the Fourier-matrix evaluation, see Schur's 1921 paper,
-\emph{\"Uber die Gau\ss schen Summen}, and
+\href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1921/LOG_0028.pdf}{\emph{\"Uber die Gau\ss schen Summen}}, and
 \href{https://mattbaker.blog/2015/04/30/the-sign-of-the-quadratic-gauss-sum-and-quadratic-reciprocity/}{Baker's account of the sign of the Gauss sum}.
 
-For a project beyond the chapter, investigate the generalized
-permutation statement in Exercise~18, compare a fourth proof of
-reciprocity with these three, or study how much more information is
-needed to \emph{find} a square root rather than compute its symbol.
+For a project beyond the chapter, take up what
+Exercise~\ref{chap:reciprocity}.\ref{ex:zolotarev-general} leaves out.
+It finds the sign of multiplication by $a$ on $\Z/n\Z$ for odd $n$.
+What is the sign when $n$ is even? Compute it for every unit $a$
+modulo $4,6,8,10,12$ and $16$, guess the rule, and prove it. Then ask
+the same question about the power map $x\mapsto x^k$ on $\Z/p\Z$,
+which is a permutation when $\gcd(k,p-1)=1$. Other directions: compare
+a fourth proof of reciprocity with these three, or study how much more
+information is needed to \emph{find} a square root rather than compute
+its symbol.

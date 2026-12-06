@@ -21,7 +21,9 @@ divide $1$, so $p/q$ is reduced. Factoring a difference of squares gives
 \end{equation}
 For the strict inequality, note that
 $(p/q)^2\ge D-1\ge1$, while $\sqrt D>1$.
-Legendre's criterion now makes $p/q$ a convergent of $\sqrt D$.
+Since $\sqrt D$ is irrational (Proposition~\ref{prop:sqrt-irrational}),
+Legendre's criterion (Theorem~\ref{thm:legendre-criterion}) now makes
+$p/q$ a convergent of $\sqrt D$.
 This does not yet prove that a solution exists: we still need a convergent
 whose difference of squares is exactly $1$ or $-1$.
 
@@ -32,7 +34,8 @@ Write $a_0=\floor{\sqrt D}$. The first complete quotient is
  \qquad x_1'=-\frac1{\sqrt D+a_0}\in(-1,0).
 \]
 Galois's theorem therefore makes $x_1$ purely periodic. Let $L$ be its
-\emph{least} period length, so that
+\emph{least} period length (a capital letter, to distinguish it from
+the length $\ell$ of an arbitrary period), so that
 $\sqrt D=[a_0;\overline{a_1,\ldots,a_L}]$.
 
 \begin{theorem}[The square-root palindrome]
@@ -61,8 +64,8 @@ Its integer part is $2a_0$, so $a_L=2a_0$. On the other hand,
  \sqrt D+a_0=2a_0+\frac1{x_1}
    =[2a_0;\overline{a_1,\ldots,a_L}].
 \]
-These are two expansions of the same irrational number. The
-continued-fraction algorithm determines its digits uniquely. Comparing
+These are two expansions of the same irrational number, and its digits
+are unique (Proposition~\ref{prop:infinite-cf}(iii)). Comparing
 the next $L-1$ digits gives
 $(a_1,\ldots,a_{L-1})=(a_{L-1},\ldots,a_1)$.
 \end{proof}
@@ -92,6 +95,33 @@ The $L$ states in a least cycle are distinct, so
  \qquad(n\ge1).\qquad}
 \end{equation}
 
+Before the theory, look at the evidence. For each nonsquare $D\le14$
+the table lists the period, its length $L$, and the convergent
+$p/q=[a_0;a_1,\ldots,a_{L-1}]$ that stops just before the final digit
+$2a_0$.
+\begin{center}
+\small
+\begin{tabular}{rlccr}
+\toprule
+$D$ & $\sqrt D$ & $L$ & $p/q$ & $p^2-Dq^2$\\
+\midrule
+$2$ & $[1;\overline2]$ & $1$ & $1/1$ & $-1$\\
+$3$ & $[1;\overline{1,2}]$ & $2$ & $2/1$ & $1$\\
+$5$ & $[2;\overline4]$ & $1$ & $2/1$ & $-1$\\
+$6$ & $[2;\overline{2,4}]$ & $2$ & $5/2$ & $1$\\
+$7$ & $[2;\overline{1,1,1,4}]$ & $4$ & $8/3$ & $1$\\
+$8$ & $[2;\overline{1,4}]$ & $2$ & $3/1$ & $1$\\
+$10$ & $[3;\overline6]$ & $1$ & $3/1$ & $-1$\\
+$11$ & $[3;\overline{3,6}]$ & $2$ & $10/3$ & $1$\\
+$12$ & $[3;\overline{2,6}]$ & $2$ & $7/2$ & $1$\\
+$13$ & $[3;\overline{1,1,1,1,6}]$ & $5$ & $18/5$ & $-1$\\
+$14$ & $[3;\overline{1,2,1,6}]$ & $4$ & $15/4$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every row solves one of the two equations. Before reading on, guess the
+rule that predicts the last column from the third.
+
 \subsection*{An exact identity for every convergent}
 \begin{lemma}[The complete quotient measures the Pell remainder]
 \label{lem:pell-remainder}
@@ -108,8 +138,9 @@ Keep the entire tail in the matrix product:
  \qquad x_n=\frac{P_n+\sqrt D}{Q_n}.
 \]
 Substitute the second expression into the first and multiply through.
-Because $\sqrt D$ is irrational, the rational coefficients and the
-coefficients of $\sqrt D$ must agree separately. They give
+Because $\sqrt D$ is irrational
+(Proposition~\ref{prop:sqrt-irrational}), the rational coefficients and
+the coefficients of $\sqrt D$ must agree separately. They give
 \begin{align*}
  p_{n-1}&=P_nq_{n-1}+Q_nq_{n-2},\\
  Dq_{n-1}&=P_np_{n-1}+Q_np_{n-2}.
@@ -188,11 +219,13 @@ $k$ & $a_k$ & $p_k/q_k$ & $Q_{k+1}$ & $p_k^2-13q_k^2$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Thus the first negative solution is $(18,5)$, while the first positive
-one is $(649,180)$. Squaring the former gives the latter:
+Thus the least solution of the $-1$ equation is $(18,5)$, while the
+least solution of the $+1$ equation is $(649,180)$. Squaring the former
+gives the latter:
 \[
  (18+5\sqrt{13})^2=649+180\sqrt{13}.
 \]
+Corollary~\ref{cor:pell-all-powers} shows that this is no accident.
 \end{example}
 
 \subsection*{The period matrix becomes a Pell matrix}
@@ -210,8 +243,9 @@ has determinant $p^2-Dq^2=(-1)^L$. For odd $L$, square it to obtain
 determinant $+1$.
 
 \subsection*{Why one fundamental solution generates all the others}
-For $z=r+s\sqrt D$, define its \emph{norm} by
-$N(z)=zz'=r^2-Ds^2$. Conjugation respects multiplication, so
+For $z=r+s\sqrt D$, define its \emph{norm}\index{norm!of $r+s\sqrt D$} by
+$N(z)=zz'=r^2-Ds^2$. Conjugation respects multiplication
+(Lemma~\ref{lem:conjugation}), so
 $N(zw)=N(z)N(w)$. If $(u,v)$ is the least positive solution of the $+1$
 equation, put $\varepsilon=u+v\sqrt D>1$. Its inverse is
 $u-v\sqrt D$, again with integer coefficients.
@@ -249,6 +283,40 @@ Equivalently, multiplication by $\varepsilon$ is the matrix recurrence
 The superscript counts powers; the subscript on $p_k/q_k$ counts
 continued-fraction convergents. For $D=2$, $\varepsilon=3+2\sqrt2$ gives
 $(3,2),(17,12),(99,70)$.
+
+The two ways of listing solutions, by convergents and by powers, match
+term by term, and the match includes the $-1$ equation.
+
+\begin{corollary}[Convergents and powers agree]\label{cor:pell-all-powers}
+Let $\eta=p_{L-1}+q_{L-1}\sqrt D$, of norm $(-1)^L$. Then
+\[
+ p_{mL-1}+q_{mL-1}\sqrt D=\eta^m\qquad(m=1,2,\ldots).
+\]
+In particular $\varepsilon=\eta$ when $L$ is even and
+$\varepsilon=\eta^2$ when $L$ is odd. For odd $L$ the positive solutions
+of $p^2-Dq^2=-1$ are exactly the odd powers of $\eta$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:pell-convergents}, the positive solutions of the
+two equations together are the pairs $(p_{mL-1},q_{mL-1})$, and both
+coordinates increase with $m$. So $\eta$ is the smallest number
+$p+q\sqrt D$ that comes from a positive solution of either equation.
+Now repeat the proof of Proposition~\ref{prop:pell-powers} with $\eta$
+in place of $\varepsilon$ and with norm $\pm1$ in place of norm $1$.
+The inverse of $\eta$ is $\pm\eta'$, again with integer coefficients.
+For $\alpha=p+q\sqrt D>1$ of norm $\pm1$, choose $j\ge0$ with
+$\eta^j\le\alpha<\eta^{j+1}$ and put
+$\beta=\alpha\eta^{-j}=r+s\sqrt D$. If $\beta>1$, then
+$\beta'=\pm1/\beta$ has absolute value less than $1$, so
+$r=(\beta+\beta')/2$ and $s=(\beta-\beta')/(2\sqrt D)$ are positive.
+That would be a positive solution of one of the two equations smaller
+than $\eta$. Hence $\beta=1$ and $\alpha=\eta^j$. Conversely, every
+power $\eta^m$ with $m\ge1$ has positive integer coefficients and norm
+$\pm1$. The powers $\eta,\eta^2,\ldots$ and the numbers
+$p_{mL-1}+q_{mL-1}\sqrt D$ are thus two increasing lists of the same
+set, so they agree term by term. The
+norm of $\eta^m$ is $(-1)^{mL}$, which gives the last two statements.
+\end{proof}
 
 \begin{bigidea}
 Periodicity gives the exact return $Q_{mL}=1$. The determinant identity

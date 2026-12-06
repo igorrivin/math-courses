@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Lab 6: Möbius inversion, posets, and Fourier interpolation
 #
-# Follow Sections 5.8–5.11. First count divisors, invert sums, and recover
+# Follow Sections 7.1–7.4. First count divisors, invert sums, and recover
 # primitive necklaces. The bonus sections invert cumulative data on posets
 # and show that interpolation at roots of unity is Fourier inversion.
 # This Möbius function is different from the linear fractional maps in Lab 4.

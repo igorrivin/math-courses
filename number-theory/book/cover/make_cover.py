@@ -204,7 +204,7 @@ def sheet(path, width, height):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--interior", type=Path, default=HERE.parent / "patterns_proofs_primes.pdf")
+    parser.add_argument("--interior", type=Path, default=HERE.parent / "print.pdf")
     parser.add_argument("--output", type=Path, default=HERE)
     parser.add_argument("--stock", choices=PAPER_CALIPER, default="standard-color")
     parser.add_argument("--spine-inches", type=float, help="use a printer's supplied spine width")

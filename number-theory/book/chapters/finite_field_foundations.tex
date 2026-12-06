@@ -12,10 +12,10 @@ multiplication with identity $1\ne0$, and both distributive laws
 \[
 a(b+c)=ab+ac,\qquad (a+b)c=ac+bc.
 \]
-Multiplication need not commute. A \emph{unit} is an element with a
+Multiplication need not commute. A \emph{unit}\index{unit of a ring} is an element with a
 two-sided multiplicative inverse. A \emph{division ring} is a ring in
 which every nonzero element is a unit. A \emph{field} is a commutative
-division ring. A nonzero element $a$ is a \emph{zero divisor} if
+division ring. A nonzero element $a$ is a \emph{zero divisor}\index{zero divisor} if
 $ab=0$ or $ba=0$ for some nonzero $b$.
 \end{definition}
 
@@ -27,6 +27,7 @@ $AB\ne BA$. A unit cannot be a zero divisor, because multiplying by its
 inverse would force the other factor to be zero.
 
 \begin{proposition}
+\label{prop:finite-domain-field}
 A finite commutative ring with no zero divisors is a field. In particular,
 for $n\ge2$, $\Z/n\Z$ is a field exactly when $n$ is prime.
 \end{proposition}
@@ -39,15 +40,23 @@ $p$; alternatively, B\'ezout gives each inverse. For composite $n=ab$,
 with $1<a,b<n$, the nonzero residues of $a,b$ have product zero.
 \end{proof}
 
+A \emph{subfield}\index{subfield} of a field $K$ is a subset that contains $1$ and is
+closed under subtraction, multiplication, and inverses of nonzero
+elements. It is then a field under the operations of $K$, and $K$ is
+called an \emph{extension}\index{field!extension} of it. For example, $\Q$ is a subfield of
+$\R$. In this appendix a \emph{finite extension} means an extension that
+is itself a finite field.
+
 \begin{definition}
-The \emph{characteristic} of a ring is the least positive integer $m$
+The \emph{characteristic}\index{characteristic of a ring} of a ring is the least positive integer $m$
 such that $m\cdot1=0$, if such an integer exists; otherwise it is $0$.
 Here $m\cdot1$ means repeated addition, not exponentiation.
 \end{definition}
 
 \begin{proposition}
+\label{prop:prime-field}
 Every finite field has prime characteristic $p$ and contains a distinguished
-copy of $\F_p$, called its \emph{prime field}.
+copy of $\F_p$, called its \emph{prime field}\index{prime field}.
 \end{proposition}
 \begin{proof}
 Finiteness makes two of $0,1,1+1,\ldots$ equal, so a positive multiple
@@ -61,7 +70,7 @@ $p\Z$. Thus its image is a subfield identified with $\Z/p\Z=\F_p$.
 \section{Coordinates, exchange, and dimension}
 \label{sec:finite-field-dimension}
 
-A vector space over a field $k$ is an abelian group $(V,+)$ with scalar
+A \emph{vector space}\index{vector space} over a field $k$ is an abelian group $(V,+)$ with scalar
 multiplication satisfying
 \[
 a(u+v)=au+av,\quad (a+b)v=av+bv,\quad
@@ -75,7 +84,7 @@ field multiplication restricted to scalars in $k$.
 \begin{definition}
 The \emph{span} of $v_1,\ldots,v_r$ is the set of their linear
 combinations $\sum a_iv_i$. The list is \emph{linearly independent} if
-$\sum a_iv_i=0$ implies every $a_i=0$. A \emph{basis} is an independent
+$\sum a_iv_i=0$ implies every $a_i=0$. A \emph{basis}\index{basis of a vector space} is an independent
 spanning list. Its coordinates express every vector uniquely:
 spanning gives existence, and subtracting two expressions and using
 independence gives uniqueness.
@@ -88,11 +97,22 @@ span. Thus $b=0$, and all the $a_i$ also vanish. In a finite vector
 space this construction stops, because each span strictly enlarges.
 It produces a basis.
 
+\begin{example}[Coordinates over a prime field]
+\label{ex:f3-coordinates}
+In $\F_3^2$, put $u=(1,1)$ and $v=(1,2)$. The equations
+$au+bv=0$ give $a+b=0$ and $a+2b=0$, hence $a=b=0$.
+For an arbitrary $(x,y)$, the same equations with right sides $x,y$
+give $b=y-x$ and $a=2x-y$. Thus $u,v$ are a basis, and
+$(2,0)=u+v$ has coordinates $(1,1)$ in this basis.
+The redundant list $u,v,u+v$ still spans but is not independent.
+\end{example}
+
 Before defining dimension we must know that different bases have the
 same length. Counting coordinates will prove this for finite fields,
 but the following argument works over any field.
 
 \begin{lemma}[Exchange]
+\label{lem:exchange}\index{exchange lemma}
 If $v_1,\ldots,v_r$ are independent and $w_1,\ldots,w_m$ span $V$,
 then $r\le m$.
 \end{lemma}
@@ -112,23 +132,23 @@ $r\le m$. If $m=0$, $V=\{0\}$ has no nonempty independent list,
 so the conclusion also holds.
 \end{proof}
 
+Watch the proof at work in Example~\ref{ex:f3-coordinates}. Start from
+the spanning list $e_1=(1,0)$, $e_2=(0,1)$ and insert the independent
+vectors $u,v$. First $u=e_1+e_2$. The old vector $e_1$ has a nonzero
+coefficient, so $e_1=u-e_2$ and the list $u,e_2$ still spans. Next
+$v=u+e_2$ in that list. The old vector $e_2$ has a nonzero coefficient,
+so $e_2=v-u$ and the list $u,v$ spans. Each insertion used up one old
+vector. A third independent vector would find none left to replace.
+
 \begin{corollary}
+\label{cor:dimension}
 Any two finite bases of a vector space have the same length. This length
-is its \emph{dimension} over the scalar field, denoted $\dim_kV$.
+is its \emph{dimension}\index{dimension of a vector space} over the scalar field, denoted $\dim_kV$.
 \end{corollary}
 \begin{proof}
 Use each basis as the independent list and the other as the spanning
 list. The two inequalities force equality.
 \end{proof}
-
-\begin{example}[Coordinates over a prime field]
-In $\F_3^2$, put $u=(1,1)$ and $v=(1,2)$. The equations
-$au+bv=0$ give $a+b=0$ and $a+2b=0$, hence $a=b=0$.
-For an arbitrary $(x,y)$, the same equations with right sides $x,y$
-give $b=y-x$ and $a=2x-y$. Thus $u,v$ are a basis, and
-$(2,0)=u+v$ has coordinates $(1,1)$ in this basis.
-The redundant list $u,v,u+v$ still spans but is not independent.
-\end{example}
 
 \begin{theorem}[The necessary size of a finite field]
 \label{thm:finite-field-size}

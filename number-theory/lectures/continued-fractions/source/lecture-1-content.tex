@@ -8,7 +8,7 @@ Open with the question: why should repeating continued fractions know
 anything about quadratic equations? Students have already met linear
 fractional transformations. Treat the first few slides as a review,
 not a new chapter of prerequisites. Today's destination is the
-prefix-conjugation argument. Source: course book, Sections 3.2 and 3.7.
+prefix-conjugation argument. Source: course book, Sections 3.2 and 5.2.
 }
 
 \teachslide{A repeating pattern}{2}{
@@ -29,7 +29,7 @@ A bar over the block means to repeat it indefinitely. The original
 number and its complete quotient can have different kinds of
 periodicity. Recall that rational simple continued fractions terminate.
 In these lectures, a finite rational expansion does not count as
-eventually periodic. Source: course book, Section 3.7.
+eventually periodic. Source: course book, Section 5.2.
 }
 
 \teachslide{The two periodicity theorems}{2}{
@@ -57,7 +57,7 @@ converse and both directions of Galois. Clarify the names gently:
 Legendre's continued-fraction theorem concerns exceptionally good
 rational approximations. Lagrange is the eventual-periodicity theorem.
 The theorem statements use simple continued fractions. Source:
-course book, Sections 3.7--3.9. External cross-check: Corless,
+course book, Sections 5.2--5.4. External cross-check: Corless,
 \href{https://www.cecm.sfu.ca/organics/papers/corless/confrac/html/node6-an.shtml}{Periodic and Fixed Points of the Gauss Map}.
 }
 
@@ -150,7 +150,7 @@ if its output were rational, its inverse would make the input
 rational. There is no hidden pole in this argument.
 For $y=T_M(t)$, $a-cy=(ad-bc)/(ct+d)\ne0$.
 We use this fact later to rule out a merely linear equation.
-Source: book 3.2 and the proof in 3.7.
+Source: book 3.2 and the proof in 5.2.
 }
 
 \teachslide{One continued-fraction digit}{2}{
@@ -194,7 +194,7 @@ functions. All digits after the integer part are positive.
 The last entry $t$ is the tail, so it need not be an integer.
 The example fixes the period matrix that will run through the
 rest of the lecture. Have students keep $\mat3121$ on their
-paper. Source: book 3.2 and the worked example in 3.7.
+paper. Source: book 3.2 and the worked example in 5.2.
 }
 
 \teachslide{A repeating tail}{2}{
@@ -220,7 +220,7 @@ irrational limit; this follows from the convergent bounds
 already developed in class. A backup gives the short
 irrationality argument. Positivity of the period digits makes
 $B,C$ strictly positive, even for a one-digit period.
-Source: book 3.7.
+Source: book 5.2.
 }
 
 \teachslide{A fixed point gives an equation}{2}{
@@ -244,7 +244,7 @@ quadratics repeat. At this point the number is irrational
 because the continued fraction is infinite, so it is a
 quadratic irrational, not merely some root of a reducible
 quadratic. Contrast the period matrix with the identity:
-$t=T_I(t)$ only yields $0=0$. Source: book 3.7.
+$t=T_I(t)$ only yields $0=0$. Source: book 5.2.
 }
 
 \teachslide{Your turn: the block $1,2$}{3}{
@@ -266,7 +266,7 @@ $2x^2-2x-1=0$. Expected roots: $(1\pm\sqrt3)/2$.
 The continued fraction exceeds 1, so it is the positive root.
 If someone takes the negative root, ask which interval contains
 $1+1/(2+1/(\cdots))$. Advance only after discussion.
-This is book Exercise 15, expanded into a classroom prompt.
+In Exercise 5.4, students use the same method on the block $2,3$.
 }
 
 \teachslide{The periodic root}{2}{
@@ -286,7 +286,7 @@ The prime denotes the other algebraic root, not a derivative.
 Do not yet explain the significance of the interval $(-1,0)$.
 Point out the pattern and promise that Lecture 2 will
 explain it exactly. One can check the value by substituting
-it into $(3x+1)/(2x+1)$. Source: book 3.7.
+it into $(3x+1)/(2x+1)$. Source: book 5.2.
 }
 
 \teachslide{A finite prefix}{2}{
@@ -307,7 +307,7 @@ number. We know a quadratic equation for the tail
 $x$, but must produce one for the number $y$ with its prefix.
 Let students suggest substitution or inversion.
 Direct substitution works, but conjugation packages it into
-one reusable identity. Source: book 3.7, equation (3.3).
+one reusable identity. Source: book 5.2, equation (5.2).
 }
 
 \teachslide{The prefix conjugation identity}{3}{
@@ -330,7 +330,7 @@ Spend the full three minutes on why each equality holds.
 For students comfortable with function notation, write
 $MNM^{-1}$ directly while saying that the matrices act
 fractionally. An empty prefix means $M=I$.
-Source: book 3.7, equation (3.3).
+Source: book 5.2, equation (5.2).
 }
 
 \teachslide{Why the new equation is genuinely quadratic}{3}{
@@ -357,7 +357,7 @@ If $c=0$, a nonzero rational linear polynomial would vanish
 at the irrational $y$, which is impossible.
 Rationality of a M\"obius image would also imply rationality
 of its inverse image. The backup fixed-point lemma gives
-this argument in isolation. Source: book 3.7.
+this argument in isolation. Source: book 5.2.
 }
 
 \teachslide{The equation for $\sqrt3$}{3}{
@@ -382,7 +382,7 @@ For an intermediate check, $MN=\mat5231$.
 The positive sign follows from $y=1+1/x>0$.
 This example both verifies the familiar continued fraction
 of $\sqrt3$ and shows what conjugation actually does to
-the quadratic equation. Source: book 3.7 and Exercise 21.
+the quadratic equation. Source: book 5.2 and Exercise 5.5.
 }
 
 \teachslide{Your turn: a different prefix}{3}{
@@ -402,7 +402,7 @@ Students who know $1/x=\sqrt3-1$ can immediately identify
 $y=1+\sqrt3$, but ask them to check the conjugated matrix too.
 The result is $\mat3211$, giving $y^2-2y-2=0$.
 The digit stream is $2,1,2,1,\ldots$, so its pure period
-is $[\overline{2,1}]$. Source: book Exercise 21.
+is $[\overline{2,1}]$. Source: book Exercise 5.5.
 }
 
 \teachslide{A prefix that disappears}{2}{
@@ -424,7 +424,7 @@ and period from the shortest possible preperiod of the
 actual digit sequence. Here the first digit already belongs
 to a cycle of length two. This is an important example to
 bring back after Galois's criterion, since the conjugate
-$1-\sqrt3$ lies in $(-1,0)$. Source: book 3.9.
+$1-\sqrt3$ lies in $(-1,0)$. Source: book 5.4.
 }
 
 \teachslide{Quadratic conjugates}{2}{
@@ -451,7 +451,7 @@ sign of $\sqrt D$ commutes with adding, multiplying,
 and taking reciprocals when the denominators are nonzero.
 The complete quotients are rational transformations of
 the original surd, so their conjugates follow the same
-algebra. Source: book 3.7--3.8.
+algebra. Source: book 5.2--5.3.
 }
 
 \teachslide{Reduced surds}{3}{
@@ -479,7 +479,7 @@ conjugate. For $\sqrt2/2$ it is $x>1$.
 Galois says that this definition is exactly the right
 one for pure periodicity. Today students need the definition
 and examples; Lecture 2 explains the mechanism.
-Source: book 3.8--3.9.
+Source: book 5.3--5.4.
 }
 
 \teachslide{What we have proved}{2}{
@@ -496,6 +496,8 @@ Next lecture: why every quadratic irrational repeats,
 and why reduced surds repeat immediately.
 \spacer
 \textbf{Exit question:} Why does $t=T_I(t)$ prove nothing?
+
+Review Sections 3.2 and 5.2 and try Exercises 5.4--5.5.
 }{
 Expected exit answer: the identity transformation fixes
 every real number, so the resulting polynomial is $0=0$.
@@ -546,7 +548,7 @@ This separates the elementary lemma from any special
 continued-fraction properties. Note that being invertible
 does not by itself exclude the identity transformation.
 One needs the nonscalar assumption as well as an
-irrational fixed point. Source: book Lemma 3.12.
+irrational fixed point. Source: book Lemma 5.5.
 }
 
 \backupslide{Why an infinite simple continued fraction is irrational}{
@@ -570,5 +572,5 @@ For a rational candidate $p/q$ in lowest terms, increasing
 denominators ensure that the convergents eventually
 differ from it. The integer numerator of their difference
 then has absolute value at least one. A weak upper bound
-is enough here. Source: book 3.7.
+is enough here. Source: book 5.2.
 }

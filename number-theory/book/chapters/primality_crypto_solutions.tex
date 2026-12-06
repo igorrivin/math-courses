@@ -1,5 +1,5 @@
 \begin{samepage}
-\section*{Chapter 11: primality and factoring}\label{sol:ch11}
+\section*{Chapter \ref*{chap:primality}}\label{sol:ch11}
 \hypertarget{solutions.11}{}
 
 \textbf{1.} $181=128+32+16+4+1=(10110101)_2$.
@@ -11,23 +11,26 @@ The invariant is $\texttt{result}\cdot\texttt{base}^{\texttt{e}}
 remaining exponent preserves it.
 \end{samepage}
 
-\textbf{2.} $2^{10}=3\cdot341+1$, hence $2^{340}\congr1$.
-But $340=2^2\cdot85$, and the Miller--Rabin residues are $32,1$.
-They contain neither an initial $1$ nor a $-1$. The gcds with
-$32-1$ and $32+1$ are $31$ and $11$, respectively.
+\textbf{2.} $2^{18}=262144=189\cdot1387+1$ and $1386=18\cdot77$,
+hence $2^{1386}\congr1$. But $1386=2\cdot693$, so $s=1$ and the only
+Miller--Rabin residue is $x_0=2^{693}$. Since $693=18\cdot38+9$, it is
+$2^9=512$, neither $1$ nor $-1$. Its square is $2^{18}\congr1$. The
+gcds of $1387$ with $512-1=7\cdot73$ and $512+1=27\cdot19$ are $73$
+and $19$, respectively.
 
-\textbf{3.} The numbers $2,10,16$ all divide $560$, so Fermat
-modulo $3,11,17$ and CRT prove the claim. There are
-$\varphi(561)=2\cdot10\cdot16=320$ units. For $1\le a<561$,
-a nonunit gives $1<\gcd(a,561)<561$, a proper factor, without
+\textbf{3.} $1104=4\cdot276=12\cdot92=16\cdot69$, so Fermat
+modulo $5,13,17$ and CRT prove the claim. There are
+$\varphi(1105)=4\cdot12\cdot16=768$ units. For $1\le a<1105$,
+a nonunit gives $1<\gcd(a,1105)<1105$, a proper factor, without
 exponentiation.
 
 \textbf{4.} The units modulo $9$ are $1,2,4,5,7,8$. Their Jacobi
 symbols are all $+1$, while their fourth powers are
 $1,7,4,4,7,1$. Thus only $1,8$ pass Solovay--Strassen.
-For Miller--Rabin, $8=2^3\cdot1$ and the same two bases pass;
-each other unit reaches a cycle that contains neither an initial
-$1$ nor a $-1$. Nonunits fail both tests. The counts are
+For Miller--Rabin, $8=2^3\cdot1$, so the residues are $a,a^2,a^4$.
+For $a=2,4,5,7$ they are $(2,4,7)$, $(4,7,4)$, $(5,7,4)$, $(7,4,7)$,
+with no initial $1$ and no $8$. The same two bases $1,8$ pass.
+Nonunits fail both tests. The counts are
 $2\le8/2$ and $2=8/4$.
 
 \textbf{5.} $a=16$ and $t=22$. Since $16\congr1\pmod3$ and
@@ -38,18 +41,20 @@ $16^{22}\congr1+22\cdot15\congr7$, not $1$.
 $5$. Its Jacobi symbol is $(-1)(1)=-1$, whereas $11^7\congr1
 \pmod5$. The required equality with $-1$ already fails modulo $5$.
 
-\textbf{7.} Since $2046=2\cdot1023$ and $2^{11}\congr1
-\pmod{2047}$, the first base passes with initial residue $1$.
-Base $3$ gives $1565$, neither $1$ nor $-1$, and there are no
-further tested squares since $s=1$. A repeated deterministic base
+\textbf{7.} Here $120=2^3\cdot15$. Since $3^5=243=2\cdot121+1$, the
+initial residue $3^{15}$ is $1$ and base $3$ passes. For base $2$ the
+residues are $2^{15}\congr98$, $98^2\congr45$, and $45^2\congr89$.
+The first is not $1$ and none is $120$, so base $2$ is a witness.
+A repeated deterministic base
 has the same outcome every time; no independence multiplication
 is available.
 
-\textbf{8.} Repeated squaring gives $5^{32}\congr35$,
-$5^{48}\congr96$, and $5^{96}\congr1\pmod{97}$.
-The gcds $\gcd(34,97)=\gcd(95,97)=1$ verify the remaining conditions.
-The last power alone would say only that the order divides $96$,
-not that it equals $96$ modulo every possible prime divisor.
+\textbf{8.} $100=2^2\cdot5^2$, so the primes to check are $2$ and
+$5$. Repeated squaring gives $2^{100}\congr1$, $2^{50}\congr100$, and
+$2^{20}\congr95\pmod{101}$.
+The gcds $\gcd(99,101)=\gcd(94,101)=1$ verify the remaining conditions.
+The first congruence alone would say only that the order divides $100$,
+not that it equals $100$ modulo every possible prime divisor.
 
 \textbf{9.} The proof forces the order modulo a prime divisor of
 $n$ to contain the full $q_i$-power for each listed prime $q_i$.
@@ -60,31 +65,46 @@ the order. The primality assertions and the product identity must
 therefore be verified; the displayed theorem cannot simply be
 applied to an incomplete or unverified factor list.
 
-\textbf{10.} At $x=78,79,80$ the differences are $125,282,441$;
-the last is $21^2$, giving $59\cdot101$. In general
+Both failures occur for $n=91=7\cdot13$ and $a=10$. Here
+$10^3=1000\congr-1$, so $10^{90}\congr1$ and $10^{45}\congr-1
+\pmod{91}$. List only $q=2$: the single gcd is $\gcd(89,91)=1$, and
+the incomplete certificate passes. Write $90=2\cdot45$ and take $45$
+for a prime: the second gcd is $\gcd(10^2-1,91)=\gcd(99,91)=1$, and
+the certificate passes again. The honest list $2,3,5$ fails at $q=3$,
+because $10^{30}\congr1$.
+
+\textbf{10.} $\lceil\sqrt{6431}\,\rceil=81$. At $x=81,82,83,84$ the
+differences are $130,293,458,625$;
+the last is $25^2$, giving $(84-25)(84+25)=59\cdot109$. In general
 $x=(u+v)/2$, $y=(v-u)/2$. An odd prime has only positive factors
 $1,n$, giving $x=(n+1)/2$, $y=(n-1)/2$ and no proper factor.
 
 \textbf{11.} $M=\operatorname{lcm}(1,\ldots,5)=60$.
-Modulo $299$, $2^{60}=170$, so the gcd is $13$.
-Modulo $65$, $2^{60}=1$, so the gcd is $65$ and separates nothing.
-The conditions $4\mid60$ and $12\mid60$ explain the latter outcome
-modulo $5$ and $13$. Although $16$ has only a small prime factor,
+Modulo $1403$, $2^{60}\congr1343$, and $\gcd(1342,1403)=61$. Indeed
+$61-1$ divides $60$, while $2$ has order $11$ modulo the other prime
+factor $23$.
+Modulo $77$, $2^{60}\congr1$, so the gcd is $77$ and separates nothing.
+The conditions $6\mid60$ and $10\mid60$ explain that outcome
+modulo $7$ and $11$. With $B=3$ the exponent is $M=6$ and
+$\gcd(2^6-1,77)=\gcd(63,77)=7$: the order of $2$ is $3$ modulo $7$
+and $10$ modulo $11$. Although $16$ has only a small prime factor,
 $16\nmid60$; the full prime power matters.
 
-\textbf{12.} The pointer pairs are $(5,26)$, $(26,7474)$,
-and $(677,871)$, with gcds $1,1,97$.
-Both $677$ and $871$ are $95$ modulo $97$; their difference is
-$194=2\cdot97$. If $d=n$, restart with a different seed or
+\textbf{12.} The pointer pairs are $(5,26)$, $(26,3132)$,
+$(677,4371)$, and $(3132,3606)$, with gcds $1,1,1,79$. Thus
+$5293=67\cdot79$.
+Both $3132$ and $3606$ are $51$ modulo $79$; their difference is
+$474=6\cdot79$. If $d=n$, restart with a different seed or
 polynomial, or report that this bounded attempt failed.
 
-\textbf{13.} $5^2\congr2^3+2+15\pmod{35}$ and
-$4+27\cdot15^2=6079\congr24\pmod{35}$. The discriminant
-$\Delta=-16\cdot6079\congr1\pmod{35}$ has gcd $1$ with $35$.
-Doubling needs the inverse of $2y=10$, whose gcd with $35$ is $5$.
-Modulo $5$, the point is $(2,0)$, giving $2P=O$.
-Modulo $7$, $13/10\congr6/3\congr2$, and the doubled coordinates
-are $2^2-4=0$ and $2(2-0)-5\congr6$.
+\textbf{13.} $7^2=49=3^3+3\cdot3+13$, so $P$ lies on $E$. Next
+$4\cdot3^3+27\cdot13^2=4671\congr51\pmod{77}$, and $\gcd(51,77)=1$,
+so the curve is nonsingular modulo both primes.
+Doubling needs the inverse of $2y=14$, whose gcd with $77$ is $7$.
+Modulo $7$, the point is $(3,0)$, giving $2P=O$.
+Modulo $11$, $\lambda=30/14\congr8/3\congr8\cdot4\congr10$, and the
+doubled coordinates
+are $10^2-6\congr6$ and $10(3-6)-7\congr7$.
 
 \textbf{14.} Put $z=xy^{-1}\pmod n$. Then $z^2=1$ but
 $z\ne\pm1$, so the chapter's square-root argument makes
@@ -104,16 +124,51 @@ of favorable polynomial orbits is evidence, not a proof of that model.
 \textbf{16.} Bayes' rule gives
 \[
  \Pr(\text{composite}\mid\text{accept})
- =\frac{(1-\pi)\beta}{\pi+(1-\pi)\beta}.
+ =\frac{(1-\alpha)\beta}{\alpha+(1-\alpha)\beta}.
 \]
+With $\alpha=16/160$ and $\beta=1/16$ this is $(9/160)/(25/160)=9/25$,
+the count in the text.
 For independently uniform rounds, every composite has acceptance
 probability at most $4^{-k}$, hence so does any mixture of selected
 composites whose bases are chosen this way. The displayed fraction
 increases with $\beta$, so substituting $4^{-k}$ gives an upper
-bound. The bound still depends on $\pi$; it is not generally $4^{-k}$.
+bound. The bound still depends on $\alpha$; it is not generally $4^{-k}$.
+
+\textbf{17.} Let $a$ be a unit modulo $n$ and let $p$ be a prime
+factor of $n$. Then $p\nmid a$, so $a^{p-1}\congr1\pmod p$ by Fermat,
+and $a^{n-1}\congr1\pmod p$ because $p-1\mid n-1$. The prime factors
+are distinct, so CRT gives $a^{n-1}\congr1\pmod n$. With two or more
+prime factors $n$ is composite, hence a Carmichael number.
+For $1729$, note $1728=6\cdot288=12\cdot144=18\cdot96$.
+For $341=11\cdot31$, $10\mid340$ but $340=11\cdot30+10$: the
+hypothesis fails at $31$.
+
+\textbf{18.} In the notation of Section~\ref{sec:miller-rabin},
+$a^{n-1}=x_0^{2^s}$. If $x_0\congr1$, this is $1$. Otherwise
+$x_i\congr-1$ for some $i\le s-1$, and
+$a^{n-1}=x_i^{2^{s-i}}\congr(-1)^{2^{s-i}}=1$ because $s-i\ge1$.
+Then $a\cdot a^{n-2}\congr1$, so $a$ is a unit. The converse fails
+for $n=341$ and $a=2$: that base passes Fermat's test and is rejected
+by Miller--Rabin.
+
+\textbf{19.} One certificate, with $a^{n-1}\congr1\pmod n$ in every row:
+\begin{center}
+\begin{tabular}{rlrl}
+\toprule
+$n$ & $n-1$ & $a$ & $a^{(n-1)/q}\bmod n$ \\
+\midrule
+179 & $2\cdot89$ & 2 & $178,\ 4$ \\
+89 & $2^3\cdot11$ & 3 & $88,\ 64$ \\
+11 & $2\cdot5$ & 2 & $10,\ 4$ \\
+5 & $2^2$ & 2 & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each residue minus $1$ is coprime to its $n$. The primes $89$, $11$,
+and $5$ had to be certified, and the chain rests on $2$.
 
 \begin{samepage}
-\section*{Chapter 12: cryptographic applications}\label{sol:ch12}
+\section*{Chapter \ref*{chap:cryptography}}\label{sol:ch12}
 \hypertarget{solutions.12}{}
 
 \textbf{1.} $n=187$, $\varphi(n)=160$, and
@@ -162,19 +217,26 @@ succeeds: probability $1$ and mean $1$. Inclusive comparison accepts
 the $T+1$ values $0,1,\ldots,T$, which explains both endpoints.
 These are model endpoints; a protocol can impose further target limits.
 
-\textbf{8.} Solve $(1-2^{-12})^k\le0.05$ to get
+\textbf{8.} The condition $(1-2^{-12})^k\le0.05$ says
 \[
- k=\left\lceil\frac{\log(0.05)}{\log(1-2^{-12})}\right\rceil
- =12270.
+ k\ge\frac{\log(0.05)}{\log(1-2^{-12})}\approx12269.02,
+ \qquad\text{so } k=12270.
 \]
-This is about three times the mean $4096$. Hashing one unchanged
+The margin is small. The shortcut $\log(1-\theta)\approx-\theta$
+gives $4096\log20\approx12270.52$ and the wrong answer $12271$.
+The answer is about three times the mean $4096$. Hashing one unchanged
 candidate repeats one deterministic result. It either succeeds on
 the first attempt or never succeeds; the geometric-trial formula
 does not describe those repeated evaluations.
 
-\textbf{9.} The notebook assembles version, previous-header hash,
+\textbf{9.} Read backwards, the three fields are
+$\mathtt{0x495fab29}=1231006505$, $\mathtt{0x1d00ffff}$, and
+$\mathtt{0x7c2bac1d}=2083236893$. The header consists of version,
+previous-header hash,
 Merkle root, timestamp, compact target, and nonce with lengths
-$4,32,32,4,4,4$. The raw double-SHA-256 digest is reversed by bytes
+$4,32,32,4,4,4$. The digest is compared as a little-endian integer,
+while numerals are written with the most significant digit first. So
+the raw double-SHA-256 digest is reversed by bytes
 for its conventional hexadecimal display. The resulting integer is
 below $65535\cdot2^{208}$. This verifies this header's hash and target
 comparison, not every transaction, contextual rule, or block in a chain.
@@ -190,10 +252,19 @@ valid chain has greater accumulated work. A block earns $W(T)$
 according to its required target, not its particular successful hash.
 Work does not override spending authorization or other validity rules.
 
-\textbf{12.} Report a count of attempted candidates, distinguishing
+\textbf{12.} The printed prefix succeeds at $j=1228$, which is $1229$
+attempts.
+Report a count of attempted candidates, distinguishing
 that count from the successful nonce when counting begins at zero.
 Preserve failures as censored searches that exceeded the stated budget;
 discarding them would bias a sample mean downward. Small samples
 fluctuate, and deterministic hash experiments do not prove that outputs
 are independent or uniform. The geometric model is the stated assumption
 under which the probability calculations follow.
+
+\textbf{13.} $\lceil\sqrt{9797}\,\rceil=99$ and $99^2-9797=4=2^2$, so
+$n=97\cdot101$ at the first step. Then $\varphi(n)=96\cdot100=9600$
+and $7\cdot2743=19201=1+2\cdot9600$, so $d=2743$. Finally
+$3510^{2743}\congr1234\pmod{9797}$. The two primes differ by only
+$4$. If $1<\gcd(c,n)<n$, that gcd is one of the primes and the other
+follows by division; the rest of the calculation is the same.

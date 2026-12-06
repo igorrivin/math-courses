@@ -1,7 +1,13 @@
 \section{Gauss's sum method: determine the phase}
 \label{sec:reciprocity-gauss-sums}\index{Gauss sums}\index{quadratic reciprocity!Gauss sums proof}
 
-We now trade signs of permutations for sums of roots of unity.
+This third proof is independent of the other two, and the sections on
+the Jacobi symbol do not use it. It needs three things: the
+multiplicativity of the Legendre symbol
+(Theorem~\ref{thm:euler-criterion}), roots of unity and their
+orthogonality (Section~\ref{sec:fourier-interpolation}), and
+determinants of $n\times n$ matrices (Section~\ref{sec:determinants}).
+In place of signs of permutations we now add up roots of unity.
 There is a delicate point: knowing the square of a complex number
 does not determine its sign. We will prove the exact evaluation,
 including that sign, and then deduce reciprocity from CRT.
@@ -11,12 +17,20 @@ not a reconstruction of Gauss's original argument.
 
 \subsection{Fix the root of unity before summing}
 
-For an odd integer $n>1$, choose the \emph{canonical} root
+Conjugates, absolute values and the notation $e^{i\theta}$ are reviewed
+in \hyperref[par:complex-numbers]{the complex-number primer in
+Section~\ref{sec:fourier-interpolation}}.
+For integers $n\ge1$ and $a$, choose the \emph{canonical} root of
+unity and define the \emph{Gauss sum}\index{Gauss sums!definition}
 \[
  \zeta_n=e^{2\pi i/n}=\cos(2\pi/n)+i\sin(2\pi/n),
  \qquad
  G(a;n)=\sum_{x=0}^{n-1}\zeta_n^{a x^2},\qquad G(n)=G(1;n).
 \]
+Because $\zeta_n^n=1$, each term depends only on $x$ modulo $n$.
+For $n=1$ the sum is the single term $1$, so $G(1)=1$. In this section
+$n$ is odd; Exercise~\ref{chap:reciprocity}.\ref{ex:gauss-even} looks
+at even $n$.
 The positive sign in the exponential is part of the definition.
 Replacing $\zeta_n$ by its conjugate conjugates the sum. Every
 $\sqrt n$ below denotes the positive real square root.
@@ -51,9 +65,11 @@ $\qrsym{a^{-1}u}p=\qrsym ap\qrsym up$, proving both assertions.
 
 \begin{lemma}[Magnitude, including composite odd moduli]
 \label{lem:gauss-magnitude}
-For every odd $n>1$, $|G(n)|^2=n$.
+For every odd $n\ge1$, $|G(n)|^2=n$.
 \end{lemma}
 \begin{proof}
+Since $\overline{\zeta_n}=\zeta_n^{-1}$, the product
+$G(n)\overline{G(n)}$ is a double sum over $x$ and $y$.
 The change of variables $u=x-y$, $v=x+y$ is a bijection of
 $(\Z/n\Z)^2$, because $2$ is invertible modulo $n$. Thus
 \[
@@ -62,7 +78,8 @@ $(\Z/n\Z)^2$, because $2$ is invertible modulo $n$. Thus
  =\sum_{u\bmod n}\sum_{v\bmod n}\zeta_n^{uv}=n.
 \]
 The inner sum is $n$ when $u=0$, and zero for every other $u$,
-by orthogonality of roots of unity. Primality was never used.
+by orthogonality of roots of unity
+(Section~\ref{sec:fourier-interpolation}). Primality was never used.
 \end{proof}
 
 At a prime, complex conjugation and the twisting lemma give
@@ -75,9 +92,63 @@ The next argument resolves the ambiguity and works for every odd $n$.
 
 \subsection{The Fourier matrix supplies the missing sign}
 
+\textbf{The linear algebra we need.}
+The proof uses $n\times n$ matrices with complex entries.
+Section~\ref{sec:determinants} defines their determinant and trace and
+proves four facts: determinants multiply
+(Proposition~\ref{prop:det-multiplicative}), a matrix whose columns
+form a basis is invertible (Proposition~\ref{prop:det-invertible}),
+trace and determinant survive a change of basis
+(Corollary~\ref{cor:similar-trace-det}), and Vandermonde's formula
+(Proposition~\ref{prop:vandermonde-det}). One more idea is needed here.
+
+An \emph{eigenvector}\index{eigenvector} of a square matrix $T$ is a
+nonzero vector $v$ that $T$ sends to a multiple of itself,
+$Tv=\lambda v$. The scalar $\lambda$ is its
+\emph{eigenvalue}\index{eigenvalue}.
+Consider a simple operation on
+three coordinates. Let $e_0=(1,0,0)$, $e_1=(0,1,0)$, $e_2=(0,0,1)$ be
+the standard basis vectors, and let $J$ exchange
+the last two coordinates, so $J(x_0,x_1,x_2)=(x_0,x_2,x_1)$. There
+are three especially convenient directions for this operation:
+\[
+ Je_0=e_0,\qquad J(e_1+e_2)=e_1+e_2,\qquad
+ J(e_1-e_2)=-(e_1-e_2).
+\]
+These three eigenvectors form a basis: every triple splits as
+\[
+ (x,y,z)=x\,e_0+\frac{y+z}{2}\,(e_1+e_2)+\frac{y-z}{2}\,(e_1-e_2),
+\]
+and in no other way. In this basis $J$ simply multiplies the
+coordinates by $1,1,-1$. For a given basis of eigenvectors, the number
+of times an eigenvalue occurs is its
+\emph{multiplicity}\index{eigenvalue!multiplicity}: here two for $1$
+and one for $-1$. Corollary~\ref{cor:similar-trace-det} now reads off
+$\operatorname{tr}J=1+1-1=1$ and $\det J=1\cdot1\cdot(-1)=-1$.
+
+The matrix we care about behaves the same way. For $n=3$ write
+$\omega=\zeta_3$ and
+\[
+ F=\frac1{\sqrt3}
+ \begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix}.
+\]
+Since $\omega+\omega^2=-1$ and $\omega-\omega^2=i\sqrt3$, the vectors
+\[
+ v_1=(1+\sqrt3,\,1,\,1),\qquad v_2=(1-\sqrt3,\,1,\,1),\qquad
+ v_3=(0,\,1,\,-1)
+\]
+satisfy $Fv_1=v_1$, $Fv_2=-v_2$ and $Fv_3=iv_3$. They form a basis,
+because the matrix with these columns has determinant $-4\sqrt3\ne0$.
+So the eigenvalues $1,-1,i$ each have multiplicity one, and
+\[
+ \operatorname{tr}F=1-1+i=i,\qquad \det F=1\cdot(-1)\cdot i=-i.
+\]
+The trace agrees with $G(3)/\sqrt3=i$. The proof below finds the
+multiplicities for every odd $n$ without finding the eigenvectors.
+
 \begin{theorem}[Gauss's exact evaluation]
-\label{thm:gauss-exact}
-For every odd positive integer $n$, with $G(1)=1$,
+\label{thm:gauss-exact}\index{Gauss sums!exact evaluation}
+For every odd positive integer $n$,
 \[
  \boxed{G(n)=\varepsilon_n\sqrt n,\qquad
  \varepsilon_n=
@@ -85,60 +156,16 @@ For every odd positive integer $n$, with $G(1)=1$,
 \]
 \end{theorem}
 
-Before computing a Fourier matrix, consider a simpler operation on
-three coordinates. Let $e_0=(1,0,0)$, $e_1=(0,1,0)$, $e_2=(0,0,1)$.
-These are \emph{standard basis vectors}. Every triple can be written in
-exactly one way as a linear combination of the three. Let $J$ exchange
-the last two coordinates, so $J(x_0,x_1,x_2)=(x_0,x_2,x_1)$. There
-are three especially convenient directions for this operation:
-\[
- Je_0=e_0,\qquad J(e_1+e_2)=e_1+e_2,\qquad
- J(e_1-e_2)=-(e_1-e_2).
-\]
-An \emph{eigenvector} of a linear transformation $T$ is a nonzero
-vector $v$ sent to a scalar multiple of itself, $Tv=\lambda v$.
-The scalar $\lambda$ is its \emph{eigenvalue}. All vectors satisfying
-that equation, including zero, form the $\lambda$-\emph{eigenspace}.
-For our reversal, the fixed triples $(a,b,b)$ form a plane and the
-negated triples $(0,c,-c)$ form a line. In fact every triple splits as
-\[
- (x,y,z)=\left(x,\frac{y+z}{2},\frac{y+z}{2}\right)
-         +\left(0,\frac{y-z}{2},-\frac{y-z}{2}\right).
-\]
-The decomposition is unique. This is what it means to say that the
-space is the \emph{direct sum} of those two eigenspaces. In the new
-basis $e_0,e_1+e_2,e_1-e_2$, the matrix is diagonal with entries
-$1,1,-1$. Counting repeated entries gives the \emph{multiplicities}
-of the eigenvalues, two and one in this case. Below the square of the
-Fourier matrix will perform just such a reversal, with more pairs of
-coordinates.
-
-The \emph{trace}
-of a matrix is the sum of its diagonal entries. In a basis of
-eigenvectors, trace is the sum of eigenvalues and determinant is their
-product, with multiplicities. These quantities do not depend on the
-basis: $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ follows by
-summing entries, and determinants are multiplicative.
-We will construct the required eigenspace decomposition explicitly.
-
-The one determinant formula we use is Vandermonde's:
-\[
- \det(t_k^j)_{0\le j,k<n}=\prod_{0\le j<k<n}(t_k-t_j).
-\]
-To see it, regard the determinant as a polynomial in the $t_k$.
-It vanishes when two $t_k$ agree, so each difference divides it.
-The degrees on the two sides are both $n(n-1)/2$, and the coefficient
-of $t_0^0t_1^1\cdots t_{n-1}^{n-1}$ is $1$ on each side.
-This determines the remaining constant.
-
-\begin{proof}[Proof of the exact evaluation]
-The case $n=1$ is immediate. For odd $n>1$, form the normalized
+\begin{proof}
+For $n=1$ both sides are $1$. For odd $n>1$, number rows and columns
+from $0$ to $n-1$ and form the normalized
 Fourier matrix
 \[
  F=\frac1{\sqrt n}(\zeta_n^{jk})_{0\le j,k<n}.
 \]
-Its diagonal shows that
-$\operatorname{tr}F=G(n)/\sqrt n$, so the preceding lemma gives
+Its diagonal entries are $\zeta_n^{j^2}/\sqrt n$, so
+$\operatorname{tr}F=G(n)/\sqrt n$, and
+Lemma~\ref{lem:gauss-magnitude} gives
 $|\operatorname{tr}F|=1$.
 
 \textbf{Step 1: square the matrix.}
@@ -148,73 +175,97 @@ Orthogonality gives
  =\begin{cases}1,&\ell\congr-j\pmod n,\\0,&\text{otherwise}.
  \end{cases}
 \]
-Thus $F^2=J$, where $J$ reverses an index $j$ to $-j$, and $F^4=I$.
-Writing $n=2m+1$, the vectors
+Thus $F^2=J$, where $J$ sends each $e_j$ to $e_{-j}$, with indices read
+modulo $n$. Hence $F^4=J^2=I$. Because $n$ is odd,
+$j\congr-j\pmod n$ only for $j=0$. So $J$ has a single nonzero
+diagonal entry, and
 \[
- e_0,\quad e_j+e_{n-j}\ (1\le j\le m),
- \qquad e_j-e_{n-j}\ (1\le j\le m)
+ \operatorname{tr}F^2=\operatorname{tr}J=1.
 \]
-give respectively the $+1$ and $-1$ eigenspaces of $J$, of dimensions
-$m+1$ and $m$.
 
-For completeness, $F^4=I$ really does provide a basis of eigenvectors
-for $F$. For $\lambda\in\{1,-1,i,-i\}$ define
+\textbf{Step 2: find a basis of eigenvectors.}
+For $\lambda\in\{1,-1,i,-i\}$ define
 \[
  P_\lambda=\frac14\sum_{k=0}^3\lambda^{-k}F^k.
 \]
-The finite geometric sum gives $\sum_\lambda P_\lambda=I$ and
-$FP_\lambda=\lambda P_\lambda$. On an eigenvector of eigenvalue
-$\mu$, $P_\lambda$ is $1$ if $\lambda=\mu$ and zero otherwise.
-Consequently their images form a direct sum of eigenspaces spanning
-the whole space.
+Since $F^4=I$ and $\lambda^4=1$, multiplying by $F$ only shifts the
+sum: $FP_\lambda=\lambda P_\lambda$. Also $\sum_\lambda P_\lambda=I$,
+because $\sum_\lambda\lambda^{-k}$ is $4$ for $k=0$ and $0$ for
+$k=1,2,3$. The first identity says that every nonzero column of
+$P_\lambda$ is an eigenvector of $F$ with eigenvalue $\lambda$. The
+second says that every vector is a combination of such columns. From
+this spanning list discard, one at a time, any vector that is a
+combination of the others. The span never changes. The process ends
+with a basis $v_1,\ldots,v_n$ of $\mathbb C^n$ made of eigenvectors,
+say $Fv_k=\lambda_kv_k$. It has $n$ members by
+Corollary~\ref{cor:dimension}.
 
-Let $a,b,c,d$ be the multiplicities of $1,-1,i,-i$ for $F$.
-Squaring eigenvalues and taking the trace gives
+Let $\mu_1,\mu_{-1},\mu_i,\mu_{-i}$ be the multiplicities: $\mu_\lambda$
+is the number of $k$ with $\lambda_k=\lambda$. They add up to $n$.
+Since $F^2v_k=\lambda_k^2v_k$, Corollary~\ref{cor:similar-trace-det}
+applies to both $F$ and $F^2$:
 \[
- a+b=m+1,\qquad c+d=m,\qquad
- \operatorname{tr}F=(a-b)+i(c-d).
+ \operatorname{tr}F=(\mu_1-\mu_{-1})+i(\mu_i-\mu_{-i}),\qquad
+ \operatorname{tr}F^2=(\mu_1+\mu_{-1})-(\mu_i+\mu_{-i})=1.
 \]
-This trace has integer real and imaginary parts and absolute value
-$1$, so it is one of $1,-1,i,-i$. If $n=4r+1$, $a+b$ is odd
-and $c+d$ even, forcing trace $\pm1$. If $n=4r+3$, the parities
-reverse, forcing trace $\pm i$.
+Therefore
+\[
+ \mu_1+\mu_{-1}=\frac{n+1}2,\qquad\mu_i+\mu_{-i}=\frac{n-1}2.
+\]
+The trace of $F$ has integer real and imaginary parts and absolute
+value $1$, so it is one of $1,-1,i,-i$. If $n=4r+1$, then
+$\mu_1+\mu_{-1}=2r+1$ is odd, so $\mu_1-\mu_{-1}$ is odd and cannot
+vanish. The trace is $\pm1$. If $n=4r+3$, then $\mu_i+\mu_{-i}=2r+1$
+is odd, and the trace is $\pm i$.
 
-\textbf{Step 2: compute the determinant's phase.}
-Vandermonde gives
+\textbf{Step 3: compute the determinant's phase.}
+The entry of $\sqrt n\,F$ in row $j$ and column $k$ is $t_k^{\,j}$
+with $t_k=\zeta_n^k$. Proposition~\ref{prop:vandermonde-det} and
+$\det(cA)=c^n\det A$ give
 \[
  \det F=n^{-n/2}\prod_{0\le j<k<n}(\zeta_n^k-\zeta_n^j).
 \]
-Every factor can be written
+Factor $e^{\pi i(k+j)/n}$ out of each difference and use
+$e^{i\theta}-e^{-i\theta}=2i\sin\theta$:
 \[
  \zeta_n^k-\zeta_n^j
+ =e^{\pi i(k+j)/n}\bigl(e^{\pi i(k-j)/n}-e^{-\pi i(k-j)/n}\bigr)
  =2i\sin\!\left(\frac{\pi(k-j)}n\right)
        e^{\pi i(k+j)/n}.
 \]
 The sine is strictly positive since $0<k-j<n$. There are
-$n(n-1)/2$ factors, and each index occurs in $n-1$ pairs, so
+$n(n-1)/2$ factors, so the factors $i$ contribute $i^{n(n-1)/2}$.
+Each index occurs in $n-1$ pairs, so
 \[
- \sum_{j<k}(j+k)=\frac{n(n-1)^2}{2}.
+ \sum_{j<k}(j+k)=(n-1)\sum_{j=0}^{n-1}j=\frac{n(n-1)^2}{2}.
 \]
 The product of the exponential factors is therefore
-$e^{\pi i(n-1)^2/2}=1$, because $n-1$ is even. The remaining
-positive real factor has magnitude $1$, since $F^4=I$ implies
-$|\det F|=1$. We have proved
+$e^{\pi i(n-1)^2/2}=1$, because $(n-1)^2/2$ is an even integer when
+$n$ is odd. What remains is a positive real factor. It equals $1$,
+since $(\det F)^4=\det F^4=1$ forces $|\det F|=1$. We have proved
 \[
  \boxed{\det F=i^{n(n-1)/2}.}
 \]
 
-\textbf{Step 3: compare the two possible signs.}
+\textbf{Step 4: compare the two possible signs.}
+By Corollary~\ref{cor:similar-trace-det},
+$\det F=(-1)^{\mu_{-1}}\,i^{\mu_i}\,(-i)^{\mu_{-i}}$.
 When $n=4r+1$, trace $+1$ would give
-$(a,b,c,d)=(r+1,r,r,r)$ and determinant $(-1)^r$.
-Trace $-1$ changes this determinant's sign. The formula just obtained
+$(\mu_1,\mu_{-1},\mu_i,\mu_{-i})=(r+1,r,r,r)$ and determinant
+$(-1)^r$. Trace $-1$ exchanges $\mu_1$ with $\mu_{-1}$ and changes
+this determinant's sign. The formula just obtained
 is $i^{(4r+1)2r}=(-1)^r$, so the trace must be $+1$.
 
 When $n=4r+3$, trace $+i$ would give
-$(a,b,c,d)=(r+1,r+1,r+1,r)$ and determinant $(-1)^{r+1}i$.
-Trace $-i$ again changes this sign. The determinant formula gives
+$(\mu_1,\mu_{-1},\mu_i,\mu_{-i})=(r+1,r+1,r+1,r)$ and determinant
+$(-1)^{r+1}i$. Trace $-i$ exchanges $\mu_i$ with $\mu_{-i}$ and again
+changes this sign. The determinant formula gives
 $i^{(4r+3)(2r+1)}=(-1)^{r+1}i$, so the trace is $+i$.
 Multiplying the trace by $\sqrt n$ proves the theorem.
 \end{proof}
+
+For $n=3$ we have $r=0$. The multiplicities are $(1,1,1,0)$ and
+$\det F=i^3=-i$, exactly as in the example before the theorem.
 
 \begin{warningbox}
 The choice $e^{+2\pi i/n}$ and the positive real square root fix the
@@ -244,6 +295,7 @@ sum factors:
       &=\qrsym qp\qrsym pq\,G(p)G(q).
  \end{aligned}
 \]
+The second line is Lemma~\ref{lem:gauss-twist}.
 Insert the exact evaluations and cancel $\sqrt{pq}$:
 \[
  \qrsym pq\qrsym qp=\frac{\varepsilon_{pq}}{\varepsilon_p\varepsilon_q}.

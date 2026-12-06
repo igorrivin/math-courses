@@ -22,7 +22,7 @@ def main():
     notebooks = args.notebooks or [
         path.with_suffix(".ipynb")
         for course in ("number-theory", "probability-statistics")
-        for path in sorted((ROOT / course / "book/notebooks").glob("*.sage"))
+        for path in sorted((ROOT / course / "book/notebooks").glob("[!.]*.sage"))
     ]
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for path in notebooks:

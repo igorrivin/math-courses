@@ -7,7 +7,7 @@ produce a composite numerator, which becomes the next denominator.
 If we insist on Legendre symbols at every step, we seem to need
 factorization. Jacobi's extension removes that obstacle.
 
-\begin{definition}[Jacobi symbol]\index{Jacobi symbol!definition}
+\begin{definition}[Jacobi symbol]\label{def:jacobi-symbol}\index{Jacobi symbol!definition}
 For a positive odd integer $n=\prod_j p_j^{e_j}$, define
 \[
  \qrsym an=\prod_j\qrsym a{p_j}^{e_j},\qquad
@@ -39,7 +39,7 @@ algorithm or a primality certificate.
 \end{warningbox}
 
 \begin{theorem}[Jacobi reciprocity and supplements]
-\label{thm:jacobi-reciprocity}
+\label{thm:jacobi-reciprocity}\index{Jacobi symbol!reciprocity}
 For positive odd coprime $m,n$,
 \[
  \qrsym mn\qrsym nm=(-1)^{\frac{m-1}{2}\frac{n-1}{2}}.
@@ -59,7 +59,8 @@ both symbols are zero.
 \begin{proof}
 Write $m=\prod_i p_i^{e_i}$ and $n=\prod_j q_j^{f_j}$.
 If they are coprime, each $p_i$ is distinct from each $q_j$.
-Multiply prime reciprocity over all pairs, with their multiplicities.
+Multiply prime reciprocity (Theorem~\ref{thm:quadratic-reciprocity})
+over all pairs, with their multiplicities.
 The resulting exponent of $-1$ is
 \[
  \left(\sum_i e_i\frac{p_i-1}{2}\right)
@@ -107,7 +108,8 @@ ever sought, even when an intermediate denominator is composite.
 
 This function uses standard Python integer arithmetic. It also runs
 in SageMath; there is no call to a factoring or primality routine.
-
+\par\nopagebreak\smallskip
+\noindent\begin{minipage}{\linewidth}
 \begin{verbatim}
 def jacobi(a, n):
     if n <= 0 or n % 2 == 0:
@@ -124,8 +126,10 @@ def jacobi(a, n):
         a, n = n % a, a
     return sign if n == 1 else 0
 \end{verbatim}
+\end{minipage}
 
 \begin{proposition}[Correctness and termination]
+\label{prop:jacobi-correct}
 The function returns $\qrsym{a_0}{n_0}$ for every integer $a_0$
 and every positive odd $n_0$.
 \end{proposition}
@@ -136,7 +140,8 @@ Throughout the computation maintain
  \qquad \gcd(a,n)=\gcd(a_0,n_0).
 \]
 Reduction preserves both statements. Removing a $2$ preserves the
-gcd because $n$ is odd, and the supplement gives the stated sign
+gcd because $n$ is odd, and the supplement for $2$ in
+Theorem~\ref{thm:jacobi-reciprocity} gives the stated sign
 update. Reciprocity, followed by reduction, gives the simultaneous
 assignment; the swapping rule is valid even for noncoprime inputs.
 
@@ -157,36 +162,67 @@ remainder is the old denominator minus that numerator, hence less
 than half. Thus the number of reciprocity rounds is at most a fixed constant
 times $\log n_0$ for sufficiently large $n_0$. This is what the
 notation $O(\log n_0)$ means here.
+Exercise~\ref{chap:reciprocity}.\ref{ex:jacobi-rounds} makes the
+constant explicit: there are fewer than $2\log_2n_0+1$ rounds.
 Each uses ordinary arithmetic on integers no larger than $n_0$
 after the initial reduction. This gives polynomial time in the
 input bit length; it does not assume that factoring is easy.
 
-\subsection*{A trace with composite intermediate denominators}
+\subsection*{Two complete traces}
 
 Here is the entire computation of $\qrsym{1001}{9907}$.
 Every row represents the original symbol as
-$s\qrsym an$; the last row uses $\qrsym01=1$.
-
-\begin{center}
-\small
-\begin{tabular}{r r r l}
+$s\qrsym an$; the last row uses $\qrsym01=1$. The last column shows
+the residues that decide each sign: modulo $4$ for a swap, modulo $8$
+for a removed $2$.
+\par\nopagebreak\medskip
+{\centering\small
+\begin{tabular}{r r r l l}
 \toprule
-$s$ & $a$ & $n$ & Operation just performed\\
+$s$ & $a$ & $n$ & Operation just performed & Sign rule\\
 \midrule
-$+1$&1001&9907&Start\\
-$+1$&898&1001&Swap; $9907\bmod1001=898$\\
-$+1$&449&1001&Remove $2$; $1001\congr1\pmod8$\\
-$+1$&103&449&Swap and reduce\\
-$+1$&37&103&Swap and reduce\\
-$+1$&29&37&Swap and reduce\\
-$+1$&8&29&Swap and reduce\\
-$-1$&1&29&Remove $2^3$; $29\congr5\pmod8$\\
-$-1$&0&1&Swap and reduce; stop\\
+$+1$&1001&9907&Start&\\
+$+1$&898&1001&Swap; $9907\bmod1001=898$&$1001\congr1$, $9907\congr3\pmod4$: keep\\
+$+1$&449&1001&Remove $2$&$1001\congr1\pmod8$: keep\\
+$+1$&103&449&Swap; $1001\bmod449=103$&$449\congr1$, $1001\congr1\pmod4$: keep\\
+$+1$&37&103&Swap; $449\bmod103=37$&$103\congr3$, $449\congr1\pmod4$: keep\\
+$+1$&29&37&Swap; $103\bmod37=29$&$37\congr1$, $103\congr3\pmod4$: keep\\
+$+1$&8&29&Swap; $37\bmod29=8$&$29\congr1$, $37\congr1\pmod4$: keep\\
+$-1$&1&29&Remove $2^3$&$29\congr5\pmod8$: flip three times\\
+$-1$&0&1&Swap; $29\bmod1=0$; stop&$1\congr1$, $29\congr1\pmod4$: keep\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular}\par}
+\medskip
 Thus $\qrsym{1001}{9907}=-1$. We never factored $1001$, $9907$,
-or any intermediate integer. For noncoprime inputs the same routine
+or any intermediate integer. The denominator $1001=7\cdot11\cdot13$
+is composite, and the routine neither knows nor cares.
+
+The second trace has more to show. Three of its denominators are
+composite, namely $363=3\cdot11^2$, $289=17^2$ and $15$, and both
+kinds of sign change occur.
+\par\nopagebreak\medskip
+{\centering\small
+\begin{tabular}{r r r l l}
+\toprule
+$s$ & $a$ & $n$ & Operation just performed & Sign rule\\
+\midrule
+$+1$&363&9001&Start&\\
+$+1$&289&363&Swap; $9001\bmod363=289$&$363\congr3$, $9001\congr1\pmod4$: keep\\
+$+1$&74&289&Swap; $363\bmod289=74$&$289\congr1$, $363\congr3\pmod4$: keep\\
+$+1$&37&289&Remove $2$&$289\congr1\pmod8$: keep\\
+$+1$&30&37&Swap; $289\bmod37=30$&$37\congr1$, $289\congr1\pmod4$: keep\\
+$-1$&15&37&Remove $2$&$37\congr5\pmod8$: flip\\
+$-1$&7&15&Swap; $37\bmod15=7$&$15\congr3$, $37\congr1\pmod4$: keep\\
+$+1$&1&7&Swap; $15\bmod7=1$&$7\congr3$, $15\congr3\pmod4$: flip\\
+$+1$&0&1&Swap; $7\bmod1=0$; stop&$1\congr1$, $7\congr3\pmod4$: keep\\
+\bottomrule
+\end{tabular}\par}
+\medskip
+Thus $\qrsym{363}{9001}=1$. Here $9001$ is prime, so $363$ is a
+square modulo $9001$. Indeed $4106^2\congr363\pmod{9001}$, but the
+symbol does not tell us that square root.
+
+For noncoprime inputs the same routine
 detects zero: $\qrsym6{15}=\qrsym2{15}\qrsym3{15}$ reaches
 $(a,n)=(0,3)$ and returns $0$. Negative numerators are handled by
 the initial remainder; for example $\qrsym{-17}{101}=1$.
@@ -214,6 +250,7 @@ If $341$ were prime, Euler's criterion would require the halfway power
 to agree with the symbol. The two calculations disagree. This is one
 round of the Solovay--Strassen test in Section~\ref{sec:solovay-strassen}.
 
+\medskip
 \href{https://numbertheoryintro.dimensionreducers.ai/07_quadratic_reciprocity.ipynb}{Notebook~7,
 \emph{Quadratic reciprocity and Jacobi symbols}}, supplies
 the function above, the three CRT grids, floor counts, permutation

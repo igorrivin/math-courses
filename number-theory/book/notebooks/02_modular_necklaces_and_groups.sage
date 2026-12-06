@@ -2,8 +2,8 @@
 # # Lab 2: Extended gcd, Chinese remainders, and periodicity
 #
 # Follow Chapter 4 through inverses, CRT, Lagrange interpolation, and
-# reversible Fibonacci pairs. Then extend Fermat's necklace argument to
-# Euler using prime powers and CRT. The final two sections belong to the extension-field
+# reversible Fibonacci pairs. In Chapter 6, extend Fermat's necklace argument
+# to Euler's theorem using prime powers and CRT. The final two sections belong to the extension-field
 # appendix; stop before them until you have learned that arithmetic.
 #
 # All cells use exact arithmetic and run in order in either SageMath or
@@ -132,7 +132,7 @@ for i, e in enumerate(selectors):
             assert (e * f) % N == 0
 
 # %% [markdown]
-# **Task.** Reconstruct the example with moduli 7, 8, 9 in Chapter 4.
+# **Task.** Solve Exercise 4.5 by constructing the CRT selectors for moduli 7, 8, and 9.
 # Explain the selector identities without relying on this finite check.
 # For noncoprime moduli, solve $x=2$ modulo 6 and $x=5$ modulo 9 by putting
 # $x=2+6t$; explain why the uniqueness modulus is 18.
@@ -413,7 +413,7 @@ assert all(pow(int(a), 2, 8) == 1 for a in units_mod(8))  # phi need not be leas
 assert totient_from_factors(9) != totient_from_factors(3) ** 2  # Coprimality matters.
 
 # %% [markdown]
-# **Synthesis after Chapter 6.** Compare necklace orbits plus CRT,
+# **Synthesis after Chapter 8.** Compare necklace orbits plus CRT,
 # multiplication as a permutation of the units, and Lagrange's theorem
 # as proofs of Euler. Name the set, operation, and cancellable factor
 # where appropriate. In the prime field, Fermat immediately gives
@@ -429,7 +429,7 @@ assert totient_from_factors(9) != totient_from_factors(3) ** 2  # Coprimality ma
 # %% [markdown]
 # ## 6. Optional later work: compute in an extension first
 #
-# Read Appendix D after Chapters 4–7. The squares modulo 7 are 0, 1, 2, 4,
+# Read Appendix D after Chapters 4, 6, 8, and 9. The squares modulo 7 are 0, 1, 2, 4,
 # so introduce $s^2=5$ and represent $a+bs$ by the pair `(a,b)`.
 # Multiply by distributing and reducing $s^2$ to 5. A nonzero element has
 # inverse $(a-bs)/(a^2-5b^2)$; extended gcd inverts that denominator.

@@ -1,0 +1,10 @@
+% Print edition of Patterns, Proofs, and Primes.
+%
+%   latexmk -pdf print.tex
+%
+% The whole book lives in main.tex. This file only selects the edition:
+% two-sided pages with a binding margin, white stock, a typeset title page in
+% place of the cover image, and no link colours. The text block is the same as
+% in the web edition, so page numbers agree between print.pdf and main.pdf.
+\def\edition{print}
+\input{main}

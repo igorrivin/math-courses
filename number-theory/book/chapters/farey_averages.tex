@@ -1,6 +1,14 @@
-\subsection*{An aside on integrating with reduced fractions}
+\subsection*{Optional aside: integrating with reduced fractions}
 \phantomsection\label{aside:farey-averages}
 \index{Farey fractions!averaging a function}\index{Mobius function@Möbius function!Farey fractions}
+
+\emph{This aside is optional, and it is the one place in the chapter
+that uses calculus.} It assumes the integral $\int_0^1f(t)\,dt$ as the
+area under a graph. Its last two parts also use limits and Taylor's
+theorem. The first part, up to the boxed identity
+\eqref{eq:farey-cosine}, needs only M\"obius inversion and the cosine.
+To skip the aside, go straight to the
+\hyperref[sec:primitive-necklaces]{return to necklaces} that follows it.
 
 Suppose we have a function $f$ on $[0,1]$ and would like to estimate
 the area under its graph. One familiar recipe is to evaluate $f$ at the
@@ -67,6 +75,8 @@ dictionary for \eqref{eq:farey-cosine}.\index{prime number theorem!Farey average
 \end{aligned}
 \]
 In the second line both estimates are required for every $\epsilon>0$.
+This $\epsilon$ is a small positive number. It has nothing to do with
+the convolution identity $\varepsilon$.
 Here $o(1/N)$ means that even after we multiply the error by $N$ it
 tends to zero. The $O_\epsilon$ estimate allows a constant depending
 on $\epsilon$. In the prime number theorem, $\pi(x)$ counts the primes
@@ -74,13 +84,14 @@ up to $x$, and $\pi(x)\sim x/\log x$ means the ratio tends to one.
 Section~\ref{sec:euler-product} defined $\zeta(s)$ for real $s>1$.
 Riemann extended it to complex $s\ne1$. Its zeros in the strip
 $0<\operatorname{Re}s<1$ are called \emph{nontrivial}. His hypothesis
-puts them all on the middle line $\operatorname{Re}s=1/2$. Chapter~8
+puts them all on the middle line $\operatorname{Re}s=1/2$.
+Section~\ref{sec:zeta-prime-distribution}
 returns to the connection between this function and primes.
 
 \textbf{What if we change the function?}
 There is a short way to see why the ordinary average works. Center
 $f$ by putting $g=f-I(f)$, and write $U_m(g)=\sum_{a=1}^m g(a/m)$
-for the sum on the full grid. Group by exact denominator as above,
+for the sum on the full grid. Sort by exact denominator as above,
 invert, and collect terms with the same grid size $m$. This gives
 \[
  L_N\bigl(A_N(f)-I(f)\bigr)

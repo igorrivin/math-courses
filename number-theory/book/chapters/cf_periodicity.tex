@@ -4,7 +4,9 @@
 The matrix language answers a question that the nested notation conceals:
 what kind of number can a repeating continued fraction represent?
 Throughout this discussion the continued fractions are \emph{simple}:
-$a_0\in\Z$ and $a_n\ge1$ for $n\ge1$.
+$a_0\in\Z$ and $a_n\ge1$ for $n\ge1$. Two letters need care. With an
+argument, $D(a)$ is always a digit matrix. Alone, $D$ is the integer
+under a square root.
 
 \begin{definition}
 An infinite continued fraction is \emph{eventually periodic} if its digits
@@ -21,16 +23,56 @@ we do not call those eventually periodic here.
 
 \begin{definition}
 A \emph{quadratic irrational}\index{quadratic irrational} (or quadratic surd) is an irrational real
-root of a quadratic polynomial with integer coefficients. Its other root
-is its \emph{conjugate}, written $x'$. Equivalently,
+root of a quadratic polynomial with integer coefficients. By the
+quadratic formula, such a number can be written
 \[
- x=u+v\sqrt D,\qquad x'=u-v\sqrt D
- \quad (u,v\in\Q,\ v\ne0),
+ x=u+v\sqrt D\qquad (u,v\in\Q,\ v\ne0),
 \]
-where $D$ is a positive nonsquare integer. Replacing $\sqrt D$ by
-$-\sqrt D$ respects addition, multiplication, and division by nonzero
-numbers. In particular, $(T_M(x))'=T_M(x')$ for rational $M$.
+where $D$ is a positive integer that is not a perfect square. Its
+\emph{conjugate}\index{conjugate!of a quadratic irrational} is
+\[
+ x'=u-v\sqrt D,
+\]
+the other root of the same polynomial.
 \end{definition}
+
+Conversely, every number $u+v\sqrt D$ of this shape is a quadratic
+irrational. It is irrational because $\sqrt D$ is
+(Proposition~\ref{prop:sqrt-irrational}), and it is a root of
+$X^2-2uX+(u^2-Dv^2)$; clear denominators to get integer coefficients.
+The conjugate does not depend on how $x$ is written. Indeed $x$
+satisfies only one equation $X^2+rX+s=0$ with rational $r,s$, since the
+difference of two such equations would be a linear equation with
+rational coefficients, forcing $x$ to be rational. The conjugate is the
+other root of that equation.
+
+\begin{lemma}[Conjugation respects arithmetic]\label{lem:conjugation}
+Fix $D$, and let $z,w$ be numbers of the form $u+v\sqrt D$ with $u,v$
+rational, where $v=0$ is allowed and a rational number is its own
+conjugate. Then $z+w$, $zw$, and $z/w$ for $w\ne0$ have the same form,
+and
+\[
+ (z+w)'=z'+w',\qquad (zw)'=z'w',\qquad (z/w)'=z'/w'.
+\]
+Consequently $(T_M(x))'=T_M(x')$ for every quadratic irrational $x$ and
+every invertible rational matrix $M$.
+\end{lemma}
+\begin{proof}
+The coefficients $u,v$ are determined by the number, because $\sqrt D$
+is irrational. So conjugation is well defined. The rule for sums is
+clear. For products, let $z=u+v\sqrt D$ and $w=r+s\sqrt D$. Then
+\[
+ zw=(ur+Dvs)+(us+vr)\sqrt D,\qquad
+ z'w'=(ur+Dvs)-(us+vr)\sqrt D.
+\]
+In particular $ww'=r^2-Ds^2$ is rational. It is not zero unless
+$r=s=0$, again because $\sqrt D$ is irrational. So for $w\ne0$ the
+number $1/w=w'/(ww')$ has the required form, and applying the product
+rule to $w\cdot(1/w)=1$ gives $(1/w)'=1/w'$. Finally $T_M(x)$ is a
+quotient of two expressions built from $x$ and rational numbers by
+addition and multiplication. Its denominator is not zero, because $x$ is
+irrational.
+\end{proof}
 
 \begin{lemma}[A nontrivial fixed point is quadratic]
 \label{lem:mobius-fixed-point}
@@ -64,9 +106,16 @@ A real number has an eventually periodic simple continued fraction if and
 only if it is a quadratic irrational.
 \end{theorem}
 
+That a periodic continued fraction is a quadratic irrational was known
+to Euler. The converse is the hard part, and it is Lagrange's theorem
+of 1770. We prove the easy direction now and the converse in
+Section~\ref{sec:quadratic-finite-states}.
+
 \begin{proof}[Proof that periodicity implies a quadratic equation]
-First let $x=[\overline{b_0,\ldots,b_{\ell-1}}]$. Removing one complete
-period leaves the same infinite tail, so
+First let $x=[\overline{b_0,\ldots,b_{\ell-1}}]$. The tail that
+remains after one complete period is named by the same digits, so it
+is $x$ again (Proposition~\ref{prop:infinite-cf}(iii)). Thus
+$x=[b_0;\ldots,b_{\ell-1},x]$, that is,
 \[
  x=T_N(x),\qquad
  N=D(b_0)\cdots D(b_{\ell-1})
@@ -77,13 +126,8 @@ $\det N=(-1)^\ell$. The fixed-point equation is
 \[
  Cx^2+(D_0-A)x-B=0.
 \]
-The alternating-convergent argument also applies to an infinite
-positive digit sequence: it gives a limit and an error at most
-$1/(q_kq_{k+1})$. That limit cannot be rational. Indeed, the
-convergents are in lowest terms and $q_k\to\infty$, so they are
-eventually distinct from any fixed rational $p/q$. Their distance
-from $p/q$ is then at least $1/(q q_k)$, contradicting the error
-bound once $q_{k+1}>q$. Thus $x$ is quadratic.
+By Proposition~\ref{prop:infinite-cf}(ii), $x$ is irrational. Thus $x$
+is a quadratic irrational.
 
 Now allow a prefix:
 \[
@@ -163,12 +207,20 @@ Conjugating the recurrence gives
 Consequently, once $x_n'<0$ with $n\ge1$, the next conjugate belongs to
 $(-1,0)$. Every later complete quotient is reduced too.
 
-Why must a negative conjugate appear? Invert the matrix for the first
-$n$ digits and then conjugate. For $n\ge2$ this gives
+Why must a negative conjugate appear? Solve \eqref{eq:cf-exact-tail}
+for the tail:
+\[
+ x=\frac{p_{n-1}x_n+p_{n-2}}{q_{n-1}x_n+q_{n-2}}
+ \qquad\text{gives}\qquad
+ x_n=-\frac{q_{n-2}x-p_{n-2}}{q_{n-1}x-p_{n-1}}.
+\]
+Now conjugate both sides, using Lemma~\ref{lem:conjugation}. For
+$n\ge2$,
 \[
  x_n'=-\frac{q_{n-2}x'-p_{n-2}}{q_{n-1}x'-p_{n-1}}.
 \]
-The convergents $p_k/q_k$ tend to $x$, and $x'\ne x$. Hence, for all
+The convergents $p_k/q_k$ tend to $x$
+(Proposition~\ref{prop:infinite-cf}), and $x'\ne x$. Hence, for all
 sufficiently large $k$, the numbers
 $x'-p_k/q_k$ have the same sign as $x'-x$.
 The numerator and denominator in the displayed ratio therefore have
@@ -250,6 +302,30 @@ The initial state is not reduced. The next two are reduced and form a
 cycle, giving $\sqrt3=[1;\overline{1,2}]$.
 \end{example}
 
+\begin{example}[A start outside the box]\label{eg:nonreduced-start}
+Let $x=(1+\sqrt2)/3$. The obvious guess $D=2$, $(P_0,Q_0)=(1,3)$ fails
+the divisibility test, since $3$ does not divide $2-1^2$. Step~2 says
+what to do instead. The number $x$ is a root of $9x^2-6x-1=0$, so
+$D=36+36=72$ and $(P_0,Q_0)=(6,18)$. Indeed
+$(6+\sqrt{72})/18=(1+\sqrt2)/3$, and $18$ divides $72-6^2$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$n$ & $P_n$ & $Q_n$ & $x_n$ & $a_n$ & $x_n'$ & reduced?\\
+\midrule
+$0$ & $6$ & $18$ & $0.8047$ & $0$ & $-0.1381$ & no\\
+$1$ & $-6$ & $2$ & $1.2426$ & $1$ & $-7.2426$ & no\\
+$2$ & $8$ & $4$ & $4.1213$ & $4$ & $-0.1213$ & yes\\
+$3$ & $8$ & $2$ & $8.2426$ & $8$ & $-0.2426$ & yes\\
+$4$ & $8$ & $4$ & $4.1213$ & $4$ & $-0.1213$ & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+The state enters the box at the second step and then cycles, so
+$(1+\sqrt2)/3=[0;1,\overline{4,8}]$. On the way $P_1$ is negative, and
+$D=72$ is not squarefree. Neither matters to the recurrence.
+\end{example}
+
 \section{Galois: when repetition starts immediately}
 \label{sec:galois}
 
@@ -269,7 +345,8 @@ periodic if and only if $x$ is reduced:
 Suppose first that $x$ is purely periodic with period length $\ell$.
 The fixed-point argument shows that it is quadratic, and Step 1 above
 shows that all sufficiently late complete quotients are reduced.
-But $x_{k\ell}=x_0=x$ for every $k$. Taking $k$ large proves that
+But $x_{k\ell}=x_0=x$ for every $k$, by
+Proposition~\ref{prop:infinite-cf}(iii). Taking $k$ large proves that
 $x$ itself is reduced.
 
 Conversely, suppose $x$ is reduced. All its complete quotients remain
@@ -298,9 +375,12 @@ first step, proving pure periodicity.
 \begin{bigidea}
 Finitely many states give \emph{eventual} periodicity.
 Recovering the previous reduced state removes the possible initial
-segment and gives \emph{pure} periodicity. These are different steps.
-For instance, the finite map $0\mapsto1$, $1\mapsto1$ has an initial
-segment when started at $0$; finiteness alone does not exclude one.
+segment and gives \emph{pure} periodicity. These are different steps,
+the same two as in Section~\ref{sec:base-b-periodicity}. Long division
+of $1/8$ in base $10$ has finitely many remainders and still begins
+with a segment that never returns, because multiplication by $10$
+cannot be undone modulo $8$. Finiteness alone does not exclude an
+initial segment.
 \end{bigidea}
 
 \begin{historicalnote}{Évariste Galois}{1811--1832}
@@ -347,15 +427,18 @@ If $x=[\overline{b_0,\ldots,b_{\ell-1}}]$, then
 \end{corollary}
 \begin{proof}
 Each $D(b_i)$ is symmetric, so reversing the digits transposes their
-product $N=\begin{psmallmatrix}A&B\\C&D_0\end{psmallmatrix}$.
-Its fixed-point equation is $Cx^2+(D_0-A)x-B=0$. Substituting
-$x'=-1/z$ gives
+product $N=\begin{psmallmatrix}A&B\\C&D_0\end{psmallmatrix}$, by the
+rule $(AB)^T=B^TA^T$ of Appendix~\ref{app:matrices}.
+The fixed-point equation of $N$ is $Cx^2+(D_0-A)x-B=0$, and $x'$ is its
+other root. Substituting $x'=-1/z$ gives
 \[
  Bz^2+(D_0-A)z-C=0,
 \]
-which is the fixed-point equation for $N^T$. Since $B,C>0$, this
-quadratic has exactly one positive root. Both $-1/x'$ and the
-reversed periodic continued fraction are that root.
+which is the fixed-point equation for $N^T$. Since $B,C>0$, the product
+of its two roots is negative, so exactly one root is positive. The
+reversed periodic continued fraction is a positive fixed point of
+$T_{N^T}$, so it is that root. So is $-1/x'$, because $x'<0$ by
+Theorem~\ref{thm:galois}.
 \end{proof}
 
 \begin{checkpoint}[title={Three names, three different conclusions}]
@@ -365,6 +448,6 @@ be a convergent.
 continued fractions are exactly the quadratic irrationals.
 \quad\textbf{Galois}: among them, pure periodicity means exactly
 $x>1$ and $-1<x'<0$.
-The first direction of Lagrange is the fixed-point calculation;
+The easy direction of Lagrange's theorem is the fixed-point calculation;
 Galois's additional content is the precise conjugate criterion.
 \end{checkpoint}

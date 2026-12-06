@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Primality, certificates, and factoring
 #
-# Companion to Chapter 11 of *Patterns, Proofs, and Primes*.
+# Companion to Chapter 12 of *Patterns, Proofs, and Primes*.
 # Run from the first cell in SageMath or standard Python 3.8 or later.
 # These small teaching implementations distinguish a failed search,
 # a probable prime, a proof of primality, and a proper factor.
@@ -34,7 +34,7 @@ def trial_prime(n):
 
 
 def jacobi(a, n):
-    """Chapter 10's factoring-free descent."""
+    """Chapter 11's factoring-free descent."""
     a, n = int(a), int(n)
     if n <= 0 or n % 2 == 0:
         raise ValueError("n must be a positive odd integer")

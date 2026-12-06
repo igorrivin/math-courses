@@ -24,13 +24,16 @@ since no subset has such a size.
 The counting meaning proves integrality without asking the fraction to look integral. It also makes identities visible.
 
 \begin{proposition}[Pascal and symmetry]
-For $n\ge0$ symmetry holds, and for $n\ge1$ so does Pascal's recurrence:
+\label{prop:pascal}\index{Pascal's triangle!recurrence}
+Let $k$ be any integer. For $n\ge0$ symmetry holds, and for $n\ge1$ so
+does Pascal's recurrence:
 \[
 \binom nk=\binom n{n-k},\qquad
 \binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}.
 \]
 \end{proposition}
 
+\begin{proof}
 A committee and the people left outside it determine each other.
 Taking the complement therefore pairs each $k$-subset with an
 $(n-k)$-subset. That proves the symmetry.
@@ -42,7 +45,9 @@ without Ada needs two of those four people, giving six possibilities.
 The cases are disjoint and exhaust the ten committees. In the triangle,
 the entries $4$ and $6$ immediately above $10$ record those very two
 counts. With $n$ people and a committee of size $k$, the same split
-gives $\binom{n-1}{k-1}$ and $\binom{n-1}{k}$.
+gives $\binom{n-1}{k-1}$ and $\binom{n-1}{k}$. For $k<0$ or $k>n$ every
+term in both identities is zero by convention.
+\end{proof}
 
 \begin{center}
 \begin{tikzpicture}[x=.92cm,y=.70cm]
@@ -66,31 +71,67 @@ gives $\binom{n-1}{k-1}$ and $\binom{n-1}{k}$.
 \section{The binomial theorem by counting choices}
 
 \begin{theorem}[Binomial theorem]\index{binomial theorem}
+\label{thm:binomial}
+For every integer $n\ge0$, and for numbers or polynomial variables
+$x,y$,
 \[
 (x+y)^n=\sum_{k=0}^n\binom nk x^{n-k}y^k.
 \]
 \end{theorem}
 
+\begin{proof}
 When multiplying out $(x+y)^n$, pick one term from each of the
 $n$ factors. To produce $x^{n-k}y^k$ we must choose $y$ in exactly
 $k$ positions. Every such choice produces the same monomial with
 coefficient one, so collecting terms gives the stated coefficient.
+For $n=0$ both sides are $1$.
+\end{proof}
+
 For example, the three choices $yxx$, $xyx$, $xxy$ explain the $3$
 in front of $x^2y$ when $n=3$. Setting $x=y=1$ shows that the
 coefficients in row $n$ sum to $2^n$.
 
 \begin{proposition}[Vandermonde]
+\label{prop:vandermonde}\index{Vandermonde's identity}
 For nonnegative integers $r,s,n$,
 \[
 \sum_k\binom rk\binom s{n-k}=\binom{r+s}{n}.
 \]
+The sum runs over all integers $k$; only $0\le k\le n$ can contribute.
 \end{proposition}
 
-Count $n$-person committees from two groups: either all at once, or according to how many come from the first group.
+\begin{proof}
+Count the $n$-person committees drawn from two disjoint pools of $r$
+and $s$ people. Counting all at once gives the right side. Counting
+according to the number $k$ taken from the first pool gives the left
+side.
+\end{proof}
+
+For $r=s=2$ and $n=2$ this reads $1\cdot1+2\cdot2+1\cdot1=6=\binom42$.
 
 \section{Prime rows}
 
-\begin{theorem}
+Row $5$ of the triangle is $1,5,10,10,5,1$, and row $7$ is
+$1,7,21,35,35,21,7,1$. Every interior entry is a multiple of the row
+number. One identity explains it.
+
+\begin{lemma}[Absorption]
+\label{lem:absorption}\index{binomial coefficients!absorption identity}
+For integers $1\le k\le n$,
+\[
+k\binom nk=n\binom{n-1}{k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides equal $\dfrac{n!}{(k-1)!\,(n-k)!}$. On the left, cancel $k$
+against $k!=k\cdot(k-1)!$. On the right, use $n\cdot(n-1)!=n!$.
+\end{proof}
+
+For example, $2\binom52=20=5\binom41$.
+
+\begin{theorem}[Prime rows]
+\label{thm:prime-rows}
 If $p$ is prime and $1\le k\le p-1$, then
 \[
 p\divides\binom pk.
@@ -98,13 +139,17 @@ p\divides\binom pk.
 \end{theorem}
 
 \begin{proof}
-The identity $k\binom pk=p\binom{p-1}{k-1}$ shows $p$ divides $k\binom pk$. Since $p\ndivides k$, Euclid's lemma gives $p\divides\binom pk$.
+By Lemma~\ref{lem:absorption} with $n=p$, the prime $p$ divides
+$k\binom pk$. Since $1\le k\le p-1$, $p\ndivides k$, and Euclid's lemma
+(Lemma~\ref{lem:euclid}) gives $p\divides\binom pk$.
 \end{proof}
 
 Thus the $p$th row of Pascal's triangle becomes $1,0,\dots,0,1$ modulo $p$, which again yields
 \[
-(x+y)^p\congr x^p+y^p\pmod p.
+(x+y)^p\congr x^p+y^p\pmod p
 \]
+for all integers $x,y$. Primality matters: $\binom42=6$ is not divisible
+by $4$, and $(1+1)^4=16\not\congr2\pmod4$.
 
 \subsection*{A polynomial identity, not only a statement about values}
 \label{sec:prime-binomial-identity}
@@ -142,45 +187,103 @@ characteristic polynomial. That is where the term
 \section{Measuring divisibility one prime at a time}\index{valuation $v_p$}
 
 \begin{definition}
-For nonzero integer $m$, $v_p(m)$ is the exponent of $p$ in its prime factorization. Thus $v_2(40)=3$.
+Let $p$ be a prime. For a nonzero integer $m$, the \emph{$p$-adic
+valuation} $v_p(m)$\index{valuation $v_p$!definition} is the exponent of
+$p$ in the prime factorization of $\abs m$. Equivalently, it is the
+largest $e\ge0$ with $p^e\divides m$. Thus $v_2(40)=3$ and $v_3(40)=0$.
 \end{definition}
 
-Valuations turn multiplication into addition:
+Valuations turn multiplication into addition. For nonzero integers
+$a,b$,
 \[
 v_p(ab)=v_p(a)+v_p(b),\qquad
-v_p\!\left(\frac ab\right)=v_p(a)-v_p(b)
+v_p\!\left(\frac ab\right)=v_p(a)-v_p(b),
 \]
-when the quotient is an integer.
+the second when the quotient is an integer.
 
 \begin{theorem}[Legendre]\index{Legendre's factorial formula}\index{Legendre, Adrien-Marie!factorial valuation}
+\label{thm:legendre-factorial}
+For a prime $p$ and an integer $n\ge0$,
 \[
 v_p(n!)=\floor{\frac np}+\floor{\frac n{p^2}}+\floor{\frac n{p^3}}+\cdots.
 \]
+The sum is finite: its terms are zero as soon as $p^j>n$.
 \end{theorem}
 
 \begin{proof}
-Among $1,\dots,n$, exactly $\floor{n/p}$ contribute at least one $p$; $\floor{n/p^2}$ contribute one additional $p$; and so on.
+Since valuations add, $v_p(n!)=v_p(1)+v_p(2)+\cdots+v_p(n)$. Count this
+total in layers. The number $v_p(m)$ is the number of exponents $j\ge1$
+with $p^j\divides m$. So layer $j$ receives one unit from each multiple
+of $p^j$ among $1,\dots,n$, and there are $\floor{n/p^j}$ of those.
+Adding the layers gives the formula.
 \end{proof}
 
-Consequently,
+\begin{example}[The power of $2$ in $10!$]
+\label{ex:legendre-ten}
+Among $1,\ldots,10$ only the even numbers contribute.
 \[
-v_p\binom nk=\sum_{j\ge1}\left(\floor{\frac n{p^j}}-\floor{\frac k{p^j}}-\floor{\frac{n-k}{p^j}}\right).
+\begin{array}{c|ccccc|c}
+m&2&4&6&8&10&\text{total}\\\hline
+\text{multiple of }2&1&1&1&1&1&5\\
+\text{multiple of }4&&1&&1&&2\\
+\text{multiple of }8&&&&1&&1\\\hline
+v_2(m)&1&2&1&3&1&8
+\end{array}
 \]
-Why should a difference of floors know about a carry? Cut the
-base-$p$ addition just before the $p^j$ column. The blocks to the right
-are the remainders $r=k\bmod p^j$ and $s=(n-k)\bmod p^j$.
-The pieces to the left have already been counted by the two subtracted
-floors. The difference that remains is $\floor{(r+s)/p^j}$.
-Because $0\le r,s<p^j$, this is either zero or one. It is one exactly
-when the right-hand blocks together send a carry \emph{into} column
-$p^j$. This reasoning includes carries propagated through several columns.
+Adding by columns gives $v_2(10!)$ directly. Adding by rows gives
+Legendre's sum $\floor{10/2}+\floor{10/4}+\floor{10/8}=5+2+1=8$.
+Indeed $10!=3628800=2^8\cdot14175$.
+\end{example}
+
+Now let $0\le k\le n$. Apply Theorem~\ref{thm:legendre-factorial} to
+each factorial in
+$\binom nk=n!/(k!\,(n-k)!)$:
+\begin{equation}\label{eq:binomial-valuation}
+v_p\binom nk=\sum_{j\ge1}\left(\floor{\frac n{p^j}}-\floor{\frac k{p^j}}-\floor{\frac{n-k}{p^j}}\right).
+\end{equation}
+Why should a difference of floors know about a carry? The next theorem
+says that each carry contributes exactly one factor of the prime. Its
+proof reads the floors as blocks of digits.
 
 \begin{theorem}[Kummer's carry rule]\index{Kummer's carry rule}
+\label{thm:kummer}
+Let $p$ be a prime and $0\le k\le n$. Then
 $v_p\binom nk$ equals the number of carries when $k$ and $n-k$ are added in base $p$.
 \end{theorem}
 
-Summing the indicator over $j\ge1$ counts each receiving column once.
-This proves the rule. In particular, $\binom nk$ is not divisible by $p$ precisely when subtracting $k$ from $n$ in base $p$ needs no borrowing.
+\begin{proof}
+Fix $j\ge1$ and cut the base-$p$ addition just before the $p^j$ column.
+The blocks to the right are the remainders $r=k\bmod p^j$ and
+$s=(n-k)\bmod p^j$. Write $k=p^ja+r$ and $n-k=p^jb+s$. Then
+$n=p^j(a+b)+(r+s)$, so
+\[
+\floor{\frac n{p^j}}=a+b+\floor{\frac{r+s}{p^j}}
+=\floor{\frac k{p^j}}+\floor{\frac{n-k}{p^j}}+\floor{\frac{r+s}{p^j}}.
+\]
+The $j$th term of \eqref{eq:binomial-valuation} is therefore
+$\floor{(r+s)/p^j}$.
+Because $0\le r,s<p^j$, this is either zero or one. It is one exactly
+when the right-hand blocks together send a carry \emph{into} column
+$p^j$. This reasoning includes carries propagated through several columns.
+Summing over $j\ge1$ counts each receiving column once.
+\end{proof}
+
+\begin{corollary}[No carries, no factor of $p$]
+\label{cor:kummer-digits}
+Let $p$ be a prime and $0\le k\le n$, with base-$p$ digits $n_i$ and
+$k_i$. Then $p\ndivides\binom nk$ exactly when $k_i\le n_i$ for every
+$i$.
+\end{corollary}
+
+\begin{proof}
+By Kummer's rule, $p\ndivides\binom nk$ exactly when adding $k$ and
+$n-k$ in base $p$ produces no carry. If there is no carry, each digit of
+$n$ is the sum of the two digits above it, so $k_i\le n_i$. Conversely,
+if $k_i\le n_i$ for every $i$, then the digits $n_i-k_i$ spell $n-k$,
+and adding them to the digits of $k$ produces no carry.
+\end{proof}
+
+Said differently, $\binom nk$ is not divisible by $p$ precisely when subtracting $k$ from $n$ in base $p$ needs no borrowing.
 
 \begin{example}
 To find $v_2\binom{10}{3}$, add $3=0011_2$ and $7=0111_2$:
@@ -188,25 +291,78 @@ To find $v_2\binom{10}{3}$, add $3=0011_2$ and $7=0111_2$:
 \begin{array}{r}0011\\+0111\\\hline1010\end{array}
 \]
 There are three carries, so $v_2\binom{10}{3}=3$. Indeed, $\binom{10}{3}=120=2^3\cdot15$.
+In digits, $10=1010_2$ and $3=0011_2$: the last digit of $3$ exceeds
+that of $10$, as Corollary~\ref{cor:kummer-digits} predicts for an even
+entry.
 \end{example}
 
-\begin{labbox}
-Color entry $\binom nk$ when it is nonzero modulo $2$, then modulo $3$. Zoom out. The self-similar patterns are the visual shadow of base-$p$ digits and lead to Lucas's theorem.
+Kummer's rule says when $\binom nk$ is divisible by $p$. When it is not,
+the digits even give its residue.
+
+\begin{theorem}[Lucas]
+\label{thm:lucas-binomial}\index{Lucas's theorem on binomial coefficients}
+Let $p$ be a prime and let $n,k\ge0$ be integers. Write them in base
+$p$ as $n=\sum_{i=0}^rn_ip^i$ and $k=\sum_{i=0}^rk_ip^i$, with digits
+$0\le n_i,k_i\le p-1$ and leading zeros allowed. Then
+\[
+\binom nk\congr\prod_{i=0}^r\binom{n_i}{k_i}\pmod p.
+\]
+\end{theorem}
+
+\begin{proof}
+Work in $\F_p[X]$. Putting $Y=1$ in the identity $(X+Y)^p=X^p+Y^p$ gives
+$(1+X)^p=1+X^p$. Substituting $X^p$ for $X$ and repeating gives
+$(1+X)^{p^i}=1+X^{p^i}$ for every $i\ge0$. Therefore
+\[
+(1+X)^n=\prod_{i=0}^r\bigl((1+X)^{p^i}\bigr)^{n_i}
+=\prod_{i=0}^r\bigl(1+X^{p^i}\bigr)^{n_i}
+=\prod_{i=0}^r\ \sum_{j_i=0}^{n_i}\binom{n_i}{j_i}X^{j_ip^i}.
+\]
+Compare the coefficients of $X^k$. On the left it is $\binom nk$,
+reduced modulo $p$. On the right, a term of the expanded product
+chooses one $j_i$ with $0\le j_i\le n_i$ from each factor and has
+exponent $\sum_ij_ip^i$. All these $j_i$ are at most $p-1$, so they are
+base-$p$ digits. Base-$p$ expansions are unique, so the exponent is $k$
+only for the choice $j_i=k_i$. That choice is available exactly when
+$k_i\le n_i$ for every $i$, and it has coefficient
+$\prod_i\binom{n_i}{k_i}$. Otherwise the coefficient of $X^k$ is $0$,
+and so is the product, because $\binom{n_i}{k_i}=0$ when $k_i>n_i$.
+\end{proof}
+
+\begin{example}
+\label{ex:lucas-seventeen}
+Take $p=7$, $n=17=23_7$ and $k=8=11_7$. Lucas gives
+$\binom{17}{8}\congr\binom21\binom31=6\pmod7$. Indeed
+$\binom{17}{8}=24310=7\cdot3472+6$. With $p=3$, $n=10=101_3$ and
+$k=3=010_3$, the middle factor is $\binom01=0$, so $3$ divides
+$\binom{10}{3}=120$.
+\end{example}
+
+\begin{labbox}[breakable=false]
+Color entry $\binom nk$ when it is nonzero modulo $2$, then modulo $3$. Zoom out. The self-similar patterns are the visual shadow of base-$p$ digits: by Lucas's theorem, the first $p^2$ rows are built from scaled copies of the first $p$ rows.
 \end{labbox}
 
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
   \item Prove $\sum_k\binom nk=2^n$ and $\sum_k(-1)^k\binom nk=0$ for $n>0$. \exlevel{Fluency}
   \item Compute $v_2(100!)$, $v_5(100!)$, and the number of trailing zeros of $100!$. \exlevel{Fluency}
   \item For $1\le k\le n$, give a counting proof of $k\binom nk=n\binom{n-1}{k-1}$. \exlevel{Reasoning}
   \item Use Vandermonde's identity to prove $\sum_k\binom nk^2=\binom{2n}{n}$. \exlevel{Reasoning}
   \item Which positive rows of Pascal's triangle have only even interior entries? Use Kummer's rule. Discuss row zero separately. \exlevel{Reasoning}
-  \item For a fixed prime $p$, explore the first $p^2$ rows of Pascal's triangle modulo $p$. State a digit-based conjecture for when $\binom nk\not\congr0\pmod p$. \exlevel{Exploration}
+  \item Write out rows $0$ to $8$ of Pascal's triangle modulo $3$. Check the zero entries against Corollary~\ref{cor:kummer-digits}. Then use Theorem~\ref{thm:lucas-binomial} to explain how the nine rows are built from copies of rows $0$ to $2$. \exlevel{Exploration}
   \item Prove that $\operatorname{lcm}(1,2,\dots,2n)$ is divisible by $\binom{2n}{n}$ by comparing $p$-adic valuations. \exlevel{Bridge}
   \item Compare the polynomials $X^p$ and $X$ over $\F_p$. Explain why
   they give the same function on $\F_p$ but are different polynomials.
   Why does the coefficient proof, rather than equality of these
-  functions, justify substituting extension-field elements into
-  $(X+Y)^p=X^p+Y^p$? \exlevel{Reasoning}
+  functions, justify substituting elements of a larger field containing
+  $\F_p$ into $(X+Y)^p=X^p+Y^p$? \exlevel{Reasoning}
+  \item\label{ex:binomial-kummer} Use Kummer's rule to compute
+  $v_3\binom{50}{17}$ and $v_5\binom{100}{36}$. Check the first answer
+  with Legendre's formula. \exlevel{Fluency}
+  \item\label{ex:binomial-lucas} Use Lucas's theorem to compute
+  $\binom{100}{50}$ modulo $7$. Then let $n$ have base-$p$ digits $n_i$.
+  Show that exactly $\prod_i(n_i+1)$ entries of row $n$ of Pascal's
+  triangle are not divisible by $p$. How many entries of row $100$ are
+  odd? \exlevel{Reasoning}
 \end{enumerate}
 \end{exercisebox}

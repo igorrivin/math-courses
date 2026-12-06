@@ -48,7 +48,7 @@ Symbol & Everyday meaning & Astronomical name and approximate value \\
 $E$ & time for Earth to make one Sun-centered lap
 & Earth's \emph{sidereal period}: $365.256$ days \\
 $V$ & time for Venus to make one Sun-centered lap
-& Venus's \emph{sidereal period}: $224.7$ days \\
+& Venus's \emph{sidereal period}: $224.701$ days \\
 $S$ & time between successive inferior conjunctions
 & Venus's \emph{synodic period}: $583.92$ days \\
 \bottomrule
@@ -57,10 +57,11 @@ $S$ & time between successive inferior conjunctions
 
 ``Sidereal'' means that a full lap is measured relative to the distant stars.
 The \emph{synodic period} is the waiting time until the same kind of
-alignment occurs again.\footnote{For the modern mean values, see NASA,
-\href{https://eclipse.gsfc.nasa.gov/OH/transit12.html}{\emph{2012 Transit of
-Venus}} and \href{https://history.arc.nasa.gov/hist_pdfs/nasa_sp461.pdf}{NASA
-SP--461, \emph{Pioneer Venus}}.  The real orbits are neither perfectly circular
+alignment occurs again.\footnote{The three values are those of NASA's
+\href{https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html}{\emph{Venus
+Fact Sheet}}, which lists the sidereal periods of Venus and Earth as
+$224.701$ and $365.256$ days and the synodic period of Venus as
+$583.92$ days.  The real orbits are neither perfectly circular
 nor perfectly uniform; rounded mean periods are all we need here.}
 
 \section{The overtaking clock}\index{synodic period}
@@ -97,11 +98,12 @@ None of these counts is exact for the physical planets.  Their usefulness is
 that $13/8$ is an excellent approximation with a tiny denominator.
 
 \begin{checkpoint}[title={Why the golden ratio appears}]
+\index{golden ratio}
 The positive fixed point of the overtaking map $T(r)=1/(r-1)$ satisfies
 \[
   r=\frac1{r-1},\qquad r^2-r-1=0,
 \]
-so it is $\varphi=(1+\sqrt5)/2$.  More generally, for $n\ge2$,
+so it is the golden ratio $(1+\sqrt5)/2$.  More generally, for $n\ge2$,
 \[
   T\!\left(\frac{F_{n+1}}{F_n}\right)
   =\frac{F_n}{F_{n-1}}.
@@ -110,7 +112,7 @@ The calculation of one lapping time walks backward through consecutive
 Fibonacci ratios.
 \end{checkpoint}
 
-\section{Why five alignments draw a star}
+\section{Why five alignments draw a star}\index{Venus!pentagram of alignments}
 
 During one alignment-to-alignment interval, Earth travels about
 $S/E\approx8/5$ laps.  One complete lap returns to the same direction, so only
@@ -153,7 +155,7 @@ exactly.  The planetary star is only approximate: because $13/8$ is not the
 exact period ratio, the alignment points drift and the whole pattern slowly
 turns over repeated eight-year cycles.\footnote{The European Southern
 Observatory's educational note
-\href{https://www.eso.org/public/outreach/eduoff/vt-2004/Education/edu1app5.html}{\emph{The
+\href{https://web.archive.org/web/20260612020205/https://www.eso.org/public/outreach/eduoff/vt-2004/Education/edu1app5.html}{\emph{The
 Pentagram of Venus}} illustrates the five alignments and the small miss after
 eight years.}
 
@@ -173,10 +175,45 @@ Consequently
   \qquad
   \frac85=[1;1,1,2]=[1;1,1,1,1].
 \]
-These are consecutive convergents of
-$\varphi=[1;\overline1]$.  The orbit ratio $13/8$, the difference $5$, the
+These are consecutive convergents of the golden ratio
+$(1+\sqrt5)/2=[1;\overline1]$.  The orbit ratio $13/8$, the difference $5$, the
 step $3/5$, and the pentagram are not independent coincidences: they are
 different consequences of one good rational approximation.
+
+\subsection*{Why Venus picks \texorpdfstring{$13/8$}{13/8}}
+Many fractions lie near $1.6255$. What singles out $13/8$? Run the
+Euclidean algorithm on the measured periods themselves, written in
+thousandths of a day:
+\[
+\begin{aligned}
+  365256&=1\cdot224701+140555, & 224701&=1\cdot140555+84146,\\
+  140555&=1\cdot84146+56409,   &  84146&=1\cdot56409+27737,\\
+   56409&=2\cdot27737+935,     &  27737&=29\cdot935+622.
+\end{aligned}
+\]
+The quotients give
+\[
+  \frac EV=[1;1,1,1,2,29,\dots],
+\]
+with convergents $1,\ 2,\ 3/2,\ 5/3,\ 13/8,\ 382/235$. So $13/8$ is the
+convergent that comes just before a large partial quotient. That is
+what makes it unusually accurate. By
+Theorem~\ref{thm:convergent-approximation},
+\[
+  \abs{\frac EV-\frac{13}8}<\frac1{8\cdot235}\approx0.00053,
+\]
+and the actual difference is $0.00052$. In days, eight Earth laps take
+$2922.05$ days and thirteen Venus laps take $2921.11$ days. They
+differ by less than a day in eight years. The second half of the same
+theorem says more: no cycle of fewer than $235$ Earth laps brings the
+two runners closer to a simultaneous return.
+
+How far can the digits be trusted? The periods are rounded to three
+decimals. Within that rounding the quotient $29$ could also be $30$,
+and the quotients after it are not determined at all. The beginning
+$[1;1,1,1,2]$ and the large quotient after it are safe. Since
+$S/E=1/(r-1)$, deleting the first digit gives $S/E=[1;1,1,2,29,\dots]$,
+and $8/5$ is its convergent before the large quotient.
 
 \section{The Dresden Codex: an exact calendar model}\index{Dresden Codex}
 
@@ -185,12 +222,12 @@ approximations.  The Maya Venus Table in the Dresden Codex instead uses chosen
 whole-day counts for calendrical bookkeeping.  In particular:
 \begin{itemize}
   \item $584$ days is the table's rounded alignment-to-alignment Venus cycle;
-  \item $365$ days is one \emph{Haab}, the Maya solar-year calendar; and
+  \item $365$ days is one \emph{Haab'}, the Maya solar-year calendar; and
   \item $260$ days is one Tzolk'in, a repeating named-day cycle.
 \end{itemize}
 
 Five pages of the table present one $584$-day Venus cycle apiece.  The five
-cycles make an eight-Haab block because
+cycles make an eight-Haab' block because
 \begin{equation}
   5\cdot584=8\cdot365=2920.                         \label{eq:dresden-block}
 \end{equation}
@@ -234,7 +271,7 @@ identity \eqref{eq:dresden-long} describes its integer framework, not a
 perfectly uniform planet.
 
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
   \item In your own words, distinguish a planet's Sun-centered lap time from
   the waiting time between successive inferior conjunctions of Venus.
   Which are $E$, $V$,
@@ -256,12 +293,22 @@ perfectly uniform planet.
   multiplier in \eqref{eq:dresden-long}. \exlevel{Fluency}
 
   \item For $n\ge2$, prove $T(F_{n+1}/F_n)=F_n/F_{n-1}$.  Show that the positive fixed point
-  of $T$ is $\varphi$, and connect this with $[1;\overline1]$.
+  of $T$ is the golden ratio $(1+\sqrt5)/2$, and connect this with $[1;\overline1]$.
   \exlevel{Reasoning}
 
   \item Using $583.92$ days as the modern mean alignment cycle, compare the
   elapsed time for $5$, $65$, and $650$ cycles with the nominal $584$-day
-  count.  Which error is negligible for a sketch but serious for a long
-  calendar? \exlevel{Exploration}
+  count.  At which of these horizons is the accumulated error negligible
+  for a sketch of the star? At which would a calendar that names the
+  day of an alignment need a correction? \exlevel{Exploration}
+
+  \item\label{ex:venus-synodic-cf} Run the Euclidean algorithm on
+  $583920$ and $365256$, the periods $S$ and $E$ in thousandths of a
+  day, until a large quotient appears. Write down the continued
+  fraction of $S/E$ that far and its convergents. Use
+  Theorem~\ref{thm:convergent-approximation} to bound
+  $\abs{S/E-8/5}$, and compare the bound with the true difference. By
+  what fraction of a turn does the fifth alignment miss the starting
+  direction? \exlevel{Reasoning}
 \end{enumerate}
 \end{exercisebox}

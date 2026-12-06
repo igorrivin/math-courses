@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Quadratic reciprocity and Jacobi symbols
 #
-# Companion to Chapter 10 and the Solovay–Strassen test in Chapter 11 of
+# Companion to Chapter 11 and the Solovay–Strassen test in Chapter 12 of
 # *Patterns, Proofs, and Primes*. Begin with the symbol and square tables.
 # The grid, lattice, and Gauss-sum experiments can be read independently.
 # The final experiment uses the same symbol to test an unknown integer.
@@ -268,7 +268,7 @@ assert [solovay_strassen(n, rounds=4) for n in (-7, 0, 1, 2, 3, 28, 29)] == [
 # The witness 2 settles 341. For 561 the base 2 passes, and the base 5
 # exposes it. Exactly $80/560=1/7$ of the bases pass for this particular
 # composite. Two independent uniform draws both pass with probability
-# $1/49$. The theorem in Section 11.3 gives the universal upper bound
+# $1/49$. The theorem in Section 12.3 gives the universal upper bound
 # $2^{-k}$ for $k$ such rounds on any fixed odd composite.
 # Try `solovay_strassen(561, rounds=1)` several times, then compare with
 # replaying `solovay_strassen_round(561, 2)` several times.

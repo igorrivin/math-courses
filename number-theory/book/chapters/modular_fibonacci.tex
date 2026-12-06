@@ -16,11 +16,12 @@ But finiteness alone only gives eventual periodicity. Here we can do better:
 Every step has a unique predecessor, using only subtraction.
 
 We will write $\pi(m)$ for the least period of the Fibonacci sequence
-modulo $m$. Here the argument is the modulus of a recurrence. Chapter~8
+modulo $m$. Here the argument is the modulus of a recurrence.
+Chapter~\ref{chap:chebyshev}
 uses the same traditional letter for a different function, the count of
 primes up to a given bound.
 
-\begin{theorem}[Fibonacci periodicity from the starting pair]
+\begin{theorem}[Fibonacci periodicity from the starting pair]\label{thm:fibonacci-periodicity}
 For every $m\ge2$, the Fibonacci sequence modulo $m$ is periodic from
 the start. Its least period $\pi(m)$ is the smallest positive $t$ for which
 \[
@@ -53,7 +54,7 @@ Although $F_4\congr0$, its successor is $2$, not $1$.
 Looking only for a repeated Fibonacci value would give the wrong answer.
 \end{example}
 
-\begin{proposition}[CRT combines periods]
+\begin{proposition}[CRT combines periods]\label{prop:fibonacci-crt}
 If $\gcd(m,n)=1$, then
 \[
  \pi(mn)=\operatorname{lcm}(\pi(m),\pi(n)).
@@ -87,9 +88,10 @@ prime or composite. The estimate $\pi(m)\le m^2-1$ is an upper bound;
 it does not assert that $\pi(m)$ divides $m^2-1$.
 For example, direct iteration gives $\pi(5)=20$, and $20\ndivides24$.
 
-A structural computation uses the roots of $X^2-X-1$.
-Their $\sqrt5$ exists in $\F_p$ for $p=11$, but not for $p=7$.
+A structural computation uses the roots of $X^2-X-1$. The quadratic
+formula asks for a square root of $5$. One exists in $\F_p$ for $p=11$,
+where $4^2=16\congr5$, but not for $p=7$.
 Appendix~\ref{app:finite-fields} first builds arithmetic in an extension
 field, then uses Frobenius and multiplicative orders to compute exact
-periods. Those tools belong to a later unit; pair iteration and CRT
+periods. Those tools come later; pair iteration and CRT
 require only the arithmetic developed here.

@@ -10,7 +10,7 @@ operation with private information for inversion. Bitcoin's proof
 of work is a public hash search with cheap verification. Bitcoin does
 not use RSA for this puzzle. The previous lecture supplies modular
 exponentiation and the distinction between testing and factoring.
-Sources throughout: course book, Chapter 12, and Notebook 9.
+Sources throughout: course book, Chapter 13, and Notebook 9.
 }
 
 \teachslide{Public keys and private information}{2}{
@@ -30,7 +30,7 @@ We first prove the raw algebra, then explain why a complete secure
 scheme needs structured randomized encoding. Avoid using the phrase
 ``anyone can encrypt, therefore only Alice can decrypt'' as though
 the second statement followed just from correctness. The security
-question is separate. Book 12.1.
+question is separate. Book 13.1.
 }
 
 \teachslide{Messages are represented by residues}{2}{
@@ -55,7 +55,7 @@ multiple of the modulus. The interval $0\le m<n$ chooses one
 representative of each residue class. Do not suggest encrypting a
 long file one alphabet character at a time: the later dictionary
 example shows why predictable small messages are a problem.
-Book 12.1--12.2; RFC 8017 distinguishes representatives from
+Book 13.1--13.2; RFC 8017 distinguishes representatives from
 message encoding and complete schemes.
 }
 
@@ -83,7 +83,7 @@ $15\cdot3120=46800$. A key maker can test chosen candidate primes
 without solving the later problem of factoring their product.
 The tiny key is for arithmetic illustration. These slides do not
 recommend it, raw RSA, or our teaching implementation for security.
-Book 12.1. Slides 10--11 supply the smaller key modulo $55$ for a
+Book 13.1. Slides 10--11 supply the smaller key modulo $55$ for a
 complete hand calculation.
 }
 
@@ -106,7 +106,7 @@ requirement; it is not enough for the exponent merely to be smaller
 than the totient. The key maker knows the totient because they chose
 the two primes. Everyone knows the Euclidean algorithm, but someone
 given only the public key does not automatically know the modulus
-$3120$ in which this inverse is computed. Book 12.1; extended gcd in Chapter 4.
+$3120$ in which this inverse is computed. Book 13.1; extended gcd in Chapter 4.
 }
 
 \teachslide{Finding the private exponent: substitution}{2}{
@@ -131,7 +131,7 @@ modular inverses are residue classes. Replacing $-367$ by $2753$
 changes its product with seventeen by $17\cdot3120$, preserving the
 congruence. Check $17\cdot2753=46801=1+15\cdot3120$.
 This turns the formerly supplied Bezout identity into a calculation
-students can reproduce. Book 12.1.
+students can reproduce. Book 13.1.
 }
 
 \teachslide{Which inverse are we computing?}{2}{
@@ -156,7 +156,7 @@ The two moduli are different as well: $\varphi(n)$ for choosing $d$,
 and $n$ for encrypting and decrypting. A nonunit ciphertext may not
 have a multiplicative inverse modulo $n$, but RSA decryption can
 still work on it. The later message $m=61$ makes that distinction
-concrete. Book 12.1.
+concrete. Book 13.1.
 }
 
 \teachslide{Encrypting $65$}{3}{
@@ -187,7 +187,7 @@ out every repeated square or the decryption chain. The next slide
 explains two reductions; slides 10--11 give a smaller round trip.
 The proof on slide 12 and nonunit activity on slides 15--16 explain
 why decryption always works. Notebook 9 checks all $3233$ residues.
-Book 12.1.
+Book 13.1.
 }
 
 \teachslide{The reductions behind the power table}{2}{
@@ -211,7 +211,7 @@ which binary powers to multiply. The modular squaring table itself
 could be reused for other exponents. The large exponent does not
 require seventeen successive multiplications, much less construction
 of the full ordinary integer $65^{17}$. Tie this calculation to the
-$7^{13}\bmod55$ example in the first lecture. Book 12.1 and Notebook 9.
+$7^{13}\bmod55$ example in the first lecture. Book 13.1 and Notebook 9.
 }
 
 \teachslide{Try a smaller RSA key}{3}{
@@ -232,7 +232,7 @@ ciphertext can be a smaller-looking integer than the plaintext;
 size comparisons are irrelevant to the modular map.
 The answer is on the following slide. This example will return in
 the dictionary and multiplicative-modification demonstrations.
-It is intentionally far too small for security. Book 12.1.
+It is intentionally far too small for security. Book 13.1.
 }
 
 \teachslide{The smaller key and its round trip}{3}{
@@ -258,7 +258,7 @@ without a computer. Explain that this verifies one message only;
 the following proof is needed for every possible residue.
 The key also works on the nonunit message five, whose ciphertext
 is fifteen. Keep that fact for discussion after the nonunit proof.
-Book 12.1.
+Book 13.1.
 }
 
 \teachslide{The prime-modulus argument}{4}{
@@ -284,7 +284,7 @@ $ed-1$, and identify where Fermat needs $p\nmid m$.
 The displayed argument so far covers messages coprime to $pq$.
 The nonunit case on slides 15--16 is still needed for the general proof.
 CRT will still be the final step once all residue cases are handled.
-Book 12.1.
+Book 13.1.
 }
 
 \teachslide{Decrypt the example in each prime field}{2}{
@@ -312,7 +312,7 @@ Make the distinction between reducing the ciphertext modulo a prime
 and reducing the exponent modulo one less than that prime.
 This is the numerical form of the proof and the starting point for
 CRT-based RSA decryption. The next slide reconstructs the message
-explicitly, using the CRT method students already know. Book 12.1.
+explicitly, using the CRT method students already know. Book 13.1.
 }
 
 \teachslide{Reconstructing $65$ by CRT}{2}{
@@ -336,7 +336,7 @@ parameterization, and the other determines the parameter.
 If $t=1+53u$, then $m=65+3233u$, proving uniqueness as a residue
 class modulo the product. The division by eight is legal because
 the second modulus is the prime 53 and eight is nonzero there.
-Books 4 and 12.1.
+Book Sections 4.4 and 13.1.
 }
 
 \teachslide{Try it: the message $m=61$}{2}{
@@ -355,7 +355,7 @@ needed. The purpose is to distinguish the hypotheses of Euler's
 theorem from the actual validity of the RSA identity. Students often
 mistakenly think a nonunit message invalidates the construction.
 The next slide supplies the general case and the numeric ciphertext.
-Book 12.1.
+Book 13.1.
 }
 
 \teachslide{RSA works for nonunits too}{2}{
@@ -376,7 +376,7 @@ both residues modulo $61$ are zero; and Fermat applies modulo $53$
 because $61\equiv8\ne0$. The same case split works for any integer
 message and both prime moduli, including zero. Distinctness of the
 primes is what lets CRT combine these congruences modulo their product.
-This completes the correctness proof. Book 12.1.
+This completes the correctness proof. Book 13.1.
 }
 
 \teachslide{The nonunit message in both coordinates}{2}{
@@ -404,7 +404,7 @@ the message or invoke Euler's theorem: every positive power of
 zero is zero. The message $m=0$ uses the zero case twice.
 The important requirement for this elementary proof is a product
 of distinct primes, so CRT joins the two field calculations.
-Book 12.1.
+Book 13.1.
 }
 
 \teachslide{Why raw RSA needs more structure}{4}{
@@ -430,7 +430,7 @@ $2790\cdot2^{17}\bmod3233=3017$ without the private key.
 Decryption returns $2\cdot65=130$ by the correctness theorem.
 Mention randomized structured encoding such as RSAES-OAEP rather
 than suggesting that a raw modular power is a complete protocol.
-Book 12.2; \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017}.
+Book 13.2; \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017}.
 }
 
 \teachslide{A public dictionary attack}{2}{
@@ -457,7 +457,7 @@ known dictionary, anyone can encrypt each candidate and compare.
 Our labels and integer codes are a toy encoding, not a proposal
 for a real message format. Randomized, specified encodings address
 this deterministic-equality problem as part of a complete scheme.
-Book 12.2 and Exercise 5; RFC 8017.
+Book 13.2 and Exercise 5; RFC 8017.
 }
 
 \teachslide{Changing a ciphertext without decrypting it}{2}{
@@ -482,7 +482,7 @@ $m$. We show $m=7$ so the class can verify the effect.
 For the larger course key the same operation was $2790\mapsto3017$,
 with decrypted message $130$. This is the algebraic malleability
 of raw RSA; it is separate from guessing a small dictionary.
-Book 12.2 and Exercise 4.
+Book 13.2 and Exercise 4.
 }
 
 \teachslide{Encoding is part of the encryption scheme}{2}{
@@ -508,7 +508,7 @@ property of the complete construction and its assumptions.
 We do not develop OAEP or PSS here, and neither fits our tiny
 classroom moduli with real hash lengths. Use this page to explain
 why the raw algebra is the beginning of a cryptographic scheme.
-Book 12.2; \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017}.
+Book 13.2; \href{https://www.rfc-editor.org/rfc/rfc8017}{RFC 8017}.
 }
 
 \teachslide{Encryption, signatures, and work}{2}{
@@ -532,7 +532,7 @@ under the public key. RFC 8017 distinguishes RSAES-OAEP and RSASSA-PSS.
 Bitcoin's signature and mining mechanisms are also distinct; neither
 is RSA. BIP 340 specifies a Schnorr signature scheme over secp256k1.
 No details of the signature curve or security proof are required here.
-Book 12.2 and 12.7;
+Book 13.2 and 13.7;
 \href{https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki}{BIP 340}.
 }
 
@@ -555,7 +555,7 @@ of spending rules, not an automatic guarantee that every other
 transaction condition is satisfied. Bitcoin uses elliptic-curve
 signature schemes, including the Schnorr construction in BIP 340,
 rather than RSA. Mining is a separate public hash problem that
-does not require a private decryption key. Book 12.7 and BIP 340.
+does not require a private decryption key. Book 13.7 and BIP 340.
 }
 
 \teachslide{A hash puzzle}{3}{
@@ -579,7 +579,7 @@ inputs, whose outputs we model as independent uniform $256$-bit values.
 That model is not a theorem making a deterministic function random.
 The displayed double hash is Bitcoin's construction; the exact input
 format and byte-order convention matter for a real verification.
-Book 12.3--12.4 and the
+Book 13.3--13.4 and the
 \href{https://developer.bitcoin.org/reference/block_chain.html}{block-header reference}.
 }
 
@@ -608,7 +608,7 @@ we show prefixes and make no target comparison from them.
 Do not describe SHA-256 as drawing a fresh random output on each
 evaluation. The independent-output approximation concerns distinct
 inputs. Identical inputs always produce identical outputs.
-Book 12.3; the hash construction is computed directly in standard Python.
+Book 13.3; the hash construction is computed directly in standard Python.
 }
 
 \teachslide{A four-bit model of a target}{2}{
@@ -634,7 +634,7 @@ need to be an exact power-of-two boundary: target two accepts
 three outputs, not a set described by a fixed number of initial
 zero bits. The four-bit model is for counting only and is not a
 cryptographic hash function or a Bitcoin parameter choice.
-Book 12.5 and Exercises 6--7.
+Book 13.5 and Exercises 6--7.
 }
 
 \teachslide{Bitcoin's $80$-byte header}{2}{
@@ -663,7 +663,7 @@ serialization and hash fields have their specified internal order.
 The final digest is compared as a little-endian integer; conventional
 display reverses its bytes. Leave the details for the genesis example
 and optional serialization slide. Proof of work is only one part of
-validating a block. Book 12.4 and the block-header reference.
+validating a block. Book 13.4 and the block-header reference.
 }
 
 \teachslide{How the Merkle root summarizes transactions}{2}{
@@ -689,7 +689,7 @@ transactions are valid. For an odd number of items Bitcoin duplicates
 the last hash at the relevant level; the four-item example avoids
 that extra case. Bitcoin's transaction IDs have their specified
 serialization and byte order; witness data has additional commitment
-rules, which we do not develop. Book 12.4 and the block-header reference.
+rules, which we do not develop. Book 13.4 and the block-header reference.
 }
 
 \teachslide{Why changing an old block affects later ones}{2}{
@@ -715,7 +715,7 @@ the replacement propagates forward. A previously successful nonce
 is no longer known to work for a modified header; sometimes it
 may still work by chance, but its proof of work must be checked
 again and fresh searching is generally necessary. History is
-expensive to replace, not logically immutable. Book 12.7 and
+expensive to replace, not logically immutable. Book 13.7 and
 Nakamoto's whitepaper, Sections 3--4.
 }
 
@@ -741,7 +741,7 @@ The target must be the one required at this chain position.
 Bitcoin mainnet targets ten-minute average spacing and adjusts at
 $2016$-block intervals using elapsed time, with adjustment bounds.
 It does not promise regular ten-minute arrivals. No live mining or
-current difficulty figure is needed. Book 12.4; Bitcoin Core
+current difficulty figure is needed. Book 13.4; Bitcoin Core
 \href{https://github.com/bitcoin/bitcoin/blob/master/src/pow.cpp}{target rules}
 and \href{https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp}{mainnet parameters}.
 }
@@ -770,7 +770,7 @@ and search headers with that new root. A timestamp may also be
 varied within the rules. All candidates must retain valid transaction
 structure and the target required by their chain position. The
 table omits implementation optimizations; it explains where fresh
-inputs come from. Book 12.4 and Bitcoin's block-header reference.
+inputs come from. Book 13.4 and Bitcoin's block-header reference.
 }
 
 \teachslide{The probability of success}{4}{
@@ -796,7 +796,7 @@ The geometric series then gives the mean. If probability is unfamiliar,
 state the indicator explanation orally and spend the time on interpreting
 the result. Everything after the model statement is a mathematical
 deduction; uniformity and independence of real distinct-input hashes
-remain modeling assumptions. Book 12.5.
+remain modeling assumptions. Book 13.5.
 }
 
 \teachslide{The waiting-time distribution in a small model}{2}{
@@ -824,7 +824,7 @@ $37/64$, leaving $27/64$ for all later successes. This checks that
 the tail and mass formulas are describing the same convention.
 Independence and an unchanged success probability are essential;
 neither follows merely from the output having a fixed length.
-Book 12.5.
+Book 13.5.
 }
 
 \teachslide{Another derivation of the mean}{1}{
@@ -850,7 +850,7 @@ $\theta>0$ and avoids a circular use of an unknown finite expectation.
 Use this shorter first-step equation to reinforce the intuition.
 There is no contradiction between mean four and a nontrivial
 chance of needing more than four. The mean is neither a maximum
-nor a promised completion time. Book 12.5.
+nor a promised completion time. Book 13.5.
 }
 
 \teachslide{Try it: twelve initial zero bits}{2}{
@@ -869,7 +869,7 @@ Students should recognize a factor of two for each additional fixed
 bit. Avoid revealing the factor sixteen until they have considered
 the four-bit increase. The next page supplies the probability of
 success by the mean, reinforcing the distinction between an
-expectation and a deadline. Book 12.5.
+expectation and a deadline. Book 13.5.
 }
 
 \teachslide{An expectation is not a deadline}{1}{
@@ -890,7 +890,7 @@ one half. The true Bitcoin target need not be a power-of-two boundary;
 leading zeros are a visualization of the numerical threshold.
 The following quantile slide computes the $95\%$ budget, $12270$
 trials, for this toy puzzle. The small demo uses an explicitly
-non-Bitcoin input format and is bounded. Book 12.5.
+non-Bitcoin input format and is bounded. Book 13.5.
 }
 
 \teachslide{Hash rate turns trials into time}{2}{
@@ -915,7 +915,7 @@ by the rate. The elementary formula concerns a fixed target and
 fixed stream of candidates; real miners face competing blocks,
 changing candidates, and network delays. Bitcoin's ten-minute
 target is a network average, not a deadline or a guarantee for
-an individual miner. Book 12.4--12.5.
+an individual miner. Book 13.4--13.5.
 }
 
 \teachslide{A $95\%$ search budget}{2}{
@@ -940,7 +940,7 @@ $12270$, while the mean is $4096$.
 Repeated evaluation of one unchanged candidate is not an independent
 trial experiment; it either succeeds immediately or never succeeds.
 In the bounded notebook search, preserve budget failures when reporting
-results, rather than discarding them from an average. Book 12 Exercise 8.
+results, rather than discarding them from an average. Book 13 Exercise 8.
 }
 
 \teachslide{Verify a historical Bitcoin header}{3}{
@@ -968,7 +968,7 @@ current mining difficulty. Notebook 9 checks the length, exact hash,
 and inequality using only the Python standard library.
 For a live demonstration, run the preloaded genesis cell; the printed
 output on this slide is the fallback. No mining or network call is
-needed. Book 12.6; Bitcoin Core's genesis constants in chainparams.cpp.
+needed. Book 13.6; Bitcoin Core's genesis constants in chainparams.cpp.
 }
 
 \teachslide{Decoding the genesis target}{2}{
@@ -995,7 +995,7 @@ number of attempts used to produce the genesis block, and the
 nonce value does not reveal that count. A general compact-target
 decoder must also handle sign, zero, overflow, and contextual
 limits; this worked positive example is not that full validator.
-Book 12.6; Bitcoin's block-header reference and Core target rules.
+Book 13.6; Bitcoin's block-header reference and Core target rules.
 }
 
 \teachslide{Accumulated work and valid chains}{3}{
@@ -1021,7 +1021,7 @@ not logically impossible, because replacement headers need their
 own work and appropriate predecessor links.
 Nodes also validate spending authorization, double-spending rules,
 and contextual target requirements; more work does not waive those
-checks. Book 12.7; Bitcoin Core's
+checks. Book 13.7; Bitcoin Core's
 \href{https://github.com/bitcoin/bitcoin/blob/master/src/chain.cpp}{chain-work calculation}
 and \href{https://bitcoin.org/bitcoin.pdf}{Nakamoto's whitepaper}.
 }
@@ -1051,7 +1051,7 @@ targets; the contextual adjustment rules constrain which target
 sequences can occur. Its purpose is to explain why counting
 blocks and summing work are different operations when targets
 differ. The common prefix cancels when comparing two branches.
-Book 12.7; Bitcoin Core's chain-work calculation.
+Book 13.7; Bitcoin Core's chain-work calculation.
 }
 
 \teachslide{Validation comes before the work comparison}{2}{
@@ -1076,7 +1076,7 @@ incorrect difficulty target into a valid block. Nodes independently
 check the rules before using work to choose among admissible
 histories. A signature and a successful hash solve different
 verification problems, which is why the lecture introduced them
-separately. Book 12.7; Bitcoin's block-chain reference.
+separately. Book 13.7; Bitcoin's block-chain reference.
 }
 
 \teachslide{Exit questions}{3}{
@@ -1087,6 +1087,8 @@ separately. Book 12.7; Bitcoin's block-chain reference.
 3. Why is the success probability $(T+1)/2^{256}$ rather than $T/2^{256}$?
 \spacer
 4. Does a valid hash authorize an otherwise invalid transaction?
+\spacer
+Try Exercises 1, 4, 6, and 10 in Chapter 13.
 }{
 Answers: (1) the zero-residue case modulo $p$, followed by the
 corresponding case modulo $q$ and CRT; (2) no, it is a double-SHA-256
@@ -1094,7 +1096,7 @@ threshold search; (3) zero is accepted, so there are $T+1$ values;
 (4) no, transaction validity and authorization are separate checks.
 Ask each student to write one sentence contrasting the RSA private
 inverse with the public proof-of-work puzzle.
-Assign Book 12 Exercises 1, 4, 6, and 10. Exercise 9 and Notebook 9
+Assign Book 13 Exercises 1, 4, 6, and 10. Exercise 9 and Notebook 9
 offer an optional exact historical verification. The expanded main sequence
 ends here; three optional pages follow. The route guide gives a shorter selection.
 }
@@ -1123,7 +1125,7 @@ parameters, not a recommendation to engineer unusually small private
 exponents. For a completely hand-computable alternative key take
 $p=11$, $q=17$, $e=7$, $d=23$ modulo $\varphi(n)=160$:
 $42\mapsto15\mapsto42$ and $11\mapsto88\mapsto11$.
-Book 12.1 and Exercises 1--2.
+Book 13.1 and Exercises 1--2.
 }
 
 \backupslide{Knowing the totient reveals the factors}{
@@ -1149,7 +1151,7 @@ primes. It explains why publishing $\varphi(n)$ along with this
 modulus would expose the factorization. Keep it separate from the
 broader and unproved claim that every inversion of the RSA function
 must yield the factors. The quadratic formula here succeeds because
-we are given the additional information $\varphi(n)$. Book 12 Exercise 3.
+we are given the additional information $\varphi(n)$. Book 13 Exercise 3.
 }
 
 \backupslide{The exact genesis serialization}{
@@ -1174,7 +1176,7 @@ the fields. Notebook 9 uses \texttt{struct.pack} to build the integer
 fields and verifies the final bytes against the known header.
 This example is not a full general-purpose compact-target validator:
 consensus code also rejects invalid target encodings, enforces limits,
-and checks the target required by the chain context. Book 12.6;
+and checks the target required by the chain context. Book 13.6;
 Bitcoin block-header reference and Core genesis construction.
 }
 

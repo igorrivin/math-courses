@@ -2,7 +2,7 @@
 # # Lab 5: Pell equations, palindromes, and the Cattle of the Sun
 #
 # Use the **SageMath kernel**, starting at the top. This lab accompanies
-# Chapter 3, §§3.10–3.11. It is self-contained; Lab 4 supplies the
+# Chapter 5, §§5.5–5.6. It is self-contained; Lab 4 supplies the
 # Lagrange–Galois background. We compute the complete herd with exact
 # arithmetic, but display only its size and its first and last digits.
 # Run the matching script with `sage 05_pell_and_archimedes.sage`.

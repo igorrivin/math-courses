@@ -2,7 +2,7 @@
 \label{chap:capstone}
 \chaptertag{Choose a thread, extend it, and explain it}
 
-The capstone is not a miniature research paper. It is a carefully explained mathematical journey: a motivating question, small examples, one substantial proof, and a clear account of how course ideas connect.
+The capstone is not a miniature research paper. It is a carefully explained mathematical journey: a motivating question, small examples, one substantial proof, and a clear account of how ideas from several chapters connect. The projects can be used as the final assignment of a course, and they are also written for a reader working alone.
 
 \newenvironment{capstoneproject}{%
   \par\addvspace{\medskipamount}\noindent
@@ -11,31 +11,103 @@ The capstone is not a miniature research paper. It is a carefully explained math
 
 \section{Project menu}
 
-Choose one project. Projects A--D develop familiar course threads;
+Choose one project. Projects A--D develop threads from
+Chapters~\ref{chap:periodic}, \ref{chap:mobius},
+\ref{chap:binomial} and \ref{chap:chebyshev}, in that order.
 Projects E--N introduce further applications, history, and theory.
-Each of the new options has a required core and an optional extension.
-The core should fit the four-to-six page exposition described below;
-an extension is an opportunity to go further after completing it.
-For Projects A--D, the main tools already appear in Chapters~3, 5,
-7 and 8, respectively. For Project L, read Chapter~10 and run Notebook~7
-first. For Project E, Chapter~12 supplies a worked RSA calculation
-that you can use as a model for one of your own.
+Every project has a required core and an optional extension.
+The core should fit the four-to-six page exposition described in
+Section~\ref{sec:capstone-deliverables}. An extension is an
+opportunity to go further after completing it.
+
+\textbf{Which chapters a project needs.} Ten of the projects use
+nothing later than Chapter~\ref{chap:chebyshev}, apart from the
+appendices named in their preparation notes. Four lean on
+Chapters~\ref{chap:reciprocity}--\ref{chap:cryptography}. Project E
+starts from the account of RSA in Chapter~\ref{chap:cryptography} and
+from the factoring methods of Chapter~\ref{chap:primality}. Project J
+starts from Fermat's test in Chapter~\ref{chap:primality}. Project L
+starts from Chapter~\ref{chap:reciprocity}, and Project K quotes one
+fact from it. A course that stops at Chapter~\ref{chap:chebyshev} can
+assign any of the other ten.
 
 Preparation notes identify useful background, including material that
 can be learned as part of the project. Programming is optional unless
 you choose an extension that calls for it.
 
+\begin{capstoneproject}
 \subsection*{A. Rational approximation and Pell equations}
-Choose a positive nonsquare integer $d$. Compute the continued fraction of $\sqrt d$, identify convergents that solve $x^2-dy^2=\pm1$, and prove at least one recurring pattern. Include a number-line or lattice illustration.
+\textbf{Preparation.} Chapters~\ref{chap:continued-fractions}
+and~\ref{chap:periodic}, especially Section~\ref{sec:pell}.
 
+\textbf{Core.} Choose a positive nonsquare integer $d$ that is not
+worked out in the text. Compute the continued fraction of $\sqrt d$ by
+hand. List the convergents, mark those that solve $x^2-dy^2=\pm1$, and
+compare what you find with Theorems~\ref{thm:sqrt-palindrome}
+and~\ref{thm:pell-convergents}. Then prove a pattern for a whole
+family of $d$. For instance, find the continued fractions of
+$\sqrt{m^2+1}$ and $\sqrt{m^2+2}$ for every $m\ge1$, and read off the
+least solution of each Pell equation. Include a number-line or lattice
+illustration.
+
+\textbf{Extension.} Find every $d\le100$ for which $x^2-dy^2=-1$ has
+a solution, and look for patterns in the period lengths. Say clearly
+which patterns you can prove and which remain observations.
+
+\textbf{Starting point.} Section~\ref{sec:pell} and its worked
+example for $D=13$.
+\end{capstoneproject}
+
+\begin{capstoneproject}
 \subsection*{B. Symmetry, orbits, and divisibility}
-Generalize necklace counting to length $n$. Classify possible orbit sizes for one composite $n$, explain stabilizers in concrete language, and derive a divisibility identity. Section~\ref{sec:mobius-inversion} supplies a formula for every length. As a bonus extension, choose another poset from Section~\ref{sec:poset-inversion} and explain what its inverse counts.
+\textbf{Preparation.} Chapters~\ref{chap:necklaces}
+and~\ref{chap:mobius}, through Section~\ref{sec:mobius-inversion}.
 
+\textbf{Core.} Generalize necklace counting to length $n$. Choose one
+composite $n$ and classify the possible orbit sizes of the words of
+length $n$ under rotation. Explain stabilizers in concrete language.
+Count the orbits of each size and derive the divisibility identity
+that the count forces. Section~\ref{sec:mobius-inversion} supplies a
+formula for every length. Check it against your own count.
+
+\textbf{Extension.} Choose another partially ordered set from
+Section~\ref{sec:poset-inversion} and explain what its inverse counts.
+
+\textbf{Starting point.} Sections~\ref{sec:euler-necklaces}
+and~\ref{sec:mobius-inversion}.
+\end{capstoneproject}
+
+\begin{capstoneproject}
 \subsection*{C. Pascal's triangle modulo a prime}
-Visualize Pascal's triangle modulo $p$. Develop and prove a digit rule (Lucas's theorem is the natural destination), then explain how Kummer's carry rule and the visual pattern encode the same arithmetic.
+\textbf{Preparation.} Chapter~\ref{chap:binomial}, in particular
+Kummer's carry rule and Lucas's theorem
+(Theorem~\ref{thm:lucas-binomial}).
 
+\textbf{Core.} Draw Pascal's triangle modulo $p$ for two primes $p$,
+far enough to see the pattern at two scales. Lucas's theorem describes
+one entry at a time. Use it to describe the whole picture. Prove that
+the first $p^{k+1}$ rows are built from copies of the first $p^k$
+rows, one copy multiplied by $\binom ab$ for each entry of the first
+$p$ rows, with blocks of zeros in between. Deduce that exactly
+$\bigl(p(p+1)/2\bigr)^k$ entries in the first $p^k$ rows are not
+divisible by $p$, and that the proportion of such entries tends to
+zero. Explain how Kummer's carry rule and Lucas's theorem express the
+same condition on digits.
+
+\textbf{Extension.} Study the triangle modulo $4$ or modulo $p^2$.
+Show by example that the formula of Lucas's theorem fails there.
+Kummer's rule still applies. What does it say about the picture?
+
+\textbf{Starting point.} The Explore box at the end of
+Chapter~\ref{chap:binomial} and
+Exercise~\ref{chap:binomial}.\ref{ex:binomial-lucas}.
+\end{capstoneproject}
+
+\begin{capstoneproject}
 \subsection*{D. Prime-counting laboratory}
-Read Chapter~8 and use Notebook~3. Compare $\pi(x)$ with $x/\log x$,
+\textbf{Preparation.} Chapter~\ref{chap:chebyshev} and Notebook~3.
+
+\textbf{Core.} Compare $\pi(x)$ with $x/\log x$,
 the logarithmic integral, and the Chebyshev bounds over a range your
 computer can handle. Here the logarithmic integral\index{logarithmic integral} means the area under
 $1/\log t$ from $2$ to $x$, written $\operatorname{Li}(x)=\int_2^x
@@ -44,58 +116,80 @@ without calculus. On each unit interval $[j,j+1]$ use a rectangle of
 height $1/\log(j+1/2)$, then add the areas. Since the curve decreases,
 the rectangles using the right endpoints give a lower bound and those
 using the left endpoints give an upper bound. Halve the width and see
-how much the estimate changes. Explain which plots are evidence and which claims are proved. Reconstruct one link in Chebyshev's proof in full detail. For an optional
-comparison, use the finite Euler product in Section~\ref{sec:euler-product}
-to explain what lower bound it gives at each power of two on your graph.
+how much the estimate changes. Explain which plots are evidence and
+which claims are proved. Reconstruct one link in the proof of
+Theorem~\ref{thm:chebyshev} in full detail.
+
+\textbf{Extension.} Use the finite Euler product in
+Section~\ref{sec:euler-product} to explain what lower bound it gives
+at each power of two on your graph. Or count the primes in $(n,2n]$
+for a range of $n$. Theorem~\ref{thm:bertrand} promises one. How many
+are there, and how does the count compare with $n/\log n$?
+
+\textbf{Starting point.} The table that follows
+Theorem~\ref{thm:chebyshev}.
+\end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{E. RSA: construction, correctness, and weaknesses}
-\textbf{Preparation.} Modular inverses, Fermat's theorem, and the Chinese
-remainder theorem (Chapter~\ref{chap:modular}).
+\subsection*{E. RSA: how a careless key is broken}\index{RSA!attacks on careless keys}
+\textbf{Preparation.} Chapter~\ref{chap:cryptography} constructs RSA,
+proves that decryption undoes encryption for every message, and works
+an example (Sections~\ref{sec:rsa} and~\ref{sec:rsa-security}). You
+also need the Chinese remainder theorem (Section~\ref{sec:crt}) and
+Fermat's difference-of-squares method
+(Section~\ref{sec:factoring-methods}).
 
-\textbf{Core.} Choose distinct odd primes $p,q$, set $n=pq$, and choose
-$1<e<\varphi(n)$ relatively prime to $\varphi(n)$. Explain how extended
-Euclid finds a positive $d$ with $ed\congr1\pmod{\varphi(n)}$.
-Describe encryption and decryption
-and prove that
-\[
-  (m^e)^d\congr m\pmod n
-\]
-for \emph{every} message residue $m$, including those not relatively prime
-to $n$. Give a complete numerical example. Explain how knowing the
-factorization of $n$ gives a private exponent, and demonstrate a weak
-choice of modulus, such as a product of nearby primes that can be found
-by a difference-of-squares search. Distinguish the correctness proof
-from an argument about the difficulty of recovering a message.
+\textbf{Core.} Correctness is not security. Analyze three attacks on
+careless uses of the raw RSA map. For each attack state every
+hypothesis, prove that the attack succeeds under those hypotheses, and
+work a numerical example of your own.
+\begin{itemize}
+  \item \emph{A shared prime.} Two moduli $n_1=pq_1$ and $n_2=pq_2$
+  with $q_1\ne q_2$ share the prime $p$. Show that one run of
+  Euclid's algorithm factors both.
+  \item \emph{A small exponent and a broadcast.} The same message $m$
+  is sent, with public exponent $e=3$ and no random padding, to three
+  recipients whose moduli are pairwise coprime and all larger than
+  $m$. Use the Chinese remainder theorem to find the integer $m^3$
+  itself, and recover $m$ by an exact integer cube root.
+  \item \emph{Close primes.} Let $n=pq$ with odd primes $q<p$. Prove
+  that Fermat's search, started at $x=\lceil\sqrt n\rceil$, tries at
+  most $(p-q)^2/(8\sqrt n)+1$ values of $x$ before it succeeds.
+\end{itemize}
+Close by saying what each attack teaches about how keys should be
+generated and how messages should be encoded.
 
-\textbf{Extension.} Implement the example using repeated squaring, or
-explain why $\operatorname{lcm}(p-1,q-1)$ can replace $\varphi(n)$ when
-choosing $d$.
-
-Chapters~\ref{chap:primality}--\ref{chap:cryptography} now develop this
-background. If these chapters have been taught, choose a new numerical
-example and add an argument beyond their worked examples: for instance,
-prove how two RSA moduli sharing a prime can both be factored by one
-gcd, or reconstruct a broadcast attack with a small public exponent
-using CRT and an exact integer root. State every hypothesis needed
-for the attack; a summary of the chapter alone is not a final project.
+\textbf{Extension.} Add a fourth attack. One message is encrypted
+under the same modulus with two coprime public exponents. Use
+B\'ezout's identity to recover the message from the two ciphertexts.
+What happens if a ciphertext is not a unit? Alternatively, implement
+all the attacks, using repeated squaring and exact integer roots.
 
 \textbf{Starting point.}
-\href{https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/resources/mit18_781s12_lec6/}{MIT 18.781 notes on primality, factoring, and RSA}.
+\href{https://crypto.stanford.edu/~dabo/pubs/papers/RSA-survey.pdf}{Dan
+Boneh, ``Twenty Years of Attacks on the RSA Cryptosystem,''
+\emph{Notices of the American Mathematical Society} \textbf{46}
+(1999)}, the sections on elementary attacks and on H\aa stad's
+broadcast attack.
 
 \end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{F. Fermat's Last Theorem: how the methods changed}
-\textbf{Preparation.} Divisibility, Pythagorean triples, and proof by
-infinite descent; an interest in mathematical history.
+\subsection*{F. Fermat's Last Theorem: how the methods changed}\index{Fermat's Last Theorem}
+\textbf{Preparation.} Divisibility, proof by infinite descent, and the
+description of all primitive Pythagorean triples in
+Exercise~\ref{chap:fta}.\ref{ex:pythagorean-triples}; an interest in
+mathematical history.
 
 \textbf{Core.} Organize a historical account around a few decisive changes
 of method, such as Fermat's descent, Kummer's work on factorization, and
 the route through elliptic curves and modularity that led to Wiles's
 proof. Explain the mathematical obstacle each development addressed.
 Include a complete proof of the exponent-four case using infinite
-descent. State clearly which later theorems you quote; the modern proof
+descent. The descent applies the description of Pythagorean triples
+twice, so prove that description as part of your account, following
+Exercise~\ref{chap:fta}.\ref{ex:pythagorean-triples}.
+State clearly which later theorems you quote; the modern proof
 should be explained through its main implications, with their precise
 scope, while the elementary case supplies the fully worked proof.
 Support historical claims with identifiable sources.
@@ -108,13 +202,18 @@ factorization cannot simply be assumed in a larger number system.
 \textbf{Starting point.}
 \href{https://abelprize.no/abel-prize-laureates/2016}{The Abel Prize's
 Wiles materials}, including its account of the exponent-four proof.
+That account quotes the description of Pythagorean triples without
+proof.
 
 \end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{G. Smith normal form and integer equations}
+\subsection*{G. Smith normal form and integer equations}\index{Smith normal form}
 \textbf{Preparation.} The Euclidean algorithm, integer matrices, and
-elementary row and column operations.
+elementary row and column operations. Appendix~\ref{app:matrices}
+treats two-by-two matrices, and Section~\ref{sec:determinants}
+introduces determinants of larger ones. Learning to work with
+$3\times3$ integer matrices is part of the project.
 
 \textbf{Core.} Prove that an integer matrix $A$ can be transformed to a
 diagonal matrix $D=UAV$, where $U,V$ are square integer matrices of
@@ -124,9 +223,11 @@ entries are positive and satisfy
   d_1\divides d_2\divides\cdots\divides d_r.
 \]
 Explain why the reduction terminates and why each operation is reversible
-over the integers. Work out a $3\times3$ example, keeping track of the
-operations, and use the resulting form to decide when $Ax=b$ has an
-integer solution and describe all its solutions.
+over the integers. Start with a $1\times2$ matrix, where the reduction
+is Euclid's algorithm. Work out a $3\times3$ example, keeping track of
+the operations. Then use the form to decide when $Ax=b$ has an integer
+solution, and describe all the solutions. The substitution $x=Vy$
+turns the system into $Dy=Ub$.
 
 \textbf{Extension.} Prove uniqueness of the diagonal entries using gcds
 of minors, or explain how the form describes
@@ -135,11 +236,15 @@ abelian groups.
 
 \textbf{Starting point.}
 \href{https://ocw.mit.edu/courses/res-18-012-algebra-ii-student-notes-spring-2022/mit18_702s22_lect21.pdf}{MIT Algebra II, Lecture 21: Smith Normal Form}.
+These notes are written in the language of modules over a principal
+ideal domain. Read their Section~21.3, which describes the reduction
+algorithm, with the integers as the ring throughout. They do not
+treat the equation $Ax=b$. That application is your own work.
 
 \end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{H. Shamir secret sharing}
+\subsection*{H. Shamir secret sharing}\index{secret sharing}
 \textbf{Preparation.} Finite-field arithmetic and Lagrange interpolation
 (Section~\ref{sec:crt-interpolation}).
 
@@ -166,7 +271,7 @@ notes on secret sharing}.
 \end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{I. Reed--Solomon error-correcting codes}
+\subsection*{I. Reed--Solomon error-correcting codes}\index{Reed--Solomon codes}
 \textbf{Preparation.} Finite fields, polynomial root bounds, and
 interpolation (Section~\ref{sec:crt-interpolation} and
 Appendix~\ref{app:finite-fields}).
@@ -193,21 +298,33 @@ Berlekamp--Welch decoding method.
 
 \begin{capstoneproject}
 \subsection*{J. When Fermat's primality test lies}
-\textbf{Preparation.} Fermat's theorem, CRT, and multiplicative orders;
-cyclicity of $\F_p^\times$ is useful for the main criterion.
+\textbf{Preparation.} Fermat's test and the Carmichael number $561$ in
+Chapter~\ref{chap:primality}; the Chinese remainder theorem;
+multiplicative orders (Lemma~\ref{lem:order-divides}); and the
+existence of primitive roots (Theorem~\ref{thm:primitive-root}),
+which the main criterion needs.
 
 \textbf{Core.} Define a Fermat pseudoprime to a specified coprime base,
 and define a Carmichael number as a composite $n>1$ for which
 $a^{n-1}\congr1\pmod n$ for every $a$ relatively prime to $n$.
-Prove that $561=3\cdot11\cdot17$ has this property. Prove Korselt's
+Chapter~\ref{chap:primality} checks that $561=3\cdot11\cdot17$ has
+this property. Prove Korselt's
 criterion\index{Korselt's criterion}: a composite integer $n$ is Carmichael exactly when it is
 squarefree and $p-1\divides n-1$ for every prime divisor $p$ of $n$.
-Use the criterion to check further examples and explain why passing a
+One direction is
+Exercise~\ref{chap:primality}.\ref{ex:korselt-easy}. The other is the
+heart of the project. It uses a primitive root modulo each prime
+factor $p$, and an element of order $p$ modulo $p^2$ to rule out
+repeated factors. Then go beyond $561$. Prove that a Carmichael number
+is odd and has at least three prime factors, and use the criterion to
+find every Carmichael number below $3000$. Explain why passing a
 Fermat test does not certify primality.
 
-\textbf{Extension.} Explain the Miller--Rabin test and exhibit a witness
-that rejects $561$, or investigate how the criterion guides a search
-for other Carmichael numbers.
+\textbf{Extension.} Prove that $(6k+1)(12k+1)(18k+1)$ is a Carmichael
+number whenever its three factors are prime, and find the first three
+such $k$. Or choose a Carmichael number other than $561$, count the
+bases that pass a Miller--Rabin round, and compare the count with
+Theorem~\ref{thm:rabin-bound}.
 
 \textbf{Starting point.}
 \href{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/carmichaelkorselt.pdf}{Keith Conrad, \emph{Carmichael Numbers and Korselt's Criterion}}.
@@ -217,7 +334,12 @@ for other Carmichael numbers.
 \begin{capstoneproject}
 \subsection*{K. Gaussian integers and sums of two squares}\index{Gaussian integers}\index{sums of two squares}
 \textbf{Preparation.} Complex-number arithmetic, the Euclidean algorithm,
-and unique factorization in the ordinary integers.
+and unique factorization in the ordinary integers. One fact is quoted
+from Chapter~\ref{chap:reciprocity}: if $p\congr1\pmod4$, then $-1$ is
+a square modulo $p$. This is the first supplementary law in
+Theorem~\ref{thm:quadratic-reciprocity}. It follows at once from
+Euler's criterion (Theorem~\ref{thm:euler-criterion}), and it can also
+be deduced from Wilson's theorem (Theorem~\ref{thm:wilson}).
 
 \textbf{Core.} Introduce $\Z[i]$ and the multiplicative norm
 $N(a+bi)=a^2+b^2$. Prove Euclidean division by choosing a nearest
@@ -239,19 +361,20 @@ factorizations yield different representations of the same integer.
 \begin{capstoneproject}
 \subsection*{L. Quadratic reciprocity}
 \textbf{Preparation.} Congruences modulo primes and
-Chapter~\ref{chap:reciprocity}, which develops three proofs and the
-Jacobi algorithm.
+Chapter~\ref{chap:reciprocity}, which develops several proofs and the
+Jacobi algorithm. Notebook~7 lets you experiment first.
 
 \textbf{Core.} Compare two proofs by identifying what each counts or
 transforms, and supply a new, fully labeled worked example for each.
 Develop one further result with a complete proof. One possibility is
 to count the passing Solovay--Strassen bases for $n=p^2$, for an odd
 prime $p$, using the reduction map from units modulo $p^2$ to units
-modulo $p$. Check your formula in Notebook~7. A fourth proof of
-reciprocity from an additional source is another option.
-The generalized Zolotarev lemma is available as a course result in
-Exercise~10.18 and its solution in Appendix~E. Explain
-precisely which lemmas come from the course and where the project's
+modulo $p$. Check your formula in Notebook~7. A proof of reciprocity
+that is not in this book, taken from an additional source, is another
+option. The generalized Zolotarev lemma may be quoted. It is
+Exercise~\ref{chap:reciprocity}.\ref{ex:zolotarev-general}, and its
+solution begins on page~\pageref{sol:reciprocity}. Explain
+precisely which lemmas come from the book and where the project's
 new argument begins. Include a factorization-free symbol computation
 and explain why Jacobi $+1$ alone does not certify a square.
 
@@ -265,7 +388,7 @@ hypotheses and prove the correctness of any root-finding procedure used.
 \end{capstoneproject}
 
 \begin{capstoneproject}
-\subsection*{M. Hensel lifting: solving congruences one digit at a time}
+\subsection*{M. Hensel lifting: solving congruences one digit at a time}\index{Hensel lifting}
 \textbf{Preparation.} Congruences modulo prime powers, polynomial
 arithmetic, and the formal derivative of a polynomial.
 
@@ -306,24 +429,30 @@ arithmetic and the geometry.
 \textbf{Extension.} Connect the construction to continued fractions,
 or prove that the Stern--Brocot tree contains every positive rational
 number exactly once. For an analytic direction, try the
-\hyperref[aside:farey-averages]{Farey averages} from Chapter~5 on a
-function of your choice.
+\hyperref[aside:farey-averages]{Farey averages} from
+Chapter~\ref{chap:mobius} on a function of your choice.
 
 \textbf{Starting point.}
-\href{https://www.maths.ed.ac.uk/~v1ranick/papers/ford.pdf}{L. R. Ford,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/ford.pdf}{L. R. Ford,
 ``Fractions,'' \emph{American Mathematical Monthly} \textbf{45}
 (1938), 586--601}, especially its opening sections.
 
 \end{capstoneproject}
 
-\section{Required deliverables}
+\section{Suggested deliverables}
+\label{sec:capstone-deliverables}
+
+An instructor will set the requirements for a class. The following
+package is a sensible default, and a reader working alone can use it
+as a target.
 
 \begin{enumerate}
   \item A four-to-six page mathematical exposition.
   \item At least one original diagram or data visualization.
   \item One theorem stated precisely and proved completely.
   \item A one-page ``proof map'' naming the definitions and earlier results used.
-  \item A five-minute oral explanation, followed by questions.
+  \item A five-minute spoken explanation, followed by questions. A
+  class, a study group, or one patient listener will do.
 \end{enumerate}
 
 Include a worked example of your own and references with enough detail
@@ -331,9 +460,14 @@ to locate the arguments you used. A historical project has the same
 complete-proof requirement; a computational project must explain why
 its method works. Define unfamiliar objects, identify the main theorem
 early, and complete the core before adding an extension. The references
-above are starting points; reading an entire source is not required.
+in the project menu are starting points; reading an entire source is
+not required.
 
-\section{Evaluation rubric}
+\section{A suggested rubric}
+\label{sec:capstone-rubric}
+
+The table shows one way for an instructor to weigh the work. A reader
+working alone can use its middle column as a checklist.
 
 \begin{center}
 \small
@@ -343,15 +477,15 @@ Criterion & Evidence of strong work & Weight \\
 \midrule
 Mathematical correctness & Claims are true, hypotheses are visible, examples are checked, and the main proof closes every logical gap. & 35\% \\
 Exposition & The question motivates the definitions; notation is stable; paragraphs explain why steps matter. & 25\% \\
-Connection & At least two course strands are linked in a mathematically meaningful way. & 15\% \\
+Connection & At least two strands of the book are linked in a mathematically meaningful way. & 15\% \\
 Visual or computational insight & A diagram or computation reveals structure and is interpreted rather than merely displayed. & 15\% \\
-Revision and response & The final version addresses peer/instructor feedback and the oral defense shows ownership. & 10\% \\
+Revision and response & The final version answers the comments of a reader, and the author can explain every step when questioned. & 10\% \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \begin{checkpoint}
-Before submitting, underline every sentence that makes a mathematical claim. For each underline, ask: Is it a definition, an observed example, a cited theorem, or a claim I have proved? Ambiguous status is often the real source of unclear exposition.
+Before you call the project finished, underline every sentence that makes a mathematical claim. For each underline, ask: Is it a definition, an observed example, a cited theorem, or a claim I have proved? Ambiguous status is often the real source of unclear exposition.
 \end{checkpoint}
 
 \section{A final synthesis prompt}

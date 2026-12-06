@@ -1,0 +1,226 @@
+% Appendix A, final section: determinants of n-by-n matrices.
+% Used by the Gauss-sum proof (reciprocity_gauss_sums.tex) and the matrix counts in Appendix D.
+\section{Determinants of larger matrices}
+\label{sec:determinants}
+
+Section~\ref{sec:reciprocity-gauss-sums} and
+Appendix~\ref{app:finite-fields} use square matrices larger than
+$2\times2$. This section proves what they need and no more.
+Throughout, $K$ is a field, such as the rational numbers, the complex
+numbers, or $\F_p$.
+
+An $n\times n$ matrix $A=(a_{jk})$ has an entry $a_{jk}\in K$ in row
+$j$ and column $k$, for $1\le j,k\le n$. Its $k$th column $A_k$ is a
+vector in $K^n$. The product of two such matrices has entries
+\[
+ (AB)_{j\ell}=\sum_{k=1}^n a_{jk}b_{k\ell}.
+\]
+For $n=2$ this is the rule from the start of this appendix. Expanding
+both sides as double sums shows that $(AB)C=A(BC)$. The \emph{identity
+matrix} $I$ has entries $1$ on the diagonal $j=k$ and $0$ elsewhere,
+and $AI=IA=A$. Read one column at a time, the product rule says that
+the columns of $AB$ are combinations of the columns of $A$:
+\begin{equation}
+\label{eq:columns-of-product}
+ (AB)_\ell=\sum_{k=1}^n b_{k\ell}A_k.
+\end{equation}
+In the same way, $Av=\sum_k v_kA_k$ for a column vector
+$v=(v_1,\ldots,v_n)$. A matrix $A$ is
+\emph{invertible}\index{invertible matrix} if some matrix $B$
+satisfies $AB=BA=I$. Such a $B$ is unique, since a second one $B'$
+gives $B=B(AB')=(BA)B'=B'$. It is written $A^{-1}$.
+
+\begin{definition}[Determinant]
+\label{def:determinant}\index{determinant}
+The \emph{determinant} of an $n\times n$ matrix $A=(a_{jk})$ is
+\[
+ \det A=\sum_{\sigma}\operatorname{sgn}(\sigma)\,
+ a_{\sigma(1),1}\,a_{\sigma(2),2}\cdots a_{\sigma(n),n}.
+\]
+The sum runs over all $n!$ permutations $\sigma$ of $\{1,\ldots,n\}$,
+and $\operatorname{sgn}$ is the sign from Lemma~\ref{lem:perm-sign}.
+\end{definition}
+
+Each term takes one entry from every column and from every row. For
+$n=2$ the identity contributes $a_{11}a_{22}$ and the swap contributes
+$-a_{21}a_{12}$. This is the familiar $ad-bc$. For $n=3$ there are six
+terms, three with each sign:
+\[
+ \det\begin{pmatrix}1&1&1\\1&2&3\\1&4&9\end{pmatrix}
+ =18+3+4-2-12-9=2.
+\]
+The determinant is a polynomial in the entries. Every term has $n$
+factors, so $\det(cA)=c^n\det A$ for a scalar $c$. Write
+$\det(v_1,\ldots,v_n)$ for the determinant of the matrix with columns
+$v_1,\ldots,v_n$.
+
+\begin{lemma}[Determinants and columns]
+\label{lem:det-columns}
+Let $A$ be an $n\times n$ matrix with columns $A_1,\ldots,A_n$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+ \item\label{it:det-linear} \emph{Linearity.} With the other columns
+ held fixed, $\det A$ is linear in each column:
+ if $A_k=cu+c'u'$, then $\det A$ is $c$ times the determinant with
+ $u$ in column $k$ plus $c'$ times the determinant with $u'$ there.
+ \item\label{it:det-permute} \emph{Permuting columns.} For a
+ permutation $\rho$ of $\{1,\ldots,n\}$,
+ \[
+  \det(A_{\rho(1)},\ldots,A_{\rho(n)})=\operatorname{sgn}(\rho)\det A.
+ \]
+ In particular, exchanging two columns changes the sign.
+ \item\label{it:det-equal} \emph{Equal columns.} If two columns of $A$
+ are equal, then $\det A=0$.
+ \item\label{it:det-triangular} \emph{Triangular matrices.} If
+ $a_{jk}=0$ whenever $j>k$, then $\det A=a_{11}a_{22}\cdots a_{nn}$.
+ In particular $\det I=1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\ref{it:det-linear} Every term of the sum contains exactly one entry
+from column $k$.
+
+\ref{it:det-permute} The new matrix has entry $a_{j,\rho(k)}$ in row
+$j$ and column $k$. Its determinant is the sum of
+$\operatorname{sgn}(\sigma)\prod_k a_{\sigma(k),\rho(k)}$. Put
+$\ell=\rho(k)$ and $\tau=\sigma\circ\rho^{-1}$. The product becomes
+$\prod_\ell a_{\tau(\ell),\ell}$. As $\sigma$ runs over all
+permutations so does $\tau$, and
+$\operatorname{sgn}(\sigma)=\operatorname{sgn}(\tau)\operatorname{sgn}(\rho)$
+by Lemma~\ref{lem:perm-sign}\ref{it:perm-product}. An exchange is a
+cycle of length $2$, with sign $-1$.
+
+\ref{it:det-equal} Let columns $k\ne\ell$ be equal, and let $\rho$
+exchange $k$ and $\ell$. Pair each permutation $\sigma$ with
+$\sigma\circ\rho$. The two terms contain the same entries, because the
+two columns agree, and they have opposite signs. So the sum cancels in
+pairs. (No division by $2$ occurs, so this also holds when $1+1=0$ in
+$K$.)
+
+\ref{it:det-triangular} A term is nonzero only if $\sigma(k)\le k$ for
+every $k$. Then $\sigma(1)=1$, so $\sigma(2)=2$, and so on. Only the
+identity survives.
+\end{proof}
+
+For example, exchanging the last two columns of the $3\times3$ matrix
+above gives determinant $-2$.
+
+\begin{proposition}[Determinants multiply]
+\label{prop:det-multiplicative}\index{determinant!multiplicativity}
+For $n\times n$ matrices $A$ and $B$ over $K$,
+$\det(AB)=\det A\,\det B$.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:columns-of-product}, column $\ell$ of $AB$ is
+$\sum_k b_{k\ell}A_k$. Expand $\det(AB)$ by linearity in each column in
+turn. This chooses an index $f(\ell)$ for every column $\ell$, so the
+result is a sum over all functions $f$ from $\{1,\ldots,n\}$ to itself:
+\[
+ \det(AB)=\sum_f b_{f(1),1}\cdots b_{f(n),n}\,
+ \det(A_{f(1)},\ldots,A_{f(n)}).
+\]
+If $f$ takes some value twice, two columns agree and the determinant
+on the right is zero. Otherwise $f$ is a permutation and that
+determinant is $\operatorname{sgn}(f)\det A$. What remains is $\det A$
+times the sum defining $\det B$.
+\end{proof}
+
+\begin{proposition}[Invertible matrices]
+\label{prop:det-invertible}\index{determinant!and invertibility}
+For an $n\times n$ matrix $A$ over a field $K$, the following are
+equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+ \item\label{it:inv-inverse} $A$ is invertible;
+ \item\label{it:inv-det} $\det A\ne0$;
+ \item\label{it:inv-basis} the columns of $A$ form a basis of $K^n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\ref{it:inv-inverse} implies \ref{it:inv-det}:
+$\det A\,\det A^{-1}=\det I=1$.
+
+\ref{it:inv-det} implies \ref{it:inv-basis}: Suppose
+$\sum_k c_kA_k=0$ with some $c_\ell\ne0$. Divide by $c_\ell$ to write
+$A_\ell$ as a combination of the other columns. By linearity in column
+$\ell$, $\det A$ is a combination of determinants with two equal
+columns, so $\det A=0$. Hence if $\det A\ne0$ the columns are
+independent. They also span $K^n$. Otherwise adjoin a vector outside
+their span, as in Section~\ref{sec:finite-field-dimension}. That gives
+$n+1$ independent vectors in a space spanned by the $n$ standard basis
+vectors, contradicting Lemma~\ref{lem:exchange}.
+
+\ref{it:inv-basis} implies \ref{it:inv-inverse}: Write each standard
+basis vector as $e_\ell=\sum_k b_{k\ell}A_k$.
+By~\eqref{eq:columns-of-product} this says $AB=I$ for $B=(b_{k\ell})$.
+Then $\det A\,\det B=1$, so $\det B\ne0$. Hence the columns of $B$
+form a basis too, and the same construction gives a matrix $C$ with
+$BC=I$. Finally $A=A(BC)=(AB)C=C$, so $BA=I$ as well.
+\end{proof}
+
+Over $\F_2$, the matrix with columns $(1,1)$ and $(0,1)$ has
+determinant $1$ and its columns form a basis. With columns $(1,1)$ and
+$(1,1)$ the determinant is $0$ and they do not.
+
+The \emph{trace}\index{trace of a matrix} of $A$ is the sum of its
+diagonal entries, $\operatorname{tr}A=a_{11}+\cdots+a_{nn}$. For two
+$n\times n$ matrices,
+\[
+ \operatorname{tr}(AB)=\sum_{j=1}^n\sum_{k=1}^n a_{jk}b_{kj}
+ =\operatorname{tr}(BA),
+\]
+because the double sum treats $A$ and $B$ alike.
+
+\begin{corollary}[Change of basis]
+\label{cor:similar-trace-det}
+If $P$ is invertible, then $P^{-1}AP$ has the same trace and the same
+determinant as $A$. In particular, let $v_1,\ldots,v_n$ be a basis of
+$K^n$ with $Av_k=\lambda_kv_k$ for scalars $\lambda_k$. Then
+\[
+ \operatorname{tr}A=\lambda_1+\cdots+\lambda_n,\qquad
+ \det A=\lambda_1\cdots\lambda_n.
+\]
+\end{corollary}
+\begin{proof}
+First, $\operatorname{tr}(P^{-1}\cdot AP)=\operatorname{tr}(AP\cdot
+P^{-1})=\operatorname{tr}A$. Also
+$\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A$, since
+$\det P^{-1}\det P=1$. For the second statement let $P$ have columns
+$v_1,\ldots,v_n$. It is invertible by
+Proposition~\ref{prop:det-invertible}. Let $\Lambda$ be the diagonal
+matrix with entries $\lambda_1,\ldots,\lambda_n$. Column $k$ of $AP$ is
+$Av_k=\lambda_kv_k$, which is column $k$ of $P\Lambda$. So
+$P^{-1}AP=\Lambda$, whose trace is the sum and whose determinant is
+the product of the $\lambda_k$.
+\end{proof}
+
+\begin{proposition}[Vandermonde determinant]
+\label{prop:vandermonde-det}\index{Vandermonde determinant}
+For $t_0,\ldots,t_{n-1}$ in a field $K$, number the rows and columns
+from $0$ to $n-1$ and put $t_k^{\,j}$ in row $j$ and column $k$. Then
+\[
+ \det\bigl(t_k^{\,j}\bigr)_{0\le j,k<n}
+ =\prod_{0\le j<k<n}(t_k-t_j).
+\]
+\end{proposition}
+\begin{proof}
+Use induction on $n$. For $n=1$ both sides are $1$. Let $n\ge2$, and
+let $V$ be the product on the right for $t_0,\ldots,t_{n-2}$ alone. If
+two of these agree, two columns agree and both sides vanish. So let
+them be distinct. Let $c_j$ be the determinant obtained by replacing
+the last column with the standard basis vector that has its $1$ in
+row $j$, and put
+\[
+ D(X)=c_0+c_1X+\cdots+c_{n-1}X^{n-1}.
+\]
+By linearity, $D(t)$ is the determinant with last column
+$(1,t,\ldots,t^{n-1})$. Thus $D(t_{n-1})$ is the determinant we want,
+and $D(t_k)=0$ for $k<n-1$, when two columns agree. In $c_{n-1}$ only
+permutations fixing the last index contribute. They form the
+determinant for $t_0,\ldots,t_{n-2}$, so $c_{n-1}=V$ by induction. By
+Corollary~\ref{cor:root-bound},
+$D(X)=h\,(X-t_0)\cdots(X-t_{n-2})$ for a polynomial $h$. Comparing
+degrees and top coefficients gives $h=V$. Substituting $X=t_{n-1}$
+yields $D(t_{n-1})=V\prod_{k<n-1}(t_{n-1}-t_k)$, the full product.
+\end{proof}
+
+The $3\times3$ example above is the case $t=(1,2,3)$:
+$(2-1)(3-1)(3-2)=2$.

@@ -1,4 +1,5 @@
 \chapter{How crowded are the primes?}
+\label{chap:chebyshev}
 \chaptertag{Chebyshev's estimate from the middle of Pascal's triangle}
 
 Euclid proved that the primes never end. Euler's finite product gave us
@@ -16,7 +17,9 @@ one hundred sixty-eight up to $1000$. Multiplying the search range by ten
 keeps increasing the count, though the proportion of numbers that are
 prime falls. The prime number theorem\index{prime number theorem!statement} predicts the count $x/\log x$,
 where $\log$ denotes the natural logarithm. Its assertion is that the
-ratio of the true count to the prediction tends to one.
+ratio of the true count to the prediction tends to one. We write this
+as $\pi(x)\sim x/\log x$. In general $f(x)\sim g(x)$\index{asymptotic notation!$\sim$ and $\asymp$}
+means that $f(x)/g(x)$ tends to $1$ as $x$ grows.
 
 Here we ask a question we can settle with Pascal's triangle. Can the
 prediction be too large or too small by an arbitrarily large factor
@@ -24,11 +27,43 @@ as $x$ grows? Chebyshev showed that two fixed factors suffice. Our way
 into the proof will be to find many primes in a single integer and
 then estimate how big that integer can be.
 
+\begin{checkpoint}[title={What this chapter uses about logarithms}]
+\index{logarithm!facts used}
+The natural logarithm $\log x$ of a positive real number $x$ is the
+exponent $t$ with $e^t=x$, where $e=2.718\ldots$. For instance
+$\log2\approx0.693$ and $\log4=2\log2\approx1.386$. We use four facts.
+\begin{itemize}
+  \item $\log(ab)=\log a+\log b$ and $\log(a^k)=k\log a$. Products
+  become sums.
+  \item $\log1=0$, and $a<b$ implies $\log a<\log b$.
+  \item Logarithms to base $2$ differ by a constant factor:
+  $\log_2x=\log x/\log2$. Thus $2^j\le x$ exactly when $j\le\log_2x$.
+  \item $\log t\le t-1$ for every $t>0$. The graph of the logarithm
+  stays below the line through $(1,0)$ with slope one.
+\end{itemize}
+The last fact shows how slowly the logarithm grows. Apply it to
+$t=x^{1/4}$. Then $\log x=4\log x^{1/4}\le4(x^{1/4}-1)$, and
+$4(x^{1/4}-1)\le\sqrt x$ because
+$\sqrt x-4x^{1/4}+4=(x^{1/4}-2)^2\ge0$. Hence
+\begin{equation}\label{eq:log-sqrt}
+ \log x\le\sqrt x\qquad\text{for every }x>0 .
+\end{equation}
+At $x=100$ this reads $4.61\le10$.
+\end{checkpoint}
+
+Sections~\ref{sec:central-squeeze}--\ref{sec:weighted-to-counting}
+prove Chebyshev's estimate using only these facts.
+Section~\ref{sec:zeta-prime-distribution} is an optional look ahead
+which assumes infinite series and a little calculus.
+Section~\ref{sec:theta-to-pi} is elementary again, and
+Section~\ref{sec:bertrand} is an optional payoff of the main line.
+
 \section{The central binomial squeeze}
+\label{sec:central-squeeze}\index{central binomial coefficient!size}
 
 For $n\ge1$ the largest coefficient in $(1+1)^{2n}$ is central.
 Indeed $\binom{2n}{j+1}/\binom{2n}{j}=(2n-j)/(j+1)$, which is
-greater than one up to the middle and less than one afterwards. Since there are $2n+1$ nonnegative coefficients with sum $4^n$,
+greater than one up to the middle and less than one afterwards. Since there are $2n+1$ positive coefficients with sum $4^n$,
 \begin{equation}\label{eq:central-squeeze}
 \frac{4^n}{2n+1}\le\binom{2n}{n}<4^n.
 \end{equation}
@@ -68,6 +103,7 @@ $2520$. These two products are the ones we shall estimate.
 \end{center}
 
 \section{An upper bound for the prime product}
+\label{sec:prime-product-upper}
 
 Every prime $n<p\le2n$ occurs in the numerator $(n+1)(n+2)\cdots(2n)$ and not in $n!$. Therefore it divides $\binom{2n}{n}$, and
 \[
@@ -75,19 +111,18 @@ Every prime $n<p\le2n$ occurs in the numerator $(n+1)(n+2)\cdots(2n)$ and not in
 \le\log\binom{2n}{n}
 <2n\log2.
 \]
-The estimate covers the upper half of the primes up to the even
-endpoint $2n$. At an odd endpoint the halves have different lengths.
-For instance, when the endpoint is $11$, the new primes above $6$ are
-$7$ and $11$. Both divide $\binom{11}{5}=462$. Where did the cutoff
-$6$ come from? In this binomial coefficient the numerator runs from
-$7$ to $11$, and the denominator stops at $5$. We put everything up to
-$6$ into the smaller instance of the same problem.
+The estimate covers only the primes in the upper half of the range,
+and only for an even endpoint $2n$. To bound all the primes up to an
+arbitrary endpoint we use the same idea again and again, each time
+passing the lower half of the range to a smaller instance of the same
+problem. An odd endpoint needs a binomial coefficient from an odd row.
 
-\begin{lemma}\label{lem:theta-upper}
-For $x\ge2$,
+\begin{lemma}\label{lem:theta-upper}\index{primorial bound}
+For every real $x\ge2$,
 \[
 \vartheta(x)\le 2(\log2)x.
 \]
+Equivalently, the product of all the primes up to $x$ is at most $4^x$.
 \end{lemma}
 
 \begin{proof}
@@ -111,7 +146,18 @@ exactly those up to $\floor x$. Taking logarithms now gives
 $\vartheta(x)\le\floor x\log4\le2x\log2$.
 \end{proof}
 
+Watch one odd step. At the endpoint $N=11$ we have $m=5$. The primes
+above $m+1=6$ are $7$ and $11$, and both divide
+$\binom{11}{5}=462=2\cdot3\cdot7\cdot11$. Where did the cutoff $6$
+come from? In this binomial coefficient the numerator runs from $7$
+to $11$ and the denominator stops at $5$. Everything up to $6$ goes
+into the smaller instance $P(6)=30$. The step reads
+\[
+ P(11)=2310\le P(6)\binom{11}{5}=30\cdot462\le4^6\cdot4^5=4^{11}.
+\]
+
 \section{A lower bound from an lcm}
+\label{sec:lcm-lower}
 
 Consider the power of a fixed prime $p$ in $\binom{2n}{n}$. At level
 $p^j$ its contribution is $\floor{2n/p^j}-2\floor{n/p^j}$, either
@@ -145,39 +191,52 @@ Subtract the cost of the higher powers to obtain
 \[
  \vartheta(x)\ge (x-2)\log2-\log(x+1)-2\sqrt x\log x.
 \]
-The leading term grows linearly. To see why the last error is smaller,
-choose $j$ with $2^j\le x<2^{j+1}$. Then
-$\log x/\sqrt x\le (j+1)\log2/2^{j/2}$, which tends to zero.
-The ratio of successive terms of this last bound tends to $1/\sqrt2$,
-so it eventually decreases at least geometrically. The term
-$\log(x+1)/x$ tends to zero by the same estimate. Hence for all
-sufficiently large $x$ we have
+The leading term grows linearly and the two errors grow more slowly.
+How large must $x$ be before the leading term wins? Choose $j$ with
+$2^j\le x<2^{j+1}$. Then $\log(x+1)\le\log(2x)<(j+2)\log2$ and
+$2\sqrt x\log x<(j+1)2^{(j+3)/2}\log2$. Divide the display by $\log2$.
+It gives $\vartheta(x)\ge\frac{\log2}{2}x$ as soon as
+\begin{equation}\label{eq:dyadic-threshold}
+ 2^{j-1}\ge(j+4)+(j+1)2^{(j+3)/2},
+\end{equation}
+because $x/2\ge2^{j-1}$. At $j=13$ this reads
+$4096\ge17+14\cdot256=3601$, which is true. When $j$ increases by
+one, the left side doubles. On the right, $j+4$ grows by a factor
+less than $2$, and the second term by the factor
+$\sqrt2\,(j+2)/(j+1)\le\sqrt2\cdot15/14<2$. So
+\eqref{eq:dyadic-threshold} holds for every $j\ge13$, and
 \begin{equation}\label{eq:theta-lower}
-\vartheta(x)\ge \frac{\log2}{2}x.
+\vartheta(x)\ge \frac{\log2}{2}x\qquad\text{for every }x\ge2^{13}=8192.
 \end{equation}
 The constant $1/2$ is chosen for convenience; better bookkeeping improves it.
+The threshold is an artifact of our crude error terms. A direct count
+shows that the inequality holds for every $x\ge3$.
 
 \section{From weighted primes to ordinary counting}
+\label{sec:weighted-to-counting}
 
 The lower bound is immediate because every term in $\vartheta(x)$ is at most $\log x$:
 \[
 \vartheta(x)\le\pi(x)\log x
 \quad\Longrightarrow\quad
-\pi(x)\ge\frac{\log2}{2}\frac{x}{\log x}.
+\pi(x)\ge\frac{\log2}{2}\frac{x}{\log x}
 \]
+whenever \eqref{eq:theta-lower} holds, in particular for $x\ge8192$.
 For the upper bound, primes between $\sqrt x$ and $x$ each contribute at least $\tfrac12\log x$:
 \[
 \vartheta(x)\ge\bigl(\pi(x)-\pi(\sqrt x)\bigr)\frac{\log x}{2}.
 \]
-Using $\pi(\sqrt x)\le\sqrt x$ and Lemma~\ref{lem:theta-upper} gives
+Using $\pi(\sqrt x)\le\sqrt x$ and Lemma~\ref{lem:theta-upper} gives,
+for every $x\ge2$,
 \[
-\pi(x)\le4\log2\,\frac{x}{\log x}+\sqrt x
-\le4\frac{x}{\log x}
+\pi(x)\le4\log2\,\frac{x}{\log x}+\sqrt x .
 \]
-for all sufficiently large $x$.
+By \eqref{eq:log-sqrt} we have $\sqrt x\log x\le x$, that is,
+$\sqrt x\le x/\log x$. Since $4\log2+1\approx3.77$, the right side is
+less than $4x/\log x$.
 
-\begin{theorem}[Chebyshev estimate]\index{Chebyshev's estimate}
-For all sufficiently large $x$,
+\begin{theorem}[Chebyshev estimate]\label{thm:chebyshev}\index{Chebyshev's estimate}
+For every real $x\ge2$,
 \[
 \boxed{
 \frac{\log2}{2}\frac{x}{\log x}
@@ -186,6 +245,35 @@ For all sufficiently large $x$,
 \]
 In particular, $\pi(x)\asymp x/\log x$: their ratio stays between two positive constants.
 \end{theorem}
+
+Which values of $x$ has the argument covered? It proves the upper
+bound for every $x\ge2$, and the lower bound for $x\ge8192$. Below
+$8192$ the lower bound is a finite check, because $\pi(x)$ changes
+only at the $1028$ primes in that range.
+Exercise~\ref{chap:chebyshev}.\ref{ex:chebyshev-small-x} organizes
+the check for a short program. At $x=2$ the lower bound is an
+equality: both sides are $1$. The table shows how much room the
+bounds leave elsewhere. Its first block places $\vartheta(x)$ between
+the bounds of \eqref{eq:theta-lower} and Lemma~\ref{lem:theta-upper}.
+Its second block places $\pi(x)$ between Chebyshev's bounds.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}r@{\hspace{1.4em}}rrrr@{\hspace{2em}}rrr@{}}
+\toprule
+$x$ & $\frac{\log2}{2}x$ & $\vartheta(x)$ & $\psi(x)$ & $x\log4$
+    & $\frac{\log2}{2}\frac{x}{\log x}$ & $\pi(x)$ & $\frac{4x}{\log x}$\\
+\midrule
+$10$     & $3.5$    & $5.35$    & $7.83$     & $13.9$    & $1.5$   & $4$    & $17.4$\\
+$100$    & $34.7$   & $83.73$   & $94.05$    & $138.6$   & $7.5$   & $25$   & $86.9$\\
+$1000$   & $346.6$  & $956.25$  & $996.68$   & $1386.3$  & $50.2$  & $168$  & $579.1$\\
+$10^4$   & $3465.7$ & $9895.99$ & $10013.40$ & $13862.9$ & $376.3$ & $1229$ & $4342.9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both weighted counts stay close to $x$ itself. At $x=10$ the lower
+bound \eqref{eq:theta-lower} already holds, long before our proof of
+it starts to apply.
 
 \begin{warningbox}
 The symbol $\asymp$ does not mean $\sim$. Chebyshev's estimate gets the correct order of magnitude. The prime number theorem makes the much stronger claim
@@ -200,6 +288,10 @@ Why did binomial coefficients see primes? Factorials contain every integer up to
 
 \section{What the zeta function records about primes}
 \label{sec:zeta-prime-distribution}\index{zeta function!distribution of primes}\index{Riemann, Bernhard!zeta function}\index{prime number theorem!weighted prime counts}\index{Euler product!prime counting}
+
+\emph{This section is an optional look ahead. It uses infinite
+series, and its second half uses derivatives and integrals. The rest
+of the chapter does not depend on it.}
 
 Section~\ref{sec:euler-product} gave $\pi(2^N)\ge N/2$. Compare
 this with Chebyshev's scale at the same point,
@@ -249,28 +341,36 @@ from $8$ contributes $\log 2$ to $\psi(10)$, the one from $9$
 contributes $\log 3$, and $6$ contributes zero. These are exactly
 the weights we extracted from the least common multiple in this chapter.
 
-Chapter~2 showed that $\zeta(s)$ grows without bound as $s$ decreases
-to $1$. With a little calculus we can even see how fast. For the
+Section~\ref{sec:euler-product} showed that $\zeta(s)$ grows without
+bound as $s$ decreases to $1$. With a little calculus we can even see how fast. For the
 decreasing function $t^{-s}$, compare the area under the curve with
 rectangles of width one. This gives
 \[
  \frac{1}{s-1}=\int_1^\infty t^{-s}\,dt
        \ \le\ \zeta(s)\ \le\ 1+\int_1^\infty t^{-s}\,dt .
 \]
-Hence $(s-1)\zeta(s)\to1$. This is the real-variable glimpse of what
+Multiply by $s-1$ to get $1\le(s-1)\zeta(s)\le s$. Hence
+$(s-1)\zeta(s)\to1$ as $s$ decreases to $1$. This is the real-variable
+glimpse of what
 is called a \emph{simple pole} at $1$. In the complex extension,
 subtracting $1/(s-1)$ leaves a function analytic near $1$.
 
 Riemann allowed $s$ to be complex and studied the zeros, the points
-where the extended function vanishes. The classical analytic proof
-of the prime number theorem uses two facts about the line with real
-part $1$. There is the pole at $1$, and $\zeta(1+it)\ne0$ at every
-other point on that line. Complex analysis turns these facts into
-the estimate $\psi(x)/x\to1$. This is the step for which we refer
-the reader to Sutherland's lecture in the further reading. The
-\hyperref[aside:farey-averages]{Farey-fraction average} in Chapter~5
-gives another way to recognize what information about the primes
-is at stake.
+where the extended function vanishes. Analytic proofs of the prime
+number theorem\index{prime number theorem!analytic proofs} use two
+facts about the line with real part $1$. There is the pole at $1$,
+and $\zeta(1+it)\ne0$ at every other point on that line. Hadamard and
+de la Vall\'ee Poussin, independently in 1896, were the first to turn
+these facts into a proof. A much shorter argument was found by Newman
+in 1980.\index{Newman, Donald J.} It turns the same two facts into the
+estimate $\vartheta(x)/x\to1$. This is the step for which we refer
+the reader to Sutherland's lecture in the further reading, which
+follows Newman. The
+\hyperref[aside:farey-averages]{Farey-fraction average} in
+Chapter~\ref{chap:mobius} gives another way to recognize what
+information about the primes is at stake.
+Section~\ref{sec:theta-to-pi} shows, by elementary means, that the
+estimate $\vartheta(x)/x\to1$ is all that is needed.
 
 \begin{historicalnote}{Bernhard Riemann}{1826--1866}
 \historicalimage{riemann}{https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg}{Photograph of Riemann, 1863.}
@@ -286,43 +386,224 @@ the conjecture we call the Riemann hypothesis today.
 \historicalreading{Riemann}{\href{https://www.claymath.org/collections/riemanns-1859-manuscript/}{Riemann's manuscript and translation}}
 \end{historicalnote}
 
-Once we know that estimate, we can finish the count using inequalities
-from this chapter. The contribution of higher prime powers is at most
-$2\sqrt{x}\log x$, so $\vartheta(x)/x\to1$ as well. To remove the
-logarithmic weights, choose $y=x/(\log x)^2$. At most $y$ primes lie
+\section{From the weighted count to the prime number theorem}
+\label{sec:theta-to-pi}
+
+Suppose we know that $\vartheta(x)/x\to1$, or that $\psi(x)/x\to1$.
+How far is that from the prime number theorem? Only the inequalities
+of this chapter are needed.
+
+\begin{proposition}\label{prop:theta-to-pi}\index{prime number theorem!weighted prime counts}
+If $\vartheta(x)/x$ tends to $1$ as $x$ grows, then so does
+$\pi(x)\log x/x$. That is, $\vartheta(x)\sim x$ implies
+$\pi(x)\sim x/\log x$. The hypothesis $\psi(x)\sim x$ implies
+$\vartheta(x)\sim x$, and therefore the same conclusion.
+\end{proposition}
+
+\begin{proof}
+We use one fact about size: $\log t/\sqrt t$ tends to $0$ as $t$
+grows. Indeed $\log t=4\log t^{1/4}\le4t^{1/4}$, so
+$\log t/\sqrt t\le4/t^{1/4}$.
+
+\emph{From $\psi$ to $\vartheta$.}
+Section~\ref{sec:lcm-lower} gave
+$0\le\psi(x)-\vartheta(x)\le2\sqrt x\log x$. Dividing by $x$, the
+difference of the two ratios is at most $2\log x/\sqrt x$, which
+tends to $0$.
+
+\emph{From $\vartheta$ to $\pi$.} Every prime up to $x$ has weight at
+most $\log x$, so $\vartheta(x)\le\pi(x)\log x$. For a bound in the
+other direction put $y=x/(\log x)^2$. The fact above gives
+$(\log x)^2\le16\sqrt x$, so $y\ge\sqrt x/16$, which is greater than
+$1$ once $x>256$. We consider only such $x$. At most $y$ primes lie
 below $y$, and each prime between $y$ and $x$ has weight at least
-$\log y$. For sufficiently large $x$ this gives
+$\log y$. Hence $\vartheta(x)\ge(\pi(x)-y)\log y$, and together
 \[
  \frac{\vartheta(x)}{\log x}\ \le\ \pi(x)\
        \le\ y+\frac{\vartheta(x)}{\log y}.
 \]
-Divide through by $x/\log x$. The contribution of $y$ is $1/\log x$,
-and $\log y=\log x-2\log\log x$ has ratio tending to $1$ with
-$\log x$. Both bounds therefore tend to $1$. That is the prime number
-theorem, $\pi(x)\sim x/\log x$.
+Multiply through by $\log x/x$:
+\[
+ \frac{\vartheta(x)}{x}\ \le\ \frac{\pi(x)\log x}{x}\
+       \le\ \frac1{\log x}+\frac{\vartheta(x)}{x}\cdot
+       \frac{\log x}{\log y}.
+\]
+Here $\log y=\log x-2\log\log x$. The fact above, applied to
+$t=\log x$, shows that $\log\log x/\sqrt{\log x}$ tends to $0$, and
+$\log\log x/\log x$ is smaller still. So $\log x/\log y$ tends
+to $1$. Both outer bounds therefore tend to $1$.
+\end{proof}
+
+At $x=10^4$ we have $y\approx118$, and the first display reads
+$1074\le1229\le2193$. The squeeze is real, but it closes slowly,
+because $\log\log x/\log x$ shrinks slowly.
+
+\section{A prime between \texorpdfstring{$n$}{n} and \texorpdfstring{$2n$}{2n}}
+\label{sec:bertrand}\index{Bertrand's postulate}
+
+\emph{This section is an optional payoff of the main line of the
+chapter. It uses Lemma~\ref{lem:theta-upper}, the squeeze
+\eqref{eq:central-squeeze}, and Legendre's formula from
+Chapter~\ref{chap:binomial}.}
+
+Chebyshev's estimate says that primes are plentiful on average. Does
+every stretch from $n$ to $2n$ contain one? In 1845 Joseph Bertrand
+conjectured that it does, after checking every $n$ up to three
+million. Chebyshev proved it in 1852. The proof below
+was published by Paul Erd\H{o}s\index{Erd\H{o}s, Paul} in 1932. It
+needs nothing beyond the central binomial coefficient.
+
+\begin{theorem}[Bertrand's postulate]\label{thm:bertrand}
+For every integer $n\ge1$ there is a prime $p$ with $n<p\le2n$.
+\end{theorem}
+
+For $n\ge2$ the number $2n$ is not prime, so then $n<p<2n$.
+
+The idea is to ask where the prime factors of $\binom{2n}{n}$ can
+live. Look at $n=10$:
+\[
+ \binom{20}{10}=184756=2^2\cdot11\cdot13\cdot17\cdot19 .
+\]
+The primes $3$, $5$ and $7$ are missing, and the primes between $10$
+and $20$ carry almost everything. If there were no primes between
+$n$ and $2n$, the coefficient would have to be built from small
+primes alone. We shall see that small primes cannot make it large
+enough.
+
+\begin{lemma}\label{lem:central-prime-powers}
+Let $n\ge3$ and let $p^{r}$ be the exact power of a prime $p$
+dividing $\binom{2n}{n}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item $p^{r}\le2n$.
+  \item If $p>\sqrt{2n}$, then $r\le1$.
+  \item If $2n/3<p\le n$, then $r=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Legendre's formula, $r$ is the sum of the numbers
+$\floor{2n/p^j}-2\floor{n/p^j}$ over the levels $j\ge1$. As in
+Section~\ref{sec:lcm-lower}, each of them is $0$ or $1$, and it is
+$0$ when $p^j>2n$. If $t$ levels satisfy $p^j\le2n$, then $r\le t$
+and $p^r\le p^t\le2n$. This is (i). If $p>\sqrt{2n}$,
+then $p^2>2n$ and only the level $j=1$ remains, so $r\le1$.
+
+For (iii), $p>2n/3\ge2$ gives $p\ge3$. Then
+$p^2\ge3p>2n$, so again only $j=1$ matters. From $2n/3<p\le n$ we
+get $1\le n/p<3/2$ and $2\le2n/p<3$. Hence
+$\floor{2n/p}-2\floor{n/p}=2-2=0$.
+\end{proof}
+
+In the example, $7$ lies between $20/3$ and $10$. It occurs once in
+$10!$ and twice in $20!$, and the two copies of $10!$ in the
+denominator cancel it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bertrand}]
+\emph{Large $n$.} Let $n\ge3$ and suppose that no prime lies in
+$(n,2n]$. Every prime factor of $\binom{2n}{n}$ is at most $2n$, so
+by our assumption it is at most $n$, and by part (iii) of
+Lemma~\ref{lem:central-prime-powers} it is at most $2n/3$. Split
+these primes at $\sqrt{2n}$. There are at most $\sqrt{2n}$ primes
+up to $\sqrt{2n}$, and each contributes a factor at most $2n$. Each
+larger prime occurs at most once. Lemma~\ref{lem:theta-upper} bounds
+the product of all primes up to $2n/3$. Therefore
+\[
+ \binom{2n}{n}\ \le\ (2n)^{\sqrt{2n}}\cdot4^{2n/3}.
+\]
+Compare with the lower bound in \eqref{eq:central-squeeze} and cancel
+$4^{2n/3}$:
+\begin{equation}\label{eq:bertrand-contradiction}
+ 4^{n/3}\ \le\ (2n+1)\,(2n)^{\sqrt{2n}} .
+\end{equation}
+The left side grows much faster than the right. To see where it
+overtakes, take logarithms to base $2$:
+\[
+ \frac{2n}{3}\ \le\ \log_2(2n+1)+\sqrt{2n}\,\log_2(2n).
+\]
+Choose $j$ with $2^j\le2n<2^{j+1}$. Then $\log_2(2n+1)\le j+1$,
+$\sqrt{2n}<2^{(j+1)/2}$ and $\log_2(2n)<j+1$, so
+\eqref{eq:bertrand-contradiction} would give
+\[
+ \frac{2^j}{3}\ \le\ \frac{2n}{3}\ <\ (j+1)\bigl(1+2^{(j+1)/2}\bigr).
+\]
+At $j=12$ this is false: $2^{13/2}<91$ because $91^2=8281>2^{13}$,
+so the right side is less than $13\cdot92=1196$, while
+$2^{12}/3>1365$. When $j$ increases by one, the left side doubles and
+the right side grows by a factor less than
+$\sqrt2\cdot14/13<2$. So the inequality is false for every
+$j\ge12$. That is, \eqref{eq:bertrand-contradiction} fails whenever
+$2n\ge2^{12}$, and there is a prime in $(n,2n]$ for every
+$n\ge2048$.
+
+\emph{Small $n$.} Each number in the list
+\[
+ 2,\ 3,\ 5,\ 7,\ 13,\ 23,\ 43,\ 83,\ 163,\ 317,\ 631,\ 1259,\ 2503
+\]
+is prime, and each is less than twice the one before it. Given
+$n<2503$, let $q$ be the first prime in the list that exceeds $n$.
+If $q=2$, then $n=1$ and $1<2\le2$. Otherwise the prime $q'$ before
+$q$ in the list satisfies $q'\le n$, so $n<q<2q'\le2n$. The two
+cases together cover every $n\ge1$.
+\end{proof}
+
+A computer shows that \eqref{eq:bertrand-contradiction} already fails
+from $n=468$ on. Our threshold $2048$ is cruder, but the list of
+primes covers the difference at no cost. Notice what part (iii)
+of Lemma~\ref{lem:central-prime-powers} did for us. Without it we
+could only bound the product of the primes up to $n$, by $4^n$. That
+is the whole size of the coefficient, and nothing would be left to
+contradict.
 
 \newpage
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
   \item Compute $\pi(10^k)$ and $10^k/\log(10^k)$ for $k=1,2,3,4$. Track the ratio. \exlevel{Fluency}
-  \item Prove both sides of the central binomial squeeze \eqref{eq:central-squeeze}. \exlevel{Reasoning}
+  \item Use the bound for $\vartheta(2n)-\vartheta(n)$ at the start of
+  Section~\ref{sec:prime-product-upper} to show that for $n\ge2$ there
+  are fewer than $2n\log2/\log n$ primes in $(n,2n]$. Compare this
+  bound with the true count for $n=50$. \exlevel{Reasoning}
   \item Prove that every prime $p$ with $n<p\le2n$ divides $\binom{2n}{n}$ exactly once. \exlevel{Reasoning}
   \item Compare the exponents of $2$ and $3$ in $\binom{10}{5}$ and
-  $\operatorname{lcm}(1,\dots,10)$. Explain for general $n\ge1$ why
-  $\binom{2n}{n}$ divides $\operatorname{lcm}(1,\dots,2n)$. \exlevel{Reasoning}
+  $\operatorname{lcm}(1,\dots,10)$. Then list the prime powers
+  $p^k\le100$ with $k\ge2$. Use them to compute
+  $\psi(100)-\vartheta(100)$, and compare the result with the bound
+  $2\sqrt x\log x$ of Section~\ref{sec:lcm-lower}. \exlevel{Reasoning}
   \item At the odd endpoint $13$, compare $P(13)$ with $P(7)\binom{13}{6}$ in the proof of Lemma~\ref{lem:theta-upper}. Where does the prime $7$ enter? Explain why using the two equal middle coefficients preserves the constant in the bound. \exlevel{Challenge}
   \item On $3\le x\le10^4$, plot $\pi(x)$, $x/\log x$, and the two
   comparison curves in Chebyshev's estimate. What does the graph
-  suggest about the ratio? What does the theorem guarantee for all
-  sufficiently large $x$? \exlevel{Exploration}
+  suggest about the ratio? What does Theorem~\ref{thm:chebyshev}
+  guarantee, and what does it leave open? \exlevel{Exploration}
   \item Show that Chebyshev's estimate implies the $n$th prime $p_n$ has order of magnitude $n\log n$. \exlevel{Synthesis}
-  \item Use the logarithm series to show that
-  $-\log(1-u)\le u/(1-u)\le2u$ for $0<u\le1/2$.
+  \item \emph{For readers of the optional
+  Section~\ref{sec:zeta-prime-distribution}.} Use the logarithm series
+  to show that $-\log(1-u)\le u/(1-u)\le2u$ for $0<u\le1/2$.
   Take logarithms in \eqref{eq:euler-harmonic-bound} and deduce
   \[
     \sum_{p\le2^N}\frac1p \ \ge\ \frac12\log(1+N/2).
   \]
   Explain why this proves that the sum of the reciprocals of the primes
   diverges. Would infinitude alone have told us this? \exlevel{Synthesis}
+  \item\label{ex:chebyshev-small-x} This exercise completes the lower
+  bound of Theorem~\ref{thm:chebyshev} for $2\le x<8192$. Write
+  $c=(\log2)/2$.
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+    \item Let $2\le a<b$ and suppose that $\pi(a)\ge c\,b/\log a$.
+    Show that $\pi(x)\ge c\,x/\log x$ for every $x$ with $a\le x<b$.
+    \item Take $a<b$ to be consecutive primes. Check by program that
+    the hypothesis of part (a) holds for every such pair with
+    $3\le a<8192$.
+    \item The pair $a=2$, $b=3$ fails the hypothesis, because the
+    bound is an equality at $x=2$. Apply part (a) with $a=2.85$
+    and $b=3$ instead. For $2\le x\le2.85$ use $\log u\ge1-1/u$ with
+    $u=x/2$.
+  \end{enumerate}
+  \exlevel{Exploration}
+  \item\label{ex:bertrand-consecutive} Let $p_k$ denote the $k$th
+  prime. Use Theorem~\ref{thm:bertrand} to show that $p_{k+1}<2p_k$
+  for every $k\ge1$. Deduce that $p_k\le2^k$. \exlevel{Reasoning}
+  \item\label{ex:factorial-not-square} Show that $n!$ is not a perfect
+  square for any $n\ge2$. Apply Theorem~\ref{thm:bertrand} to
+  $\floor{n/2}$ to find a prime that divides $n!$ exactly once.
+  \exlevel{Synthesis}
 \end{enumerate}
 \end{exercisebox}

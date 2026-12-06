@@ -1,6 +1,26 @@
-\documentclass[11pt,oneside]{book}
+% Two editions are built from this one source.
+%   latexmk -pdf main.tex    web edition: one-sided, tinted page, coloured links,
+%                            cover as the first page
+%   latexmk -pdf print.tex   print edition: two-sided with a binding margin,
+%                            white page, typeset title page, no link colours
+% print.tex only sets \edition and inputs this file. Both editions use the same
+% 6.5in by 9in text block and \raggedbottom, so their line breaks, page breaks
+% and page numbers agree.
+\providecommand{\edition}{web}
+\newif\ifprintedition
+% Compare expanded text, so it does not matter whether \edition was set
+% with \def or with \newcommand.
+\edef\editionname{\edition}
+\def\editionprint{print}
+\ifx\editionname\editionprint\printeditiontrue\fi
 
-\usepackage[margin=1in,headheight=15pt]{geometry}
+\ifprintedition
+  \documentclass[11pt,twoside,openany]{book}
+  \usepackage[inner=1.125in,outer=0.875in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\else
+  \documentclass[11pt,oneside]{book}
+  \usepackage[margin=1in,headheight=15pt]{geometry}
+\fi
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -25,9 +45,19 @@
 \definecolor{paper}{HTML}{FBFAF7}
 \definecolor{muted}{HTML}{5D6B78}
 
-\pagecolor{paper}
+\ifprintedition
+  % White stock. Boxes whose background is mixed with ``paper'' follow.
+  \definecolor{paper}{HTML}{FFFFFF}
+\else
+  \pagecolor{paper}
+\fi
 \color{ink}
-\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=coral,citecolor=teal,pdfauthor={Igor Rivin},pdfsubject={An introduction to number theory. With acknowledgements to Codex.},pdftitle={Patterns, Proofs, and Primes}}
+\hypersetup{pdfauthor={Igor Rivin},pdfsubject={An introduction to number theory. With acknowledgements to Codex.},pdftitle={Patterns, Proofs, and Primes}}
+\ifprintedition
+  \hypersetup{hidelinks}
+\else
+  \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=coral,citecolor=teal}
+\fi
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlist{itemsep=2pt,topsep=5pt}
@@ -35,9 +65,26 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{muted}\nouppercase{\leftmark}}
-\fancyhead[R]{\small\color{muted}Patterns, Proofs, and Primes}
-\fancyfoot[C]{\color{teal}\thepage}
+\ifprintedition
+  % Book title on left-hand pages, chapter title on right-hand pages,
+  % page numbers at the outer corners.
+  \fancyhead[LE]{\small\color{muted}Patterns, Proofs, and Primes}
+  \fancyhead[RO]{\small\color{muted}\nouppercase{\leftmark}}
+  \fancyfoot[LE,RO]{\color{teal}\thepage}
+  % The two-sided book class stretches every page to full height. The web
+  % edition does not, and matching it keeps the page breaks identical.
+  \raggedbottom
+  % A blank left-hand page inserted before a right-hand opening stays empty:
+  % no running head and no page number.
+  \makeatletter
+  \renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+    \hbox{}\thispagestyle{empty}\newpage\fi\fi}
+  \makeatother
+\else
+  \fancyhead[L]{\small\color{muted}\nouppercase{\leftmark}}
+  \fancyhead[R]{\small\color{muted}Patterns, Proofs, and Primes}
+  \fancyfoot[C]{\color{teal}\thepage}
+\fi
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}
 
@@ -83,12 +130,34 @@
 \newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\angles}[1]{\left\langle #1\right\rangle}
 \newcommand{\qrsym}[2]{\left(\frac{#1}{#2}\right)}
-\newcommand{\exlevel}[1]{\hfill\textcolor{teal}{\small[#1]}}
+% Level tag at the end of an exercise. It sits flush right on the last line
+% when it fits there and otherwise on a line of its own, still flush right
+% (the device of The TeXbook, exercise 14.28). It ends the paragraph.
+\newcommand{\exlevel}[1]{{\ifhmode\unskip\else\leavevmode\fi
+  \nobreak\hfil\penalty50\hskip.6em\hbox{}\nobreak\hfil
+  \textcolor{teal}{\small[#1]}\parfillskip=0pt\finalhyphendemerits=0\par}}
 \newcommand{\chaptertag}[1]{\par\vspace{-1.4em}{\color{teal}\large\sffamily #1}\par\vspace{1em}}
 
 \begin{document}
 
 \hypersetup{pageanchor=false}
+\ifprintedition
+% The printed book has its cover on the outside, so the interior opens with a
+% typeset title page that repeats the cover's wording. Its reverse side is
+% left blank for the copyright notice and printing details.
+\begin{titlepage}
+\raggedright
+\vspace*{0.12\textheight}
+{\sffamily\small\color{muted}AN\enspace INTRODUCTION\enspace TO\enspace NUMBER\enspace THEORY\par}
+\vspace{2.2em}
+{\fontsize{46}{54}\selectfont\bfseries Patterns,\par Proofs,\par
+ {\normalfont\fontsize{46}{54}\selectfont\itshape and} Primes\par}
+\vfill
+{\LARGE Igor Rivin\par}
+\vspace{0.6em}
+{\small\itshape\color{muted}With acknowledgements to Codex\par}
+\end{titlepage}
+\else
 \begin{titlepage}
 \begin{tikzpicture}[remember picture,overlay]
   \node[anchor=south west,inner sep=0pt,outer sep=0pt] at (current page.south west)
@@ -96,25 +165,31 @@
 \end{tikzpicture}
 \null
 \end{titlepage}
+\fi
 
-\hypersetup{pageanchor=true}
 \frontmatter
+\hypersetup{pageanchor=true}
 \input{chapters/course_design}
 \tableofcontents
 
 \mainmatter
 \input{chapters/01_euclid}
 \input{chapters/02_fta}
+% The numeric prefixes of the chapter files are historical. They record
+% the order before the 2026 restructuring and no longer match the
+% chapter numbers; see RENUMBERING.md.
 \input{chapters/03_continued_fractions}
 \input{chapters/04_modular}
+\input{chapters/periodic_pell}
 \input{chapters/05_necklaces}
+\input{chapters/mobius_inversion}
 \input{chapters/06_groups}
 \input{chapters/07_binomial}
 \input{chapters/08_chebyshev}
-\input{chapters/09_capstone}
 \input{chapters/10_quadratic_reciprocity}
 \input{chapters/11_primality_factoring}
 \input{chapters/12_cryptography}
+\input{chapters/09_capstone}
 
 \appendix
 \input{chapters/matrix_algebra}
@@ -131,15 +206,18 @@
 \addcontentsline{toc}{chapter}{Further reading}
 \markboth{Further reading}{}
 \begin{itemize}[parsep=0pt,itemsep=2pt,topsep=4pt]
-  \item G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}.
-  \item I. Niven, H. Zuckerman, and H. Montgomery, \emph{An Introduction to the Theory of Numbers}.
+  \item G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers},
+  sixth edition, Oxford University Press (2008).
+  \item I. Niven, H. S. Zuckerman, and H. L. Montgomery, \emph{An Introduction to the Theory of Numbers},
+  fifth edition, Wiley (1991).
   \item L. Euler, \href{https://scholarlycommons.pacific.edu/euler-works/72/}{\emph{Variae observationes circa series infinitas}} (E72, written 1737, published 1744).
   The Euler Archive supplies the original paper and an English translation.
   \item B. Riemann, \href{https://www.claymath.org/collections/riemanns-1859-manuscript/}{\emph{On the Number of Primes Less Than a Given Magnitude}} (1859).
   The Clay Mathematics Institute supplies the manuscript and a translation.
   \item A. V. Sutherland,
   \href{https://math.mit.edu/classes/18.785/2025/LectureNotes16.pdf}{\emph{Riemann's zeta function and the prime number theorem}},
-  MIT 18.785, Lecture 16 (2025). An analytic proof of the prime-counting result in Chapter~8.
+  MIT 18.785, Lecture 16 (2025). Newman's analytic proof of the prime number theorem,
+  in the form $\vartheta(x)\sim x$ used in Chapter~\ref{chap:chebyshev}.
   \item J. Franel, \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1924/LOG_0032.pdf}{\emph{Les suites de Farey et le problème des nombres premiers}},
   \emph{Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen,
   Mathematisch-Physikalische Klasse}, 198--201 (1924).
@@ -149,15 +227,34 @@
   For the analytic criteria involving $M(x)$ in the
   \hyperref[aside:farey-averages]{Farey aside}, see also
   \href{https://math.berkeley.edu/~moorxu/oldsite/notes/155/155main.pdf}{Moor Xu's notes on K.~Soundararajan's lectures in analytic number theory}, Sections~3.1 and 4.
-  \item J. Stillwell, \emph{Elements of Number Theory}.
+  \item J. Stillwell, \emph{Elements of Number Theory}, Springer (2003).
   \item R. Solovay and V. Strassen,
   \href{https://doi.org/10.1137/0206006}{``A Fast Monte-Carlo Test for Primality,''}
   \emph{SIAM Journal on Computing} \textbf{6} (1977), 84--85;
   erratum \textbf{7} (1978), 118.
   \item M. O. Rabin,
-  \href{https://math.nyu.edu/~goodman/teaching/Algebra_2_2021/MillerRabinTest.pdf}{``Probabilistic Algorithm for Testing Primality,''}
+  \href{https://doi.org/10.1016/0022-314X(80)90084-0}{``Probabilistic Algorithm for Testing Primality,''}
   \emph{Journal of Number Theory} \textbf{12} (1980), 128--138
   (the quarter-bound quoted in Chapter~\ref{chap:primality}).
+  \item G. L. Miller,
+  \href{https://doi.org/10.1016/S0022-0000(76)80043-8}{``Riemann's Hypothesis and Tests for Primality,''}
+  \emph{Journal of Computer and System Sciences} \textbf{13} (1976), 300--317
+  (the square-root test behind the Miller--Rabin round).
+  \item V. R. Pratt,
+  \href{https://doi.org/10.1137/0204018}{``Every Prime Has a Succinct Certificate,''}
+  \emph{SIAM Journal on Computing} \textbf{4} (1975), 214--220.
+  \item J. M. Pollard,
+  \href{https://doi.org/10.1017/S0305004100049252}{``Theorems on Factorization and Primality Testing,''}
+  \emph{Proceedings of the Cambridge Philosophical Society} \textbf{76} (1974), 521--528
+  (the $p-1$ method), and
+  \href{https://doi.org/10.1007/BF01933667}{``A Monte Carlo Method for Factorization,''}
+  \emph{BIT} \textbf{15} (1975), 331--334 (the rho method).
+  \item R. Crandall and C. Pomerance, \emph{Prime Numbers: A Computational
+  Perspective}, second edition, Springer (2005). A full account of the
+  tests and factoring methods of Chapter~\ref{chap:primality}.
+  \item R. L. Rivest, A. Shamir, and L. Adleman,
+  \href{https://doi.org/10.1145/359340.359342}{``A Method for Obtaining Digital Signatures and Public-Key Cryptosystems,''}
+  \emph{Communications of the ACM} \textbf{21} (1978), 120--126.
   \item M. Agrawal, N. Kayal, and N. Saxena,
   \href{https://annals.math.princeton.edu/2004/160-2/p12}{``PRIMES is in P,''}
   \emph{Annals of Mathematics} \textbf{160} (2004), 781--793.
@@ -175,15 +272,15 @@
   \href{https://bitcoin.org/bitcoin.pdf}{\emph{Bitcoin: A Peer-to-Peer Electronic Cash System}}
   (2008). For the concrete protocol, see the
   \href{https://developer.bitcoin.org/reference/block_chain.html}{Bitcoin block-header reference},
-  \href{https://github.com/bitcoin/bitcoin/blob/master/src/pow.cpp}{Bitcoin Core's target rules},
-  \href{https://github.com/bitcoin/bitcoin/blob/master/src/chain.cpp}{chain-work calculation},
-  and \href{https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp}{genesis constants}
-  (checked November 18, 2026).
+  \href{https://github.com/bitcoin/bitcoin/blob/v32.1/src/pow.cpp}{Bitcoin Core's target rules},
+  \href{https://github.com/bitcoin/bitcoin/blob/v32.1/src/chain.cpp}{chain-work calculation},
+  and \href{https://github.com/bitcoin/bitcoin/blob/v32.1/src/kernel/chainparams.cpp}{genesis constants}
+  (release 32.1, as in Chapter~\ref{chap:cryptography}; checked December 5, 2026).
   \item E. Zolotareff,
   \href{https://www.numdam.org/item/NAM_1872_2_11__354_0/}{\emph{Nouvelle d\'emonstration de la loi de r\'eciprocit\'e de Legendre}},
   \emph{Nouvelles annales de math\'ematiques}, series 2, 11 (1872), 354--362.
   \item I. Schur,
-  \href{https://www.digizeitschriften.de/download/pdf/252457811_1921/log28.pdf}{\emph{\"Uber die Gau\ss schen Summen}},
+  \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN252457811_1921/LOG_0028.pdf}{\emph{\"Uber die Gau\ss schen Summen}},
   \emph{Nachrichten von der Gesellschaft der Wissenschaften zu G\"ottingen,
   Mathematisch-Physikalische Klasse} (1921), 147--153.
   \item R. P. Stanley,
@@ -202,7 +299,7 @@
   \href{https://www.jmilne.org/math/CourseNotes/FT.pdf}{\emph{Fields and Galois Theory}},
   Section 4, ``Finite fields'' (existence, uniqueness, automorphisms, and subfields).
   \item E. Witt,
-  \href{https://nonagon.org/ExLibris/sites/default/files/pdf/Uber-Kommutativitat-endlicher-Schiefkorper-Ernst-Witt.pdf}{``\"Uber die Kommutativit\"at endlicher Schiefk\"orper''},
+  \href{https://doi.org/10.1007/BF02941019}{``\"Uber die Kommutativit\"at endlicher Schiefk\"orper''},
   \emph{Abhandlungen aus dem Mathematischen Seminar der Universit\"at Hamburg}
   \textbf{8} (1931), 413 (the cyclotomic proof of Wedderburn's theorem).
   \item A. Weil,
@@ -220,31 +317,41 @@
   (Pell equations, divisibility conditions, and a compact description of
   the enormous least solution;
   \href{https://www.maths.tcd.ie/~lebed/Cattle\%20problem\%20Ilan\%20Vardi.pdf}{preprint}).
-  \item A. Ya. Khinchin, \emph{Continued Fractions} (for the metric theory behind the ``base 11'' aside).
+  \item A. Ya. Khinchin, \emph{Continued Fractions}, University of Chicago Press (1964);
+  reprinted by Dover (1997). For the metric theory behind
+  Section~\ref{sec:typical-digits}.
   \item P. L\'evy, ``Sur le d\'eveloppement en fraction continue d'un nombre choisi au hasard,'' \emph{Compositio Mathematica} \textbf{3} (1936), 286--303.
   \item G. Lochs, ``Vergleich der Genauigkeit von Dezimalbruch und Kettenbruch,'' \emph{Abh. Math. Sem. Univ. Hamburg} \textbf{27} (1964), 142--144.
   \item D. H. Bailey, J. M. Borwein, and R. E. Crandall, ``On the Khintchine Constant,'' \emph{Mathematics of Computation} \textbf{66} (1997), 417--431.
   \item H. Cohn, ``A Short Proof of the Simple Continued Fraction Expansion of $e$,'' \emph{American Mathematical Monthly} \textbf{113} (2006), 57--62.
-  \item F. Eisenbrand, ``Pope Gregory, the calendar, and continued fractions,'' in \emph{Discrete Mathematics}, DOI: 10.4171/DMS/6/14.
+  \item F. Eisenbrand,
+  \href{https://doi.org/10.4171/DMS/6/14}{``Pope Gregory, the calendar, and continued fractions,''}
+  in \emph{Optimization Stories}, Documenta Mathematica Series \textbf{6},
+  EMS Press (2012), 87--93.
   \item R. W. Gosper, ``Continued Fraction Arithmetic,'' Item 101B in M. Beeler,
   R. W. Gosper, and R. Schroeppel, \emph{HAKMEM}, MIT Artificial Intelligence
   Memo 239 (1972), 39--44.
   \item M. J. Collins, ``Arithmetic on Continued Fractions,'' \emph{Qeios}
   \textbf{7} (2025), DOI: 10.32388/DD1PU3.2.
   \item NASA Goddard Space Flight Center,
-  \href{https://eclipse.gsfc.nasa.gov/OH/transit12.html}{``2012 Transit of Venus''}
-  (orbital and synodic periods of Venus).
+  \href{https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html}{``Venus Fact Sheet''}
+  (the orbital and synodic periods used in Appendix~\ref{app:venus}), and
+  \href{https://eclipse.gsfc.nasa.gov/OH/transit12.html}{``2012 Transit of Venus''}.
   \item European Southern Observatory,
-  \href{https://www.eso.org/public/outreach/eduoff/vt-2004/Education/edu1app5.html}{``The Pentagram of Venus''}.
+  \href{https://web.archive.org/web/20260612020205/https://www.eso.org/public/outreach/eduoff/vt-2004/Education/edu1app5.html}{``The Pentagram of Venus''}
+  (archived copy; the page at \texttt{eso.org} was not responding in December 2026).
   \item Saxon State and University Library Dresden,
   \href{https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex/content}{``The Dresden Maya Codex: Content''}.
   \item Changbom Park and Heajoo Chung, ``Identification of Postclassic Maya Constellations from
   the Venus Pages of the Dresden Codex,'' \emph{Estudios de Cultura Maya}
   \textbf{35} (2010), 33--62. \href{https://doi.org/10.19130/iifl.ecm.2010.35.22}{Journal article}.
-  \item J.-P. Serre, \emph{A Course in Arithmetic} (for a more advanced next step).
+  \item J.-P. Serre, \emph{A Course in Arithmetic}, Graduate Texts in Mathematics 7,
+  Springer (1973). A more advanced next step.
+  % Keep the acknowledgement on the same page as the end of the list:
+  % no page break is allowed between the last entry and the block below.
+  \makeatletter\@endparpenalty\@M\makeatother
 \end{itemize}
-
-\vfill
+\par\nobreak\vfill
 \begin{center}\color{muted}\small
 \textbf{Acknowledgements}\par
 I thank Codex for assistance in preparing this book.\par

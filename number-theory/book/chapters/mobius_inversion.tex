@@ -1,0 +1,124 @@
+\chapter{Sums you can undo}
+\label{chap:mobius}
+\chaptertag{Multiplicative functions and M\"obius inversion}
+
+Chapter~\ref{chap:necklaces} counted the units modulo $n$ one prime
+power at a time, and it counted the necklaces whose length is a prime
+power. Two questions were left open. Which other counts split into
+prime powers in the same way? And how many necklaces are there of
+length $6$ or $12$, where a word can repeat with several different
+shorter periods?
+
+Both questions lead to the same tool.
+Section~\ref{sec:multiplicative-functions} studies the functions that
+are determined by their values at prime powers.
+Section~\ref{sec:mobius-inversion} shows how to undo a sum over
+divisors, and uses the answer to count necklaces of every length. These
+two sections are the core of the chapter. The
+\hyperref[aside:farey-averages]{Farey aside} inside
+Section~\ref{sec:mobius-inversion} and the two sections marked
+\emph{Bonus} are optional.
+
+The chapter uses unique factorization, the totient $\varphi$ with its
+product formula (Section~\ref{sec:totient-crt}), and the least period
+of a word (Lemma~\ref{lem:period-divides}). Later chapters call on it
+only in optional passages, in Appendix~\ref{app:finite-fields}, and in
+the projects of Chapter~\ref{chap:capstone}. A reader in a hurry can go
+straight to Chapter~\ref{chap:groups} and come back.
+
+\input{chapters/arithmetic_functions}
+\input{chapters/poset_inversion}
+\input{chapters/fourier_interpolation}
+
+\begin{exercisebox}
+{\small\textbf{Where they belong.}
+Multiplicative functions (Section~\ref{sec:multiplicative-functions}):
+Exercises~\ref{ex:necklace-classify}--\ref{ex:necklace-gcd18}.
+M\"obius inversion (Section~\ref{sec:mobius-inversion}):
+\ref{ex:necklace-mu-table}--\ref{ex:necklace-all-count}.
+Optional: the Farey aside,
+\ref{ex:necklace-farey-six} and \ref{ex:necklace-farey-linear};
+posets (Section~\ref{sec:poset-inversion}),
+\ref{ex:necklace-subsets}--\ref{ex:necklace-locally-finite};
+Fourier inversion (Section~\ref{sec:fourier-interpolation}),
+\ref{ex:necklace-fourier-four}--\ref{ex:necklace-fourier-f5}.\par}
+\begin{enumerate}[ref=\arabic*]
+  \item\label{ex:necklace-classify} Classify $n\mapsto n^2$, $\mathbf{1}$, $\varphi$, $\tau$,
+  and $\mu$ as multiplicative or completely multiplicative.
+  For each failure of complete multiplicativity, give a counterexample.
+  \exlevel{Fluency}
+  \item Compute $\tau(360)$ and $\sigma(360)$ by prime powers.
+  Explain the independent choices behind each product. \exlevel{Fluency}
+  \item\label{ex:necklace-gcd18} Partition $1,\ldots,18$ by gcd with $18$ and verify
+  $\sum_{d\mid18}\varphi(d)=18$. Which class accounts for
+  $\varphi(1)$? \exlevel{Reasoning}
+  \item\label{ex:necklace-mu-table} Tabulate $\mu(1),\ldots,\mu(12)$. List the nonzero terms
+  in $\sum_{d\mid60}\mu(d)$ and in
+  $\varphi(60)=\sum_{d\mid60}\mu(d)(60/d)$. \exlevel{Fluency}
+  \item Find $f$ when $\sum_{d\mid n}f(d)$ equals $\tau(n)$,
+  $\sigma(n)$, or $n+1$. Why is inversion legitimate in the third
+  case even though $n\mapsto n+1$ is not multiplicative?
+  \exlevel{Reasoning}
+  \item Compute $(\mu*\mu)(4)$ and explain why the inverse of
+  $\mu$ under convolution is $\mathbf{1}$ rather than $\mu$.
+  \exlevel{Reasoning}
+  \item Count primitive binary words and primitive binary necklaces
+  of length $12$. Identify which divisors contribute to the inversion.
+  \exlevel{Fluency}
+  \item\label{ex:necklace-all-count} Starting with $N_a(n)=\sum_{d\mid n}P_a(d)/d$, derive
+  \[
+    N_a(n)=\frac1n\sum_{d\mid n}\varphi(d)a^{n/d}.
+  \]
+  Use the inverted totient identity to collect coefficients.
+  Compute the number of all binary necklaces of length $12$.
+  \exlevel{Challenge}
+  \item\label{ex:necklace-farey-six} \textbf{Optional (Farey aside).}
+  List the fractions in $\mathcal F_6^+$. Add their cosines
+  $\cos(2\pi r)$, one denominator at a time, and compare the total with
+  $M(6)$ as in \eqref{eq:farey-cosine}. \exlevel{Fluency}
+  \item\label{ex:necklace-farey-linear} \textbf{Optional (Farey aside).}
+  Take $f(t)=t$. Pair each fraction $r<1$ in $\mathcal F_N^+$ with
+  $1-r$ to prove that $A_N(f)-I(f)=1/(2L_N)$ exactly. Check this at
+  $N=4$, and deduce $1/(2N^2)\le A_N(f)-I(f)\le4/N^2$.
+  \exlevel{Reasoning}
+  \item\label{ex:necklace-subsets} \textbf{Bonus.} On subsets of $\{1,2\}$, the cumulative
+  values at $\varnothing,\{1\},\{2\},\{1,2\}$ are $2,5,7,16$.
+  Recover the four exact values and check by summing again.
+  \exlevel{Fluency}
+  \item \textbf{Bonus.} On the chain $0<1<2<3$, recover exact
+  values from cumulative values $2,7,8,20$. Compute $\mu_P(0,3)$;
+  why is ``alternate signs along the chain'' the wrong rule?
+  \exlevel{Reasoning}
+  \item \textbf{Bonus.} In a universe of $40$ elements, three sets
+  have sizes $20,15,12$, pairwise intersections of sizes $8,5,4$,
+  and triple intersection of size $2$. How many elements lie in
+  their union, and how many in none? Specify the upper cumulative
+  count being inverted. \exlevel{Fluency}
+  \item \textbf{Bonus.} Compute the M\"obius coefficients from
+  the bottom of the partition poset of $\{1,2,3\}$. Use upper
+  inversion to count the colorings of $\{1,2,3\}$ with four colors
+  in which all three colors differ, and check by direct choice.
+  \exlevel{Reasoning}
+  \item \textbf{Bonus.} View the divisors of $12$ as a product
+  of exponent chains. Compute $\mu_P(1,d)$ for every $d\mid12$.
+  Explain the difference between $\mu_P(1,6)$ and $\mu_P(1,12)$.
+  \exlevel{Reasoning}
+  \item\label{ex:necklace-locally-finite} \textbf{Bonus.} Explain why the usual order on $\Z$ is
+  locally finite but the sum $\sum_{x\le y}1$ is not finite.
+  State a condition on $F$ that makes every lower sum well defined.
+  \exlevel{Reasoning}
+  \item\label{ex:necklace-fourier-four} \textbf{Bonus.} Use $\omega=i$ to evaluate $2-X+X^3$
+  at the fourth roots of unity, then recover its coefficients by
+  Fourier inversion. Explain why the samples cannot distinguish
+  this polynomial from $2-X+X^3+(X^4-1)$. \exlevel{Fluency}
+  \item \textbf{Bonus.} Prove directly that
+  $\ell_j(X)=n^{-1}\sum_{k=0}^{n-1}\omega^{-jk}X^k$
+  equals the usual Lagrange product
+  $\prod_{r\ne j}(X-\omega^r)/(\omega^j-\omega^r)$.
+  Use their degree bounds and values. \exlevel{Reasoning}
+  \item\label{ex:necklace-fourier-f5} \textbf{Bonus.} In $\F_5$, verify that $2$ has order $4$.
+  Evaluate $1+2X+3X^2+4X^3$ at $1,2,4,3$, and use the inverse
+  transform to recover its coefficients. Identify the two inverses
+  used in the formula. \exlevel{Reasoning}
+\end{enumerate}
+\end{exercisebox}

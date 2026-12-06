@@ -2,7 +2,7 @@
 \label{sec:multiplicative-functions}\index{multiplicative functions}
 
 The identity $\varphi(mn)=\varphi(m)\varphi(n)$ for coprime $m,n$
-suggests a useful class of functions. Many counts become products when
+(Section~\ref{sec:totient-crt}) suggests a useful class of functions. Many counts become products when
 their prime factors can be chosen independently.
 
 \begin{definition}
@@ -62,8 +62,20 @@ $\varepsilon(1)=1$ and $\varepsilon(n)=0$ for $n>1$.
 For example, $f*\mathbf{1}$ is the divisor-sum function
 $n\mapsto\sum_{d\mid n}f(d)$, so
 $\tau=\mathbf{1}*\mathbf{1}$ and $\sigma=\operatorname{id}*\mathbf{1}$.
-Swapping $d$ and $n/d$ proves commutativity. Both ways to form a triple
-convolution sum $f(a)g(b)h(c)$ over $abc=n$, proving associativity.
+Swapping $d$ and $n/d$ proves commutativity. Convolution is also
+associative. Either way of bracketing three functions gives the same sum
+over all ways to write $n$ as an ordered product of three positive
+integers:
+\[
+ \bigl((f*g)*h\bigr)(n)=\sum_{abc=n}f(a)\,g(b)\,h(c)
+ =\bigl(f*(g*h)\bigr)(n).
+\]
+On the left, the outer sum runs over the divisor $ab$ of $n$ and the
+inner one splits it. On the right, the outer sum runs over $a$ and the
+inner one splits $n/a$ as $bc$. For example,
+$(\mathbf{1}*\mathbf{1}*\mathbf{1})(4)=6$ counts the triples
+$(4,1,1)$, $(2,2,1)$ and their rearrangements. Bracketed as
+$\tau*\mathbf{1}$, the same number is $\tau(1)+\tau(2)+\tau(4)=1+2+3$.
 Only the term $d=n$ survives in $f*\varepsilon$, giving $f(n)$.
 These are finite sums; no convergence questions enter.
 
@@ -124,7 +136,7 @@ If $F(n)=\sum_{d\mid n}f(d)$, we can solve successively:
 $f(1)=F(1)$ and $f(n)=F(n)-\sum_{d\mid n,\,d<n}f(d)$.
 M\"obius inversion packages those repeated subtractions into one formula.
 The M\"obius function introduced here is a different object from the
-linear fractional transformations in Chapter~3.
+M\"obius transformations of Section~\ref{sec:mobius}.
 
 \begin{definition}
 An integer is \emph{squarefree}\index{squarefree integer} if no prime square divides it.
@@ -211,8 +223,8 @@ with its M\"obius sign. For $n=12$, only $d=1,2,3,6$ contribute:
 \[
  \varphi(12)=12-6-4+2=4.
 \]
-CRT proved this product formula earlier; inversion explains the
-alternating subtractions behind it.
+CRT proved this product formula in Section~\ref{sec:totient-crt};
+inversion explains the alternating subtractions behind it.
 \end{example}
 
 \input{chapters/farey_averages}
@@ -222,8 +234,17 @@ alternating subtractions behind it.
 
 Fix $a\ge1$ colors. Let $P_a(n)$ count labeled words of length $n$
 whose \emph{least} rotational period is $n$; call them primitive words.
-Every word of length $n$ has a unique least period $d\mid n$ and
-is obtained by repeating a unique primitive block of length $d$.
+By Lemma~\ref{lem:period-divides}, every word of length $n$ has a least
+period $d\mid n$ and consists of $n/d$ copies of its first block of
+length $d$. That block is primitive. Conversely, $n/d$ copies of a
+primitive block of length $d$ form a word of least period $d$. Both
+claims hold for one reason. Position $i$ of the long word holds entry
+$i\bmod d$ of the block, so rotating the long word $e$ times fixes it
+exactly when rotating the block $e$ times fixes the block. The word and
+its block therefore have the same least period. For example,
+$ABABAB$ and its block $AB$ both have least period $2$. So the words of
+length $n$ with least period $d$ match the primitive words of length
+$d$, one to one.
 Consequently
 \[
  a^n=\sum_{d\mid n}P_a(d),\qquad
@@ -253,10 +274,10 @@ are $2,1,2,9$ for $d=1,2,3,6$, giving $N_2(6)=14$.
 \end{warningbox}
 
 \begin{checkpoint}
-Divisor sums record a total after grouping objects by a divisor.
-M\"obius inversion recovers the exact groups. In the totient example
-the grouping uses a gcd; in the necklace example it uses a least period.
-The next section explains how the same method works for other ways of
-ordering the groups. It is bonus material and can be read independently
-of the later group-theory chapter.
+Divisor sums record a total after sorting objects into classes, one for
+each divisor. M\"obius inversion recovers the size of each class. In the
+totient example the classes are sorted by a gcd; in the necklace example
+by a least period. The next section explains how the same method works
+when the classes are ordered in other ways. It is bonus material, and
+Chapter~\ref{chap:groups} does not depend on it.
 \end{checkpoint}

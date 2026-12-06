@@ -14,7 +14,7 @@ For a detailed modern exposition, see Ilan Vardi,
 \emph{American Mathematical Monthly} \textbf{105} (1998), 305--319};
 an \href{https://www.maths.tcd.ie/~lebed/Cattle\%20problem\%20Ilan\%20Vardi.pdf}{accessible preprint}
 is also available. The calculations below can be reproduced with exact
-integer arithmetic in the first notebook.
+integer arithmetic in Notebooks~1 and~5.
 
 \subsection*{Eight unknowns, seven linear conditions}
 Let $W,B,Y,S$ count white, black, yellow, and spotted (dappled) bulls;
@@ -60,7 +60,10 @@ Dappled & $7\,358\,060t$  & $3\,515\,820t$\\
 \end{center}
 Substitution verifies all seven equations, and the eight coefficients
 have gcd $1$. Therefore all eight counts are integers exactly when
-$t$ is an integer: a B\'ezout combination of those counts equals $t$.
+$t$ is an integer. Indeed, write $t=m/n$ in lowest terms. If every
+count is an integer, then $n$ divides each coefficient times $m$, hence
+each coefficient (Lemma~\ref{lem:coprime-toolkit}), hence their gcd.
+So $n=1$.
 Every positive solution of the linear part has $t\ge1$, and the total
 number of cattle is
 \begin{equation}\label{eq:cattle-total-scale}
@@ -129,14 +132,19 @@ Proposition~\ref{prop:pell-powers} proves that this lists every positive
 solution of the smaller Pell equation. We need the first $j$ for which
 $9314\divides Z_j$.
 
-We can find it without ever forming the enormous powers. Reduce the
-multiplication recurrence modulo $9314$. Here
+We can find it without ever forming the enormous powers. Call two
+numbers $a+b\sqrt d$ and $a'+b'\sqrt d$ with integer coefficients
+\emph{congruent modulo $n$} when $a\congr a'$ and $b\congr b'\pmod n$.
+The coefficients of a product are polynomials in the coefficients of
+its factors, so such congruences can be multiplied
+(Proposition~\ref{prop:congruence-arithmetic}). We may therefore reduce
+the multiplication recurrence modulo $9314$. Here
 \[
  u\congr9063,\quad v\congr7708,\quad
  4\,729\,494\congr7296\pmod{9314}.
 \]
-The following finite computation checks every exponent up to the first
-success, using only small integers:
+The following finite computation, written in Python, checks every
+exponent up to the first success, using only small integers:
 \begin{quote}\begin{minipage}{\linewidth}\small
 \begin{verbatim}
 modulus = 9314
@@ -162,8 +170,8 @@ Let $X+Z\sqrt{4\,729\,494}=\varepsilon^{2329}$. Then the least total is
  T=50\,389\,082\cdot4\,456\,749
        \left(\frac{Z}{9314}\right)^2.
 \end{equation}
-This is an exact specification using integer arithmetic. The first
-notebook computes $X,Z$ by repeated squaring, verifies the seven
+This is an exact specification using integer arithmetic.
+Notebook~5 computes $X,Z$ by repeated squaring, verifies the seven
 proportions and both shape conditions, and checks
 \[
  10^{206544}\le T<10^{206545}.

@@ -36,7 +36,7 @@ reciprocity through Zolotarev, Eisenstein, and Gauss sums. Jacobi symbols,
 factoring-free computation, and a seventh notebook complete that chapter.
 Two further chapters cover primality tests and certificates, elementary
 factoring with an elliptic-curve preview, RSA, and Bitcoin proof of work.
-They add 28 exercises with solutions and two executable notebooks. The probability
+They include 32 exercises with solutions and two executable notebooks. The probability
 book includes equal- and unequal-probability coupon collection, spaghetti
 loops and other linearity examples, distribution mechanisms, Poissonization,
 and the de Finetti exchangeability chapter.

@@ -61,12 +61,12 @@ def main():
     for course in COURSES:
         source = ROOT / course / "book/notebooks"
         public = ROOT / course / "website/public"
-        for sage in sorted(source.glob("*.sage")):
+        for sage in sorted(source.glob("[!.]*.sage")):
             data = (json.dumps(notebook_from_sage(sage), ensure_ascii=False, indent=2) + "\n").encode()
             update(sage.with_suffix(".ipynb"), data)
             update(public / sage.with_suffix(".ipynb").name, data)
             update(public / sage.name, sage.read_bytes())
-        for notebook in sorted(source.glob("*.ipynb")):
+        for notebook in sorted(source.glob("[!.]*.ipynb")):
             # Generated notebooks were already handled, including --check mode.
             if not notebook.with_suffix(".sage").exists():
                 update(public / notebook.name, notebook.read_bytes())

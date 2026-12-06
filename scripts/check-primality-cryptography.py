@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact, independent small-input checks for Chapters 11 and 12.
+"""Exact, independent small-input checks for the chapters on primality and cryptography.
 
 This checks educational implementations and numerical examples, not general
 cryptographic security, the random-oracle model, or heuristic runtimes.

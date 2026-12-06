@@ -3,36 +3,69 @@
 
 The field axioms require multiplication to commute. Could a finite
 arithmetic allow division by every nonzero element while having $ab\ne ba$?
-Wedderburn's theorem says no. This is a bonus beyond the finite-fields
-lectures. The proof below uses the cyclotomic argument of
-\href{https://nonagon.org/ExLibris/sites/default/files/pdf/Uber-Kommutativitat-endlicher-Schiefkorper-Ernst-Witt.pdf}{Ernst Witt};
+Wedderburn's theorem says no. Nothing else in the book depends on this
+section. The proof below uses the cyclotomic argument of
+\href{https://doi.org/10.1007/BF02941019}{Ernst Witt};
 see also Andr\'e Weil, \emph{Basic Number Theory}, Chapter I, \S1.
 We develop the two extra ingredients before using them.
 
 \subsection*{Conjugation partitions a group}
 
-For an element $a$ of a group $G$, its \emph{conjugacy class} is
-$\{gag^{-1}:g\in G\}$, and its \emph{centralizer} is the subgroup
+For an element $a$ of a group $G$, its \emph{conjugacy class}\index{conjugacy class} is
+$\{gag^{-1}:g\in G\}$, and its \emph{centralizer}\index{centralizer} is the subgroup
 \[
 C_G(a)=\{g\in G:ga=ag\}.
 \]
 Two elements $g,h$ give the same conjugate exactly when
 $h^{-1}g\in C_G(a)$. Thus the class is in bijection with the left
 cosets of $C_G(a)$, so its size is $|G|/|C_G(a)|$.
-The \emph{center} $Z(G)$ consists of elements commuting with all of $G$;
-these are exactly the one-element conjugacy classes. Since conjugacy
-classes partition $G$, choosing one $a_i$ from each noncentral class gives
-the \emph{class equation}
+
+Call $b$ conjugate to $a$ when $b=gag^{-1}$ for some $g\in G$. This is
+an equivalence relation. Indeed $a=eae^{-1}$; if $b=gag^{-1}$ then
+$a=g^{-1}bg$; and if also $c=hbh^{-1}$ then $c=(hg)a(hg)^{-1}$. Its
+classes are the conjugacy classes, so they partition $G$.
+The \emph{center}\index{center of a group} $Z(G)$ consists of elements commuting with all of $G$;
+these are exactly the elements whose conjugacy class has one element.
+Choosing one $a_i$ from each class with more than one element gives
+the \emph{class equation}\index{class equation}
 \[
 |G|=|Z(G)|+\sum_i\frac{|G|}{|C_G(a_i)|}.
 \]
 This is another use of counting by equal-sized cosets.
 
+\begin{example}[The class equation of $\operatorname{GL}_2(\F_2)$]
+\label{ex:class-equation-gl2}
+Section~\ref{sec:finite-field-matrix-counts} found six invertible
+$2\times2$ matrices over $\F_2$. Besides the identity $I$ they are
+\[
+T=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix},\quad
+\begin{psmallmatrix}1&0\\1&1\end{psmallmatrix},\quad
+\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix},\quad
+A=\begin{psmallmatrix}0&1\\1&1\end{psmallmatrix},\quad
+A^2=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}.
+\]
+The first three have order $2$, and $A^3=I$. Only $I$ commutes with
+everything, so the center has one element. The centralizer of $T$ is
+$\{I,T\}$, so $T$ has $6/2=3$ conjugates: the three matrices of
+order $2$. The centralizer of $A$ is $\{I,A,A^2\}$, so $A$ has
+$6/3=2$ conjugates: $A$ and $A^2$. The class equation reads
+\[
+6=1+3+2.
+\]
+Nothing goes wrong here, and nothing should: the ring of all
+$2\times2$ matrices over $\F_2$ is not a division ring. In a finite
+division ring the class sizes will be far more constrained, and the
+equation will fail.
+\end{example}
+
 \subsection*{The integer factor that will not fit}
 
-Among the complex $n$th roots of $1$, call a root \emph{primitive} if
-its multiplicative order is exactly $n$. They are the points
-$\exp(2\pi i k/n)$ with $\gcd(k,n)=1$, so there are $\varphi(n)$ of them.
+The $n$ complex $n$th roots of $1$ are the points $\exp(2\pi ik/n)$,
+$0\le k<n$, equally spaced on the unit circle (complex numbers are
+reviewed on page~\pageref{par:complex-numbers}). Call a root
+\emph{primitive}\index{roots of unity!primitive} if
+its multiplicative order is exactly $n$. The primitive roots are the
+points with $\gcd(k,n)=1$, so there are $\varphi(n)$ of them.
 Define the cyclotomic polynomial
 \[
 \Phi_n(X)=\prod_{\zeta\text{ primitive of order }n}(X-\zeta).
@@ -58,10 +91,12 @@ For integers $q\ge2$ and $n>1$, $|\Phi_n(q)|>q-1$.
 Every $n$th root has a unique order $d\mid n$, giving the product
 identity over the complex numbers. To obtain integer coefficients,
 induct on $n$, starting with $\Phi_1=X-1$. The product over proper
-divisors is monic with integer coefficients by induction. Dividing
-$X^n-1$ by it by monic long division produces an integer quotient
-and remainder. Over the complex numbers the division is exact with
-quotient $\Phi_n$, so the remainder is zero and $\Phi_n\in\Z[X]$.
+divisors is monic with integer coefficients by induction. Divide
+$X^n-1$ by it. The divisor is monic, so
+Proposition~\ref{prop:poly-division} applies with integer coefficients:
+the quotient and remainder are in $\Z[X]$. Over the complex numbers the
+division is exact with quotient $\Phi_n$. Quotient and remainder are
+unique, so the remainder is zero and $\Phi_n\in\Z[X]$.
 
 If $d\mid n$, cancel the factors indexed by divisors of $d$ from the
 product for $X^n-1$. When $d<n$, the factor $\Phi_n$ remains, proving
@@ -91,8 +126,9 @@ its multiplication commutes, and the inverse of a central nonzero
 element is central, as follows by multiplying $zx=xz$ by $z^{-1}$
 on both sides. Write $|Z|=q\ge2$. Addition and multiplication by
 central scalars make $D$ a vector space over $Z$; a finite basis exists
-by the earlier basis-building argument. If its dimension is $n$, then
-$|D|=q^n$. We will show $n=1$.
+by the basis-building argument of
+Section~\ref{sec:finite-field-dimension}. If its dimension is $n$, then
+$|D|=q^n$ by Theorem~\ref{thm:finite-field-size}. We will show $n=1$.
 
 For $a\in D$, put
 \[
@@ -103,7 +139,8 @@ $q^d$ elements for some $d\ge1$. It is closed under multiplication
 and under inverses of nonzero elements: if $xa=ax$, multiplying by
 $x^{-1}$ shows $x^{-1}a=ax^{-1}$. Thus its nonzero elements form
 a subgroup of $D^\times$ of order $q^d-1$. We do not assume that
-this centralizer is commutative. If $a$ is noncentral, the centralizer contains both $Z$ and the
+this centralizer is commutative. If $a$ is noncentral, the
+centralizer contains both $Z$ and the
 element $a\notin Z$, so $d>1$. Some element of $D$ fails to commute
 with $a$, so the centralizer is proper and $d<n$.
 
@@ -136,6 +173,9 @@ turns their sizes into a sum; cyclotomic factors divide every large term
 but are too large to divide the leftover $q-1$.
 \end{bigidea}
 
+Exercise~\ref{ex:ff-wedderburn-frobenius} leads to the same theorem
+by a different road, through Frobenius and the cyclic group $K^\times$.
+
 \begin{corollary}
 A finite ring with $1\ne0$ and no zero divisors is a field, even if
 commutativity was not assumed. Thus every finite division ring is,
@@ -145,12 +185,18 @@ up to isomorphism, one of the Galois fields $\F_{p^n}$.
 For nonzero $a$, both maps $x\mapsto ax$ and $x\mapsto xa$ are
 injective and hence surjective. Choose $b,c$ with $ab=1$ and $ca=1$.
 Then $c=c(ab)=(ca)b=b$, so each nonzero element has a two-sided inverse.
-The ring is a division ring, to which Wedderburn applies. The finite-field
-classification gives the last assertion.
+The ring is a division ring, to which Wedderburn applies.
+Theorem~\ref{thm:galois-field-uniqueness} gives the last assertion.
 \end{proof}
 
-Finiteness matters. The real quaternions form an infinite division ring
-with $ij=k$ and $ji=-k$. Conversely, a finite matrix ring need not be a
+Finiteness matters. The real \emph{quaternions}\index{quaternions} are the expressions
+$a+bi+cj+dk$ with real coefficients, multiplied by the rules
+\[
+i^2=j^2=k^2=-1,\qquad ij=k=-ji,\quad jk=i=-kj,\quad ki=j=-ik.
+\]
+They form an infinite division ring: the product of $a+bi+cj+dk$ and
+$a-bi-cj-dk$ is the real number $a^2+b^2+c^2+d^2$, which is nonzero
+unless $a=b=c=d=0$. Yet $ij\ne ji$. Conversely, a finite matrix ring need not be a
 division ring: in $M_2(\F_2)$ the nonzero matrices
 $\operatorname{diag}(1,0)$ and $\operatorname{diag}(0,1)$ have product zero.
 Neither example contradicts the theorem.

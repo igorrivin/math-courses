@@ -11,12 +11,16 @@ and by adding complex roots of unity. Finally we turn reciprocity into
 a computation that never asks for a prime factorization.
 \end{bigidea}
 
-The elementary proofs need congruences, Fermat's theorem, and CRT.
+The elementary proofs need congruences, Fermat's theorem, CRT, and the
+root bound for polynomials (Corollary~\ref{cor:root-bound}). The first
+proof also needs the sign of a permutation, which
+Lemma~\ref{lem:perm-sign} develops from scratch.
 The Gauss-sum proof revisits the Fourier transform from
-Section~\ref{sec:fourier-interpolation}; its short linear-algebra toolkit
-is supplied below. The three proofs can be read separately after the
-first two sections. For a shorter course, use one grid proof and then
-proceed to Jacobi symbols.
+Section~\ref{sec:fourier-interpolation}. It uses determinants of
+$n\times n$ matrices, which Section~\ref{sec:determinants} of
+Appendix~\ref{app:matrices} supplies. The three proofs can be read
+separately after the first two sections. For a shorter course, use one
+grid proof and then proceed to Jacobi symbols.
 
 \section{Which residues are squares?}
 \label{sec:legendre-symbol}
@@ -52,7 +56,8 @@ Consequently $\qrsym{ab}p=\qrsym ap\qrsym bp$.
 \begin{proof}
 Put $m=(p-1)/2$. For a nonzero square $a=x^2$, Fermat gives
 $a^m=x^{p-1}=1$ in $\F_p$. The polynomial $X^m-1$ has at most $m$
-roots in a field, and we have already found $m$ of them. Thus its
+roots in a field (Corollary~\ref{cor:root-bound}), and we have already
+found $m$ of them. Thus its
 roots are exactly the nonzero squares. For any other nonzero $a$,
 Fermat gives $(a^m)^2=1$, hence $a^m=-1$. The case $p\mid a$ gives
 zero. Multiplying the two congruences for $a$ and $b$ proves
@@ -88,6 +93,17 @@ and equal otherwise. The supplementary laws are
 \]
 \end{theorem}
 
+\textbf{Where the proofs are.} Section~\ref{sec:gauss-lemma} proves the
+two supplementary laws. The main law is then proved three times: by
+permutations in Section~\ref{sec:zolotarev}, by lattice points in
+Section~\ref{sec:eisenstein}, and by sums of roots of unity in
+Section~\ref{sec:reciprocity-gauss-sums}. The first two proofs each use
+Gauss's lemma from Section~\ref{sec:gauss-lemma}. The third uses only
+the multiplicativity in Theorem~\ref{thm:euler-criterion}. The Jacobi
+symbol in Sections~\ref{sec:jacobi-symbol} and~\ref{sec:jacobi-algorithm}
+needs only the statements above. Until the proofs arrive, we use the law
+to see what it says.
+
 The symmetry concerns \emph{two different moduli}; it is stronger than
 reducing the numerator. For instance, $11\congr4\pmod7$, so
 $\qrsym{11}7=1$. Since $7$ and $11$ are both $3\pmod4$,
@@ -107,15 +123,62 @@ existence question before we found a square root. Notice how the
 denominator shrank each time. This is the idea we will keep when
 we turn the law into an algorithm.
 
+\subsection*{What the law is for}
+
+Now fix the number on top and let the prime vary. Is $5$ a square
+modulo $p$? Asked directly, that is a new search for every prime.
+Reciprocity turns the question over. It becomes: is $p$ a square
+modulo $5$? The answer depends only on the remainder of $p$ on
+division by $5$.
+
+\begin{proposition}[When $5$ is a square]
+\label{prop:five-square}\index{quadratic reciprocity!applications}
+Let $p$ be a prime other than $2$ and $5$. Then $5$ is a square modulo
+$p$ if and only if $p\congr\pm1\pmod5$.
+\end{proposition}
+\begin{proof}
+Since $5\congr1\pmod4$, Theorem~\ref{thm:quadratic-reciprocity} gives
+$\qrsym5p=\qrsym p5$. The nonzero squares modulo $5$ are $1$ and $4$.
+\end{proof}
+
+So $5$ is a square modulo $11$, $19$, $29$ and $31$, but not modulo
+$3$, $7$, $13$ or $17$. For instance $4^2=16\congr5\pmod{11}$.
+
+\begin{example}[Three more patterns]
+\label{exa:reciprocity-patterns}
+Let $p$ be a prime greater than $3$.
+
+\emph{The number $3$.} Because $3\congr3\pmod4$, reciprocity gives
+$\qrsym3p=(-1)^{(p-1)/2}\qrsym p3$. The first factor depends on $p$
+modulo $4$ and the second on $p$ modulo $3$, so the product depends on
+$p$ modulo $12$. For $p\congr1,5,7,11\pmod{12}$ the two factors are
+$(+)(+)$, $(+)(-)$, $(-)(+)$, $(-)(-)$. Thus $3$ is a square modulo
+$p$ exactly when $p\congr\pm1\pmod{12}$.
+
+\emph{The number $-3$.} Multiply by the supplement
+$\qrsym{-1}p=(-1)^{(p-1)/2}$. The two signs cancel and leave
+$\qrsym{-3}p=\qrsym p3$. Thus $-3$ is a square modulo $p$ exactly when
+$p\congr1\pmod3$.
+
+\emph{Divisors of $n^2+1$.} If an odd prime $q$ divides $n^2+1$, then
+$n^2\congr-1\pmod q$, so $-1$ is a square modulo $q$. The same
+supplement forces $q\congr1\pmod4$. This is why $10^2+1=101$ and
+$12^2+1=5\cdot29$ have no prime factor such as $3$, $7$ or $11$.
+\end{example}
+
+In each case a question about infinitely many primes has a finite answer.
+Exercises~\ref{chap:reciprocity}.\ref{ex:seven-square}
+to~\ref{chap:reciprocity}.\ref{ex:quadratic-congruence} continue the theme.
+
 \begin{historicalnote}{Carl Friedrich Gauss}{1777--1855}
 \historicalimage{gauss}{https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg}{Painted by Christian Albrecht Jensen, 1840.}
 \tcblower
 \index{Gauss, Carl Friedrich}\phantomsection\label{bio:gauss}
 Gauss was eighteen when he opened a mathematical diary in March 1796.
 The first entry records his discovery that a regular seventeen-sided
-polygon can be constructed with straightedge and compass. A few entries
-later comes a proof of quadratic reciprocity. Both discoveries eventually
-appeared in his \emph{Disquisitiones arithmeticae}. Reciprocity kept
+polygon can be constructed with straightedge and compass. The second
+entry, nine days later, records the step that completed his first proof
+of quadratic reciprocity. Both discoveries eventually appeared in his \emph{Disquisitiones arithmeticae}. Reciprocity kept
 drawing him back even after he had proved it. The sign-counting lemma
 below helps explain the attraction. Who would expect a question about
 squares to turn on how many entries in a list are negative?
@@ -125,7 +188,8 @@ squares to turn on how many entries in a list are negative?
 \section{Gauss's lemma: record the minus signs}
 \label{sec:gauss-lemma}
 
-Fix $p\nmid a$ and $m=(p-1)/2$. Reduce $a,2a,\ldots,ma$ to the
+Let $p$ be an odd prime, fix an integer $a$ with $p\nmid a$, and put
+$m=(p-1)/2$. Reduce $a,2a,\ldots,ma$ to the
 \emph{balanced} representatives
 \[
  b_j\in\{-m,\ldots,-1,1,\ldots,m\},\qquad b_j\congr aj\pmod p.
@@ -136,7 +200,8 @@ only $j=k$ is possible, since $0<j+k<p$.
 
 \begin{lemma}[Gauss]
 \label{lem:gauss}\index{Gauss, Carl Friedrich!sign-counting lemma}\index{Gauss's lemma}
-If $N$ of the balanced representatives are negative, then
+Let $p$ be an odd prime and let $p\nmid a$. If $N$ of the balanced
+representatives $b_1,\ldots,b_m$ are negative, then
 $\qrsym ap=(-1)^N$.
 \end{lemma}
 \begin{proof}
@@ -147,13 +212,16 @@ Multiply all $m$ congruences. The absolute values contribute $m!$, so
 Cancel the unit $m!$ and apply Euler's criterion.
 \end{proof}
 
+Figure~\ref{fig:balanced-residues} carries this out for $a=3$ and
+$p=7$, where $m=3$ and $N=1$.
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=2.5cm,y=1cm,>=Stealth]
- \foreach \k/\top/\mid/\bot in {0/3/3/3,1/6/6/{-1},2/9/2/2}{
-  \node at (\k,2) {$\top$};
-  \node at (\k,1) {$\mid$};
-  \node[draw=teal,fill=mist,rounded corners,minimum width=12mm] at (\k,0) {$\bot$};
+ \foreach \k/\multiple/\residue/\balanced in {0/3/3/3,1/6/6/{-1},2/9/2/2}{
+  \node at (\k,2) {$\multiple$};
+  \node at (\k,1) {$\residue$};
+  \node[draw=teal,fill=mist,rounded corners,minimum width=12mm] at (\k,0) {$\balanced$};
   \draw[->,muted] (\k,1.75)--(\k,1.25);
   \draw[->,muted] (\k,.75)--(\k,.3);
  }
@@ -176,7 +244,12 @@ representatives correspond to $2j>p/2$, so
 \[
  N=\frac{p-1}{2}-\floor{\frac p4}.
 \]
-Its parity, and the parity of $(p^2-1)/8$, are both as follows:
+Take the class $p=8k+3$ as a sample. Then $(p-1)/2=4k+1$ and
+$\floor{p/4}=2k$, so $N=2k+1$ is odd. Also
+$(p^2-1)/8=(4k+1)(2k+1)$ is odd. Both give $\qrsym2p=-1$.
+For $p=11$ the balanced list is $2,4,-5,-3,-1$, with $N=3$.
+The other three classes are the same computation. The parity of $N$,
+which is also the parity of $(p^2-1)/8$, is as follows:
 \[
 \begin{array}{c|rrrr}
  p\pmod8&1&3&5&7\\\hline
@@ -191,40 +264,146 @@ This proves the supplements without using reciprocity.
 
 \subsection*{A small toolkit for permutation signs}
 
-For a permutation $\sigma$ of an ordered finite set, an
-\emph{inversion} is a pair $u<v$ with $\sigma(u)>\sigma(v)$.
-Define $\operatorname{sgn}(\sigma)=(-1)^{\#\text{inversions}}$.
-An adjacent swap changes this parity; sorting by adjacent swaps
-therefore shows that a composition multiplies signs. In particular,
-the sign is independent of how the underlying set is labeled, because
-conjugating a permutation does not change its sign.
-A cycle of length $r$ is a product of $r-1$ transpositions and has
-sign $(-1)^{r-1}$.
+A \emph{permutation}\index{permutation} of a finite set $X$ is a
+bijection $\sigma\colon X\to X$. List the elements of $X$ in some order.
+An \emph{inversion}\index{permutation!inversion} of $\sigma$ is a pair
+$u<v$ with $\sigma(u)>\sigma(v)$. The
+\emph{sign}\index{permutation!sign}\index{sign of a permutation} of
+$\sigma$ is
+\[
+ \operatorname{sgn}(\sigma)=(-1)^{\#\text{inversions}}.
+\]
+Call $\sigma$ \emph{even} if its sign is $+1$ and \emph{odd} if it is
+$-1$. For example, doubling on $\Z/5\Z$ sends $0,1,2,3,4$ to
+$0,2,4,1,3$. The pairs of values out of order are $(2,1)$, $(4,1)$ and
+$(4,3)$. That is three inversions, so doubling modulo $5$ is odd.
 
-Two consequences will do almost all the work:
+\begin{lemma}[Signs of permutations]
+\label{lem:perm-sign}
+Let $\sigma$ and $\tau$ be permutations of a finite set $X$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+ \item\label{it:perm-product} \emph{Products.}
+ $\operatorname{sgn}(\sigma\circ\tau)
+ =\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)$.
+ \item\label{it:perm-relabel} \emph{Relabeling.}
+ $\operatorname{sgn}(\tau^{-1}\circ\sigma\circ\tau)
+ =\operatorname{sgn}(\sigma)$. Consequently the sign does not depend
+ on the order in which $X$ was listed.
+ \item\label{it:perm-cycles} \emph{Cycles.} A cycle of length $r$ has
+ sign $(-1)^{r-1}$. If $X$ is split into subsets, each of which
+ $\sigma$ maps to itself, then $\operatorname{sgn}(\sigma)$ is the
+ product of the signs of $\sigma$ on the subsets.
+ \item\label{it:perm-blocks} \emph{Blocks.} Split $X$ into blocks
+ $B_1,\ldots,B_s$ of $r$ elements each, and list each block in a fixed
+ order. Suppose that $\sigma$ sends the $k$th element of $B_i$ to the
+ $k$th element of $B_{\pi(i)}$ for all $i$ and $k$, where $\pi$ is a
+ permutation of $\{1,\ldots,s\}$. Then
+ $\operatorname{sgn}(\sigma)=\operatorname{sgn}(\pi)^r$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Number the elements of $X$ as $1,\ldots,n$ in the listed order.
+
+\ref{it:perm-product} First let $s$ be an \emph{adjacent swap}: it
+exchanges $k$ and $k+1$ and fixes everything else. Compare
+$\sigma\circ s$ with $\sigma$. For a pair $u<v$ other than $k<k+1$,
+the swap keeps the order, $s(u)<s(v)$. So $u<v$ is an inversion of
+$\sigma\circ s$ exactly when $s(u)<s(v)$ is an inversion of $\sigma$,
+and $s$ matches these pairs with one another. The remaining pair
+$k<k+1$ is an inversion of $\sigma\circ s$ exactly when it is not an
+inversion of $\sigma$. The number of inversions therefore changes by
+exactly one:
+\[
+ \operatorname{sgn}(\sigma\circ s)=-\operatorname{sgn}(\sigma).
+\]
+Now sort $\tau$. If $\tau$ is not the identity, then
+$\tau(k)>\tau(k+1)$ for some $k$. For the swap $s$ of that $k$ and
+$k+1$, the count just made shows that $\tau\circ s$ has one inversion
+fewer than $\tau$. Let $\tau$ have $t$ inversions. After $t$ such steps
+none is left, so $\tau\circ s_1\circ\cdots\circ s_t$ is the identity
+and $\tau=s_t\circ\cdots\circ s_1$. Apply the displayed rule $t$ times:
+\[
+ \operatorname{sgn}(\sigma\circ\tau)
+ =\operatorname{sgn}(\sigma\circ s_t\circ\cdots\circ s_1)
+ =(-1)^t\operatorname{sgn}(\sigma)
+ =\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau).
+\]
+
+\ref{it:perm-relabel} By \ref{it:perm-product},
+$\operatorname{sgn}(\tau^{-1})\operatorname{sgn}(\tau)=1$, the sign of
+the identity. So $\tau^{-1}\circ\sigma\circ\tau$ has the sign of
+$\sigma$. Now list $X$ in a new order, and let $\tau(k)$ be the old
+number of the element whose new number is $k$. In the new numbering
+$\sigma$ becomes $\tau^{-1}\circ\sigma\circ\tau$. Its sign is unchanged.
+
+\ref{it:perm-cycles} By \ref{it:perm-relabel} we may list the cycle
+first and in its own order, so that it reads
+$1\to2\to\cdots\to r\to1$ and every later element is fixed. Its only
+inversions are the $r-1$ pairs $u<r$: the image $u+1$ of $u$ exceeds
+the image $1$ of $r$. Next let $\sigma$ map each of $X_1,\ldots,X_s$
+to itself. Let $\sigma_i$ agree with $\sigma$ on $X_i$ and fix every
+other element. Then $\sigma=\sigma_1\circ\cdots\circ\sigma_s$, and
+\ref{it:perm-product} applies. Listing $X_i$ first shows that the
+inversions of $\sigma_i$ are those of $\sigma$ inside $X_i$.
+
+\ref{it:perm-blocks} For each $k$, the $k$th elements of the $s$
+blocks form a subset that $\sigma$ maps to itself. On it, $\sigma$
+moves the element in block $i$ to the element in block $\pi(i)$, so its
+sign there is $\operatorname{sgn}(\pi)$. There are $r$ such subsets.
+Apply \ref{it:perm-cycles}.
+\end{proof}
+
+Every permutation splits $X$ into cycles. So part~\ref{it:perm-cycles}
+computes any sign: multiply $(-1)^{r-1}$ over the cycle lengths $r$.
+A cycle of odd length is even. Two consequences will do almost all the
+work:
 \begin{itemize}
  \item Translation on $\Z/d\Z$ is even when $d$ is odd. All its
  cycles have odd length: for translation by $b$ the length is
  $d/\gcd(b,d)$ (and the identity has one-element cycles).
- \item Exchanging two blocks of size $r$ has sign $(-1)^r$:
- pair the $r$ elements of one block with the corresponding elements
- of the other. Permuting blocks of size two is therefore even.
+ \item Permuting blocks of size two is even, by
+ part~\ref{it:perm-blocks} with $r=2$. Exchanging the two elements of
+ a single pair is odd.
 \end{itemize}
 
+\begin{example}[Multiplication by $2$ modulo $7$]
+\label{exa:times-two-mod-seven}
+The map $x\mapsto2x$ sends $0,1,2,3,4,5,6$ to $0,2,4,6,1,3,5$.
+Counted directly, six pairs are out of order, so the sign is $+1$.
+The cycles say the same thing faster: $0$ is fixed, and
+$1\to2\to4\to1$ and $3\to6\to5\to3$ are cycles of length $3$, each
+with sign $(-1)^2=+1$.
+
+A third count uses the pairs $(1,-1)$, $(2,-2)$, $(3,-3)$. Modulo $7$
+their images are $(2,-2)$, $(-3,3)$, $(-1,1)$. Moving whole pairs
+around is even. Two pairs arrive reversed, and two exchanges leave the
+permutation even. This fits, because $2\congr3^2$ is a square modulo
+$7$. The next lemma says that it always fits.
+\end{example}
+
 \begin{lemma}[Zolotarev]
-\label{lem:zolotarev}
-Multiplication by $a$ permutes $\Z/p\Z$ when $p\nmid a$, and
+\label{lem:zolotarev}\index{Zolotarev's lemma}
+Let $p$ be an odd prime and let $p\nmid a$. Then multiplication by $a$
+permutes $\Z/p\Z$, and
 \[
  \operatorname{sgn}(x\mapsto ax)=\qrsym ap.
 \]
 \end{lemma}
 \begin{proof}
-Zero is fixed. Arrange the other residues into the ordered pairs
-$(1,-1),(2,-2),\ldots,(m,-m)$. Multiplication by $a$ permutes
-these pairs, an even operation. Within a target pair it reverses the
-order precisely when the balanced representative of $aj$ is negative.
-Thus its sign is $(-1)^N$, which Gauss's lemma identifies with
-$\qrsym ap$.
+Multiplication by $a^{-1}$ undoes multiplication by $a$, so the map is
+a permutation. Put $m=(p-1)/2$, and let $b_1,\ldots,b_m$ and $N$ be as
+in Lemma~\ref{lem:gauss}. Zero is fixed. Arrange the other residues
+into the ordered pairs $(1,-1),(2,-2),\ldots,(m,-m)$. Multiplication
+by $a$ sends $(j,-j)$ to $(b_j,-b_j)$. This is the pair
+$(|b_j|,-|b_j|)$, in reversed order precisely when $b_j<0$.
+
+So the map is a composition of two steps. First move pair $j$ onto
+pair $|b_j|$, keeping the order inside each pair. This permutes blocks
+of size two and is even by
+Lemma~\ref{lem:perm-sign}\ref{it:perm-blocks}. Then exchange the two
+members of each of the $N$ pairs with $b_j<0$. By
+Lemma~\ref{lem:perm-sign}\ref{it:perm-product} the sign is $(-1)^N$,
+which Gauss's lemma identifies with $\qrsym ap$.
 \end{proof}
 
 This is already the link between the two elementary proofs: the same
@@ -232,6 +411,7 @@ negative balanced residues become the odd pair reversals in a permutation.
 
 \subsection*{Rows, columns, and the CRT diagonal}
 
+Let $p$ and $q$ be distinct odd primes.
 Take a grid of $p$ rows and $q$ columns, indexed by
 $0\le i<p$, $0\le j<q$. Fill it with the labels $0,1,\ldots,pq-1$
 in three ways:
@@ -247,6 +427,8 @@ Each is a bijective labeling. In $D$, label $k$ occupies cell
 $(k\bmod p,k\bmod q)$: as $k$ increases, move one row down and
 one column right, wrapping at the edges. Coprimality ensures that
 all cells are visited before returning to $(0,0)$.
+Figure~\ref{fig:zolotarev-grid} shows the three fillings for $p=3$ and
+$q=7$.
 
 \begin{figure}[htbp]
 \centering
@@ -280,33 +462,52 @@ $16\congr2\pmod7$.}
 \end{figure}
 
 For fillings $A,B$, let $\sigma_{AB}$ send the label in each cell
-of $A$ to the label in the same cell of $B$. This convention makes
+of $A$ to the label in the same cell of $B$. It is a permutation of
+$\{0,1,\ldots,pq-1\}$. This convention makes
 the composition unambiguous:
 \[
  \sigma_{RD}=\sigma_{CD}\circ\sigma_{RC},\qquad
  \operatorname{sgn}(\sigma_{RC})
  =\operatorname{sgn}(\sigma_{RD})\operatorname{sgn}(\sigma_{CD}).
 \]
-We compute these three signs.
+The second equation follows from the first by
+Lemma~\ref{lem:perm-sign}\ref{it:perm-product}, because signs are
+$\pm1$. We compute these three signs.
 
 \textbf{Row filling to CRT filling.}
-Both $R_{ij}$ and $D_{ij}$ are $j\pmod q$, so each column is
-permuted separately. Identify its labels by their residues $t$ modulo
-$p$. The map on this column is
+Both $R_{ij}$ and $D_{ij}$ are $j\pmod q$, so $\sigma_{RD}$ maps the
+set of labels in each column to itself. By
+Lemma~\ref{lem:perm-sign}\ref{it:perm-cycles} we may take one column
+at a time. Name the $p$ labels in column $j$ by their residues $t$
+modulo $p$. These residues are distinct, and by
+part~\ref{it:perm-relabel} the sign ignores the renaming. The map on
+this column is
 \[
  t=qi+j\longmapsto i=q^{-1}(t-j)\pmod p.
 \]
 Translation has sign $+1$, while multiplication by $q^{-1}$ has sign
-$\qrsym{q^{-1}}p=\qrsym qp$. There are $q$ columns, an odd number,
+$\qrsym{q^{-1}}p=\qrsym qp$ by Lemma~\ref{lem:zolotarev}. There are
+$q$ columns, an odd number,
 so $\operatorname{sgn}(\sigma_{RD})=\qrsym qp$.
+
+Watch one column of Figure~\ref{fig:zolotarev-grid}. Column $j=1$
+holds $1,8,15$ in $R$ and $15,1,8$ in $D$, so $\sigma_{RD}$ sends
+$1\to15\to8\to1$. Modulo $3$ this is $t\mapsto t-1$. A $3$-cycle is
+even, as $\qrsym73=1$ predicts.
 
 \textbf{Column filling to CRT filling.}
 Interchanging the roles of $p$ and $q$ gives
-$\operatorname{sgn}(\sigma_{CD})=\qrsym pq$.
+$\operatorname{sgn}(\sigma_{CD})=\qrsym pq$. This time each row is
+permuted separately. In the figure, row $i=1$ holds
+$1,4,7,10,13,16,19$ in $C$ and $7,1,16,10,4,19,13$ in $D$. So
+$\sigma_{CD}$ fixes $10$ and sends $1\to7\to16\to19\to13\to4\to1$.
+A $6$-cycle is odd. Each of the three rows is odd, and
+$(-1)^3=-1=\qrsym37$.
 
 \textbf{Row filling to column filling.}
 Two cells reverse their order exactly when one lies above and to the
-right of the other: $i<i'$ and $j>j'$. Choose the two rows and the
+right of the other: $i<i'$ and $j>j'$
+(Figure~\ref{fig:grid-inversion}). Choose the two rows and the
 two columns; they specify exactly one such inversion. Hence
 \[
  \operatorname{sgn}(\sigma_{RC})
@@ -361,23 +562,34 @@ For an odd prime $p$ and a positive odd integer $q$ coprime to $p$,
 \]
 \end{lemma}
 \begin{proof}
-Write $qj=p\floor{qj/p}+r_j$ with $1\le r_j<p$.
-Replace each $r_j>p/2$ by the positive number $p-r_j$.
-The resulting numbers are a permutation of $1,\ldots,m$,
-where $m=(p-1)/2$. If $N$ replacements were made, then modulo $2$
+Put $m=(p-1)/2$. For $1\le j\le m$ write
+$qj=p\floor{qj/p}+r_j$ with $1\le r_j<p$. Adding these $m$ equations
+gives an exact identity:
 \[
- \sum r_j\congr\sum_{j=1}^m j+N,
- \qquad
- q\sum_{j=1}^m j\congr pS_p(q)+\sum r_j.
+ q\sum_{j=1}^m j=p\,S_p(q)+\sum_{j=1}^m r_j.
 \]
-Because $p$ and $q$ are odd, canceling the common sum gives
-$S_p(q)\congr N\pmod2$. Apply Gauss's lemma.
+The balanced representative of $qj$ is $r_j$ when $r_j<p/2$ and
+$r_j-p$ when $r_j>p/2$. Let $N$ count the second kind, as in
+Lemma~\ref{lem:gauss}. Replace each such $r_j$ by the positive number
+$p-r_j$. The resulting numbers are $1,\ldots,m$ in some order, as
+shown at the start of Section~\ref{sec:gauss-lemma}. Each replacement
+changes the sum by $p-2r_j$, an odd number, so
+\[
+ \sum_{j=1}^m r_j\congr\sum_{j=1}^m j+N\pmod2.
+\]
+Now reduce the exact identity modulo $2$. This is where $q$ must be
+odd: since $p\congr q\congr1\pmod2$, it becomes
+\[
+ \sum_{j=1}^m j\congr S_p(q)+\sum_{j=1}^m j+N\pmod2.
+\]
+Cancel the common sum to get $S_p(q)\congr N\pmod2$. Apply Gauss's
+lemma.
 \end{proof}
 
 Now let $p,q$ be distinct odd primes and put
-$m=(p-1)/2$, $n=(q-1)/2$. Consider the $mn$ points
+$m=(p-1)/2$, $m'=(q-1)/2$. Consider the $mm'$ points
 \[
- (x,y),\qquad 1\le x\le m,\quad1\le y\le n.
+ (x,y),\qquad 1\le x\le m,\quad1\le y\le m'.
 \]
 None lies on $qx=py$: otherwise $p\mid x$, impossible for
 $1\le x<p$. In column $x$, exactly $\floor{qx/p}$ points lie
@@ -386,44 +598,54 @@ $qx/p<q/2$. In row $y$, exactly $\floor{py/q}$ points lie above
 the line (they are the points with $x<py/q$).
 Every point is on exactly one side, so
 \[
- S_p(q)+S_q(p)=mn=\frac{p-1}{2}\frac{q-1}{2}.
+ S_p(q)+S_q(p)=mm'=\frac{p-1}{2}\frac{q-1}{2}.
 \]
-Take $(-1)$ to these powers and use the floor-sum lemma. This is
-quadratic reciprocity again.
+Take $(-1)$ to these powers and use
+Lemma~\ref{lem:eisenstein-floor} twice. This is
+quadratic reciprocity again. Figure~\ref{fig:eisenstein-grid} shows
+the count for $p=7$ and $q=11$.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=1.05cm,y=.73cm,>=Stealth]
+\begin{tikzpicture}[x=2cm,y=1.3cm,>=Stealth]
  \fill[teal!7] (0,0)--(3.5,0)--(3.5,5.5)--cycle;
  \fill[coral!7] (0,0)--(0,5.5)--(3.5,5.5)--cycle;
  \draw[navy!35] (0,0) rectangle (3.5,5.5);
- \draw[->,muted] (0,0)--(4,0) node[right] {$x$};
- \draw[->,muted] (0,0)--(0,6) node[above] {$y$};
+ \draw[->,muted] (0,0)--(3.8,0) node[right] {$x$};
+ \draw[->,muted] (0,0)--(0,5.85) node[above] {$y$};
  \foreach \x in {1,2,3}{
   \draw[navy!12] (\x,0)--(\x,5.5);
   \node[below,font=\small] at (\x,0) {$\x$};
+ }
+ \foreach \y in {1,...,5}{
+  \draw[navy!12] (0,\y)--(3.5,\y);
+  \node[left,font=\small] at (0,\y) {$\y$};
+ }
+ \draw[navy,line width=.5pt] (0,0)--(3.5,5.5);
+ \foreach \x in {1,2,3}{
   \foreach \y in {1,...,5}{
    \pgfmathtruncatemacro{\belowline}{11*\x>7*\y}
    \ifnum\belowline=1
-    \fill[teal] (\x,\y) circle(3pt);
+    \fill[teal] (\x,\y) circle(1.5pt);
    \else
-    \draw[coral,thick,fill=paper] (\x-.07,\y-.1) rectangle (\x+.07,\y+.1);
+    \draw[coral,line width=.6pt,fill=paper]
+      ([xshift=-1.5pt,yshift=-1.5pt]\x,\y) rectangle
+      ([xshift=1.5pt,yshift=1.5pt]\x,\y);
    \fi
   }
  }
- \foreach \y in {1,...,5}{\node[left,font=\small] at (0,\y) {$\y$};}
- \draw[navy,thick] (0,0)--(3.5,5.5);
- \node[anchor=west,align=left,font=\small] at (4.4,4.7)
-   {$11x=7y$\\No integer point on the line};
- \node[anchor=west,align=left,font=\small,text=teal] at (4.4,3)
-   {Filled circles: $1+3+4=8$ below\\$\qrsym{11}7=(-1)^8=1$};
- \node[anchor=west,align=left,font=\small,text=coral] at (4.4,1.2)
-   {Open squares: $0+1+1+2+3=7$ above\\$\qrsym7{11}=(-1)^7=-1$};
+ \node[anchor=west,align=left,font=\small] at (3.85,4.7)
+   {$11x=7y$\\No integer point\\on the line};
+ \node[anchor=west,align=left,font=\small,text=teal] at (3.85,3)
+   {Filled circles:\\$1+3+4=8$ below\\$\qrsym{11}7=(-1)^8=1$};
+ \node[anchor=west,align=left,font=\small,text=coral] at (3.85,1.2)
+   {Open squares:\\$0+1+1+2+3=7$ above\\$\qrsym7{11}=(-1)^7=-1$};
 \end{tikzpicture}
 \caption{Eisenstein's rectangle for $p=7$, $q=11$. The bounding
 box ends at $(p/2,q/2)=(3.5,5.5)$; only the $3\cdot5=15$
-positive integer points are counted. Shapes as well as colors
-distinguish the two sides.}
+positive integer points are counted. The line comes closest to
+$(2,3)$, passing just above it at height $22/7$. Shapes as well as
+colors distinguish the two sides.}
 \label{fig:eisenstein-grid}
 \end{figure}
 

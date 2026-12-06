@@ -5,25 +5,25 @@ The number theory course website runs on
 Drizzle support. Reuse the existing Site in .openai/hosting.json and preserve
 its public audience and numbertheoryintro.dimensionreducers.ai custom domain.
 
-The September 10, 2026 revision expands Chapter 3 of the downloadable book
-with linear fractional transformations, matrix composition, prefix
-conjugation, complete elementary Lagrange and Galois proofs, period reversal,
-and seven exercises with solutions. The continued-fraction lab introduces the
-same ideas. The editable book lives in the sibling ../book folder;
-public/course-packet.pdf must match its compiled patterns_proofs_primes.pdf.
+Chapter 3 of the downloadable book introduces linear fractional transformations,
+matrix composition and convergents. Chapter 5 applies them to prefix conjugation,
+the Lagrange and Galois theorems, and period reversal. The continued-fraction lab
+links to the fixed-point argument in Section 5.2. The editable book lives in
+`../book/`. The 251-page web edition in `public/course-packet.pdf` must match
+`../book/patterns_proofs_primes.pdf`. The [renumbering record](../book/RENUMBERING.md)
+maps the former chapter, section and exercise numbers to this edition.
 
-The book's Pell section now proves the exact complete-quotient remainder
+Section 5.5 proves the exact complete-quotient remainder
 identity, the period-parity rule, the palindrome before the final `2a_0`,
-and generation of every positive solution. An optional Archimedes cattle
-section follows the reduction to Pell and its extra divisibility condition,
-with a reference to Vardi's exposition. Eight further exercises and their
-solutions accompany the revision. The first book notebook supplies exact
+and generation of every positive solution. Section 5.6 follows the reduction of
+Archimedes' cattle problem to Pell and its extra divisibility condition,
+with a reference to Vardi's exposition. The first book notebook supplies exact
 integer calculations, including verification of the 206,545-digit total.
 
 Chapter 4 now emphasizes extended gcd, constructive CRT, its connection to
 Lagrange interpolation, and Fibonacci periodicity via reversible pairs.
 The modular lab displays an integer Bézout certificate for the chosen step
-and explains whether it has an inverse. Chapter 5 and Notebook 2 extend the
+and explains whether it has an inverse. Chapter 6 and Notebook 2 extend the
 necklace argument from length 9 to prime powers, then use CRT to prove
 Euler's theorem and the totient product formula without inclusion–exclusion.
 The necklace lab links this argument and distinguishes the sum formula over
@@ -33,31 +33,31 @@ bases and dimension, quadratic extensions, cyclic multiplicative groups,
 and existence and uniqueness of finite fields up to isomorphism. Matrix
 counts, Frobenius, automorphisms, and subfields lead to Fibonacci periods.
 A final bonus proves that every finite division ring is a field using
-Witt's cyclotomic argument. It has 18 exercises with solutions. Notebook 2 follows
+Witt's cyclotomic argument. It has 24 exercises with solutions. Notebook 2 follows
 the same teaching order and also runs in standard Python; its marked `.sage`
 source is converted and mirrored by `scripts/sync-notebooks.py`.
 
-Sections 5.8–5.11 now cover multiplicative functions and Möbius inversion,
+Sections 7.1–7.4 cover multiplicative functions and Möbius inversion,
 then bonus treatments of posets, inclusion–exclusion, incidence algebras,
 and Fourier inversion as interpolation at roots of unity. Notebook 6 checks
 the counts and both kinds of inversion using exact arithmetic in SageMath
 or standard Python. The companion links these sections and all nine notebooks.
 
-Chapter 10 adds quadratic reciprocity through Zolotarev's illustrated
+Chapter 11 develops quadratic reciprocity through Zolotarev's illustrated
 CRT grids, Eisenstein's lattice rectangle, and canonical Gauss sums.
 The exact phase is proved for all odd moduli by Schur's Fourier-matrix
 argument before CRT yields reciprocity. Jacobi symbols, the supplements,
-a factoring-free algorithm with proof and trace, and 18 exercises with
+a factoring-free algorithm with proof and trace, and 21 exercises with
 solutions complete the chapter. Notebook 7 runs in SageMath or standard
 Python. It carries Jacobi descent into a complete Solovay–Strassen test,
-compares bases 2 and 5 for 561, and counts the bases that pass. The homepage links the chapter (`chapter.10`) and algorithm
-(`section.10.7`) directly, and lists all twelve chapters, including projects.
-Earlier chapter and appendix destinations remain unchanged.
+compares bases 2 and 5 for 561, and counts the bases that pass. The homepage links
+the chapter (`chapter.11`) and algorithm (`section.11.7`) directly and lists
+all fourteen chapters in book order, ending with Capstone studio.
 
-Chapters 11–12 add primality testing and factoring, then a separate treatment
+Chapters 12–13 cover primality testing and factoring, then a separate treatment
 of RSA and Bitcoin proof of work. The homepage links both chapter destinations
 and provides Notebooks 8–9 as `.ipynb` and `.sage` downloads. The chapters add
-28 exercises with worked solutions, a proved Solovay–Strassen half-bound,
+32 exercises with worked solutions, a proved Solovay–Strassen half-bound,
 Miller–Rabin with its quarter-bound explicitly quoted, Lucas certificates,
 three elementary factoring methods, and an elliptic-curve preview. The
 cryptography notebook verifies a small RSA key on every residue and checks
@@ -65,7 +65,7 @@ the actual Bitcoin genesis header, alongside a bounded toy hash puzzle.
 The new scripts also run in standard Python. No additional browser lab or
 dependency is required for these downloadable modules.
 
-Two expanded lecture PDFs accompany Chapters 11–12. The homepage anchor
+Two expanded lecture PDFs accompany Chapters 12–13. The homepage anchor
 `#primality-cryptography-lectures` links the student decks under
 `public/lectures/primality-cryptography/`. They have 42 and 44 main slides,
 plus 3 optional extensions each (45 and 47 PDF pages). Each expanded route

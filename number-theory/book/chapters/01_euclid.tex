@@ -1,4 +1,5 @@
 \chapter{The algorithm hidden in a rectangle}
+\label{chap:euclid}
 \chaptertag{Divisibility, gcd, and B\'ezout's identity}
 
 \begin{question}
@@ -27,7 +28,7 @@ Listing divisors solved the small example. Is there a way to find the
 largest tile without first drawing up two lists? The leftover strip in
 the tiling suggests keeping track of remainders.
 
-\begin{proposition}[Division algorithm]\index{division algorithm}
+\begin{proposition}[Division algorithm]\label{prop:division-algorithm}\index{division algorithm}
 If $a\in\Z$ and $b>0$, there are unique integers $q,r$ such that
 \[
 a=bq+r,\qquad 0\le r<b.
@@ -36,11 +37,19 @@ a=bq+r,\qquad 0\le r<b.
 
 \begin{proof}
 Mark the multiples of $b$ on a number line. They extend without bound in
-both directions, and consecutive marks are $b$ units apart. There is a
-unique $q$ with $bq\le a<b(q+1)$, namely the integer part
-$\floor{a/b}$ (the largest integer at most $a/b$). Subtract $bq$.
-The distance $r$ from that mark to $a$ lies between $0$ and $b-1$.
-This constructs the pair. Two proposed remainders would differ by a
+both directions, and consecutive marks are $b$ units apart. The picture
+says that $a$ sits at one mark $bq$ or strictly between $bq$ and the
+next mark, and that $r$ is its distance from $bq$.
+
+To turn the picture into a proof, look at the integers $a-bq$ that are
+at least zero, as $q$ runs through $\Z$. There are some: $q=-\abs a$
+gives $a+b\abs a\ge0$. Every nonempty set of nonnegative integers has a
+least member.\index{well-ordering principle} (This is the well-ordering principle, another form of
+induction.) Call ours $r=a-bq$. If $r\ge b$, then $a-b(q+1)=r-b$ would
+be a smaller member of the set. Hence $0\le r<b$. This $q$ is the
+integer part $\floor{a/b}$, the largest integer at most $a/b$.
+
+Two proposed remainders would differ by a
 multiple of $b$ of absolute value less than $b$, so they must agree,
 and then the quotients agree too.
 \end{proof}
@@ -95,13 +104,28 @@ The last nonzero remainder is $23$, so $\gcd(391,299)=23$.
 \small The same remainders appear when successively removing the largest possible squares.
 \end{center}
 
-\begin{theorem}[Euclidean algorithm]
-For positive integers $a\ge b$, repeated division terminates, and the last nonzero remainder is $\gcd(a,b)$.
+\begin{theorem}[Euclidean algorithm]\label{thm:euclidean-algorithm}
+Let $a,b$ be positive integers. Put $r_0=a$ and $r_1=b$. As long as
+$r_i\ne0$, divide:
+\[
+ r_{i-1}=q_ir_i+r_{i+1},\qquad 0\le r_{i+1}<r_i.
+\]
+The process stops, and the last nonzero term of the list
+$r_1,r_2,\dots$ is $\gcd(a,b)$.
 \end{theorem}
 
 \begin{proof}
-Each remainder is a nonnegative integer smaller than the previous positive remainder, so the process must stop. Replacing $(a,b)$ by $(b,r)$ does not change the common divisors. At the last line $r_{k-1}=q r_k$, hence the common divisors are precisely the divisors of $r_k$.
+The terms $r_1>r_2>\cdots$ are nonnegative integers, so after at most
+$b$ steps one of them is zero. Say $r_{k+1}=0$ and $r_k\ne0$. Each
+division replaces the pair $(r_{i-1},r_i)$ by $(r_i,r_{i+1})$ and does
+not change the common divisors. The last pair is $(r_k,0)$. Its common
+divisors are precisely the divisors of $r_k$, and the greatest of them
+is $r_k$.
 \end{proof}
+
+In the example the list is $391,299,92,23,0$. If $b$ already divides
+$a$, the list is $a,b,0$ and the answer is $b$ itself. If $a<b$, the
+first division has quotient $0$ and simply swaps the two numbers.
 
 \begin{historicalnote}{Euclid of Alexandria}{active around 300 BCE}
 \historicalimage{euclid}{https://collections.penn.museum/collections/object/63505}{An ancient copy of the \emph{Elements}, Book II. Penn Museum.}
@@ -128,7 +152,33 @@ The remainders do more than find the gcd. Reverse the equations:
 \end{align*}
 Thus $23$ is an integer linear combination of $391$ and $299$.
 
-\begin{theorem}[B\'ezout's identity]\index{Bezout@Bézout's identity}
+We can reach the same coefficients without running backward, by
+carrying them along from the start. Beside each term $r$ of Euclid's
+list keep two integers $s,t$ with
+\[
+ r=391s+299t.
+\]
+The first two rows cost nothing. After that, each division says which
+multiple of a row to subtract from the row before it.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$r$ & $s$ & $t$ & How the row arises \\
+\midrule
+391 & 1 & 0 & $391=1\cdot391+0\cdot299$ \\
+299 & 0 & 1 & $299=0\cdot391+1\cdot299$ \\
+92 & 1 & $-1$ & first row minus $1$ times second \\
+23 & $-3$ & 4 & second row minus $3$ times third \\
+0 & 13 & $-17$ & third row minus $4$ times fourth \\
+\bottomrule
+\end{tabular}
+\end{center}
+The row for $23$ reads $23=-3\cdot391+4\cdot299$, as before. The last
+row is a free check: $13\cdot391=17\cdot299$. This bookkeeping is the
+\emph{extended Euclidean algorithm}\index{Euclidean algorithm!extended},
+or \emph{extended Euclid} for short. It proves the next theorem.
+
+\begin{theorem}[B\'ezout's identity]\label{thm:bezout}\index{Bezout@Bézout's identity}
 For integers $a,b$, not both zero, there are integers $x,y$ such that
 \[
 ax+by=\gcd(a,b).
@@ -149,7 +199,7 @@ input is zero, the identity follows directly from $\gcd(a,0)=|a|$.
 Why is this the \emph{smallest} positive combination? Write $d=\gcd(a,b)$.
 Both terms of $ax+by$ are divisible by $d$, whatever integers $x,y$
 we choose. Thus every positive combination is at least $d$, and the
-backward calculation shows that $d$ itself occurs.
+first paragraph shows that $d$ itself occurs.
 \end{proof}
 
 For the tiles this gives a quick check on any proposed answer. The
@@ -157,7 +207,7 @@ number $23$ divides both sides. Conversely, anyone proposing a larger
 common divisor must explain how it could divide $4\cdot299-3\cdot391=23$.
 We can use that check even if someone else found the coefficients.
 
-\begin{corollary}
+\begin{corollary}\label{cor:linear-solvable}
 For $a,b$ not both zero, the equation $ax+by=c$ has integer solutions
 exactly when $\gcd(a,b)\divides c$.
 \end{corollary}
@@ -169,6 +219,45 @@ If $ax+by=c$, every common divisor of $a,b$ divides $c$. Conversely, multiply a 
 \begin{warningbox}
 The gcd is positive, but B\'ezout coefficients need not be. Restricting $x,y$ to positive integers makes the statement false.
 \end{warningbox}
+
+A B\'ezout identity with right-hand side $1$ is especially useful.
+Multiply it by whatever you want to know about. Four facts of this kind
+will be used throughout the book.
+
+\begin{lemma}[Coprime toolkit]\label{lem:coprime-toolkit}\index{coprime integers!toolkit}
+Let $a,b,c,n$ be integers with $\gcd(a,n)=1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item If $n\divides ab$, then $n\divides b$.
+  \item If $a\divides c$ and $n\divides c$, then $an\divides c$.
+  \item If also $\gcd(b,n)=1$, then $\gcd(ab,n)=1$.
+\end{enumerate}
+Moreover, if $a,b$ are not both zero and $d=\gcd(a,b)$, then
+$\gcd(a/d,b/d)=1$.
+\end{lemma}
+
+\begin{proof}
+Choose $u,v$ with $ua+vn=1$.
+
+(i) Multiply by $b$ to get $b=u(ab)+(vb)n$. Both terms on the right are
+multiples of $n$.
+
+(ii) Multiply by $c$ to get $c=u(ac)+v(nc)$. Since $n\divides c$, the
+product $an$ divides $ac$. Since $a\divides c$, it divides $nc$.
+
+(iii) Choose $u',v'$ with $u'b+v'n=1$ and multiply the two identities:
+\[
+ 1=uu'(ab)+(uav'+vu'b+vv'n)\,n.
+\]
+A common divisor of $ab$ and $n$ divides the right side, so it divides $1$.
+
+For the last statement divide $ax+by=d$ by $d$. A common divisor of
+$a/d$ and $b/d$ divides $(a/d)x+(b/d)y=1$.
+\end{proof}
+
+For example $\gcd(4,9)=1$. So $9\divides4b$ forces $9\divides b$, and a
+number divisible by both $4$ and $9$ is divisible by $36$. Neither
+conclusion survives without the hypothesis: $6$ divides $4\cdot3$ but
+not $3$, and $12$ is divisible by $4$ and by $6$ but not by $24$.
 
 \subsection*{From one solution to all of them}\index{Diophantine equations!linear}
 An equation for which we seek integer solutions is called a
@@ -184,39 +273,61 @@ are solutions too.
 
 To see whether we missed any, subtract the original solution from an
 arbitrary one. We get $3(x+1)=-5(y-1)$. Hence $5$ divides $3(x+1)$.
-B\'ezout gives $1=2\cdot3-5$, so multiplying by $x+1$ shows that
+Since $\gcd(3,5)=1$, part~(i) of the toolkit shows that
 $5$ divides $x+1$ itself. Write $x+1=5t$ and substitute back.
 The full answer is
 \[
  (x,y)=(-1+5t,\,1-3t),\qquad t\in\Z.
 \]
-This explains the general step. For nonzero $a,b$, divide through by
-$d=\gcd(a,b)$ and put $A=a/d$, $B=b/d$. Once a solution $(x_0,y_0)$
-is known, any other one satisfies $A(x-x_0)=-B(y-y_0)$.
-Choose $u,v$ with $uA+vB=1$. Multiplying by $x-x_0$ shows that
-$B\mid(x-x_0)$ because it divides both terms of the expanded sum.
-We obtain $x=x_0+Bt$ and $y=y_0-At$ for some integer $t$.
-Substitution checks every such pair. If $a=0$ and $b\ne0$, the
+The same steps work in general.
+
+\begin{theorem}[All solutions of a linear equation]\label{thm:linear-diophantine}
+Let $a,b$ be nonzero integers and $d=\gcd(a,b)$. If $(x_0,y_0)$ is one
+integer solution of $ax+by=c$, then the integer solutions are exactly
+\[
+ (x,y)=\Bigl(x_0+\frac bd\,t,\ y_0-\frac ad\,t\Bigr),\qquad t\in\Z,
+\]
+and different values of $t$ give different solutions.
+\end{theorem}
+
+\begin{proof}
+Put $A=a/d$ and $B=b/d$, so that $\gcd(A,B)=1$ by
+Lemma~\ref{lem:coprime-toolkit}. Substitution checks every listed pair:
+the change in $ax$ is $aBt=abt/d$, and the change in $by$ is $-bAt=-abt/d$.
+Conversely, let $(x,y)$ be any solution. Subtracting the two equations
+and dividing by $d$ gives $A(x-x_0)=-B(y-y_0)$. Thus $B$ divides
+$A(x-x_0)$, and part~(i) of the lemma gives $B\divides(x-x_0)$.
+Write $x=x_0+Bt$. Then $ABt=-B(y-y_0)$, and cancelling $B\ne0$ leaves
+$y=y_0-At$. Since $B\ne0$, different $t$ give different $x$.
+\end{proof}
+
+A first solution comes from extended Euclid, as in
+Corollary~\ref{cor:linear-solvable}. The remaining cases are quickly
+listed. If $a=0$ and $b\ne0$, the
 equation is just $by=c$. When $b\mid c$ we have $y=c/b$ and any
 integer $x$ is allowed. Interchanging $a$ and $b$ gives the case
 $b=0$, $a\ne0$. If $a=b=0$, every pair works for $c=0$ and no
 pair works for $c\ne0$.
 
 \begin{labbox}
-Choose two 3-digit integers. Make a two-column record: Euclid's divisions on the left, backward substitutions on the right. How large can the coefficients become? The optional Sage notebook automates the arithmetic but also asks you to certify its output by substitution.
+Choose two 3-digit integers. Make a two-column record: Euclid's divisions on the left, the coefficient pairs $(s,t)$ on the right. How large can the coefficients become? The optional Sage notebook automates the arithmetic but also asks you to certify its output by substitution.
 \end{labbox}
 
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
   \item Compute $\gcd(2024,748)$ by Euclid's algorithm. \exlevel{Fluency}
   \item Express $\gcd(527,341)$ in the form $527x+341y$. \exlevel{Fluency}
   \item Prove: if $d\divides a$ and $d\divides b$, then $d\divides (ma+nb)$ for all $m,n\in\Z$. \exlevel{Reasoning}
   \item Find all integer solutions to $35x+22y=1$. Describe how one solution generates all the others. \exlevel{Reasoning}
   \item For integers $a,b$ that are not both zero, show that $\gcd(a,b)=\gcd(a+kb,b)$ for every $k\in\Z$. Explain why this is the engine of Euclid's algorithm. \exlevel{Reasoning}
-  \item A rectangle has positive integer sides $a>b$. From one end cut off a square of side $b$, with edges parallel to the rectangle's. Repeat on the rectangle that remains until it is used up. Prove that the final square has side $\gcd(a,b)$. \exlevel{Exploration}
+  \item A rectangle has positive integer sides. Cut off a square whose side is the shorter side of the rectangle, with edges parallel to the rectangle's. Repeat on the rectangle that remains, and stop when the piece that remains is itself a square. Prove that this final square has side equal to the gcd of the original sides. \exlevel{Reasoning}
   \item The Fibonacci numbers start with $F_0=0,F_1=1$ and satisfy
   $F_{n+2}=F_{n+1}+F_n$. Thus the list begins $0,1,1,2,3,5,8$.
   Consecutive Fibonacci numbers make Euclid's algorithm take many steps. Test this claim, then prove $\gcd(F_{n+1},F_n)=1$. \exlevel{Exploration}
+  \item Decide whether $6x+15y=4$ and $6x+15y=9$ have integer solutions. Where there are solutions, find all of them. \exlevel{Fluency}
+  \item Run the extended Euclid table for $1001$ and $357$, recording $r=1001s+357t$ in every row. Use it to find all integer solutions of $1001x+357y=21$. \exlevel{Fluency}
+  \item Let $k$ be a positive integer and let $a,b$ be integers, not both zero. Prove that $\gcd(ka,kb)=k\gcd(a,b)$. \exlevel{Reasoning}
+  \item\label{ex:squares-mod-four} Use the division algorithm to show that the square of an integer leaves remainder $0$ or $1$ on division by $4$. Deduce that no integer of the form $4k+3$ is a sum of two squares. \exlevel{Reasoning}
 \end{enumerate}
 \end{exercisebox}
 

@@ -18,7 +18,8 @@ Imagine that Alice wants anyone to be able to send her an encrypted
 message, while only she can recover the message. In a public-key system,
 she publishes the information needed for encryption and keeps separate
 information for decryption. The RSA construction, named for Rivest,
-Shamir, and Adleman, uses modular exponentiation.
+Shamir, and Adleman, who published it in 1978, uses modular
+exponentiation.
 
 We first discuss the \emph{raw mathematical map}. Represent a message by
 an integer $m$ with $0\le m<n$. How ordinary text becomes a suitably
@@ -40,8 +41,8 @@ encoded integer is a separate part of a cryptographic scheme.
              minimum height=12mm,font=\large},
  arr/.style={-{Stealth[length=2mm]},thick,navy}]
  \node[box] (m) at (0,0) {$m$};
- \node[box] (c) at (4.1,0) {$c$};
- \node[box] (r) at (8.2,0) {$m$};
+ \node[box] (c) at (5.4,0) {$c$};
+ \node[box] (r) at (10.8,0) {$m$};
  \draw[arr] (m)--node[above,font=\small] {$m\mapsto m^e\bmod n$}
                     node[below,font=\small,text=muted] {public $(n,e)$} (c);
  \draw[arr] (c)--node[above,font=\small] {$c\mapsto c^d\bmod n$}
@@ -50,6 +51,7 @@ encoded integer is a separate part of a cryptographic scheme.
 \end{center}
 
 \begin{theorem}[RSA correctness for every message]
+\label{thm:rsa-correct}\index{RSA!correctness}
 With the choices above, $(m^e)^d\congr m\pmod n$ for every integer
 $m$, including messages with $\gcd(m,n)>1$.
 \end{theorem}
@@ -72,6 +74,7 @@ $\varphi(n)$ in choosing $d$: the proof only needs both $p-1$ and
 $q-1$ to divide $ed-1$.
 
 \begin{example}[A complete small key]
+\label{exa:rsa-small-key}
 Take
 \[
  p=61,\quad q=53,\quad n=3233,\quad\varphi(n)=3120,\quad e=17.
@@ -90,6 +93,18 @@ The nonunit message $m=61$ encrypts to $610$ and also decrypts correctly.
 Notebook~9 checks the round trip for all $3233$ possible residues.
 \end{example}
 
+Chapter~\ref{chap:primality} breaks this key twice. Its primes are
+close together, so Fermat's method of
+Section~\ref{sec:factoring-methods} succeeds at its first step:
+$\lceil\sqrt{3233}\rceil=57$ and $57^2-3233=16=4^2$, whence
+$3233=(57-4)(57+4)$. And a nonunit message gives the factors away.
+Anyone who sees the ciphertext $610$ can compute $\gcd(610,3233)=61$.
+The second accident is rare: only $p+q-1$ of the $n$ residues are
+nonunits, here $113$ of $3233$, and a vanishing fraction for primes of
+realistic size. The first is a rule of key generation: the two primes
+must not be close
+(Exercise~\ref{chap:cryptography}.\ref{ex:rsa-close-primes}).
+
 \section{Correctness is not security}
 \label{sec:rsa-security}
 
@@ -100,6 +115,16 @@ factor $n$, or that a chosen implementation is secure. General RSA
 inversion has not been proved equivalent to factoring. Prime testing,
 meanwhile, helps the legitimate key maker find suitable $p,q$; it does
 not reveal the factors of an already constructed modulus.
+
+How does the key maker find a prime with, say, $512$ binary digits?
+By trying random odd numbers of that size until one passes many
+Miller--Rabin rounds (Theorem~\ref{thm:rabin-bound}). The search is
+short. The prime number theorem quoted in
+Chapter~\ref{chap:chebyshev} says that near $x$ about one integer in
+$\log x$ is prime. Here $\log2^{512}=512\log2\approx355$, so about one
+odd candidate in $177$ is prime. How much confidence the passed rounds
+give is the question of
+Exercise~\ref{chap:primality}.\ref{ex:bayes-acceptance}.
 
 Raw RSA has weaknesses even if factoring is difficult:
 \begin{itemize}
@@ -180,10 +205,15 @@ Nonce & 4 & A field varied during the search. \\
 \end{tabularx}
 \end{center}
 
-A byte holds eight bits. Writing two hexadecimal digits for each byte
+A byte holds eight bits, so it is an integer from $0$ to $255$.
+\emph{Hexadecimal}\index{hexadecimal notation} is base sixteen. The
+letters \texttt{a} to \texttt{f} are the digits ten to fifteen, and
+the prefix \texttt{0x} marks a hexadecimal numeral. Two digits name
+one byte: \texttt{0x34} is $3\cdot16+4=52$. Writing two hexadecimal
+digits for each byte
 lets us display the order in which the bytes are sent. For example the
 integer $\mathtt{0x1234}=18\cdot256+52$ occupies two bytes. A
-\emph{little-endian} encoding writes the least significant byte first,
+\emph{little-endian}\index{little-endian byte order} encoding writes the least significant byte first,
 so the transmitted bytes in hexadecimal are \texttt{34 12}. To recover the
 integer, compute $52+256\cdot18$. The same convention works with four
 bytes by using the weights $1,256,256^2,256^3$ in that order.
@@ -212,6 +242,12 @@ block hash.
 \end{tikzpicture}
 \end{center}
 
+The \emph{Merkle root}\index{Merkle root} in the diagram is built by
+applying $H$ to the transaction IDs two at a time, then to the results
+two at a time, until one $32$-byte value is left. A row with an odd
+number of entries repeats its last one. A block with a single
+transaction uses that transaction's ID as its root.
+
 The nonce has only $2^{32}$ values. When they are exhausted, the miner
 can form new candidates, for example by changing extra data in the
 coinbase transaction (the special transaction claiming the block's
@@ -225,8 +261,9 @@ main network, difficulty is adjusted at intervals of $2016$ blocks,
 aiming for an average interval of ten minutes. The retarget calculation
 uses elapsed time, with bounds on the size of an adjustment; it does
 not promise exactly one block every ten minutes. These details are
-specified in \href{https://github.com/bitcoin/bitcoin/blob/master/src/pow.cpp}{Bitcoin Core's
-proof-of-work code} and its main-network parameters.
+specified in \href{https://github.com/bitcoin/bitcoin/blob/v32.1/src/pow.cpp}{Bitcoin Core's
+proof-of-work code} and its main-network parameters. The links to
+Bitcoin Core in this chapter point at release 32.1.
 
 \section{How much searching should we expect?}
 \label{sec:pow-probability}
@@ -237,18 +274,29 @@ with probability
 \[
  \theta=\frac{T+1}{2^{256}}.
 \]
-Let $X$ be the number of trials through the first success. Then
+Let $X$ be the number of trials through the first success. The first
+$k$ trials all fail with probability $(1-\theta)^k$, because
+independent probabilities multiply
+(Section~\ref{par:probability-primer}). So
 \[
  \Pr(X=k)=(1-\theta)^{k-1}\theta\quad(k\ge1),\qquad
- \Pr(X>k)=(1-\theta)^k,
+ \Pr(X>k)=(1-\theta)^k.
 \]
-and the geometric-series identity gives
+The \emph{expected value}\index{expected value}, or mean, of $X$ is
+the average of its values weighted by their probabilities:
 \[
- \mathbb E[X]=\sum_{k=0}^{\infty}\Pr(X>k)=\frac1\theta
+ \mathbb E[X]=\sum_{k\ge1}k\Pr(X=k).
+\]
+When the values are positive integers there is a second formula.
+Imagine writing $X$ as a sum of $X$ ones; the $(k+1)$st one is present
+precisely when $X>k$. Hence, by the geometric series,
+\[
+ \mathbb E[X]=\sum_{k=0}^{\infty}\Pr(X>k)
+ =\sum_{k=0}^{\infty}(1-\theta)^k=\frac1\theta
  =\frac{2^{256}}{T+1}.
 \]
-For the expectation identity, imagine writing an integer-valued $X$
-as a sum of $X$ ones; the $(k+1)$st one is present precisely when $X>k$.
+For a fair die and the event ``roll a six'', the same calculation with
+$\theta=1/6$ gives a mean wait of six rolls.
 
 Requiring at least $b$ initial zero bits corresponds to
 $T=2^{256-b}-1$ and gives $\theta=2^{-b}$, so the expected number
@@ -257,6 +305,7 @@ form: ``leading zeros'' is a useful visualization of a numerical
 threshold, not the full rule.
 
 \begin{example}[A small classroom puzzle]
+\label{exa:toy-puzzle}
 For $b=12$, the expected count is $4096$. The chance of success within
 $4096$ independent trials is
 \[
@@ -264,9 +313,22 @@ $4096$ independent trials is
 \]
 Thus the mean is neither a deadline nor a guarantee. Increasing the
 requirement to $b=16$ multiplies the expected work by $16$.
-Notebook~9 searches a small, explicitly non-Bitcoin message format,
-stopping after at most $100{,}000$ trials. It also verifies a genuine
-historical Bitcoin header without attempting real mining.
+
+Here is such a puzzle in full. It is deliberately not Bitcoin's
+format. Fix a byte string, the \emph{prefix}. Candidate number
+$j=0,1,2,\ldots$ is the prefix followed by $j$ written as eight bytes,
+most significant byte first. Apply SHA-256 twice and read the $32$
+output bytes as an integer $h$, again most significant byte first. The
+candidate succeeds when $h<2^{244}$, that is, when the hexadecimal
+digest begins with three zeros. Stop after $100{,}000$ candidates.
+For the prefix
+\begin{center}
+\texttt{Patterns, Proofs, and Primes: proof of work;}
+\end{center}
+in ASCII, the first success is $j=1228$, the $1229$th trial. Its
+digest begins \texttt{000e7962}. Notebook~9 runs this search. It also
+verifies a genuine historical Bitcoin header without attempting real
+mining.
 \end{example}
 
 At an idealized constant rate of $r$ independent trials per second, the
@@ -277,12 +339,38 @@ adjustment responds to changes in aggregate search power over time.
 \section{A historical header we can verify}
 \label{sec:genesis-header}
 
-Bitcoin's genesis block provides a reproducible check of serialization,
+Bitcoin's genesis block\index{Bitcoin!genesis block} provides a reproducible check of serialization,
 hashing, and the target comparison. Its header has version $1$, a zero
 previous-header hash, timestamp $1231006505$, nonce $2083236893$, and
-\texttt{nBits = 0x1d00ffff}. In this compact encoding, the coefficient
-is \texttt{0x00ffff} and the exponent is \texttt{0x1d} (decimal $29$),
-giving the positive target
+\texttt{nBits = 0x1d00ffff}. Here are the $80$ bytes in the order in
+which they are hashed, two hexadecimal digits to a byte.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Field & Bytes \\
+\midrule
+Version & \texttt{01000000} \\
+Previous header hash & \texttt{00} repeated $32$ times \\
+Merkle root & \texttt{3ba3edfd7a7b12b27ac72c3e67768f61} \\
+ & \texttt{7fc81bc3888a51323a9fb8aa4b1e5e4a} \\
+Timestamp & \texttt{29ab5f49} \\
+\texttt{nBits} & \texttt{ffff001d} \\
+Nonce & \texttt{1dac2b7c} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each four-byte field is little-endian. The timestamp, for instance, is
+$\mathtt{0x495fab29}=1231006505$ seconds after the start of 1970,
+which falls on 3 January 2009.
+
+The field \texttt{nBits}\index{target!compact encoding} packs a target into four bytes, in the manner
+of scientific notation with base $256$. The leading byte is an
+exponent $E$. The other three bytes are a coefficient $C$, whose top
+bit is a sign flag that a valid target leaves at $0$. For $E\ge3$ the
+target is $T=C\cdot256^{E-3}$; for smaller $E$ the coefficient loses
+its last $3-E$ bytes instead. Here $E=\mathtt{0x1d}=29$ and
+$C=\mathtt{0x00ffff}=65535$, giving
 \[
  T=65535\cdot256^{29-3}=65535\cdot2^{208}.
 \]
@@ -292,11 +380,15 @@ split into two pieces that should be concatenated:
 000000000019d6689c085ae165831e93\\
 4ff763ae46a2a6c172b3f1b60a8ce26f
 \end{center}
-The represented integer is at most $T$. Notebook~9 supplies the full
-header bytes, checks their length, reconstructs this digest, and verifies
+The represented integer is at most $T$. In the same $64$-digit
+notation $T$ begins \texttt{00000000ffff}, and the hash begins with
+ten zeros. Notebook~9 assembles the
+header bytes from the six fields, checks their length, reconstructs this digest, and verifies
 the inequality. These historical constants are recorded in
-\href{https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp}{Bitcoin Core's
-genesis-block construction}. This is the initial target, not a claim
+\href{https://github.com/bitcoin/bitcoin/blob/v32.1/src/kernel/chainparams.cpp}{Bitcoin Core's
+genesis-block construction}. The Merkle root appears there in display
+order, with the bytes reversed. It is the ID of the block's only
+transaction. This is the initial target, not a claim
 about today's mining difficulty. Verifying one hash does not establish
 how many unsuccessful attempts preceded it.
 
@@ -316,12 +408,16 @@ assigned to a block of target $T$ is
 \[
  W(T)=\floor{\frac{2^{256}}{T+1}},
 \]
-as implemented in \href{https://github.com/bitcoin/bitcoin/blob/master/src/chain.cpp}{Bitcoin
+as implemented in \href{https://github.com/bitcoin/bitcoin/blob/v32.1/src/chain.cpp}{Bitcoin
 Core's chain-work calculation}. This is an integer approximation to the
-expected number of trials at that target. Add the contributions along
+expected number of trials at that target. For the genesis target of
+Section~\ref{sec:genesis-header} it is
+$2^{32}+2^{16}+1=4{,}295{,}032{,}833$,
+about as many trials as there are nonces. Add the contributions along
 a chain. A particularly small successful hash does not earn extra work:
 the required target determines the contribution, not how far below it
-the lucky output falls.
+the lucky output falls. The genesis hash begins with $43$ zero bits,
+eleven more than its target requires, and earns exactly that work.
 
 \begin{center}
 \begin{tikzpicture}[
@@ -344,10 +440,15 @@ A threshold check is only one part of block validation. Nodes must also
 check transaction rules, spending authorization, absence of forbidden
 double spends, and the required target, among other conditions.
 Large amounts of work do not make an invalid transaction valid.
-Bitcoin's transaction authorization uses elliptic-curve signatures;
-its proof of work uses double SHA-256. Neither is RSA. For a concrete
-signature specification, see \href{https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki}{BIP 340}
-on Schnorr signatures for secp256k1.
+Bitcoin's transaction authorization uses elliptic-curve
+signatures\index{elliptic curve!signatures}. The curve, called
+secp256k1, is $y^2=x^3+7$ over a prime field with $256$-bit elements.
+It is a curve of the kind met in Section~\ref{sec:ecm-idea}, used here
+for its addition law and not for factoring. The original signature
+scheme is ECDSA. Since the Taproot upgrade of November 2021, Bitcoin
+also accepts the Schnorr signatures specified in
+\href{https://github.com/bitcoin/bips/blob/2885f13d3f37890e328683166dbcbc60b488d13a/bip-0340.mediawiki}{BIP 340}.
+The proof of work uses double SHA-256. Neither is RSA.
 
 \begin{checkpoint}[title={Three different roles}]
 \textbf{RSA encryption:} a public operation and private decryption

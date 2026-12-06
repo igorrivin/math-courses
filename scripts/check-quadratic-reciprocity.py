@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent arithmetic checks for Chapter 10 and its student notebook.
+"""Independent arithmetic checks for the quadratic reciprocity chapter and its student notebook.
 
 Standard library only. Factoring is used solely by the small-input oracle,
 never by the student Jacobi algorithm. Numerical checks illustrate rather

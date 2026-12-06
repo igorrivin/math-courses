@@ -103,6 +103,8 @@ After $j$ input digits have been absorbed, set
   M_j=M_0D(a_0)D(a_1)\cdots D(a_{j-1})
       =\begin{pmatrix}A&B\\C&D\end{pmatrix}.       \label{eq:prefix-state}
 \end{equation}
+Here $A,B,C,D$ are integers. The letter $D$ followed by an argument,
+as in $D(m)$, always means the digit matrix.
 Then the output value still waiting to be written is exactly
 \[
   F_{M_j}(t_j)=\frac{At_j+B}{Ct_j+D}.
@@ -111,11 +113,11 @@ This is the invariant behind the algorithm.
 
 \section{The geometry: map an interval, then inspect its floor}
 
-For a general certified tail interval $I=[b_0,b_1]$, consider
+For a general certified tail interval $I=[\lambda_0,\lambda_1]$, consider
 \[
   F_M(t)=\frac{At+B}{Ct+D}.
 \]
-For $b_0\le u<v\le b_1$, direct subtraction gives
+For $\lambda_0\le u<v\le\lambda_1$, direct subtraction gives
 \begin{equation}
  F_M(v)-F_M(u)=\frac{(AD-BC)(v-u)}{(Cv+D)(Cu+D)}.
  \label{eq:mobius-derivative-b}
@@ -129,8 +131,8 @@ endpoint use its one-sided limit and retain whether the limit is attained.
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \draw[navy!55,line width=.8pt] (0,1.25)--(5.2,1.25);
-  \fill[teal] (1,1.25) circle (2.5pt) node[below=5pt,text=ink] {$b_0$};
-  \fill[teal] (4.2,1.25) circle (2.5pt) node[below=5pt,text=ink] {$b_1$};
+  \fill[teal] (1,1.25) circle (2.5pt) node[below=5pt,text=ink] {$\lambda_0$};
+  \fill[teal] (4.2,1.25) circle (2.5pt) node[below=5pt,text=ink] {$\lambda_1$};
   \draw[teal,line width=3pt] (1,1.25)--(4.2,1.25);
   \node[text=muted] at (2.6,1.75) {possible input tail $I$};
 
@@ -199,9 +201,14 @@ $t_j\in I$.''
   \item Map the current certified interval $I$ through $F_M$ by evaluating its
   endpoints.
   \item If the image is the single integer $k$, emit $k$ as the last
-  digit and stop. If a finite input ends, evaluate the state at that
-  endpoint and finish the exact rational output by Euclid's algorithm.
-  A pole at that endpoint means that the requested value is undefined.
+  digit and stop. If a finite input ends, the tail is $\infty$.
+  Evaluate the state at that endpoint and finish the exact rational
+  output by Euclid's algorithm. A pole at that endpoint has one of two
+  meanings. If no output digit has been emitted yet, the requested
+  value $L(x)$ is undefined. After an emission of $k$ the state
+  represents $1/(F-k)$, where $F$ was the unread output. A pole then
+  says that $F=k$ exactly. The digit just written was the last one,
+  and the output is complete.
   \item If the image lies in one floor cell $[k,k+1)$, emit $k$, apply
   $M\leftarrow\mathcal E_k(M)$, and replace the output interval by
   $1/(F_M(I)-k)$. If equality to $k$ is still possible, retain
@@ -214,6 +221,14 @@ $t_j\in I$.''
 \end{enumerate}
 \end{checkpoint}
 
+The smallest example of an output that ends is $L(x)=x$ with the
+one-digit input $[2]$. Reading $2$ gives
+$M=\begin{psmallmatrix}2&1\\1&0\end{psmallmatrix}$. The tail lies in
+$(1,\infty]$, its image is $[2,3)$, and we emit $2$. The new state is
+the identity matrix, so the unread output is the tail itself. Now the
+input ends: the tail is $\infty$, a pole. The output $[2]$ is
+complete, as it should be.
+
 \section{Worked stream: the first digits of \texorpdfstring{$\pi/2$}{pi/2}}
 
 Here $L(x)=x/2$, so
@@ -221,15 +236,14 @@ $M_0=\begin{psmallmatrix}1&0\\0&2\end{psmallmatrix}$, and the input is
 \[
  \pi=[3;7,15,1,292,\dots].
 \]
-After reading $a_0=3$ and $a_1=7$, the unknown variable is
-$t_2=[15;1,292,\dots]\in[1,\infty]$, and
+The input $\pi$ is irrational. Every unread tail therefore lies in
+$(1,\infty)$, and neither endpoint is attained. We run the loop as it
+is stated: emit whenever the image fits in one floor cell, and read
+only when it does not. After reading $a_0=3$ the state is
 \[
- M_2=M_0D(3)D(7)=\begin{pmatrix}22&3\\14&2\end{pmatrix}.
+ M_1=M_0D(3)=\begin{pmatrix}3&1\\2&0\end{pmatrix},
 \]
-The input $\pi$ is irrational. The unread tail therefore lies in
-$(1,\infty)$, and neither endpoint is attained. In the first row both
-one-sided limits have floor $1$. Writing that digit changes the output
-map, while the available input information stays exactly the same.
+and the unknown variable is $t_1=[7;15,1,292,\dots]$.
 
 \begin{center}
 \small
@@ -237,17 +251,25 @@ map, while the available input information stays exactly the same.
 \toprule
 event & current matrix $M$ & image of the possible tail interval \\
 \midrule
-read $3,7$ & $\begin{psmallmatrix}22&3\\14&2\end{psmallmatrix}$
- & $(25/16,\,11/7)$: emit $1$ \\
-emit $1$ & $\begin{psmallmatrix}14&2\\8&1\end{psmallmatrix}$
- & $(7/4,\,16/9)$: emit $1$ \\
-emit $1$ & $\begin{psmallmatrix}8&1\\6&1\end{psmallmatrix}$
+read $3$ & $\begin{psmallmatrix}3&1\\2&0\end{psmallmatrix}$
+ & $(3/2,\,2)$: emit $1$ \\
+emit $1$ & $\begin{psmallmatrix}2&0\\1&1\end{psmallmatrix}$
+ & $(1,\,2)$: emit $1$ \\
+emit $1$ & $\begin{psmallmatrix}1&1\\1&-1\end{psmallmatrix}$
+ & $(1,\,\infty)$, unbounded: read \\
+read $7$ & $\begin{psmallmatrix}8&1\\6&1\end{psmallmatrix}$
  & $(9/7,\,4/3)$: emit $1$ \\
 emit $1$ & $\begin{psmallmatrix}6&1\\2&0\end{psmallmatrix}$
  & $(3,\,7/2)$: emit $3$ \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+The first digit of $\pi$ alone certifies two output digits. Writing a
+digit changes the output map, while the available input information
+stays exactly the same. In the third row the map is $(t+1)/(t-1)$,
+which grows without bound as $t$ decreases to $1$. No floor is
+certified, so the loop asks for the next input digit.
 
 After these four emissions the state is
 $\begin{psmallmatrix}2&0\\0&1\end{psmallmatrix}$: the unread output is
@@ -259,13 +281,22 @@ them maps the new unknown tail into $[31,32)$ and certifies $31$.  Therefore
 The calculation has used exact rational endpoints throughout.  The decimal
 digits of $\pi$ never entered.
 
+The order of the two moves is flexible. Absorbing multiplies $M$ on
+the right and emitting multiplies it on the left, so the two moves
+commute. Had we read both $3$ and $7$ before writing anything, the
+state would have been
+$M_0D(3)D(7)=\begin{psmallmatrix}22&3\\14&2\end{psmallmatrix}$, with
+image $(25/16,\,11/7)$. Emitting $1$ twice from there leads to the same
+state $\begin{psmallmatrix}8&1\\6&1\end{psmallmatrix}$ as in the table.
+
 \section{Two inputs: rectangles replace intervals}\index{Gosper's algorithm!two inputs}
 
 Now suppose prefixes of two inputs have been read.  Their unread tails, say
-$u_j$ and $v_\ell$, range independently over certified intervals $I$ and $J$.
-The unread output has the form
+$u_j$ and $v_\ell$, range independently over certified intervals
+$I=[\lambda_0,\lambda_1]$ and $J=[\mu_0,\mu_1]$.
+The unread output has the form\index{bihomographic map}
 \begin{equation}
- B_{\mathcal B}(u,v)
+ \Phi_{\mathcal B}(u,v)
  =\frac{auv+bu+cv+d}{euv+fu+gv+h},
  \qquad
  \mathcal B=(a,b,c,d;\,e,f,g,h).                  \label{eq:bihomographic}
@@ -277,10 +308,10 @@ Thus the possible input is a rectangle $I\times J$, not a line segment.
   \fill[teal!10] (.6,.35) rectangle (4.2,2.45);
   \draw[teal,line width=1pt] (.6,.35) rectangle (4.2,2.45);
   \foreach \p/\lab/\pos in {
-    {.6,.35}/{$(b_0,c_0)$}/{below left},
-    {4.2,.35}/{$(b_1,c_0)$}/{below right},
-    {.6,2.45}/{$(b_0,c_1)$}/{above left},
-    {4.2,2.45}/{$(b_1,c_1)$}/{above right}}
+    {.6,.35}/{$(\lambda_0,\mu_0)$}/{below left},
+    {4.2,.35}/{$(\lambda_1,\mu_0)$}/{below right},
+    {.6,2.45}/{$(\lambda_0,\mu_1)$}/{above left},
+    {4.2,2.45}/{$(\lambda_1,\mu_1)$}/{above right}}
     \fill[coral] (\p) circle (2.5pt) node[\pos,text=ink] {\lab};
   \node[text=muted] at (2.4,1.4) {$I\times J$};
   \draw[-{Stealth[length=2.5mm]},coral,line width=1.2pt]
@@ -315,8 +346,22 @@ Division gives a useful warning. For $u/v$ the denominator is positive
 at every finite positive input. At the corner $(\infty,\infty)$ the
 formula gives $0/0$. Along $u=v$ the ratio stays at $1$, and along
 $u=2v$ it stays at $2$. An indeterminate corner supplies no certificate.
-Read further digits to enclose the two current variables in finite
-intervals, then apply the finite-rectangle rule. A known pole in the
+Reading one digit from each input removes the difficulty. Let the first
+digits of $x$ and $y$ be $m$ and $n$, so that $x=m+1/u$ and $y=n+1/v$
+with new tails $u,v$. The updates \eqref{eq:binary-absorb-u} and
+\eqref{eq:binary-absorb-v} below turn the division state into
+\[
+ (m,0,1,0;\,n,1,0,0),\qquad\text{that is,}\qquad
+ \frac xy=\frac{muv+v}{nuv+u}.
+\]
+Its four corner denominators in \eqref{eq:four-corners} are
+$n,\ n+1,\ n,\ n+1$, and the corner values are
+\[
+ \frac mn,\qquad\frac m{n+1},\qquad\frac{m+1}n,\qquad\frac{m+1}{n+1}.
+\]
+For $n\ge1$ the denominators are positive and the corner rule applies.
+For $n=0$ two of them vanish, because $y$ may still be arbitrarily
+close to zero. Then read another digit of $y$. A known pole in the
 actual inputs must be handled as division by zero.
 
 The four basic operations differ only in their starting coefficients:
@@ -353,6 +398,40 @@ rectangle by a thinner one; alternate inputs, or choose the one expected to
 shrink the image more.  If the denominator may vanish inside the rectangle,
 no output is safe until further input or separate algebra resolves the issue.
 
+\subsection*{A worked trace: \texorpdfstring{$\sqrt2+\sqrt5$}{sqrt 2 + sqrt 5}}
+\index{Gosper's algorithm!worked traces}
+Take $x=\sqrt2=[1;2,2,2,\dots]$ and $y=\sqrt5=[2;4,4,4,\dots]$, and
+start from the state for $x+y$. We read from the two inputs in turn.
+The corner values are listed in the order of \eqref{eq:four-corners}.
+
+\begin{center}
+\small
+\begin{tabular}{l c c l}
+\toprule
+event & state $(a,b,c,d;\,e,f,g,h)$ & corner values & decision \\
+\midrule
+start & $(0,1,1,0;\,0,0,0,1)$ & & read \\
+read $1$ from $x$ & $(1,1,0,1;\,0,1,0,0)$ & two denominators are $0$ & read \\
+read $2$ from $y$ & $(3,1,1,0;\,1,0,0,0)$ & $3,\ 4,\ 4,\ 5$ & read \\
+read $2$ from $x$ & $(7,2,3,1;\,2,0,1,0)$
+  & $\frac72,\ \frac92,\ \frac{10}3,\ \frac{13}3$ & read \\
+read $4$ from $y$ & $(30,7,13,3;\,8,2,4,1)$
+  & $\frac{15}4,\ \frac{37}{10},\ \frac{43}{12},\ \frac{53}{15}$ & emit $3$ \\
+emit $3$ & $(8,2,4,1;\,6,1,1,0)$
+  & $\frac43,\ \frac{10}7,\ \frac{12}7,\ \frac{15}8$ & emit $1$ \\
+emit $1$ & $(6,1,1,0;\,2,1,3,1)$
+  & $3,\ \frac73,\ \frac75,\ \frac87$ & read \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the third and fourth rows the corner values lie on both sides of
+$4$, so no digit is certified. In the fifth row all four lie between
+$3.5$ and $3.8$. Four input digits have certified two output digits:
+$\sqrt2+\sqrt5=[3;1,\dots]$. The last row straddles $2$, and the loop
+goes back to the inputs. Continuing in the same way produces
+$[3;1,1,1,6,\dots]$.
+
 \begin{bigidea}
 The four coefficients in the one-input problem, or eight in the two-input
 problem, are bookkeeping for a moving interval image.  Matrix formulas make
@@ -366,8 +445,8 @@ shared by its entire image.
 The floor function jumps at every integer.  This creates a subtle failure mode.
 Feed two \emph{independent} copies of the continued fraction of $\sqrt2$ to the
 multiplication algorithm.  The actual product is $2$, but every finite pair of
-independent enclosures allows one copy to move a little below $\sqrt2$ and the
-other a little above it.  The resulting product rectangle can straddle $2$.
+independent enclosures allows both copies to sit a little below $\sqrt2$, or
+both a little above it.  The resulting product rectangle straddles $2$.
 Its image then meets both floor cells $[1,2)$ and $[2,3)$, so the rule cannot
 certify even the first digit.
 
@@ -397,10 +476,8 @@ digits.  Away from boundaries, intervals quickly collapse into ordinary
 partial quotients and recover Gosper's original stream.
 \end{warningbox}
 
-\section{Exercises}
-
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
   \item An \emph{infinite} continued fraction begins $[2;3,\dots]$.
   Write $x=[2;3,t_2]$ with $1<t_2<\infty$ and prove that
   $9/4<x<7/3$. What do the same two digits represent if the stream

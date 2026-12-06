@@ -7,12 +7,76 @@ linear transformation: the observations are known linear combinations
 of the data we want. Fourier inversion belongs to the same family.
 At roots of unity, its connection with interpolation is exact.
 
+\emph{This bonus section is optional.} It uses complex numbers. The
+primer below collects everything about them that the section needs;
+skip it if they are familiar.
+
+\subsection*{What we need about complex numbers}
+\phantomsection\label{par:complex-numbers}\index{complex numbers!primer}
+
+A \emph{complex number} is an expression $z=x+iy$ with $x,y$ real. The
+new symbol $i$ satisfies $i^2=-1$. Add and multiply by the usual rules
+of algebra, replacing $i^2$ by $-1$ whenever it appears:
+\[
+ (x+iy)(u+iv)=(xu-yv)+i(xv+yu).
+\]
+For example, $(1+2i)(3-i)=3-i+6i-2i^2=5+5i$. Picture $x+iy$ as the
+point $(x,y)$ of the plane.
+
+The \emph{conjugate}\index{complex numbers!conjugate} of $z=x+iy$ is
+$\bar z=x-iy$, its mirror image in the horizontal axis. The
+\emph{absolute value}\index{complex numbers!absolute value} is
+$\abs z=\sqrt{x^2+y^2}$, its distance from the origin. Three rules do
+most of the work:
+\[
+ z\bar z=x^2+y^2=\abs z^2,\qquad
+ \overline{zw}=\bar z\,\bar w,\qquad
+ \abs{zw}=\abs z\,\abs w.
+\]
+The first is the multiplication rule with $u=x$ and $v=-y$. The second
+is checked by expanding both sides. The third follows from the other
+two: $\abs{zw}^2=zw\,\overline{zw}=(z\bar z)(w\bar w)=\abs z^2\abs w^2$.
+Conjugation also respects sums, $\overline{z+w}=\bar z+\bar w$. The
+first rule supplies inverses: if $z\ne0$, then $1/z=\bar z/\abs z^2$.
+For example, $1/(1+2i)=(1-2i)/5$. So the complex numbers form a field.
+
+For a real angle $\theta$, \emph{define}
+\[
+ e^{i\theta}=\cos\theta+i\sin\theta.
+\]
+This is the point of the unit circle at angle $\theta$, and
+$\abs{e^{i\theta}}=1$ because $\cos^2\theta+\sin^2\theta=1$. The
+exponential notation is justified by the addition rule
+\[
+ e^{i\alpha}e^{i\beta}
+ =(\cos\alpha\cos\beta-\sin\alpha\sin\beta)
+  +i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)
+ =e^{i(\alpha+\beta)}.
+\]
+The first equality is the multiplication rule, and the second is the
+pair of addition formulas for cosine and sine. Consequently
+$(e^{i\theta})^k=e^{ik\theta}$ for every integer $k$, and
+$1/e^{i\theta}=e^{-i\theta}=\overline{e^{i\theta}}$. Also $e^{2\pi i}=1$.
+
+Fix $n\ge2$ and put $\omega=e^{2\pi i/n}$. Then
+$\omega^n=e^{2\pi i}=1$, so $\omega$ is an \emph{$n$th root of
+unity}\index{roots of unity}. Its powers
+$1,\omega,\ldots,\omega^{n-1}$ are $n$ different points, the corners of
+a regular $n$-gon inscribed in the unit circle. They add up to zero.
+Indeed, let $S=1+\omega+\cdots+\omega^{n-1}$. Multiplying by $\omega$
+moves each term to the next one, and the last term $\omega^{n-1}$ to
+$\omega^n=1$. So $\omega S=S$, that is, $(\omega-1)S=0$. Since
+$\omega\ne1$, we get $S=0$. For $n=4$ this reads $1+i-1-i=0$. For
+$n=3$, $\omega=-\tfrac12+\tfrac{\sqrt3}2\,i$ and
+$\omega^2=\bar\omega=-\tfrac12-\tfrac{\sqrt3}2\,i$, and again
+$1+\omega+\omega^2=0$.
+
 \subsection{Evaluate a polynomial on a circle}
 
-For this section, work over the complex numbers. Write $i^2=-1$ and
+Work over the complex numbers, and
 choose a \emph{primitive $n$th root of unity} $\omega$: its powers
 $1,\omega,\ldots,\omega^{n-1}$ are distinct and $\omega^n=1$.
-One choice is $\omega=\cos(2\pi/n)+i\sin(2\pi/n)$.
+One choice is $\omega=e^{2\pi i/n}=\cos(2\pi/n)+i\sin(2\pi/n)$.
 For $n=4$, we can use $\omega=i$, giving $1,i,-1,-i$.
 
 Let
@@ -22,7 +86,9 @@ Let
  \quad(0\le j<n).
 \]
 With this choice of sign, the map $(c_k)\mapsto(y_j)$ is the
-\emph{discrete Fourier transform}. Its matrix is the Vandermonde
+\emph{discrete Fourier transform}\index{discrete Fourier transform}.
+When the coefficient list $c$ needs to be named, we write
+$\widehat c_j$ for $y_j$. The matrix of the transform is the Vandermonde
 matrix $(\omega^{jk})_{j,k}$: each row evaluates the monomials
 $1,X,\ldots,X^{n-1}$ at one root of unity.
 Some conventions put a minus sign in the forward transform; then
@@ -47,7 +113,8 @@ cancel when we sum over a complete cycle.
 
 \subsection{Lagrange selectors are the inverse Fourier transform}
 
-Recall the interpolation selectors from Chapter~4: the polynomial
+Recall the interpolation selectors from
+Section~\ref{sec:crt-interpolation}: the polynomial
 $\ell_j$ of degree less than $n$ is $1$ at the $j$th sample point
 and $0$ at the others. At roots of unity it has the particularly
 simple form

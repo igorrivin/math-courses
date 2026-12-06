@@ -10,14 +10,18 @@ then recognize the same construction in polynomial interpolation.
 Finally, a reversible recurrence will explain why Fibonacci residues repeat.
 \end{bigidea}
 
-\begin{definition}
-For $n\ge2$, we write $a\congr b\pmod n$ if $n\divides(a-b)$. The \emph{residue class}\index{residue class}\index{congruences!definition} of $a$ is the set of all integers congruent to
-$a$. We write it $[a]_n$, or simply $[a]$ or $\bar a$ when $n$ is clear.
+\begin{definition}\label{def:congruence}
+Let $n$ be a positive integer, the \emph{modulus}. We write
+$a\congr b\pmod n$, and say that $a$ is \emph{congruent} to $b$ modulo
+$n$, if $n\divides(a-b)$. The \emph{residue class}\index{residue class}\index{congruences!definition} of $a$ is the set of all integers congruent to
+$a$. We write it $[a]_n$, or simply $[a]$ when $n$ is clear.
 \end{definition}
 
 For example $[2]_5=\{\ldots,-8,-3,2,7,12,\ldots\}$. We could have named
 the same set $[7]_5$. Any integer in the set tells us where to begin,
 and adding or subtracting five takes us through all its members.
+Modulo $1$ every integer is congruent to every other, so the
+interesting moduli are $n\ge2$.
 
 This is an example of an \emph{equivalence relation}\index{equivalence relation}. Every integer is
 related to itself (reflexivity). If $a$ is related to $b$, then $b$ is
@@ -26,6 +30,28 @@ and from $b$ to $c$, give one from $a$ to $c$ (transitivity).
 For the last assertion, add $a-b$ and $b-c$. If both are multiples of
 $n$, so is $a-c$. These three properties explain why a residue class
 has many names and why two different classes have no members in common.
+
+How many classes are there? The division algorithm answers.
+
+\begin{proposition}[Residues are remainders]\label{prop:residues}\index{residue class!as a remainder}
+Every integer $a$ is congruent modulo $n$ to exactly one of
+$0,1,\dots,n-1$, namely its remainder on division by $n$. We write
+$a\bmod n$ for this remainder. Consequently $a\congr b\pmod n$ exactly
+when $a$ and $b$ leave the same remainder, and there are exactly $n$
+residue classes $[0],[1],\dots,[n-1]$. The set of these classes is
+written $\Z/n\Z$.
+\end{proposition}
+
+\begin{proof}
+Divide: $a=nq+r$ with $0\le r<n$. Then $n\divides(a-r)$, so $a\congr r$.
+Two different numbers in the list $0,1,\dots,n-1$ differ by less than
+$n$, so $n$ does not divide their difference and they are not
+congruent. By symmetry and transitivity, $a$ cannot be congruent to
+both.
+\end{proof}
+
+For instance $-8\bmod5=2$, since $-8=5(-2)+2$. On a clock face $n=12$,
+and the twelve classes are the twelve marks.
 
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
@@ -42,26 +68,57 @@ has many names and why two different classes have no members in common.
 
 \section{Legal arithmetic}\index{congruences!arithmetic}
 
+\begin{proposition}[Congruences add and multiply]\label{prop:congruence-arithmetic}
 If $a\congr b\pmod n$ and $c\congr d\pmod n$, then
 \[
 a+c\congr b+d\pmod n,\qquad ac\congr bd\pmod n.
 \]
-Powers are therefore legal too. Division is different.
+Consequently $a^k\congr b^k\pmod n$ for every integer $k\ge0$.
+\end{proposition}
 
-These rules do not depend on the chosen representatives. For example, if
-$a=b+kn$ and $c=d+\ell n$, then
-$ac-bd=n(b\ell+dk+k\ell n)$. Thus addition and multiplication are
-well-defined operations on the residue classes $\Z/n\Z$. Reduce after
-each step or at the end: the resulting residue class is the same.
+\begin{proof}
+Write $a=b+sn$ and $c=d+tn$. Then $(a+c)-(b+d)=(s+t)n$ and
+$ac-bd=n(bt+ds+stn)$. For powers, multiply the congruence
+$a\congr b$ by itself and use induction on $k$.
+\end{proof}
+
+Thus the rules do not depend on the chosen representatives: addition
+and multiplication are well-defined operations on the residue classes
+in $\Z/n\Z$. Reduce after each step or at the end: the resulting
+residue class is the same.
+
+\begin{example}[Reduce early and often]\label{eg:reduce-early}
+What remainder does $38\cdot45+17$ leave on division by $7$? Replace
+each number by its remainder first: $38\congr3$, $45\congr3$ and
+$17\congr3$, so the answer is $3\cdot3+3=12\congr5\pmod7$.
+
+What is the last digit of $7^{100}$? Work modulo $10$. Since
+$7^2=49\congr-1$, we get $7^4\congr(-1)^2=1$ and
+$7^{100}=(7^4)^{25}\congr1\pmod{10}$. The last digit is $1$, and we
+never wrote down the other $84$ digits.
+\end{example}
+
+\begin{warningbox}
+A base may be replaced by any congruent number. An exponent may not.
+Modulo $5$ we have $6\congr1$, yet $2^6=64\congr4$ while $2^1=2$.
+The exponent counts factors; it is not a residue modulo $n$.
+Chapter~\ref{chap:necklaces} will find the modulus by which an exponent
+\emph{can} be reduced.
+\end{warningbox}
+
+The second calculation was lucky to find a small power congruent to
+$1$. Section~\ref{sec:fast-powers} computes any power quickly by
+repeated squaring. Sums, products and powers are legal. Division is
+different.
 
 \section{Extended gcd: division comes with a certificate}
 \label{sec:modular-egcd}\index{Euclidean algorithm!extended}\index{inverse!modular}
 
-\begin{definition}
+\begin{definition}\label{def:unit}
 A residue $a$ is a \emph{unit modulo $n$}\index{unit modulo $n$} if there exists $b$ with $ab\congr1\pmod n$. Such a $b$ is an inverse of $a$.
 \end{definition}
 
-\begin{theorem}[Invertibility criterion]
+\begin{theorem}[Invertibility criterion]\label{thm:invertibility}
 $a$ has an inverse modulo $n$ exactly when $\gcd(a,n)=1$.
 \end{theorem}
 
@@ -73,9 +130,30 @@ extended Euclid produces $u,v$ such that $au+nv=1$. Reducing this
 $u$, reduced modulo $n$, is the required inverse.
 \end{proof}
 
+\begin{proposition}[Arithmetic of units]\label{prop:unit-group}\index{unit modulo $n$!inverse is unique}
+Work modulo $n$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item An inverse is unique: if $ab\congr1$ and $ab'\congr1$, then
+  $b\congr b'$. We write $a^{-1}$ for this residue class.
+  \item If $a$ and $c$ are units, so are $ac$ and $a^{-1}$, with
+  $(ac)^{-1}\congr a^{-1}c^{-1}$ and $(a^{-1})^{-1}\congr a$.
+\end{enumerate}
+The set of units in $\Z/n\Z$ is written $(\Z/n\Z)^\times$.
+\end{proposition}
+
+\begin{proof}
+(i) $b\congr b(ab')=(ba)b'\congr b'$.
+(ii) $(ac)(a^{-1}c^{-1})=(aa^{-1})(cc^{-1})\congr1$, and
+$a^{-1}a\congr1$ says that $a$ is an inverse of $a^{-1}$.
+\end{proof}
+
+For example $(\Z/10\Z)^\times=\{1,3,7,9\}$, with $3^{-1}=7$ and
+$9^{-1}=9$. By Proposition~\ref{prop:congruence-arithmetic}, whether
+$a$ is a unit depends only on its class.
+
 The theorem is an algorithm, not a direction to try every residue until
-one works. Here is a forward version of the backward substitutions from
-Chapter~1. First reduce $a$ so that $0\le a<n$. Keep three entries in each row:
+one works. Run the extended Euclid table of Chapter~\ref{chap:euclid}
+on $n$ and $a$, with $0\le a<n$, keeping three entries in each row:
 \[
  r_i=ns_i+at_i.
 \]
@@ -131,7 +209,7 @@ For composite $n$, $\Z/n\Z$ need not permit division by a nonzero residue.
 
 \section{Solving a linear congruence with the same algorithm}\index{congruences!linear}
 
-\begin{proposition}[Linear congruence]
+\begin{proposition}[Linear congruence]\label{prop:linear-congruence}
 The congruence $ax\congr b\pmod n$ has a solution exactly when $d=\gcd(a,n)$ divides $b$. When it does, there are exactly $d$ incongruent solutions modulo $n$.
 \end{proposition}
 
@@ -142,15 +220,16 @@ If $d\divides b$, multiply the certificate by $b/d$ to obtain a solution
 \[
  x_0=u\frac bd.
 \]
-If $d=n$, then both $a$ and $b$ are multiples of $n$, so all $n$ residues
-are solutions. Otherwise $n/d\ge2$, and any two solutions satisfy
-$(a/d)(x-x_0)\congr0\pmod{n/d}$. Since $a/d$ is a unit modulo $n/d$,
-this is equivalent to $x\congr x_0\pmod{n/d}$. Therefore the complete list
-modulo $n$ is
+An integer $x$ is another solution exactly when $n$ divides $a(x-x_0)$,
+that is, when $n/d$ divides $(a/d)(x-x_0)$. Now $\gcd(a/d,n/d)=1$, so
+by part~(i) of Lemma~\ref{lem:coprime-toolkit} this happens exactly when
+$n/d$ divides $x-x_0$. The solutions are therefore the integers
+$x_0+j\,n/d$, and the complete list modulo $n$ is
 \[
  x_0,\ x_0+\frac nd,\ \ldots,\ x_0+(d-1)\frac nd.
 \]
-These $d$ residues are distinct.
+These $d$ integers differ from one another by less than $n$, so they
+are incongruent.
 \end{proof}
 
 \begin{example}[A nonunit can give several solutions]
@@ -166,7 +245,7 @@ $14x\congr20\pmod{35}$, because $7\ndivides20$.
 
 Suppose a number leaves remainder $2$ modulo $3$ and remainder $3$ modulo $5$. Listing possibilities gives $8$ modulo $15$. The Chinese remainder theorem says this always works for coprime clocks.
 
-\begin{theorem}[Chinese remainder theorem]
+\begin{theorem}[Chinese remainder theorem]\label{thm:crt}
 If $n_1,\dots,n_r$ are pairwise coprime, then for any $a_1,\dots,a_r$, the system
 \[
 x\congr a_i\pmod{n_i}\qquad(i=1,\dots,r)
@@ -175,19 +254,22 @@ has a solution, unique modulo $N=n_1\cdots n_r$.
 \end{theorem}
 
 \begin{proof}[Construction]
-Set $N_i=N/n_i$. Since $\gcd(N_i,n_i)=1$, \emph{use extended Euclid} to
+Set $N_i=N/n_i$, the product of the other moduli. Each of them is
+coprime to $n_i$, so $\gcd(N_i,n_i)=1$ by part~(iii) of
+Lemma~\ref{lem:coprime-toolkit}, applied one factor at a time.
+\emph{Use extended Euclid} to
 find $M_i,v_i$ with $N_iM_i+n_iv_i=1$. Then
 \[
 x=\sum_{i=1}^r a_iN_iM_i
 \]
-has every prescribed remainder: modulo $n_i$, its $i$th term is $a_i$ and every other term is $0$. If $x,y$ both work, each $n_i$ divides $x-y$; coprimality makes $N\divides x-y$.
+has every prescribed remainder: modulo $n_i$, its $i$th term is $a_i$ and every other term is $0$. If $x,y$ both work, each $n_i$ divides $x-y$. Part~(ii) of the lemma then shows in turn that $n_1n_2$, $n_1n_2n_3$, and finally $N$ divide $x-y$; at each step part~(iii) says that the product so far is coprime to the next modulus.
 \end{proof}
 
 The quantities $e_i=N_iM_i$ are \emph{selectors}: $e_i$ is $1$ at its
 own modulus and $0$ at every other modulus. The term $a_i e_i$ installs
 one prescribed remainder without disturbing the others.
 
-\begin{example}[Construct, reduce, and check]
+\begin{example}[Construct, reduce, and check]\label{eg:sunzi}
 Solve $x\congr2\pmod3$, $x\congr3\pmod5$, $x\congr2\pmod7$.
 Here $N=105$, and the construction is
 \begin{center}
@@ -207,6 +289,11 @@ Finally, $23$ has remainders $2,3,2$, as required. Every solution is
 $23+105k$ for an integer $k$.
 \end{example}
 
+This is the problem that gave the theorem its name. It appears, with
+these very remainders, in the \emph{Sunzi Suanjing}\index{Sunzi Suanjing@\emph{Sunzi Suanjing}}\index{Chinese remainder theorem!Sunzi's problem}, a Chinese
+arithmetic manual written between the third and fifth centuries. Its
+answer is also $23$.
+
 \begin{center}
 \begin{tikzpicture}[node distance=8mm]
 \node[draw=teal,fill=mist,rounded corners,minimum width=21mm] (z15) {$\Z/15\Z$};
@@ -223,7 +310,7 @@ multiplication, since reduction does. CRT says it is also a bijection.
 For example, the selectors modulo $15$ are $10$ and $6$, giving
 $x\congr10a+6b\pmod{15}$ for remainders $a$ modulo $3$ and $b$ modulo $5$.
 
-\begin{proposition}[When two clocks share a factor]
+\begin{proposition}[When two clocks share a factor]\label{prop:crt-shared-factor}
 The conditions $x\congr a\pmod m$, $x\congr b\pmod n$ are compatible
 exactly when $a\congr b\pmod{\gcd(m,n)}$. If compatible, the solution is
 unique modulo $\operatorname{lcm}(m,n)$.
@@ -231,19 +318,31 @@ unique modulo $\operatorname{lcm}(m,n)$.
 \begin{proof}
 Write $x=a+mt$. The remaining condition is $mt\congr b-a\pmod n$,
 so the linear-congruence construction supplies a solution exactly when
-$\gcd(m,n)\divides b-a$. Differences between two solutions are precisely
-the common multiples of $m$ and $n$.
+$\gcd(m,n)\divides b-a$. Two solutions differ by a common multiple of
+$m$ and $n$, and those are the multiples of
+$\operatorname{lcm}(m,n)$ by Proposition~\ref{prop:gcd-lcm-exponents}.
 \end{proof}
+
+\begin{example}[Two clocks with a common factor]
+Solve $x\congr1\pmod4$, $x\congr3\pmod6$. Here $\gcd(4,6)=2$ and
+$1\congr3\pmod2$, so the conditions are compatible. Write $x=1+4t$.
+Then $4t\congr2\pmod6$, which reduces to $2t\congr1\pmod3$ and gives
+$t\congr2\pmod3$. Thus $x\congr9\pmod{12}$, and
+$12=\operatorname{lcm}(4,6)$. Change the second remainder to $2$ and
+there is no solution: the first condition makes $x$ odd, the second
+makes it even.
+\end{example}
 
 \input{chapters/modular_interpolation}
 
 \section{Fast powers and patterns}
+\label{sec:fast-powers}\index{repeated squaring}
 
 Would you rather multiply seven by itself $221$ times or do seven
 squarings and a handful of multiplications? Squaring keeps the answer
 to an earlier question and doubles its exponent. To compute $7^{222}\pmod{13}$, square and reduce:
 \[
-7^2\congr10,\quad 7^4\congr9,\quad7^8\congr3,\quad7^{16}\congr9\pmod{13},
+7^2\congr10,\quad 7^4\congr9,\quad7^8\congr3,\quad7^{16}\congr9\pmod{13}.
 \]
 The last two residues cycle under squaring. Thus $7^{32},7^{64},7^{128}$
 have residues $3,9,3$, respectively. We can now assemble the exponent.
@@ -254,8 +353,9 @@ those six entries. In descending order their product reduces to
  \congr 1\cdot1\cdot90\congr12\pmod{13}.
 \]
 Here each neighboring $3\cdot9$ or $9\cdot3$ contributed $27\congr1$.
-Try changing $222$ to $223$. Only the last multiplication changes,
-since you already have the powers you need.
+Try changing $222$ to $223$. The squares are already on the table, and
+one more multiplication, by $7$ itself, finishes the job:
+$7^{223}\congr12\cdot7=84\congr6\pmod{13}$.
 
 \begin{labbox}
 Make a multiplication table modulo $n$ and highlight the rows that are permutations of all residues. Conjecture which row labels have inverses. Then compare with the gcd criterion.
@@ -265,13 +365,13 @@ Make a multiplication table modulo $n$ and highlight the rows that are permutati
 
 \begin{exercisebox}
 \begin{enumerate}
-  \item Find the inverse of $37$ modulo $101$ using extended Euclid. \exlevel{Fluency}
-  \item Solve $18x\congr30\pmod{42}$ and list all solutions modulo $42$. \exlevel{Fluency}
+  \item Find the last digit of $3^{2026}$ and the remainder of $46\cdot59-100$ on division by $7$. Then show that $2^{10}\congr1\pmod{11}$ and deduce that $11$ divides $2^{50}-1$. \exlevel{Fluency}
+  \item List $(\Z/20\Z)^\times$ and find the inverse of each element. Which units are their own inverses? \exlevel{Fluency}
   \item Prove that congruence modulo $n$ is an equivalence relation. \exlevel{Reasoning}
   \item Show that an integer is divisible by $9$ exactly when its decimal digit sum is divisible by $9$. \exlevel{Reasoning}
   \item Solve $x\congr2\pmod7$, $x\congr3\pmod8$, $x\congr4\pmod9$ by the constructive CRT proof. \exlevel{Reasoning}
   \item Determine every possible last two digits of a square. Explain how CRT can split the work into moduli $4$ and $25$. \exlevel{Exploration}
-  \item Prove that $x^2\congr1\pmod p$ has only the solutions $x\congr\pm1$ when $p$ is prime. Find a composite modulus where there are more than two solutions. \exlevel{Challenge}
+  \item Prove that $x^2\congr1\pmod p$ has only the solutions $x\congr\pm1$ when $p$ is prime. Find a composite modulus where there are more than two solutions. \exlevel{Reasoning}
   \item Run the forward extended-gcd table for $83$ and $29$, recording
   $r=83s+29t$ in every row. Find $29^{-1}\pmod{83}$ and check it by
   multiplication. \exlevel{Fluency}
@@ -292,13 +392,14 @@ Make a multiplication table modulo $n$ and highlight the rows that are permutati
   polynomial of degree at most $2$ with $f(0)=1$, $f(1)=4$, $f(3)=2$.
   Certify each denominator inverse by an integer B\'ezout identity.
   \exlevel{Reasoning}
-  \item Prove that no polynomial over $\Z/8\Z$ can satisfy
-  $f(0)=0$, $f(2)=1$. Which hypothesis of the interpolation theorem
-  fails? \exlevel{Reasoning}
-  \item Starting from $(F_0,F_1)=(0,1)$, list the successive Fibonacci pairs until the starting pair returns, first modulo $2$ and then modulo $3$. Why is the
-  first positive zero of $F_n\pmod3$ not the period? \exlevel{Fluency}
+  \item Work over $\Z/6\Z$. Prove that no polynomial satisfies
+  $f(0)=0$, $f(3)=1$. Then find a polynomial of degree $2$ with four
+  roots. Which hypothesis of the interpolation theorem and of
+  Corollary~\ref{cor:root-bound} fails? \exlevel{Reasoning}
+  \item Starting from $(F_0,F_1)=(0,1)$, list the successive Fibonacci pairs until the starting pair returns, first modulo $2$ and then modulo $7$. Why is the
+  first positive zero of $F_n\pmod7$ not the period? \exlevel{Fluency}
   \item Use CRT and $\pi(2)=3$, $\pi(3)=8$, $\pi(5)=20$ to find
-  $\pi(6)$ and $\pi(15)$. Explain why the least common multiple,
+  $\pi(10)$, $\pi(15)$ and $\pi(30)$. Explain why the least common multiple,
   rather than the product, is the appropriate operation.
   \exlevel{Reasoning}
   \item Iterate $(a,b)\mapsto(b,2a+b)$ modulo $2$, starting at $(1,0)$.
@@ -312,5 +413,12 @@ Make a multiplication table modulo $n$ and highlight the rows that are permutati
   Explain why this formula cannot simply
   be reduced modulo $7$ without first enlarging the arithmetic system.
   \exlevel{Bridge}
+  \item Compute $3^{100}\pmod{23}$ by repeated squaring. How many
+  multiplications did you use, and how many would multiplying by $3$
+  one step at a time need? \exlevel{Fluency}
+  \item In $\F_7[X]$, divide $X^3-1$ by $X-2$. Use the quotient to
+  find every root of $X^3-1$ in $\F_7$, and say why
+  Corollary~\ref{cor:root-bound} guarantees there are no others.
+  \exlevel{Fluency}
 \end{enumerate}
 \end{exercisebox}

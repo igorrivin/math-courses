@@ -34,7 +34,10 @@
  number of independent trials giving at least $95\%$ success probability.
  Compare with the mean. What changes if the same candidate is hashed
  repeatedly? \exlevel{Reasoning}
- \item Reproduce the genesis-block check in Notebook~9. Identify
+ \item Reproduce the genesis-block check of
+ Section~\ref{sec:genesis-header} from the $80$ bytes printed there;
+ Notebook~9 shows one way. Decode the timestamp, \texttt{nBits}, and
+ nonce fields by hand. Identify
  the header's six fields and explain the byte reversal used in the
  displayed hash. Is checking this single header a verification of
  every transaction rule or of the entire chain? \exlevel{Exploration}
@@ -47,9 +50,16 @@
  stronger work claim? Does an unusually tiny hash at a fixed target
  earn a larger contribution? Can work authorize an invalid spend?
  \exlevel{Reasoning}
- \item Run the bounded toy puzzle with several different prefixes.
- Record first-success counts, including any budget failures. Separate
+ \item Run the bounded puzzle of Example~\ref{exa:toy-puzzle} with
+ several different prefixes; first reproduce the count $1229$ given
+ there. Record first-success counts, including any budget failures. Separate
  what your observations show from the independent-output assumption
  used to derive the geometric distribution. \exlevel{Exploration}
+ \item\label{ex:rsa-close-primes} An eavesdropper sees the public key
+ $(n,e)=(9797,7)$ and the ciphertext $c=3510$. Factor $n$ by Fermat's
+ method, find the private exponent $d$, and recover the message with
+ \texttt{mod\_power} from Section~\ref{sec:modular-power}. Which
+ feature of the key made this easy? Explain also why a ciphertext with
+ $1<\gcd(c,n)<n$ would give the key away. \exlevel{Reasoning}
 \end{enumerate}
 \end{exercisebox}

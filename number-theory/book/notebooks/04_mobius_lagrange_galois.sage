@@ -2,7 +2,7 @@
 # # Lab 4: Möbius maps, Lagrange, and Galois
 #
 # Use the **SageMath kernel** and run from the top. This lab accompanies
-# Chapter 3, especially §§3.7–3.9. Each calculation uses exact integers,
+# Chapter 5, especially §§5.2–5.4. Each calculation uses exact integers,
 # rational numbers, or quadratic fields. A finite experiment is evidence;
 # the proof prompts ask for the argument that works for every input.
 #
@@ -222,4 +222,4 @@ print("Exact Galois checks:", checked)
 #    $\sqrt D+\lfloor\sqrt D\rfloor$ always is. Carefully distinguish
 #    the first digit of the shifted surd from that of $\sqrt D$.
 #
-# References: course Chapter 3; the [Sage continued-fraction reference](https://doc.sagemath.org/html/en/reference/diophantine_approximation/sage/rings/continued_fraction.html).
+# References: course Chapter 5; the [Sage continued-fraction reference](https://doc.sagemath.org/html/en/reference/diophantine_approximation/sage/rings/continued_fraction.html).

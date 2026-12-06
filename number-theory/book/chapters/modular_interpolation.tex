@@ -6,56 +6,90 @@ a polynomial with prescribed values. Polynomial division makes these
 the same kind of problem.
 
 Let $K$ be a field, such as $\Q$, $\R$, or $\F_p$. Write $K[X]$ for
-polynomials in an indeterminate $X$ with coefficients in $K$. Division
-by $X-c$ gives
+polynomials $f=a_dX^d+\cdots+a_1X+a_0$ in an indeterminate $X$ with
+coefficients in $K$. If $a_d\ne0$, then $d$ is the \emph{degree}
+$\deg f$\index{polynomial!degree}, and $f$ is \emph{monic} when $a_d=1$. The zero polynomial has no
+degree. Multiplying a nonzero polynomial by a monic polynomial of
+degree $m$ raises its degree by exactly $m$, because the top terms
+multiply and nothing can cancel them.
+
+\begin{proposition}[Division with remainder]\label{prop:poly-division}\index{polynomial!division with remainder}
+Let $g\in K[X]$ be monic of degree $m$. For every $f\in K[X]$ there are
+unique polynomials $q,r\in K[X]$ with
 \[
- f(X)=(X-c)q(X)+r,
+ f=gq+r,\qquad r=0\ \text{ or }\ \deg r<m.
 \]
-where $r$ is constant. Substituting $X=c$ shows $r=f(c)$. In other words,
+\end{proposition}
+
+\begin{proof}
+For existence, use induction on the degree of $f$. If $f=0$ or
+$\deg f<m$, take $q=0$ and $r=f$. Otherwise let $aX^d$ be the top term
+of $f$, with $d\ge m$. The top terms cancel in $f-aX^{d-m}g$, which is
+therefore zero or of smaller degree than $f$. By induction it equals
+$gq_1+r$ with a remainder of the required kind, and then
+$f=g(aX^{d-m}+q_1)+r$.
+
+For uniqueness, suppose $gq+r=gq'+r'$. Then $g(q-q')=r'-r$. If
+$q\ne q'$, the left side has degree at least $m$, while the right side
+is zero or has degree less than $m$. Hence $q=q'$, and then $r=r'$.
+\end{proof}
+
+For instance, dividing $X^2+2X+3$ by $X-1$ gives quotient $X+3$
+and remainder $6$.
+
+The proof never divides one coefficient by another, because $g$ is
+monic. The proposition therefore holds word for word when the
+coefficients are integers, or residues modulo any $n$. (In the language
+of Appendix~\ref{app:finite-fields}, they may come from any commutative
+ring.) Over a field we may also divide by a nonzero $g$ that is not
+monic: divide $g$ by its top coefficient first.
+
+Now take $g=X-c$. The remainder is a constant $r$, and substituting
+$X=c$ in $f=(X-c)q+r$ shows $r=f(c)$. In other words,
 \[
  f(X)\congr b\pmod{X-c}\quad\Longleftrightarrow\quad f(c)=b.
 \]
 Here polynomial congruence means that the difference is divisible by the
-polynomial modulus.
+polynomial modulus. For $f=X^2+2X+3$ and $c=1$, evaluation gives the
+same $6$ as before. In particular $c$ is a \emph{root} of $f$, meaning
+$f(c)=0$, exactly when $X-c$ divides $f$.
+
+\begin{corollary}[Root bound]\label{cor:root-bound}\index{polynomial!root bound}\index{root bound}
+Let $c_1,\dots,c_r$ be distinct roots in $K$ of a polynomial
+$f\in K[X]$. Then
+\[
+ f=(X-c_1)(X-c_2)\cdots(X-c_r)\,h
+\]
+for some $h\in K[X]$. In particular, a nonzero polynomial of degree $d$
+over a field has at most $d$ roots.
+\end{corollary}
+
+\begin{proof}
+Use induction on $r$. Since $c_1$ is a root, $f=(X-c_1)f_1$. For
+$i\ge2$ substitute $X=c_i$:
+\[
+ 0=f(c_i)=(c_i-c_1)\,f_1(c_i).
+\]
+The number $c_i-c_1$ is not zero, so it has an inverse in $K$.
+Multiplying by that inverse gives $f_1(c_i)=0$. Thus
+$c_2,\dots,c_r$ are distinct roots of $f_1$, and by induction
+$f_1=(X-c_2)\cdots(X-c_r)h$. If $f\ne0$, then $h\ne0$ and
+$\deg f=r+\deg h\ge r$.
+\end{proof}
 
 \subsection*{The same construction, with polynomial moduli}
 
-The division algorithm works in $K[X]$: cancel the leading term using
-division in $K$, subtract, and continue while the degree decreases.
-For instance, dividing $X^2+2X+3$ by $X-1$ gives quotient $X+3$
-and remainder $6$. Evaluation at $1$ gives the same $6$.
-A polynomial is \emph{monic} if its leading coefficient is $1$.
-Two polynomials over a field are \emph{coprime} if every common
-divisor has degree zero. We choose their monic gcd, which in this
-case is $1$.
-
-Extended Euclid now works with the successive remainders of polynomial
-division. Just as in Chapter~1, running the divisions backwards keeps
-track of how to express that gcd. For coprime polynomials $A,B$,
-it produces $U,V$ with $UA+VB=1$.
-
-Consequently, for pairwise coprime monic moduli $m_1,\ldots,m_r$, set
-$P=\prod_i m_i$ and $P_i=P/m_i$, and use extended Euclid to find
-$U_iP_i+V_im_i=1$. The polynomial
+For interpolation the moduli are the linear polynomials $X-c_i$, with
+the $c_i$ distinct. They behave like pairwise coprime integers:
+subtracting two of them gives the nonzero constant $c_j-c_i$, which is
+invertible in $K$. Follow the CRT recipe. The product of the other
+moduli is
 \[
- f=\sum_i b_iP_iU_i
+ P_i(X)=\prod_{j\ne i}(X-c_j).
 \]
-has prescribed polynomial remainders $b_i$ modulo $m_i$.
-The proof is the integer CRT proof: reduce at each modulus separately.
-Uniqueness is modulo $P$, since the pairwise coprime factors $m_i$ all
-divide the difference of two solutions. Dividing by the monic polynomial
-$P$ selects one representative of degree less than $\deg P$.
-
-For interpolation, take $m_i=X-c_i$ with the $c_i$ distinct. Two such
-linear polynomials are coprime: subtracting them gives the nonzero
-constant $c_j-c_i$, which is invertible in $K$.
-In this special case, the inverse required by CRT is particularly simple.
-For
-\[
- P_i(X)=\prod_{j\ne i}(X-c_j),
-\]
-reduction modulo $X-c_i$ gives the nonzero number
-$P_i(c_i)=\prod_{j\ne i}(c_i-c_j)$.
+Reduction modulo $X-c_i$ turns it into the nonzero number
+$P_i(c_i)=\prod_{j\ne i}(c_i-c_j)$. The inverse that CRT requires is
+simply $1/P_i(c_i)$.
 Thus define
 \[
  \ell_i(X)=\frac{P_i(X)}{P_i(c_i)}
@@ -64,10 +98,10 @@ Thus define
 These are polynomial selectors: $\ell_i(c_i)=1$ and
 $\ell_i(c_j)=0$ for $j\ne i$.
 
-\begin{theorem}[Lagrange interpolation]
+\begin{theorem}[Lagrange interpolation]\label{thm:lagrange-interpolation}
 Let $c_1,\ldots,c_r$ be distinct points of a field $K$.
-Given values $b_i\in K$, the unique polynomial of degree less than $r$
-with $f(c_i)=b_i$ for every $i$ is
+Given values $b_i\in K$, there is a unique polynomial $f$ that is zero
+or of degree less than $r$ and has $f(c_i)=b_i$ for every $i$, namely
 \[
  f(X)=\sum_{i=1}^r b_i\ell_i(X).
 \]
@@ -76,12 +110,13 @@ $f(X)+h(X)\prod_i(X-c_i)$, with $h\in K[X]$.
 \end{theorem}
 
 \begin{proof}
-The selector values prove existence. If $f,g$ have the required values,
-each $X-c_i$ divides $f-g$, and hence so does their product. A nonzero
-multiple of that degree-$r$ product cannot have degree less than $r$.
-This proves uniqueness and the description of all solutions.
-The same argument proves the useful \emph{root bound}: a nonzero
-polynomial of degree $d$ over a field has at most $d$ distinct roots.
+Each $\ell_i$ has degree $r-1$, so $f$ is zero or of degree less than
+$r$, and the selector values give $f(c_i)=b_i$. If $g$ has the same
+values, every $c_i$ is a root of $g-f$, and
+Corollary~\ref{cor:root-bound} gives $g-f=h\prod_i(X-c_i)$. This
+describes all solutions. A nonzero multiple of that monic product has
+degree at least $r$. So if $g$ too is zero or of degree less than $r$,
+then $h=0$ and $g=f$.
 \end{proof}
 
 \begin{center}
@@ -101,7 +136,8 @@ Choice & $0\le x<N$ & $\deg f<r$ \\
 \end{center}
 
 \begin{example}[Three values determine a quadratic]
-Over $\Q$, prescribe $f(0)=1$, $f(1)=2$, $f(2)=5$. The selectors are
+Over $\Q$, prescribe $f(0)=1$, $f(1)=2$, $f(2)=5$. Name each selector
+by its point. Then
 \[
  \ell_0=\frac{(X-1)(X-2)}2,\qquad
  \ell_1=-X(X-2),\qquad
@@ -121,7 +157,9 @@ Distinct interpolation points must have invertible differences.
 This is automatic in a field. It can fail for composite moduli:
 over $\Z/8\Z$, the distinct points $0$ and $2$ have difference $2$,
 which has no inverse. Indeed, $f(2)-f(0)$ is even for every polynomial,
-so the data $f(0)=0$, $f(2)=1$ cannot be interpolated.
+so the data $f(0)=0$, $f(2)=1$ cannot be interpolated. The root bound
+fails there too: the polynomial $4X$ has degree $1$ and the four roots
+$0,2,4,6$.
 \end{warningbox}
 
 \begin{checkpoint}
@@ -130,3 +168,29 @@ unwanted coordinate, then multiply by an inverse to make its remaining
 coordinate equal to $1$. Identify those two steps before memorizing either
 formula.
 \end{checkpoint}
+
+\subsection*{How far the dictionary goes}
+
+The parallel with the integers is not limited to linear moduli.
+Division with remainder is all that Euclid's algorithm needs, so it
+runs in $K[X]$: divide, keep the remainder, and repeat. The degrees of
+the remainders decrease, so the process stops. The extended table of
+Chapter~\ref{chap:euclid} carries its two coefficient columns along
+exactly as before.\index{Euclidean algorithm!for polynomials} Call two polynomials \emph{coprime} if every common
+divisor is a nonzero constant. For coprime $A,B$ the last nonzero
+remainder is such a constant, and dividing its row by it produces
+$U,V$ with $UA+VB=1$. For instance, in $\Q[X]$,
+\[
+ X^2+1=(X+1)(X-1)+2,\qquad\text{so}\qquad
+ \tfrac12(X^2+1)-\tfrac12(X+1)(X-1)=1.
+\]
+Modulo $X^2+1$, the polynomial $X-1$ has the inverse $-\frac12(X+1)$.
+
+The proofs of Lemma~\ref{lem:coprime-toolkit} and of the Chinese
+remainder theorem used nothing but identities of this kind. Both
+therefore hold for pairwise coprime monic moduli $m_1,\dots,m_r$ in
+$K[X]$: any prescribed remainders are attained by a polynomial, unique
+modulo $\prod_i m_i$. Lagrange interpolation is the case $m_i=X-c_i$,
+where the inverses could be written down at sight.
+Appendix~\ref{app:finite-fields} uses a modulus of higher degree to
+build new fields.

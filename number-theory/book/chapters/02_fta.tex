@@ -1,4 +1,5 @@
 \chapter{Every integer has an address}
+\label{chap:fta}
 \chaptertag{Primes and the fundamental theorem of arithmetic}
 
 Start with $84$. One way to break it up is $84=7\cdot12$,
@@ -19,7 +20,7 @@ for the same number.
 
 \section{Euclid's lemma}\index{Euclid's lemma}
 
-\begin{lemma}[Euclid]
+\begin{lemma}[Euclid]\label{lem:euclid}
 If $p$ is prime and $p\divides ab$, then $p\divides a$ or $p\divides b$.
 \end{lemma}
 
@@ -45,7 +46,7 @@ factor it divides.
 
 \section{Existence and uniqueness}
 
-\begin{theorem}[Fundamental theorem of arithmetic]\index{fundamental theorem of arithmetic}\index{factorization!uniqueness}
+\begin{theorem}[Fundamental theorem of arithmetic]\label{thm:fta}\index{fundamental theorem of arithmetic}\index{factorization!uniqueness}
 Every integer $n>1$ can be written as a product of primes. Apart from rearranging the factors, this product is unique.
 \end{theorem}
 
@@ -73,23 +74,45 @@ product of integers at least two equals one. Thus the two lists run out
 together, with a match for every copy of every prime.
 \end{proof}
 
+Collecting repeated primes gives every positive integer a coordinate system
+\[
+n=2^{e_2}3^{e_3}5^{e_5}\cdots,
+\]
+where only finitely many exponents are nonzero.\index{factorization!exponents} We call $e_p$ the
+\emph{exponent of $p$ in $n$}. For example $84=2^2\cdot3\cdot7$ has
+$e_2=2$, $e_3=e_7=1$, and every other exponent zero. The number $1$ is
+the empty product: all of its exponents are zero. To multiply two
+numbers, add their exponents at each prime. Divisibility has an equally
+simple description.
+
+\begin{lemma}[Divisibility in coordinates]\label{lem:exponent-divisibility}
+Let $d,n$ be positive integers. Then $d\divides n$ exactly when, at every
+prime, the exponent in $d$ is at most the exponent in $n$.
+\end{lemma}
+
+\begin{proof}
+If $n=dk$, the exponents of $d$ and $k$ add up to those of $n$, and no
+exponent of $k$ is negative. Conversely, if no exponent of $d$ exceeds
+the corresponding exponent of $n$, let $k$ be the product of the primes
+raised to the differences. Then $dk=n$.
+\end{proof}
+
 \section{An exponent-parity proof of irrationality}
 
 Unique factorization can rule out rational numbers without trying to compute
 their decimal expansions.
 
-\begin{theorem}
+\begin{theorem}\label{thm:sqrt2-irrational}\index{irrationality!of $\sqrt2$}
 The number $\sqrt2$ is irrational.
 \end{theorem}
 
 \begin{proof}
-Suppose instead that $\sqrt2=a/b$ for integers $a,b$ with $b\ne0$. Squaring
+Suppose instead that $\sqrt2=a/b$ for positive integers $a,b$. Squaring
 and clearing the denominator gives
 \[
   a^2=2b^2.
 \]
-By the fundamental theorem of arithmetic, the exponent of $2$ in the prime
-factorization of $a^2$ is even: every exponent occurring in $a$ has been
+The exponent of $2$ in $a^2$ is even: every exponent occurring in $a$ has been
 doubled. The exponent of $2$ in $2b^2$ is odd: it is one plus twice the
 exponent occurring in $b$. Uniqueness says that equal positive integers must
 have the same exponent of every prime, so this is impossible.
@@ -111,7 +134,24 @@ have the same exponent of every prime, so this is impossible.
 two sides contain incompatible numbers of factors $2$.
 \end{center}
 
-The same proof works with any prime in place of $2$. More generally, a rational
+The same count settles every square root of an integer at once.
+
+\begin{proposition}[Irrational square roots]\label{prop:sqrt-irrational}\index{irrationality!of square roots}
+Let $D$ be a positive integer that is not a perfect square. Then $\sqrt D$
+is irrational.
+\end{proposition}
+
+\begin{proof}
+Some prime $p$ has an odd exponent in $D$. Otherwise we could halve every
+exponent and obtain an integer whose square is $D$. Suppose
+$\sqrt D=a/b$ for positive integers $a,b$, so that $a^2=Db^2$. The
+exponent of $p$ in $a^2$ is even. In $Db^2$ it is an odd number plus an
+even number. This contradicts uniqueness.
+\end{proof}
+
+For example $\sqrt{12}$ is irrational because of the single factor $3$
+in $12=2^2\cdot3$. The square root of a positive integer is therefore
+either an integer or irrational. More generally, a rational
 number can be a perfect square only when every prime exponent in its reduced
 numerator and denominator is even.
 
@@ -121,7 +161,7 @@ Here is a famous one-line use of the law of excluded middle. Set
   x=(\sqrt2)^{\sqrt2}.
 \]
 Either $x$ is rational or it is irrational. In the first case, the two
-irrational numbers $a=b=\sqrt2$ satisfy $a^b=x\in\mathbb Q$. In the second
+irrational numbers $a=b=\sqrt2$ satisfy $a^b=x\in\Q$. In the second
 case, the two irrational numbers $a=x$ and $b=\sqrt2$ satisfy
 \[
   a^b=\left((\sqrt2)^{\sqrt2}\right)^{\sqrt2}=2.
@@ -142,8 +182,9 @@ Unique factorization gives an elementary explicit witness. Take
   \qquad
   b=\log_{\sqrt2}3.
 \]
-Then $a^b=3$. Moreover $b$ is irrational: if $b=p/q$ with $q>0$, then
-raising $(\sqrt2)^{p/q}=3$ to the power $2q$ would give
+Then $a^b=3$. Moreover $b$ is irrational. It is positive, so if it were
+rational we could write $b=p/q$ with positive integers $p,q$. Raising
+$(\sqrt2)^{p/q}=3$ to the power $2q$ would give
 \[
   2^p=3^{2q},
 \]
@@ -153,14 +194,10 @@ $(\sqrt2)^{\sqrt2}$ is transcendental, so it retrospectively selects the
 second branch of the classical argument.
 \end{labbox}
 
-Collecting repeated primes gives a coordinate system
-\[
-n=2^{e_2}3^{e_3}5^{e_5}\cdots,
-\]
-where only finitely many exponents are nonzero. To multiply two numbers,
-add their exponents at each prime. Divisibility has an equally simple
-description. If $d$ divides $n$, how many copies of $2$ can $d$ contain?
-At most $e_2$. Apply the same question at every prime. A common divisor
+Return to the exponent coordinates. If $d$ divides $n$, how many copies
+of $2$ can $d$ contain? At most $e_2$, by
+Lemma~\ref{lem:exponent-divisibility}. Apply the same question at every
+prime. A common divisor
 must fit under the exponents of \emph{both} numbers, so the largest one
 uses the smaller exponent in each position.
 
@@ -178,7 +215,7 @@ record those two choices.
   \draw[-{Stealth},navy] (0,0)--(0,3.7) node[above] {$e_3$};
   \foreach \x in {0,...,4} \foreach \y in {0,...,3} \fill[navy!25] (\x,\y) circle (1.3pt);
   \fill[teal] (3,2) circle (4pt) node[above right] {$72=2^3 3^2$};
-  \fill[coral] (2,3) circle (4pt) node[above right] {$108=2^2 3^3$};
+  \fill[coral] (2,3) circle (4pt) node[above left] {$108=2^2 3^3$};
   \fill[gold!80!black] (2,2) circle (4pt) node[below left] {$\gcd=36$};
   \draw[dashed,gold!80!black] (2,2)--(3,2);
   \draw[dashed,gold!80!black] (2,2)--(2,3);
@@ -188,21 +225,36 @@ record those two choices.
 \small Prime exponents turn gcd and lcm into geometry.
 \end{center}
 
-\begin{proposition}
-If $n=\prod p^{e_p}$ and $m=\prod p^{f_p}$, then
+\begin{proposition}[gcd and lcm in coordinates]\label{prop:gcd-lcm-exponents}
+Let $n,m$ be positive integers, with exponents $e_p$ and $f_p$ at each
+prime $p$. Write $\prod_p$ for a product over all primes, in which all
+but finitely many factors are $1$. Then $n=\prod_p p^{e_p}$,
+$m=\prod_p p^{f_p}$, and
 \[
-\gcd(n,m)=\prod p^{\min(e_p,f_p)},\qquad
-\operatorname{lcm}(n,m)=\prod p^{\max(e_p,f_p)}.
+\gcd(n,m)=\prod_p p^{\min(e_p,f_p)},\qquad
+\operatorname{lcm}(n,m)=\prod_p p^{\max(e_p,f_p)}.
 \]
-In particular, $\gcd(n,m)\operatorname{lcm}(n,m)=nm$.
+In particular, $\gcd(n,m)\operatorname{lcm}(n,m)=nm$, and every common
+multiple of $n$ and $m$ is a multiple of $\operatorname{lcm}(n,m)$.
 \end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:exponent-divisibility}, a positive integer is a common
+divisor exactly when its exponent at each prime $p$ is at most
+$\min(e_p,f_p)$. The largest such integer takes the minimum everywhere.
+In the same way, a common multiple is a positive integer whose exponent
+at each $p$ is at least $\max(e_p,f_p)$. The smallest takes the maximum
+everywhere, and by the lemma it divides all the others. Finally
+$\min(e_p,f_p)+\max(e_p,f_p)=e_p+f_p$.
+\end{proof}
 
 \section{The sieve of Eratosthenes}\index{sieve of Eratosthenes}
 
-Unique factorization also explains a practical way to find every prime up to a
-chosen bound $N$. Write down the integers $2,3,\dots,N$. Circle the first
-uncrossed number, then cross out its larger multiples. Repeat. The circled
-numbers are precisely the primes.
+Every integer greater than $1$ has a prime factor. That fact alone
+explains a practical way to find every prime up to a
+chosen bound $N$. Write down the integers $2,3,\dots,N$. Box the first
+number that is neither boxed nor crossed out, then cross out its larger
+multiples. Repeat. The boxed numbers are precisely the primes.
 
 \begin{center}
 \newcommand{\sieveprime}[1]{\tikz[baseline=(n.base)]\node[
@@ -225,7 +277,7 @@ numbers are precisely the primes.
 \small Sieve to $50$: the boxed survivors are prime; every composite has been crossed out.
 \end{center}
 
-\begin{proposition}[Why the sieve stops early]
+\begin{proposition}[Why the sieve stops early]\label{prop:sieve-bound}
 If $n>1$ is composite, then it has a prime divisor at most $\sqrt n$.
 Consequently, to find all primes up to $N$, it is enough to cross out multiples
 of primes $p\le\sqrt N$.
@@ -246,18 +298,26 @@ by an earlier prime.
 
 \section{There is no last prime}
 
-\begin{theorem}[Euclid]\index{Euclid of Alexandria!infinitude of primes}
+\begin{theorem}[Euclid]\label{thm:infinitely-many-primes}\index{Euclid of Alexandria!infinitude of primes}
 There are infinitely many primes.
 \end{theorem}
 
 \begin{proof}
-If $p_1,\dots,p_k$ were all primes, consider $N=p_1\cdots p_k+1$. Some prime divides $N$, but none of the listed primes does: division by any $p_i$ leaves remainder $1$. Contradiction.
+If $p_1,\dots,p_k$ were all the primes, consider $N=p_1\cdots p_k+1$. Some prime divides $N$, but none of the listed primes does: division by any $p_i$ leaves remainder $1$. Contradiction.
 \end{proof}
 
 This proof does not say that $N$ is prime. It says that $N$ has a prime factor missing from the proposed complete list.
 
 \section{Euler's product and the infinitude of primes}
 \label{sec:euler-product}\index{Euler, Leonhard!product over primes}\index{Euler product}\index{prime!infinitude}\index{zeta function!Euler product}
+
+\emph{This section is optional.} It adds up infinitely many positive
+numbers, which the core of the book otherwise avoids. A sum of
+infinitely many positive terms means the number that the finite partial
+sums approach from below, when there is one. If you have not met such
+sums, read as far as the boxed inequality~\eqref{eq:euler-harmonic-bound}.
+The paragraph after it proves the inequality again using finite sums only.
+Later optional passages return to this section; the core chapters do not.
 
 How much arithmetic can we make from just the primes $2$ and $3$?
 We may choose any power of $2$ and independently any power of $3$.
@@ -304,6 +364,19 @@ integer $N\ge1$ we have proved the explicit inequality
 If there were a last prime, the product on the left would eventually
 stop changing. The right side grows without bound.
 
+Infinite sums were a convenience here, not a necessity. For a prime
+$p\le2^N$ stop the geometric sum after the term $1/p^N$:
+\[
+ 1+\frac1p+\cdots+\frac1{p^N}
+ =\frac p{p-1}\Bigl(1-\frac1{p^{N+1}}\Bigr)<\frac p{p-1}.
+\]
+Multiply these finite sums over the primes $p\le2^N$. Every integer
+$m\le2^N$ occurs as a denominator: if $p^e$ divides $m$, then
+$p\le2^N$ and $2^e\le p^e\le m\le2^N$, so $e\le N$. By unique
+factorization it occurs once.
+The finite product of finite sums is therefore already at least
+$H_{2^N}$, and \eqref{eq:euler-harmonic-bound} follows.
+
 We can even count some of the primes this argument forces us to have.
 Write $p_1<\cdots<p_r$ for those at most $2^N$. Since $p_j\ge j+1$,
 \[
@@ -312,7 +385,7 @@ Write $p_1<\cdots<p_r$ for those at most $2^N$. Since $p_j\ge j+1$,
 Multiplying makes the right side telescope to $r+1$. Comparing with
 \eqref{eq:euler-harmonic-bound} gives $r\ge N/2$. For instance, taking
 $N=20$ guarantees at least ten primes up to $2^{20}$ without locating
-any of them. Chapter~8 will give the much larger scale of the true count.
+any of them. Chapter~\ref{chap:chebyshev} will give the much larger scale of the true count.
 
 \begin{historicalnote}{Leonhard Euler}{1707--1783}
 \historicalimage{euler}{https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpeg}{Friedrich Weber's engraving after Emanuel Handmann.}
@@ -362,22 +435,39 @@ will ask how the same function can tell us \emph{where} the primes occur.
 
 \newpage
 \begin{exercisebox}
-\begin{enumerate}
+\begin{enumerate}[ref=\arabic*]
   \item Factor $7560$ and use the exponent vectors to find the number of its positive divisors. \exlevel{Fluency}
   \item Compute $\gcd(2^7 3^2 11,2^4 3^5 5)$ and the lcm without multiplying first. \exlevel{Fluency}
-  \item Prove that if $\gcd(a,b)=1$ and $a\divides c$, $b\divides c$, then $ab\divides c$. \exlevel{Reasoning}
-  \item Reproduce the exponent-parity proof that $\sqrt2$ is irrational, then prove that $\sqrt p$ is irrational for every prime $p$. State exactly where unique factorization is used. \exlevel{Reasoning}
-  \item Prove that every composite $n>1$ has a prime divisor at most $\sqrt n$. Turn this into a primality test. \exlevel{Reasoning}
+  \item\label{ex:coprime-squares} Let $a,b$ be coprime positive integers whose product $ab$ is a perfect square. Prove that $a$ and $b$ are both perfect squares. Give an example showing that coprimality is needed. \exlevel{Reasoning}
+  \item Adapt the exponent-parity proof to show that $\sqrt[3]2$ is irrational. Then prove, for $k\ge2$, that the $k$th root of a positive integer $n$ is rational only when $n$ is the $k$th power of an integer. State exactly where unique factorization is used. \exlevel{Reasoning}
+  \item Use Proposition~\ref{prop:sieve-bound} to decide which of $221$, $223$, and $227$ are prime. Then prove: if $n>1$ has no prime divisor at most $\sqrt[3]n$, then $n$ is prime or a product of exactly two primes. \exlevel{Reasoning}
   \item Use the sieve of Eratosthenes to list every prime at most $100$. Explain why, after sieving by $2,3,5,$ and $7$, no further crossing-out step is needed. \exlevel{Fluency}
-  \item Is $n!+1$ always prime? Find the first counterexample, then explain why Euclid's proof is unaffected. \exlevel{Exploration}
+  \item Is $n!+1$ always prime? Find the first counterexample. Do the same for the numbers $2+1$, $2\cdot3+1$, $2\cdot3\cdot5+1,\dots$ built from the first $k$ primes as in Euclid's proof. Then explain why the proof is unaffected. \exlevel{Exploration}
   \item Prove that infinitely many primes leave remainder $3$ on division
   by $4$. Adapt Euclid's idea to $4p_1\cdots p_k-1$. Every odd number
   leaves remainder $1$ or $3$. What remainder does a product of numbers
   of the form $4j+1$ leave? \exlevel{Challenge}
-  \item Verify directly that $a=\sqrt2$ and $b=\log_{\sqrt2}3$ are irrational and satisfy $a^b=3$. What does this explicit witness add to the excluded-middle proof? \exlevel{Reasoning}
+  \item Prove that $\log_{10}2$ is irrational. Use it to build a pair of irrational numbers $a,b$ with $a^b$ rational, different from the pair in the aside. What does an explicit witness add to the excluded-middle proof? \exlevel{Reasoning}
   \item Take $y=8$ in Euler's finite product. Compute $E(8,1)$ and $H_8$
   exactly and compare them with $1+3/2$. Does the expanded product
   include $1/9$, $1/10$, or $1/11$? Explain each answer by naming
   the factors you would have to choose. \exlevel{Exploration}
+  \item\label{ex:pythagorean-triples} A \emph{Pythagorean triple}\index{Pythagorean triples}
+  consists of positive integers with $a^2+b^2=c^2$. It is
+  \emph{primitive} if no prime divides all three numbers.
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+    \item Show that in a primitive triple no prime divides two of the
+    three numbers, that exactly one of $a,b$ is even, and that $c$ is odd.
+    Exercise~\ref{chap:euclid}.\ref{ex:squares-mod-four} helps.
+    \item Let $b$ be the even one. Show that $(c+a)/2$ and $(c-a)/2$ are
+    coprime positive integers with product $(b/2)^2$, and conclude from
+    Exercise~\ref{ex:coprime-squares} that both are perfect squares.
+    \item Deduce that the primitive triples with $b$ even are exactly
+    the triples $a=u^2-v^2$, $b=2uv$, $c=u^2+v^2$ with coprime integers
+    $u>v>0$, one even and one odd, and that each triple comes from only
+    one pair $(u,v)$. List the primitive triples with $c<30$.
+    \exlevel{Challenge}
+  \end{enumerate}
+  \item Prove that $\sqrt2+\sqrt3$ is irrational. Square it, then use Proposition~\ref{prop:sqrt-irrational}. \exlevel{Reasoning}
 \end{enumerate}
 \end{exercisebox}

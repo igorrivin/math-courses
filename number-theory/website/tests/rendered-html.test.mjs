@@ -29,16 +29,22 @@ test("explains the exact Pell certificate, parity, and the cattle divisibility c
   }
   assert.match(html, /Q<sub>k\+1<\/sub>/);
   assert.match(html, /9,314 divides Z/);
-  assert.match(html, /href="\/course-packet\.pdf#nameddest=section\.3\.10"/);
-  assert.match(html, /href="\/course-packet\.pdf#nameddest=section\.3\.11"/);
+  assert.ok(html.includes('href="/course-packet.pdf#nameddest=section.5.5">Read the complete proof'));
+  assert.ok(html.includes('href="/course-packet.pdf#nameddest=section.5.6">Follow the full reduction'));
   assert.match(html, /10\.1080\/00029890\.1998\.12004887/);
 });
 
 test("renders a valid inverse certificate and links current and later modular lessons", () => {
   assert.ok(html.includes("5 × (5) + 12 × (-2) = 1"));
   assert.ok(html.includes("5 × 5 ≡ 1 (mod 12)"));
-  for (const destination of ["section.4.5", "section.4.7", "appendix.D"]) {
-    assert.ok(html.includes(`href="/course-packet.pdf#nameddest=${destination}"`));
+  for (const [destination, linkText] of [
+    ["section.4.5", "Read the construction"], ["section.7.4", "Connect interpolation"],
+    ["section.4.7", "Prove periodicity"], ["appendix.D", "Explore extension fields"],
+    ["section.6.3", "Follow the proof, starting with length 9"],
+    ["section.7.1", "Explore multiplicative functions"], ["section.7.3", "Bonus: posets"],
+    ["appendix.D", "See Frobenius act"],
+  ]) {
+    assert.ok(html.includes(`href="/course-packet.pdf#nameddest=${destination}">${linkText}`), linkText);
   }
   assert.match(html, /Lagrange’s interpolation formula/);
   assert.match(html, /The power map is the identity there/);
@@ -68,11 +74,19 @@ test("renders the existing course, not the starter preview", () => {
   for (const id of ["course", "labs", "practice"]) {
     assert.ok(html.includes('id="' + id + '"'));
   }
-  assert.equal((html.match(/class="chapter-card /g) ?? []).length, 12);
-  assert.ok(html.includes('href="/course-packet.pdf#nameddest=chapter.10"'));
-  assert.ok(html.includes('href="/course-packet.pdf#nameddest=section.10.7"'));
-  for (const chapter of [11, 12]) {
-    assert.ok(html.includes(`href="/course-packet.pdf#nameddest=chapter.${chapter}"`));
+  assert.equal((html.match(/class="chapter-card /g) ?? []).length, 14);
+  assert.match(html, /14 chapters/);
+  for (const [number, title] of [
+    ["03", "Fractions inside fractions"], ["05", "When the digits repeat"],
+    ["06", "A theorem you can rotate"], ["07", "Sums you can undo"], ["14", "Capstone studio"],
+  ]) {
+    assert.match(html, new RegExp(`<span>${number}</span><p>[^<]*</p><h3>${title}</h3>`));
+  }
+  for (const [destination, linkText] of [
+    ["chapter.11", "Read the illustrated chapter"], ["section.11.7", "Compute Legendre"],
+    ["chapter.12", "Primality and factoring"], ["chapter.13", "RSA and Bitcoin"],
+  ]) {
+    assert.ok(html.includes(`href="/course-packet.pdf#nameddest=${destination}">${linkText}`), linkText);
   }
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
@@ -97,7 +111,7 @@ test("explains the fixed point, prefix conjugation, and both periodicity criteri
   assert.match(html, /x &gt; 1 and −1 &lt; x′ &lt; 0/);
   assert.match(html, /bounded integer states and unique reduced predecessors/);
   assert.match(html, /worked examples, exercises, and solutions/);
-  assert.match(html, /href="\/course-packet\.pdf#nameddest=section\.3\.7"/);
+  assert.ok(html.includes('href="/course-packet.pdf#nameddest=section.5.2">expanded book'));
 });
 
 test("preserves the public-facing book link and sharing metadata", () => {
@@ -120,7 +134,13 @@ test("links both lecture decks and ships only the student PDFs in their public f
   const folder = "lectures/primality-cryptography";
   const names = ["lecture-1-primality-factoring.pdf", "lecture-2-rsa-bitcoin.pdf"];
   assert.ok(html.includes('id="primality-cryptography-lectures"'));
-  assert.deepEqual((await readdir(new URL(`../public/${folder}/`, import.meta.url))).sort(), names);
+  // macOS stores extended attributes in ._ sidecars on external drives.
+  const assetIgnore = await readFile(new URL("../dist/client/.assetsignore", import.meta.url), "utf8");
+  assert.ok(assetIgnore.split(/\r?\n/).includes("**/._*"));
+  for (const directory of ["public", "dist/client"]) {
+    const files = await readdir(new URL(`../${directory}/${folder}/`, import.meta.url));
+    assert.deepEqual(files.filter(name => !name.startsWith("._")).sort(), names);
+  }
   for (const name of names) {
     assert.ok(html.includes(`href="/${folder}/${name}"`));
     const source = await readFile(new URL(`../public/${folder}/${name}`, import.meta.url));

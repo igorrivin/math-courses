@@ -9,7 +9,7 @@ Today we start with a quadratic surd and prove that its continued
 fraction must eventually repeat. Establish that result before
 introducing Galois's additional criterion.
 The proof uses rationalization, convergence of convergents,
-and the pigeonhole principle. Source: book 3.8--3.9.
+and the pigeonhole principle. Source: book 5.3--5.4.
 }
 
 \teachslide{The converse we still need}{1}{
@@ -38,7 +38,7 @@ integer quadratic; we will spell out its square-root form shortly.
 An overline means that the indicated block repeats forever.
 The theorem makes no claim yet about where the repetition begins.
 All continued fractions here are simple; rational finite expansions
-are not called eventually periodic. Source: book Theorem 3.13.
+are not called eventually periodic. Source: book Theorem 5.6.
 }
 
 \teachslide{The algorithm and its remaining tails}{2}{
@@ -62,7 +62,7 @@ $x_n=a_n+1/x_{n+1}$ would make every preceding one rational.
 Thus the algorithm never terminates for our irrational input.
 Rebuild the index convention: $x_0$ is the original number,
 $a_0$ its integer part, and $x_1$ the first remaining tail.
-Source: book 3.5 and 3.8.
+Source: book 3.5 and 5.3.
 }
 
 \teachslide{First see repetition happen: $\sqrt3$}{2}{
@@ -87,7 +87,7 @@ algorithm until an exact tail returns. Use $1<\sqrt3<2$ to check
 the two later integer parts. In the middle line,
 $2/(\sqrt3-1)=\sqrt3+1$.
 Stress that the certificate is equality of whole tails, not merely
-the occurrence of the same digit twice. Source: book Example 3.16.
+the occurrence of the same digit twice. Source: book Example 5.9.
 }
 
 \teachslide{What will force a tail to return?}{1}{
@@ -111,7 +111,7 @@ many integer pairs. We need both integrality and bounds.
 The word \emph{state} below will mean just the pair $(P_n,Q_n)$.
 The next slides establish the elementary facts about conjugates
 that this proof needs, including why a conjugate follows the same
-rational formulas. Source: book 3.8.
+rational formulas. Source: book 5.3.
 }
 
 \teachslide{A surd and its other root}{2}{
@@ -144,7 +144,7 @@ $\sqrt D$ rational. Any rational quadratic having $x$ as a root
 is a scalar multiple of this one: cancel their quadratic terms,
 and a remaining nonzero linear polynomial could not vanish at
 the irrational $x$. Thus the other root is unambiguous.
-The prime is not a derivative. Source: book 3.7.
+The prime is not a derivative. Source: book 5.2.
 }
 
 \teachslide{Why conjugation respects arithmetic}{2}{
@@ -172,7 +172,7 @@ square-root term changes sign. This is the explicit justification
 for the arithmetic assertion at the end of Lecture 1.
 It concerns algebraic conjugation of numbers; the matrix operation
 $MNM^{-1}$ from Lecture 1 is a different use of the word.
-Source: book 3.7, with the arithmetic expanded.
+Source: book 5.2, with the arithmetic expanded.
 }
 
 \teachslide{Why conjugation respects reciprocals}{2}{
@@ -203,7 +203,7 @@ The last line assumes rational $a,b,c,d$ and a nonzero
 denominator. Its conjugate denominator is nonzero by the
 same argument. These two arithmetic slides prove, in particular,
 $(T_M(x))'=T_M(x')$ for Lecture 1's rational matrices.
-Source: book 3.7--3.8, with the rationalization expanded.
+Source: book 5.2--5.3, with the rationalization expanded.
 }
 
 \teachslide{Step 1: start with an integer pair}{2}{
@@ -234,7 +234,7 @@ The discriminant does not change. Since $x$ is a real irrational,
 $D>0$ and $D$ cannot be a square.
 There is no need to make $D$ squarefree. For special examples we
 can choose a smaller $D$ directly: $\sqrt3=(0+\sqrt3)/1$ has
-the required divisibility. Source: book 3.8, Step 2.
+the required divisibility. Source: book 5.3, Step 2.
 }
 
 \teachslide{Derive the rule by rationalizing}{3}{
@@ -266,7 +266,7 @@ to get the second. This derives both formulas and explains the
 sign in $P_{n+1}$.
 The new denominator is not yet known to be an integer;
 the next slide proves exactly that. The square root and $D$
-stay fixed throughout. Source: book equation (3.4).
+stay fixed throughout. Source: book equation (5.3).
 }
 
 \teachslide{Why the new pair is still integral}{2}{
@@ -295,7 +295,7 @@ $P_{n+1}^2-P_n^2$ from $D-P_n^2$; both are multiples of $Q_n$.
 The final equality establishes the next induction hypothesis.
 Divisibility is valid with negative denominators as well, so no
 positivity assumption has slipped into Step 1.
-Source: book 3.8, Step 2.
+Source: book 5.3, Step 2.
 }
 
 \teachslide{Step 2: can these integers keep growing?}{1}{
@@ -318,7 +318,7 @@ persisted, but that fact alone does not force any repetition.
 The new ingredient is an inequality for the conjugate.
 Avoid introducing Galois's theorem or the name \emph{reduced} here:
 the inequalities are being proved as tools for Lagrange's converse.
-Source: book 3.8.
+Source: book 5.3.
 }
 
 \teachslide{The conjugate follows the same algebraic step}{2}{
@@ -345,7 +345,7 @@ This sequence of conjugates is usually not the ordinary
 continued-fraction algorithm started at $x'$.
 The example makes the difference concrete. Each $x_n'$ is
 irrational and hence cannot equal the integer $a_n$, so every
-displayed denominator is nonzero. Source: book 3.8, Step 1.
+displayed denominator is nonzero. Source: book 5.3, Step 1.
 }
 
 \teachslide{Express a tail using the original number}{2}{
@@ -374,7 +374,7 @@ The displayed rearrangement derives the inverse-prefix identity
 instead of citing it without calculation.
 The denominator cannot vanish: $x$ is irrational whereas
 $p_{n-1}/q_{n-1}$ is rational. For $n\ge2$, both relevant
-$q$'s are positive. Source: book 3.2 and 3.8.
+$q$'s are positive. Source: book 3.2 and 5.3.
 }
 
 \teachslide{Why the conjugates eventually become negative}{3}{
@@ -405,7 +405,7 @@ The two positive denominators $q_{n-2},q_{n-1}$ preserve the signs,
 and the minus sign in front of the ratio makes $x_n'$ negative.
 Only convergence has been used, with no periodicity assumption.
 The argument covers $x<0$ and $x'>x$ as well.
-Source: book 3.8, Step 1.
+Source: book 5.3, Step 1.
 }
 
 \teachslide{One more step gives a fixed interval}{1}{
@@ -430,7 +430,7 @@ Negativity was proved on the previous slide; this slide proves
 entry into the smaller interval and that later conjugates stay
 there. These are separate facts.
 The restriction $n\ge1$ ensures $a_n\ge1$, even if the original
-number has a negative integer part. Source: book 3.8, Step 1.
+number has a negative integer part. Source: book 5.3, Step 1.
 }
 
 \teachslide{Bound the denominator first}{1}{
@@ -455,7 +455,7 @@ initial denominator was positive: the eventual inequalities
 force positivity here. Only after that check is it legitimate
 to multiply an inequality by $Q_n$ without reversing its sign.
 The upper bound depends solely on the fixed integer $D$.
-Source: book 3.8, equation (3.5).
+Source: book 5.3, equation (5.4).
 }
 
 \teachslide{Now bound the numerator integer}{1}{
@@ -483,7 +483,7 @@ now appears on the slide: multiply by a positive $Q_n$, add
 $\sqrt D$, and substitute the already proved upper bound on $Q_n$.
 Students should see why both the original number and its conjugate
 were useful. One bounded real expression alone would not have
-bounded both integers. Source: book 3.8, equation (3.5).
+bounded both integers. Source: book 5.3, equation (5.4).
 }
 
 \teachslide{Step 3: only finitely many pairs remain}{2}{
@@ -511,7 +511,7 @@ For general $D$, there are at most
 $(2\lfloor\sqrt D\rfloor+1)\lfloor2\sqrt D\rfloor$ pairs in
 the box. Finiteness is all the proof needs.
 The first repeated pair need not involve index zero.
-Source: book 3.8, Step 3.
+Source: book 5.3, Step 3.
 }
 
 \teachslide{A repeated pair forces repeating digits}{1}{
@@ -538,7 +538,7 @@ entire repeated future. The displayed period has positive length
 $j-i$, although it need not be the shortest period.
 The prefix is omitted if $i=0$.
 At minute 34 the main existence theorem is fully proved, without
-using Galois's theorem. Source: book 3.8.
+using Galois's theorem. Source: book 5.3.
 }
 
 \teachslide{Your turn: find the period of $\sqrt6$}{3}{
@@ -563,7 +563,7 @@ If a student stops when a digit repeats, point to the requirement
 that the entire pair repeat. If a denominator is unexpectedly
 negative here, check the sign in $P_{n+1}$.
 No decimal approximation is needed: $2<\sqrt6<3$ determines
-every digit in this example. Source: book equation (3.4).
+every digit in this example. Source: book equation (5.3).
 }
 
 \teachslide{The calculation for $\sqrt6$}{1}{
@@ -617,7 +617,7 @@ Only now move to Galois's additional assertion.
 If the class needs more time, use the final eleven minutes to
 revisit the bounds and the exercise, and begin the next meeting
 with the following slide. The complete Lagrange proof stands alone.
-Source: book Theorem 3.13.
+Source: book Theorem 5.6.
 }
 
 \teachslide{Now ask for pure periodicity}{2}{
@@ -643,7 +643,7 @@ $(1-\sqrt3)/2$ is between $-1$ and 0 and its partner exceeds 1.
 We will first prove sufficiency, then necessity.
 A reduced $x_0$ has $a_0\ge1$, so the invariance argument
 applies from the very first step as well.
-Source: book Theorem 3.17.
+Source: book Theorem 5.11.
 }
 
 \teachslide{Finiteness alone permits an initial segment}{1}{
@@ -667,7 +667,7 @@ pure periodicity. The example is a finite forward-invariant
 system with a transient first state.
 The next slide proves uniqueness of a reduced predecessor;
 existence of an arbitrary predecessor is not needed for rewinding
-the actual orbit. Source: book 3.9.
+the actual orbit. Source: book 5.4.
 }
 
 \teachslide{Recover the previous digit from the conjugate}{3}{
@@ -697,7 +697,7 @@ Equal values of $z$ have equal conjugates by the well-defined
 sign-change operation proved earlier.
 For a numerical check using exact surds, let $z=(1+\sqrt3)/2$.
 Then $-1/z'=1+\sqrt3$, so the previous digit is 2 and
-$u=2+1/z=1+\sqrt3$. Source: book equation (3.6).
+$u=2+1/z=1+\sqrt3$. Source: book equation (5.5).
 }
 
 \teachslide{Rewind the repetition to the start}{1}{
@@ -722,7 +722,7 @@ the starting point was reduced and the condition persists.
 The index difference stays $j-i$ throughout.
 Forward iteration from $x_0=x_{j-i}$ gives equality of all
 corresponding digits, including $a_0$.
-This proves the sufficient direction of Galois. Source: book 3.9.
+This proves the sufficient direction of Galois. Source: book 5.4.
 }
 
 \teachslide{A pure period must also be reduced}{1}{
@@ -748,7 +748,7 @@ Pure periodicity repeatedly returns to the original value, so that
 value must itself have the eventual inequalities.
 This proves necessity without another matrix calculation.
 The proof of Galois is complete at minute 47.
-Source: book 3.9.
+Source: book 5.4.
 }
 
 \teachslide{The distinction in two examples}{2}{
@@ -779,7 +779,7 @@ it is their conjugates that distinguish them.
 Lagrange gives eventual periodicity in both cases, and Galois
 decides whether the expansion repeats from the start.
 The optional four-number exercise includes an example below 1
-to test the other inequality. Source: book 3.9.
+to test the other inequality. Source: book 5.4.
 }
 
 \teachslide{Exit question: what does each step prove?}{1}{
@@ -833,7 +833,7 @@ For this example, the first digit is $-2$, and the recurrence
 gives $(P_1,Q_1)=(4,4)$, representing $(2+\sqrt2)/2$.
 Its conjugate is positive; eventual entry into $(-1,0)$ is a
 theorem, not an assumption about the first step.
-Source: book 3.8, Step 2.
+Source: book 5.3, Step 2.
 }
 
 \backupslide{The integer pairs for $\sqrt3$}{
@@ -862,16 +862,18 @@ $(1,1,2)$ we return to $(1,2)$.
 The original pair happens to lie in the coarse finite box as well,
 but the original tail is not reduced. The box is a necessary
 bound for reduced states, not an equivalent definition.
-Source: book Example 3.16.
+Source: book Example 5.9.
 }
 
 \backupslide{Your turn: check both inequalities}{
-Which of these have purely periodic continued fractions?
+Which numbers in Exercise 5.10 have purely periodic continued fractions?
 \[
- \sqrt2,\qquad
  1+\sqrt3,\qquad
- \frac{1+\sqrt5}{2},\qquad
- \frac{\sqrt2}{2}
+ \frac{1+\sqrt3}{2},\qquad
+ \frac{\sqrt3}{3},\qquad
+ \frac{3+\sqrt5}{2},\qquad
+ \frac{\sqrt5-1}{2},\qquad
+ 2+\sqrt7
 \]
 \spacer
 Check \key{both} inequalities:
@@ -879,39 +881,39 @@ Check \key{both} inequalities:
  x>1,\qquad -1<x'<0.
 \]
 \spacer
-Which of the four are eventually periodic?
+Which of the six are eventually periodic?
 }{
 Give about 90 seconds for the comparisons, then ask for reasons.
-The middle two are reduced. For $\sqrt2$ the conjugate is
-below $-1$. For $\sqrt2/2$ the original number is below 1.
-All four are quadratic irrationals, so Lagrange gives eventual
-periodicity for all four. Keep the next slide hidden until the
-discussion finishes. Source: book 3.9 and Exercise 23.
+The first, second, and sixth numbers are reduced. For $\sqrt3/3$
+the original number is below 1. The fourth has a positive conjugate,
+and the fifth fails both inequalities. Lagrange gives eventual
+periodicity for all six. Keep the next slide hidden until the
+discussion finishes. Source: book 5.4 and Exercise 5.10.
 }
 
-\backupslide{The four tests, checked}{
+\backupslide{The six tests, checked}{
 \begin{center}
-\renewcommand{\arraystretch}{1.4}
 \begin{tabular}{lll}
 \toprule
 $x$ & $x'$ & Purely periodic?\\
 \midrule
-$\sqrt2$ & $-\sqrt2$ & No\\
 $1+\sqrt3$ & $1-\sqrt3$ & Yes\\
-$(1+\sqrt5)/2$ & $(1-\sqrt5)/2$ & Yes\\
-$\sqrt2/2$ & $-\sqrt2/2$ & No\\
+$(1+\sqrt3)/2$ & $(1-\sqrt3)/2$ & Yes\\
+$\sqrt3/3$ & $-\sqrt3/3$ & No\\
+$(3+\sqrt5)/2$ & $(3-\sqrt5)/2$ & No\\
+$(\sqrt5-1)/2$ & $(-\sqrt5-1)/2$ & No\\
+$2+\sqrt7$ & $2-\sqrt7$ & Yes\\
 \bottomrule
 \end{tabular}
 \end{center}
 \spacer
-\key{All four are eventually periodic.}
+\key{All six are eventually periodic.}
 }{
-For the golden ratio, use $2<\sqrt5<3$ to see that its
-conjugate lies in $(-1,0)$ and the number itself exceeds 1.
-Its period is the digit 1. The period of $1+\sqrt3$ is $2,1$.
-The last example shows why the condition on the original number
-cannot be dropped even when the conjugate is in the right interval.
-Source: book 3.9.
+The first two numbers are the two tails from the $\sqrt3$ example.
+For the last one, $2<\sqrt7<3$ places $2-\sqrt7$ in $(-1,0)$.
+In the third row the conjugate passes its test, but the original
+number fails. In the fourth row the original number passes its test,
+but its conjugate fails. Source: book Section 5.4 and Exercise 5.10.
 }
 
 \backupslide{A visible prefix can belong to the period}{
@@ -929,7 +931,7 @@ The digit stream is $2,1,2,1,\ldots$, so the first digit
 already belongs to the period. A displayed prefix need not be
 a shortest preperiod.
 The earlier matrix calculation established the value;
-Galois now explains its classification. Source: book 3.9.
+Galois now explains its classification. Source: book 5.4.
 }
 
 \backupslide{The conjugate reverses the period}{
@@ -957,34 +959,33 @@ The substitution gives $C-(D_0-A)z-Bz^2=0$ after multiplying
 by $z^2$; multiply by $-1$ to get the displayed equation.
 For a check, $[\overline{1,2,3}]=(4+\sqrt{37})/7$ and
 the reversed period is $(4+\sqrt{37})/3$.
-Source: book Corollary 3.19 and Exercise 26.
+Source: book Corollary 5.13 and Exercise 5.12.
 }
 
-\backupslide{The same matrix produces Pell solutions}{
-Lecture 1 gave
+\backupslide{A period matrix produces Pell solutions}{
+For $\sqrt7=[2;\overline{1,1,1,4}]$, prefix conjugation gives
 \[
- U=\mat2312,\qquad T_U(\sqrt3)=\sqrt3.
+ U=\mat8{21}38,\qquad T_U(\sqrt7)=\sqrt7.
 \]
 Ordinary matrix multiplication gives
 \[
  U\begin{pmatrix}p\\q\end{pmatrix}
-   =\begin{pmatrix}2p+3q\\p+2q\end{pmatrix}.
+   =\begin{pmatrix}8p+21q\\3p+8q\end{pmatrix}.
 \]
 \[
- (2p+3q)^2-3(p+2q)^2=p^2-3q^2.
+ (8p+21q)^2-7(3p+8q)^2=p^2-7q^2.
 \]
 Starting from $(1,0)$ produces
 \[
- (2,1),\ (7,4),\ (26,15),\ldots,
+ (8,3),\ (127,48),\ (2024,765),\ldots,
 \]
-each satisfying $p^2-3q^2=1$.
+each satisfying $p^2-7q^2=1$.
 }{
-This optional connection is not needed for either periodicity
-proof. The determinant-one matrix acts both as a fractional
-transformation fixing $\sqrt3$ and as a linear transformation
-preserving the quadratic form $p^2-3q^2$.
-Expanding the two squares gives
-$4p^2+12pq+9q^2-3p^2-12pq-12q^2=p^2-3q^2$.
-This generates infinitely many solutions, but does not by itself
-classify all Pell solutions. Source: book 3.10 and Exercise 18.
+Use the method of Lecture 1. The period matrix is
+$D(1)^3D(4)=\mat{14}39{2}$ and conjugating by $D(2)$ gives $U$.
+The period has even length, so one period gives the positive Pell
+solution $(8,3)$, the convergent $[2;1,1,1]=8/3$. Acting on
+$(p,q)$ by $U$ multiplies $p+q\sqrt7$ by $8+3\sqrt7$.
+Since $8^2-7\cdot3^2=1$, the norm is preserved. Source: book
+Section 5.5 and Exercise 5.14.
 }

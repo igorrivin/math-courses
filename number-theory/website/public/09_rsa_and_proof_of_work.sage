@@ -1,7 +1,7 @@
 # %% [markdown]
 # # RSA and proof of work
 #
-# Companion to Chapter 12 of *Patterns, Proofs, and Primes*.
+# Companion to Chapter 13 of *Patterns, Proofs, and Primes*.
 # Runs in SageMath or standard Python 3.8 or later, from the first cell.
 # The RSA example demonstrates the raw algebra, not a secure encryption scheme.
 # The hash puzzle is a bounded classroom experiment, not Bitcoin mining.

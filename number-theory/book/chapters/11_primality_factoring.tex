@@ -15,7 +15,7 @@ calculation can also certify that it is prime.
 
 An integer $n>1$ is composite if and only if it has a divisor $d$ with
 $2\le d\le\sqrt n$. Indeed, in a factorization $n=uv$ with $u,v>1$,
-at least one factor is at most $\sqrt n$. Thus \emph{trial division}
+at least one factor is at most $\sqrt n$. Thus \emph{trial division}\index{trial division}
 is a complete primality test: try the possible divisors up to that bound.
 One can try only primes, or first remove $2$ and try only odd integers.
 The stopping rule is a proof, not an experimental guess.
@@ -41,7 +41,9 @@ A primality certificate & Checkable data and a theorem together prove that $n$ i
 \end{center}
 
 For example, if $1<a<n$ and $a^{n-1}\not\congr1\pmod n$, Fermat's
-theorem proves that $n$ is composite. But passing this test is not a
+theorem proves that $n$ is composite. This is \emph{Fermat's test}
+with base $a$\index{Fermat's primality test}; the base \emph{passes}
+when $a^{n-1}\congr1\pmod n$. But passing this test is not a
 converse to Fermat's theorem. We will first make the calculation efficient,
 then investigate exactly what passing can mean.
 
@@ -85,7 +87,7 @@ The bound counts modular multiplications, not individual bit operations.
 The residues have at most as many digits as $n$, and ordinary integer
 multiplication and division give a polynomial bit cost when $e<n$.
 Python's built-in \texttt{pow(a, e, n)} performs modular exponentiation;
-the notebook compares it with the displayed algorithm.
+Notebook~8 compares it with the displayed algorithm.
 
 \begin{example}[A Fermat pseudoprime]\index{pseudoprime!Fermat}
 $341=11\cdot31$ is composite, but $2^{10}=1024\congr1\pmod{341}$.
@@ -93,8 +95,29 @@ Consequently $2^{340}\congr1\pmod{341}$. The number $341$ is a
 \emph{Fermat pseudoprime to base $2$}: it fools that particular test.
 \end{example}
 
-Trying more bases helps on many inputs, but does not give a universal
-small error bound for the Fermat test. Consider
+Does trying more bases help? Usually it does, and the reason is a subgroup.
+
+\begin{proposition}[All units pass, or at most half the bases]
+\label{prop:fermat-liars}\index{Fermat's primality test!passing bases}\index{subgroup!passing bases}
+Let $n>2$. The units modulo $n$ that pass Fermat's test form a
+subgroup of $(\Z/n\Z)^\times$. If some unit fails, then at most
+$\varphi(n)/2$ of the bases $1\le a<n$ pass.
+\end{proposition}
+\begin{proof}
+The unit $1$ passes. If $a$ and $b$ pass, so does $ab$, because
+$(ab)^{n-1}=a^{n-1}b^{n-1}$. The inverse of $a$ passes too: its
+$(n-1)$st power is the inverse of $a^{n-1}$. So the passing units form
+a subgroup of the unit group of Proposition~\ref{prop:unit-group}. If it
+is not the whole group, Lagrange's theorem makes its size a proper
+divisor of $\varphi(n)$, hence at most $\varphi(n)/2$. A nonunit never
+passes, since $a\cdot a^{n-2}\congr1$ would give it an inverse.
+\end{proof}
+
+For $341$ the base $3$ fails, because $3^{340}\congr56\pmod{341}$.
+So at most $\varphi(341)/2=150$ of the $340$ bases pass. A count
+finds exactly $100$.
+
+The proposition has an ``if'', and it matters. Consider
 \[
 561=3\cdot11\cdot17,\qquad 560=2\cdot280=10\cdot56=16\cdot35.
 \]
@@ -102,8 +125,15 @@ If $\gcd(a,561)=1$, Fermat's theorem modulo $3$, $11$, and $17$ gives
 $a^{560}\congr1$ in each modulus. CRT gives the same congruence modulo
 $561$. A composite integer that passes for \emph{every unit} $a$ is
 called a \emph{Carmichael number}\index{Carmichael number}. A nonunit base still exposes
-compositeness, and computing its gcd may supply a factor. But no number
+compositeness, and computing its gcd supplies a factor. But no number
 of unit bases will rescue Fermat's test on $561$.
+
+The same argument works for every product $n$ of distinct primes $p$
+with $p-1\mid n-1$
+(Exercise~\ref{chap:primality}.\ref{ex:korselt-easy}).
+\emph{Korselt's criterion}\index{Korselt's criterion} says that there
+are no other Carmichael numbers. Its proof is a project in
+Chapter~\ref{chap:capstone}.
 
 \section{A test built from Jacobi symbols}
 \label{sec:solovay-strassen}\index{Solovay--Strassen test}\index{Jacobi symbol!primality testing}
@@ -126,8 +156,8 @@ The required remainder is therefore $340$. One disagreement proves that
 $341$ is composite. Neither part of this calculation required a factor
 of $341$.
 
-\subsection*{One base by hand, then in Sage}
-A \emph{witness} is a base whose test result proves compositeness. Choose
+\subsection*{One base by hand, then in code}
+A \emph{witness}\index{witness to compositeness} is a base whose test result proves compositeness. Choose
 $1\le a<n$ with $n$ odd and at least $3$. First compute the Jacobi
 symbol. A zero means $a$ shares a prime divisor with $n$, which already
 settles the question since $a<n$. For a sign $+1$ or $-1$, compute the
@@ -141,6 +171,7 @@ Here is the complete single-round function from
 The three-argument \texttt{pow} carries out modular exponentiation as
 in Section~\ref{sec:modular-power}. The function \texttt{index} reads
 a Python or Sage integer exactly.
+\begin{samepage}
 \begin{verbatim}
 from operator import index
 from secrets import randbelow
@@ -155,6 +186,7 @@ def solovay_strassen_round(n, a):
         return False
     return pow(a, int((n - 1) // 2), n) == sign % n
 \end{verbatim}
+\end{samepage}
 
 Read the last line at $n=29$, $a=2$. The Jacobi symbol is $-1$,
 while $2^{14}\congr28\pmod{29}$. Reducing the sign modulo $29$ makes
@@ -187,7 +219,7 @@ and $14$, which is $-1$ modulo $15$. For instance $2^7\congr8$,
 whereas $\qrsym2{15}=1$. Multiplying each passer by $2$ pairs it
 with a failing unit, giving the pairs $(1,2)$ and $(14,13)$. The
 two lists $\{1,14\}$ and $\{2,13\}$ are cosets, just like the
-clock examples in Chapter~6. A single failing unit will give such
+clock examples in Chapter~\ref{chap:groups}. A single failing unit will give such
 a pairing for every odd composite. The part that needs proof is
 that such a unit always exists.
 
@@ -214,7 +246,7 @@ $n$, so it is a unit and $\qrsym an=1$. But the binomial theorem gives
 \]
 All higher terms contain $p^{2(e-1)}$, hence $p^e$; the displayed
 linear term contains exactly $p^{e-1}$ because $p\nmid t$.
-Thus $a\notin L$.
+(Indeed $2t=n-1\congr-1\pmod p$.) Thus $a\notin L$.
 
 \textbf{No repeated prime factor.} Now $n$ is a product of at least two
 distinct odd primes. Choose one, $p$, and a nonsquare unit modulo $p$.
@@ -232,7 +264,25 @@ Notice the distinction between the proof and the algorithm. The proof
 considers prime factors to establish a bound; the test never needs to
 find those factors.
 
+\phantomsection\label{par:probability-primer}
+\textbf{The probability we need.}
+Three ideas are enough for this chapter and the next. A base is chosen
+\emph{uniformly}\index{probability!uniform choice} from a list of $N$
+numbers when each is equally likely. The probability that it lands in
+a given set of $S$ of them is then $S/N$. For $n=15$ two of the
+fourteen bases pass, so a uniform base passes with probability
+$2/14=1/7$. Draws are
+\emph{independent}\index{probability!independent draws} when no draw
+influences another. The probability that several independent events
+all happen is the product of their probabilities: two independent
+uniform bases both pass for $15$ with probability $1/49$. Finally, a
+\emph{conditional probability}\index{probability!conditional} is a
+ratio of counts. Among the equally likely cases in which one event
+happens, it is the fraction in which a second event happens too.
+We count such a ratio for $160$ candidates later in this section.
+
 \begin{corollary}
+\label{cor:ss-rounds}
 For a fixed odd composite $n$, the probability that $k$ independent,
 uniformly chosen bases from $1,\ldots,n-1$ all pass is at most $2^{-k}$.
 \end{corollary}
@@ -246,7 +296,8 @@ The full Solovay--Strassen test draws a new uniform base for each
 round. In the code, \texttt{randbelow(n-1)} is uniform on the integers
 from $0$ through $n-2$. Adding one gives exactly the sample space used
 in the proof. A witness ends the test immediately. If every round
-passes, the answer for the candidate is \emph{probable prime}.
+passes, the answer for the candidate is \emph{probable prime}\index{probable prime}.
+\begin{samepage}
 \begin{verbatim}
 def solovay_strassen(n, rounds=12):
     """True for a probable prime, False for a definite nonprime."""
@@ -263,8 +314,22 @@ def solovay_strassen(n, rounds=12):
             return False
     return True
 \end{verbatim}
-For $561$ the notebook finds that exactly $80$ of the $560$ possible
-bases pass. One random round therefore misses every witness with
+\end{samepage}
+For $561$ exactly $80$ of the $560$ possible bases pass. Notebook~7
+counts them, and here is the reason. Let $a$ be a unit.
+Then $a^{280}\congr1$ modulo $3$ and modulo $11$, because $2$ and $10$
+divide $280$. Since $1\not\congr-1\pmod3$, a passing base must have
+$\qrsym a{561}=1$. Modulo $17$, $280=16\cdot17+8$ and Euler's criterion
+give $a^{280}\congr a^8\congr\qrsym a{17}$. So $a$ passes exactly when
+\[
+ \qrsym a{17}=1\quad\text{and}\quad\qrsym a3\qrsym a{11}=1.
+\]
+By CRT a unit modulo $561$ is a triple of units modulo $3$, $11$, $17$.
+Eight of the sixteen units modulo $17$ are squares. Ten of the
+$2\cdot10$ pairs modulo $3$ and $11$ have equal symbols. That makes
+$8\cdot10=80$.
+
+One random round therefore misses every witness with
 probability $1/7$. Two fresh draws both miss with probability $1/49$.
 Repeating the fixed base $2$ would pass every time. The general theorem
 covers candidates for which nobody has counted the passing bases.
@@ -273,15 +338,19 @@ Suppose we also know how the candidates were chosen. Imagine $160$
 candidates, of which $16$ are prime. A test accepts all $16$ primes.
 If it accepts one in sixteen of the $144$ composites, those contribute
 nine more acceptances. Draw a name from the accepted list. Nine of its
-twenty-five names are composite. This is Bayes' rule as a count. To
+twenty-five names are composite: given that a candidate was accepted,
+the conditional probability that it is composite is $9/25$. This is
+Bayes' rule\index{Bayes' rule} as a count. To
 find the fraction of passing inputs that are composite, divide the
 number of passing composites by the total number that pass.
-Exercise~16 asks for the same calculation with letters in place of counts.
+Exercise~\ref{chap:primality}.\ref{ex:bayes-acceptance} asks for the
+same calculation with letters in place of counts.
 
 \begin{warningbox}
-This is a statement about random choices of bases \emph{when the input
-is composite}. It is not automatically the posterior probability that
-an input is composite after it passes. That reversed conditional also
+The bound $2^{-k}$ of Corollary~\ref{cor:ss-rounds} is a statement
+about random choices of bases \emph{when the input
+is composite}. It is not automatically the conditional probability that
+an input is composite given that it passes. That reversed conditional also
 depends on how the candidate numbers were selected. Nor does the bound
 apply to an arbitrary fixed list of bases merely because it has length $k$.
 \end{warningbox}
@@ -296,14 +365,15 @@ Composite moduli can have more roots. If
  x^2\congr1\pmod n,\qquad x\not\congr1,-1\pmod n,
 \]
 then $\gcd(x-1,n)$ is a proper factor: it is not $n$, and if it were $1$,
-Euclid's lemma would force $n\mid x+1$. Such a root is therefore more
+Lemma~\ref{lem:coprime-toolkit}(i) applied to $n\mid(x-1)(x+1)$ would
+force $n\mid x+1$. Such a root is therefore more
 informative than a bare Fermat failure.
 
 For an odd $n>2$, write
 \[
  n-1=2^s d,\qquad d\text{ odd},\quad s\ge1.
 \]
-Given $1\le a<n$, first reject a nonunit base. Compute
+Given $1\le a<n$, compute
 \[
  x_0=a^d,\quad x_1=x_0^2,\quad\ldots,\quad x_{s-1}=x_{s-2}^2
  \pmod n.
@@ -311,8 +381,18 @@ Given $1\le a<n$, first reject a nonunit base. Compute
 The \emph{Miller--Rabin round} passes if $x_0=1$, or if one of these
 $s$ residues is $-1$ modulo $n$. Otherwise it proves compositeness.
 
+One more squaring would give $x_s=a^{n-1}$. A passing base has
+$x_s=1$, since every square after a $1$ or a $-1$ is $1$. So it also
+passes Fermat's test, and in particular it is a unit: no separate gcd
+check is needed
+(Exercise~\ref{chap:primality}.\ref{ex:mr-implies-fermat}).
+It is also true, though we do not prove it, that a passing base passes
+the Solovay--Strassen round. Miller--Rabin is the strictest of the
+three tests.
+
 \begin{proposition}
-Every prime passes every Miller--Rabin round.
+\label{prop:mr-primes-pass}
+Every odd prime passes every Miller--Rabin round.
 \end{proposition}
 \begin{proof}
 Append $x_s=a^{n-1}$, which equals $1$ modulo a prime by Fermat.
@@ -320,6 +400,50 @@ If $x_0\ne1$, consider the first $1$ in this extended list. Its
 predecessor squares to $1$ but is not $1$, so it must be $-1$.
 That predecessor occurs among $x_0,\ldots,x_{s-1}$ and makes the test pass.
 \end{proof}
+
+\begin{example}[One prime, three ways to pass]
+\label{exa:mr-prime}
+For the prime $41$ we have $40=2^3\cdot5$, so $s=3$ and $d=5$.
+A round looks at $x_0,x_1,x_2$ and stops at the first success.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$a$ & $x_0$ & $x_1$ & $x_2$ & passes because \\
+\midrule
+10 & 1 & & & $x_0=1$ \\
+2 & 32 & 40 & & $x_1=-1$ \\
+3 & 38 & 9 & 40 & $x_2=-1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $10^5=2439\cdot41+1$ and $32^2=1024=24\cdot41+40$.
+\end{example}
+
+Here is the round as code, in the style of the Solovay--Strassen round.
+\begin{samepage}
+\begin{verbatim}
+def miller_rabin_round(n, a):
+    """Test one base of an odd candidate n >= 3."""
+    n, a = index(n), index(a)
+    if n < 3 or n % 2 == 0 or not 1 <= a < n:
+        raise ValueError("Require odd n >= 3 and 1 <= a < n")
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d, s = d // 2, s + 1
+    x = pow(a, d, n)
+    if x == 1 or x == n - 1:
+        return True
+    for _ in range(s - 1):
+        x = x * x % n
+        if x == n - 1:
+            return True
+    return False
+\end{verbatim}
+\end{samepage}
+The loop computes $x_1,\ldots,x_{s-1}$ and stops at the first $-1$.
+Notebook~8 has the same function with two shortcuts that never change
+the answer: it rejects a nonunit base at once, and it rejects as soon
+as some later $x_i$ is $1$.
 
 \begin{example}[The two faces of base $2$]
 For $341$, we have $340=4\cdot85$ and
@@ -335,6 +459,22 @@ $2^{11}\congr1\pmod{2047}$, so $2^{1023}\congr1$. Base $3$ rejects,
 since $3^{1023}\congr1565$, neither $1$ nor $2046$.
 \end{example}
 
+\begin{example}[Miller--Rabin catches $561$]
+\label{exa:mr-561}
+No unit base could make Fermat's test reject the Carmichael number
+$561$, and base $2$ passed its Solovay--Strassen round. Now
+$560=2^4\cdot35$, and
+\[
+ 2^{35}\congr263,\qquad263^2\congr166,\qquad166^2\congr67,\qquad
+ 67^2\congr1\pmod{561}.
+\]
+The residues $x_0,\ldots,x_3$ are $263,166,67,1$. The first is not
+$1$ and none is $-1$, so base $2$ is a witness. Better, $67$ is a
+square root of $1$ other than $\pm1$, and
+$\gcd(66,561)=33$, $\gcd(68,561)=17$ split $561$.
+Only $10$ of the $560$ bases pass.
+\end{example}
+
 The following stronger counting theorem is stated without proof here;
 its additional group counting is in Rabin's 1980 paper listed under
 Further reading. We have proved the prime case above and the complete
@@ -342,9 +482,10 @@ half-bound for Solovay--Strassen, so the role of this additional result
 is explicit.
 
 \begin{theorem}[Rabin's bound; quoted]
+\label{thm:rabin-bound}\index{Miller--Rabin test!error bound}
 For every odd composite $n$, at most $(n-1)/4$ of the bases
 $1\le a<n$ pass a Miller--Rabin round. Thus $k$ independent uniform
-rounds accept a fixed composite with probability at most $4^{-k}$.
+rounds accept a fixed odd composite with probability at most $4^{-k}$.
 \end{theorem}
 
 For example, $20$ such rounds give a bound of $4^{-20}=2^{-40}$.
@@ -363,24 +504,38 @@ such a certificate. It requires the \emph{complete} factorization,
 with the primality of its factors established.
 
 \begin{theorem}[Lucas's criterion]\index{Lucas's primality criterion}
-Suppose $n>2$ and $n-1=\prod_{i=1}^r q_i^{e_i}$, where the $q_i$
+\label{thm:lucas-criterion}
+Suppose $n>2$ and $n-1=\prod_{i=1}^k q_i^{e_i}$, where the $q_i$
 are distinct primes and $e_i\ge1$. If some integer $a$ satisfies
 \[
  a^{n-1}\congr1\pmod n,\qquad
- \gcd\bigl(a^{(n-1)/q_i}-1,n\bigr)=1\quad(1\le i\le r),
+ \gcd\bigl(a^{(n-1)/q_i}-1,n\bigr)=1\quad(1\le i\le k),
 \]
 then $n$ is prime.
 \end{theorem}
 \begin{proof}
 Let $\ell$ be any prime divisor of $n$. The first congruence makes $a$
-a unit modulo $\ell$. Its order $r_\ell$ divides both $n-1$ and
-$\ell-1$. Each gcd condition says that $a^{(n-1)/q_i}\not\congr1
-\pmod\ell$, so $r_\ell\nmid(n-1)/q_i$. Since $r_\ell\mid n-1$,
-its exponent of $q_i$ must be the full exponent $e_i$.
-This holds for every $i$, hence $r_\ell=n-1$. Therefore
-$n-1\mid\ell-1$, which forces $\ell\ge n$. But $\ell\mid n$ and
-$n>1$, so $\ell=n$ and $n$ is prime.
+a unit modulo $\ell$. Let $m$ be its order modulo $\ell$.
+Lemma~\ref{lem:order-divides} gives $m\mid n-1$, and with Fermat's
+theorem it gives $m\mid\ell-1$.
+
+Fix $i$. The gcd condition says that $a^{(n-1)/q_i}\not\congr1
+\pmod\ell$, so by the same lemma $m\nmid(n-1)/q_i$. Now compare prime
+exponents, as in Chapter~\ref{chap:fta}. Since $m\mid n-1$, no prime
+occurs more often in $m$ than in $n-1$. If $q_i$ occurred in $m$ fewer
+than $e_i$ times, no prime would occur more often in $m$ than in
+$(n-1)/q_i$, and $m$ would divide $(n-1)/q_i$. Hence $q_i^{e_i}\mid m$.
+
+This holds for every $i$, and $m\mid n-1$, so $m=n-1$. Therefore
+$n-1\mid\ell-1$, which forces $\ell\ge n$. But $\ell\mid n$,
+so $\ell=n$ and $n$ is prime.
 \end{proof}
+
+Every prime $n>2$ has such a certificate. By
+Theorem~\ref{thm:primitive-root} the units modulo a prime $n$ form a
+cyclic group. A generator $a$ has order exactly $n-1$, so
+$a^{n-1}\congr1$ while no $a^{(n-1)/q_i}$ is $1$ modulo $n$. Modulo a
+prime, that is the gcd condition.
 
 \begin{example}[Certifying $97$]
 $96=2^5\cdot3$, and repeated squaring gives
@@ -394,12 +549,37 @@ We did not test all possible divisors through $\sqrt{97}$.
 \end{example}
 
 For larger certificates the primality of the $q_i$ must itself be
-justified, possibly by smaller certificates ending at $2$. Factoring
+justified, by smaller certificates of the same kind ending at $2$.
+
+\begin{example}[A certificate inside a certificate]
+\label{exa:pratt-227}\index{Pratt certificate}
+To certify $227$ we need the prime factors of $226=2\cdot113$, so
+$113$ needs a certificate of its own, and so on down.
+\begin{center}
+\begin{tabular}{rlrl}
+\toprule
+$n$ & $n-1$ & $a$ & $a^{(n-1)/q}\bmod n$ for each prime $q\mid n-1$ \\
+\midrule
+227 & $2\cdot113$ & 2 & $226,\ 4$ \\
+113 & $2^4\cdot7$ & 3 & $112,\ 49$ \\
+7 & $2\cdot3$ & 3 & $6,\ 2$ \\
+3 & $2$ & 2 & $2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $a^{n-1}\congr1\pmod n$, and each listed residue minus
+$1$ is coprime to $n$. Read upward: $3$ is prime, so the row for $7$
+is a valid certificate, then the row for $113$, then the row for $227$.
+\end{example}
+
+Such a nested list is called a \emph{Pratt certificate}. Pratt proved
+in 1975 that every prime has one whose length is polynomial in the
+number of digits. Factoring
 $n-1$ can still be difficult; the criterion does not make that cost
-disappear. Conversely, primality testing does not inherently require
-factoring $n-1$. The Agrawal--Kayal--Saxena theorem gives an unconditional
+disappear. On the other hand, primality testing does not inherently require
+factoring $n-1$. The Agrawal--Kayal--Saxena theorem\index{AKS primality test} gives an unconditional
 deterministic primality test polynomial in the bit length of $n$.
-That theorem is beyond this course; it establishes a complexity result,
+That theorem is beyond this book; it establishes a complexity result,
 not a claim that this particular algorithm is the fastest way to choose
 primes in practice.
 

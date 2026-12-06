@@ -1,7 +1,7 @@
 # Expanded lectures: primality, factoring, RSA, and Bitcoin
 
 Prepared for Igor Rivin's introductory number theory course, following
-Chapters 11–12 of *Patterns, Proofs, and Primes*.
+Chapters 12–13 of *Patterns, Proofs, and Primes*.
 
 - [Lecture 1: Primality testing and factoring](lecture-1-primality-factoring.pdf):
   42 main slides and 3 optional extensions (45 pages).

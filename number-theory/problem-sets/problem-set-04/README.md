@@ -1,6 +1,6 @@
 # Problem Set 4: Orders, interpolation, and Fourier inversion
 
-Optional enrichment for course packet Sections 5.10–5.11, using polynomial
+Optional enrichment for course packet Sections 7.3–7.4, using polynomial
 interpolation from Chapter 4. Sections on counting and Fourier interpolation
 can also be assigned independently. No calculus or infinite Fourier series
 is required.

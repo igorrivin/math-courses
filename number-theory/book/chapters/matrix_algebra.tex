@@ -1,9 +1,12 @@
 \chapter{Two-by-two matrices and M\"obius maps}\label{app:matrices}
 \chaptertag{A compact toolkit for continued fractions}
 
-This appendix develops only the matrix algebra used in Chapter~3. The central
+This appendix develops the matrix algebra used in
+Chapters~\ref{chap:continued-fractions} and~\ref{chap:periodic}. The central
 idea is simple: a matrix with determinant $\pm1$ can be reversed without ever
-leaving the integers.
+leaving the integers. The last section, on larger matrices, serves
+Section~\ref{sec:reciprocity-gauss-sums} and
+Appendix~\ref{app:finite-fields}.
 
 \section{Multiplication and determinants}
 
@@ -20,24 +23,58 @@ applying $B$ and then $A$ is the same as applying $AB$. Explicitly,
  \begin{pmatrix}e&f\\g&h\end{pmatrix}
  =\begin{pmatrix}ae+bg&af+bh\\ce+dg&cf+dh\end{pmatrix}.
 \]
+Each entry of the product pairs a row of the first matrix with a column
+of the second. For example,
+\[
+ \begin{pmatrix}2&1\\5&3\end{pmatrix}
+ \begin{pmatrix}4&1\\1&0\end{pmatrix}
+ =\begin{pmatrix}2\cdot4+1\cdot1&2\cdot1+1\cdot0\\
+                 5\cdot4+3\cdot1&5\cdot1+3\cdot0\end{pmatrix}
+ =\begin{pmatrix}9&2\\23&5\end{pmatrix}.
+\]
+Four facts about products are used constantly.
+\begin{itemize}
+  \item \emph{The order matters.} Reversing the two factors above gives
+  $\begin{psmallmatrix}13&7\\2&1\end{psmallmatrix}$.
+  \item \emph{Products are associative:} $(AB)C=A(BC)$. Both sides apply
+  $C$, then $B$, then $A$. So a long product such as $D(a_0)\cdots D(a_k)$
+  needs no parentheses.
+  \item \emph{The identity matrix}
+  $I=\begin{psmallmatrix}1&0\\0&1\end{psmallmatrix}$ changes nothing:
+  $AI=IA=A$. A \emph{scalar multiple} $\lambda A$ multiplies every entry
+  of $A$ by the number $\lambda$, and $(\lambda I)A=\lambda A$.
+  \item \emph{The transpose} $A^T$ exchanges rows and columns, so
+  $\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}^T
+  =\begin{psmallmatrix}a&c\\b&d\end{psmallmatrix}$. A matrix is
+  \emph{symmetric} if $A^T=A$. Transposing reverses a product:
+  $(AB)^T=B^TA^T$, as one sees by exchanging rows and columns in the
+  displayed formula for $AB$.
+\end{itemize}
 
 The determinant of $A=\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}$ is
-$\det A=ad-bc$. It measures invertibility:
+$\det A=ad-bc$. It measures invertibility. An \emph{inverse} of $A$ is a
+matrix $A^{-1}$ with $AA^{-1}=A^{-1}A=I$, and
 \[
  A^{-1}=\frac1{ad-bc}
  \begin{pmatrix}d&-b\\-c&a\end{pmatrix},
  \qquad\text{provided }ad-bc\ne0.
 \]
+To check, multiply:
+$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}
+\begin{psmallmatrix}d&-b\\-c&a\end{psmallmatrix}
+=\begin{psmallmatrix}ad-bc&0\\0&ad-bc\end{psmallmatrix}$, and likewise in
+the other order.
 The identity $\det(AB)=\det(A)\det(B)$ makes determinants especially useful
 for long products.
 
 \begin{definition}
-The group $\operatorname{GL}_2(\Z)$ consists of the integer matrices with
-determinant $\pm1$. Its subgroup $\operatorname{SL}_2(\Z)$ consists of those
-with determinant $+1$.
+The set $\operatorname{GL}_2(\Z)$ consists of the integer matrices with
+determinant $\pm1$. Its subset $\operatorname{SL}_2(\Z)$ consists of those
+with determinant $+1$. Both are closed under products and inverses, so
+they are groups in the sense of Chapter~\ref{chap:groups}.
 \end{definition}
 
-\begin{proposition}[Integer reversibility]
+\begin{proposition}[Integer reversibility]\label{prop:integer-inverse}
 An integer $2\times2$ matrix has an inverse with integer entries if and only if
 its determinant is $\pm1$.
 \end{proposition}
@@ -140,6 +177,8 @@ $13(415)-58(93)=1$. In the opposite direction, multiplying a vector by the
 inverse recovers its integer coordinates in the basis of consecutive
 convergents.
 \end{example}
+
+\input{chapters/matrix_determinants}
 
 \begin{exercisebox}
 \begin{enumerate}

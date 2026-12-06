@@ -1,0 +1,238 @@
+\chapter{When the digits repeat}
+\label{chap:periodic}
+\chaptertag{Periodic continued fractions and Pell's equation}
+
+A decimal expansion that repeats belongs to a rational number. What kind
+of number has a \emph{continued fraction} that repeats? This chapter
+answers the question completely, and the answer solves one of the oldest
+equations in number theory.
+
+Section~\ref{sec:base-b-periodicity} warms up with ordinary digits in
+base $b$, where the two ideas of the chapter appear in miniature.
+Sections~\ref{sec:periodic-fixed-points}--\ref{sec:galois} prove the
+theorems of Lagrange and Galois: a continued fraction is eventually
+periodic exactly for the quadratic irrationals, and purely periodic
+exactly for the reduced ones. Section~\ref{sec:pell} applies both to
+$\sqrt D$ and finds every solution of Pell's equation
+$p^2-Dq^2=\pm1$. Section~\ref{sec:archimedes-cattle}, on Archimedes'
+cattle problem, is an optional application.
+
+The chapter continues Chapter~\ref{chap:continued-fractions}. It uses the
+digit matrices $D(a)$, the convergents $p_k/q_k$, the complete quotients
+$x_n$, Proposition~\ref{prop:infinite-cf} and Legendre's criterion
+(Theorem~\ref{thm:legendre-criterion}). From
+Chapter~\ref{chap:modular} it needs only congruences and units.
+
+\section{A parallel periodicity: digits in base \texorpdfstring{$b$}{b}}
+\label{sec:base-b-periodicity}\index{repeating digits in base $b$}
+
+Continued fractions are not the first place one meets repeating expansions.
+Let $0<m<q$ and write $x=m/q$ in base $b\ge2$. Long division produces digits
+$d_1,d_2,\dots$ and remainders $r_0,r_1,\dots$ by
+\[
+  r_0=m,\qquad br_n=qd_{n+1}+r_{n+1},\qquad 0\le r_{n+1}<q.
+\]
+Each remainder determines the next digit and the next remainder. There
+are only $q$ possible remainders, so some remainder repeats, and from
+that point the deterministic long-division process repeats. Thus every
+rational number has an eventually periodic base-$b$ expansion. A
+terminating expansion is included: it ends in repeating zeros.
+
+The converse uses only a geometric series. If a block of $\ell$ digits with
+integer value $N$ repeats immediately, then
+\[
+  0.\overline{d_1\cdots d_\ell}_b
+  =\frac{N}{b^\ell}+\frac{N}{b^{2\ell}}+\cdots
+  =\frac{N}{b^\ell-1}.
+\]
+An initial nonrepeating block only adds a rational number with denominator a
+power of $b$.
+
+When does the repetition start at the very first digit?
+
+\begin{theorem}[When the repeating block begins immediately]\label{thm:base-b-pure}\index{repeating digits in base $b$!pure periodicity}
+Let $0<m<q$ with $\gcd(m,q)=1$, and let $b\ge2$. The base-$b$ expansion
+of $m/q$ is purely periodic if and only if $\gcd(q,b)=1$.
+\end{theorem}
+
+\begin{proof}
+Suppose the expansion is purely periodic, so that $m/q=N/(b^\ell-1)$ and
+$m(b^\ell-1)=qN$. Since $\gcd(m,q)=1$,
+Lemma~\ref{lem:coprime-toolkit}(i) shows that $q$ divides $b^\ell-1$. A
+common divisor of $q$ and $b$ then divides both $b^\ell$ and
+$b^\ell-1$, so it is $1$.
+
+Conversely, suppose $\gcd(q,b)=1$. Then $b$ is a unit modulo $q$
+(Theorem~\ref{thm:invertibility}): choose $c$ with $bc\congr1\pmod q$.
+The long-division rule says $r_{n+1}\congr br_n\pmod q$. Multiplying by
+$c$ runs the division backwards: $r_n\congr cr_{n+1}\pmod q$. Since
+$0\le r_n<q$, Proposition~\ref{prop:residues} shows that $r_{n+1}$
+determines $r_n$. Each remainder has only one possible predecessor.
+
+Some remainder repeats, say $r_i=r_j$ with $i<j$. If $i>0$, the unique
+predecessor gives $r_{i-1}=r_{j-1}$. Repeating the argument gives
+$r_0=r_\ell$ with $\ell=j-i$. The division therefore repeats from its
+first step, and $d_{n+\ell}=d_n$ for every $n\ge1$.
+\end{proof}
+
+In decimal, for example,
+\[
+  \frac17=0.\overline{142857},\qquad
+  \frac18=0.125000\dots.
+\]
+The first expansion is purely periodic because $\gcd(7,10)=1$; the second is
+only eventually periodic.
+
+\begin{bigidea}
+Two different ideas are at work. \emph{Finitely many states} force the
+process to repeat eventually. \emph{Reversibility}, the fact that each
+state has only one possible predecessor, pushes the repetition back to
+the start. Sections~\ref{sec:quadratic-finite-states}
+and~\ref{sec:galois} use the same pair of ideas, with the complete
+quotients of a continued fraction in place of remainders.
+\end{bigidea}
+
+How long is the repeating block? The proof shows that it has at most
+$q-1$ digits (Exercise~\ref{ex:per-base-five}).
+Proposition~\ref{prop:pure-periodic-converse} will compute the length
+exactly, once Euler's theorem is available.
+
+\input{chapters/cf_periodicity}
+
+\input{chapters/cf_pell}
+\input{chapters/archimedes_cattle}
+
+\begin{exercisebox}
+{\small\textbf{Where they belong.}
+Digits in base $b$ (Section~\ref{sec:base-b-periodicity}):
+Exercises~\ref{ex:per-long-division}--\ref{ex:per-base-five}.
+Fixed points (Section~\ref{sec:periodic-fixed-points}):
+\ref{ex:per-two-three}--\ref{ex:per-mobius-irrational}.
+Integer states (Section~\ref{sec:quadratic-finite-states}):
+\ref{ex:per-states-13} and \ref{ex:per-negative-start}.
+Galois's criterion (Section~\ref{sec:galois}):
+\ref{ex:per-galois-check}--\ref{ex:per-reversal}.
+Pell's equation (Section~\ref{sec:pell}):
+\ref{ex:per-remainder-two}--\ref{ex:per-powers-13}.
+The cattle problem (Section~\ref{sec:archimedes-cattle}):
+\ref{ex:per-cattle-table}--\ref{ex:per-cattle-search}.\par}
+\begin{enumerate}[ref=\arabic*]
+  \item\label{ex:per-long-division} Long-divide $1/7$ and $5/12$ in base $10$, recording the remainder at
+  every step. Use repeated remainders to find the preperiod and the period.
+  \exlevel{Fluency}
+  \item\label{ex:per-geometric} Prove directly from a geometric series that every eventually periodic
+  base-$b$ expansion is rational. \exlevel{Reasoning}
+  \item\label{ex:per-base-five} Expand $1/6$ in base $5$ and in base $3$.
+  Which expansion is purely periodic, and how does
+  Theorem~\ref{thm:base-b-pure} predict it? In the purely periodic case
+  find $N$ and $\ell$ with $1/6=N/(b^\ell-1)$. Then show, for
+  $\gcd(m,q)=\gcd(q,b)=1$, that no remainder is $0$ and that the
+  repeating block of $m/q$ has at most $q-1$ digits.
+  \exlevel{Reasoning}
+  \item\label{ex:per-two-three} Let $t=[\overline{2,3}]$. Use the matrix $D(2)D(3)$ to find a quadratic
+  equation for $t$, and identify the positive root. \exlevel{Fluency}
+  \item\label{ex:per-prefix} Let $x=[\overline{1,2}]$ and $N=D(1)D(2)$. For $j=2,3$, set
+  $M=D(j)$ and compute $MNM^{-1}$. Use its fixed-point equation to
+  identify $y=[j;\overline{1,2}]$. Which of these numbers is purely
+  periodic? Write its period without an initial prefix.
+  \exlevel{Reasoning}
+  \item\label{ex:per-mobius-irrational} Prove that an invertible rational linear fractional transformation
+  sends every irrational real number to an irrational real number.
+  Explain why a pole cannot occur at an irrational input. Which hypotheses
+  on $t$ and $M$ make a fixed point $t=T_M(t)$ a quadratic irrational?
+  Give examples showing why each hypothesis is needed. \exlevel{Reasoning}
+  \item\label{ex:per-states-13} Starting from $D=13$ and $(P_0,Q_0)=(0,1)$, use
+  \eqref{eq:quadratic-state-recurrence} to compute the continued fraction
+  of $\sqrt{13}$. Record $(P_n,Q_n,a_n)$ until a state first repeats,
+  and verify the reduced-state bounds after the first step.
+  \exlevel{Exploration}
+  \item\label{ex:per-negative-start} Write $x=(1-\sqrt5)/2$ in the form
+  $(P_0+\sqrt5)/Q_0$ with $Q_0\divides5-P_0^2$. Note that $x$ and $Q_0$
+  are negative. Run the state recurrence until a state repeats, and say
+  at which step the complete quotient first becomes reduced.
+  \exlevel{Fluency}
+  \item\label{ex:per-galois-check} Check Galois's inequalities for $(2+\sqrt7)/3$ and
+  $(3+\sqrt7)/2$. Use Example~\ref{eg:sqrt7-table} to write both continued
+  fractions, and confirm that exactly one is purely periodic.
+  \exlevel{Reasoning}
+  \item\label{ex:per-galois-six} Use Galois's criterion to decide which of
+  \[
+   1+\sqrt3,\quad \frac{1+\sqrt3}{2},\quad \frac{\sqrt3}{3},\quad
+   \frac{3+\sqrt5}{2},\quad \frac{\sqrt5-1}{2},\quad 2+\sqrt7
+  \]
+  have purely periodic continued fractions. Explain why all six are
+  eventually periodic. \exlevel{Fluency}
+  \item\label{ex:per-predecessor} Recover the unique reduced predecessor of
+  $z=(1+\sqrt3)/2$ using \eqref{eq:reduced-predecessor}.
+  For $D=3$, enumerate the integer pairs satisfying
+  \eqref{eq:reduced-state-bounds} that actually represent reduced
+  quadratic irrationals and satisfy $Q\divides3-P^2$. Show how the
+  continued-fraction step permutes them. Why would finiteness without
+  reversibility not suffice to prove pure periodicity? \exlevel{Reasoning}
+  \item\label{ex:per-reversal} Let $x=[\overline{1,2,3}]$. Compute its period matrix and its
+  positive fixed point. Transpose the matrix to obtain the equation for
+  $[\overline{3,2,1}]$, and verify directly that this number is $-1/x'$.
+  \exlevel{Reasoning}
+  \item\label{ex:per-remainder-two} Let $D\ge6$ be a nonsquare integer, and let
+  $p,q$ be positive integers with $p^2-Dq^2=\pm2$.
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item Adapt \eqref{eq:pell-error} to show that $p/q$ is a convergent
+    of $\sqrt D$.
+    \item By Lemma~\ref{lem:pell-remainder}, these convergents are the
+    $p_{n-1}/q_{n-1}$ with $Q_n=2$. Read the states of $\sqrt7$ from
+    Example~\ref{eg:sqrt7-table}. Find the three smallest positive
+    solutions of $p^2-7q^2=2$, and show that $p^2-7q^2=-2$ has no
+    integer solution.
+  \end{enumerate}
+  \exlevel{Reasoning}
+  \item\label{ex:per-sqrt7-pell} The period of $\sqrt7$ has length $4$. Predict whether one
+  period solves the equation with right-hand side $+1$ or $-1$, and
+  find the fundamental solution. Then use powers of
+  $\begin{psmallmatrix}8&21\\3&8\end{psmallmatrix}$ to generate three solutions
+  of $p^2-7q^2=1$. \exlevel{Exploration}
+  \item\label{ex:per-sqrt19} Compute the integer states and least period for $\sqrt{19}$.
+  Identify the palindrome, find the fundamental Pell solution, and
+  calculate what happens if you include the final digit $2a_0$ in the
+  first candidate. \exlevel{Fluency}
+  \item\label{ex:per-sqrt6} For $D=6$, calculate four convergents and the corresponding
+  $Q_{k+1}$. Verify \eqref{eq:pell-remainder} in each row. Use
+  \eqref{eq:pell-state-return} to classify every convergent that solves
+  either Pell equation. \exlevel{Reasoning}
+  \item\label{ex:per-negative-pell} Decide whether $p^2-Dq^2=-1$ is solvable for
+  $D=2,3,5,7,13,14$. Give the least positive solution when it exists.
+  For $D=3$, also give a one-line impossibility proof modulo $3$.
+  \exlevel{Reasoning}
+  \item\label{ex:per-descent} Let $p^2-3q^2=1$ with $p,q>0$. Show that multiplying
+  $p+q\sqrt3$ by $2-\sqrt3$ gives $(1,0)$ from $(2,1)$,
+  and otherwise a positive solution with smaller second coordinate.
+  Use this descent to prove directly that all positive solutions are
+  powers of $2+\sqrt3$. \exlevel{Challenge}
+  \item\label{ex:per-sqrt61} Use the integer-state algorithm to find the least period of
+  $\sqrt{61}$. Find the least positive solutions of $p^2-61q^2=-1$ and
+  of $p^2-61q^2=1$, and explain why
+  Theorem~\ref{thm:pell-convergents} proves that each is the least.
+  Use exact integers, not a decimal approximation to $\sqrt{61}$.
+  \exlevel{Exploration}
+  \item\label{ex:per-powers-13} For $D=13$ the least solution of the $-1$
+  equation is $(18,5)$. Compute $(18+5\sqrt{13})^3$. Which equation does
+  it solve, and at which index does Corollary~\ref{cor:pell-all-powers}
+  place it among the convergents of $\sqrt{13}$? \exlevel{Fluency}
+  \item\label{ex:per-cattle-table} Verify the cattle table at $t=1$, including its gcd and total.
+  Explain why the seven linear equations have only one free scale
+  factor, and why the gcd certifies that this scale is an integer.
+  Does the table at $t=1$ solve the full problem? \exlevel{Reasoning}
+  \item\label{ex:per-cattle-triangular} For positive integers $c,r$, prove that $cr^2$ is a
+  triangular number exactly when $8cr^2+1$ is the square of an integer
+  $X$, and that $X$ is then odd.
+  Apply this to the cattle problem, and prove both directions of the
+  passage from \eqref{eq:cattle-large-pell} to
+  \eqref{eq:cattle-small-pell}. \exlevel{Reasoning}
+  \item\label{ex:per-cattle-search} Reproduce the modular search for the cattle problem
+  in Notebook~1 or Notebook~5. Explain why its first hit proves
+  minimality. Using
+  $\varepsilon^{2329}\congr-1\pmod{9314}$ and the absence of an
+  earlier hit, prove that the admissible exponents are exactly the
+  positive multiples of $2329$. Why does $4658$ appear in the total's
+  compact formula? \exlevel{Challenge}
+\end{enumerate}
+\end{exercisebox}

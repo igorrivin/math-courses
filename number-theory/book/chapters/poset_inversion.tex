@@ -1,6 +1,10 @@
 \section{Bonus: M\"obius inversion on partially ordered sets}
 \label{sec:poset-inversion}\index{Mobius inversion@Möbius inversion!partially ordered sets}
 
+\emph{This bonus section is optional.} It shows that divisor sums are one
+case of a general pattern. The core of the later chapters does not
+depend on it.
+
 For ordinary running totals $G(j)=F(0)+\cdots+F(j)$, subtraction
 recovers $F(j)=G(j)-G(j-1)$ for $j\ge1$, with $F(0)=G(0)$.
 Divisor sums have a more complicated inverse because divisibility
@@ -31,7 +35,7 @@ Transitive comparisons are represented by upward paths.
   \node[dot,label=left:$1$] (c1) at (0,1) {};
   \node[dot,label=left:$2$] (c2) at (0,2) {};
   \draw[teal,thick] (c0)--(c1)--(c2);
-  \node at (0,-.65) {a chain};
+  \node at (0,-1) {a chain};
  \end{scope}
  \begin{scope}[xshift=4.3cm]
   \node[dot,label=below:$\varnothing$] (b0) at (0,0) {};
@@ -39,7 +43,7 @@ Transitive comparisons are represented by upward paths.
   \node[dot,label=right:$\{2\}$] (b2) at (1,1) {};
   \node[dot,label={above:$\{1,2\}$}] (b3) at (0,2) {};
   \draw[teal,thick] (b0)--(b1)--(b3)--(b2)--(b0);
-  \node at (0,-.65) {subsets of $\{1,2\}$};
+  \node at (0,-1) {subsets of $\{1,2\}$};
  \end{scope}
  \begin{scope}[xshift=9.1cm]
   \node[dot,label=below:$1$] (d1) at (0,0) {};
@@ -50,7 +54,7 @@ Transitive comparisons are represented by upward paths.
   \node[dot,label=above:$12$] (d12) at (0,2.4) {};
   \draw[teal,thick] (d1)--(d2)--(d4)--(d12)--(d6)--(d3)--(d1);
   \draw[teal,thick] (d2)--(d6);
-  \node at (0,-.65) {divisors of $12$};
+  \node at (0,-1) {divisors of $12$};
  \end{scope}
 \end{tikzpicture}
 \end{center}
@@ -93,9 +97,12 @@ sum is
  &=\sum_{x\le t}G(x)\sum_{x\le y\le t}\mu_P(x,y)=G(t).
  \end{aligned}
 \]
-Thus $H$ has cumulative values $G$. Successive subtraction gives
-a unique such function, so $H=F$. This calculation also proves the
-reverse implication.
+Thus $H$ has cumulative values $G$, whatever $G$ is. Both implications
+now follow from the uniqueness noted before the definition: only one
+function has given cumulative values. If $G$ is the cumulative sum of
+$F$, then $F$ and $H$ have the same cumulative values, so $F=H$.
+Conversely, if $F=H$, the calculation says that the cumulative sum of
+$F$ is $G$.
 \end{proof}
 
 There is an equally useful form for totals \emph{above} an element:
@@ -104,10 +111,13 @@ There is an equally useful form for totals \emph{above} an element:
  \quad\Longleftrightarrow\quad
  F(x)=\sum_{y\ge x}\mu_P(x,y)G(y).
 \]
-To verify the inverse, substitute the upper sum for $G(y)$ and collect
-the coefficient of $F(z)$; it is
-$\sum_{x\le y\le z}\mu_P(x,y)=\delta_{xz}$.
-Successive subtraction from maximal elements proves uniqueness.
+For the forward implication, substitute the upper sum for $G(y)$ on the
+right and collect the coefficient of $F(z)$. It is
+$\sum_{x\le y\le z}\mu_P(x,y)=\delta_{xz}$, so only $F(x)$ survives.
+For the converse, subtract successively from the maximal elements
+downward. This produces exactly one function $F'$ whose upper sums are
+$G$. By the forward implication $F'$ is given by the formula on the
+right, so $F'=F$ and the upper sums of $F$ are $G$.
 
 \subsection{Three familiar inversions}
 
@@ -167,8 +177,8 @@ Subtract from $|U|$ to obtain the usual alternating formula for the union.
 \subsection{A coefficient larger than one: partitions}
 
 A partition divides a set into nonempty disjoint blocks.
-Order partitions by \emph{refinement}: $\pi\le\sigma$ when every
-block of $\pi$ lies inside a block of $\sigma$.
+Order partitions by \emph{refinement}: $\rho\le\lambda$ when every
+block of $\rho$ lies inside a block of $\lambda$.
 For $\{1,2,3\}$ there are five partitions:
 \[
  \widehat0=1|2|3,\qquad 12|3,\ 13|2,\ 23|1,\qquad
@@ -182,12 +192,12 @@ are $1$ at the bottom, $-1$ at each middle element, and
 \]
 So poset M\"obius coefficients need not belong to $\{-1,0,1\}$.
 
-Color the three labeled positions with $a$ colors. Let $F(\sigma)$
+Color the three labeled positions with $a$ colors. Let $F(\lambda)$
 count colorings whose equality classes are exactly the blocks of
-$\sigma$. Let $G(\pi)$ count colorings constant on every block of
-$\pi$, allowing different blocks to receive the same color.
-Then $G(\pi)=a^{b(\pi)}$, where $b(\pi)$ is its number of blocks,
-and $G(\pi)=\sum_{\sigma\ge\pi}F(\sigma)$.
+$\lambda$. Let $G(\rho)$ count colorings constant on every block of
+$\rho$, allowing different blocks to receive the same color.
+Then $G(\rho)=a^{b(\rho)}$, where $b(\rho)$ is its number of blocks,
+and $G(\rho)=\sum_{\lambda\ge\rho}F(\lambda)$.
 Upper inversion at $\widehat0$ gives the number with all colors distinct:
 \[
  F(\widehat0)=a^3-3a^2+2a=a(a-1)(a-2).
@@ -222,18 +232,30 @@ in inclusion--exclusion.
 
 \subsection{The algebra behind the cancellation}
 
-For functions $A,B$ on comparable pairs of a finite poset, define
+Call a poset \emph{locally finite}\index{locally finite poset} when
+every interval $[x,y]$ is finite. Every finite poset is locally finite.
+So are the positive integers ordered by divisibility: the interval
+$[r,s]$ lies inside the finite set of divisors of $s$. The recursive
+definition of $\mu_P(x,y)$ involves only the interval $[x,y]$, so it
+applies unchanged to a locally finite poset.
+
+For real-valued functions $A,B$ on the comparable pairs $x\le y$ of a
+locally finite poset, define
 \[
  (A*B)(x,y)=\sum_{x\le z\le y}A(x,z)B(z,y).
 \]
+Each sum runs over one interval, so it is finite.
 These functions, with pointwise addition and this convolution, form
-the \emph{incidence algebra}. The identity is $\delta(x,y)=\delta_{xy}$;
+the \emph{incidence algebra}\index{incidence algebra}. The identity is $\delta(x,y)=\delta_{xy}$;
 associativity follows by summing over $x\le z\le w\le y$.
 The \emph{zeta function of the poset}\index{zeta function!of a poset}
 is $\zeta(x,y)=1$ for $x\le y$. Its arguments are two elements of the
 poset. Euler's product in Section~\ref{sec:euler-product} uses
 $\zeta(s)$ for the Riemann zeta function of one real variable.
-The recurrence and inversion theorem say
+The recurrence says $\mu_P*\zeta=\delta$. The inversion theorem gives
+the other order. Apply it inside the finite interval $[x,y]$ to the
+function that is $1$ at $x$ and $0$ elsewhere; its cumulative values are
+all $1$ there. Together,
 \[
  \mu_P*\zeta=\zeta*\mu_P=\delta.
 \]
@@ -251,9 +273,10 @@ Dirichlet convolution is therefore this incidence convolution for
 functions depending only on the quotient of the endpoints.
 
 \begin{warningbox}[breakable=false]
-An infinite poset is \emph{locally finite} when each interval $[x,y]$
-is finite. That suffices to define the incidence algebra and its
-M\"obius function. For sums over \emph{all} $x\le y$, also require
+Local finiteness is enough to define the incidence algebra and its
+M\"obius function, because those sums stay inside one interval.
+The inversion theorem is different: it sums over \emph{all} $x\le y$.
+For that, also require
 finitely many contributing terms, for example finite lower sets or
 finitely supported data. Local finiteness alone does not ensure this:
 the usual order on $\Z$ has finite intervals but infinitely many

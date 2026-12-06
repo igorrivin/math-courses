@@ -1,28 +1,59 @@
-\chapter*{How to use this course}
-\addcontentsline{toc}{chapter}{How to use this course}
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
 
 \begin{bigidea}
-Number theory is an unusually good place to learn what proof feels like. The objects are familiar, experiments are cheap, and elementary questions quickly demand new ways of thinking. This course repeatedly follows the same rhythm:
+Number theory is an unusually good place to learn what proof feels like. The objects are familiar, experiments are cheap, and elementary questions quickly demand new ways of thinking. This book repeatedly follows the same rhythm:
 \[
 \text{compute} \longrightarrow \text{notice} \longrightarrow \text{conjecture} \longrightarrow \text{prove} \longrightarrow \text{reuse}.
 \]
 \end{bigidea}
 
-\section*{Audience and prerequisites}
+\section*{To the reader}
 
-This packet is designed for a first proof-oriented course: strong secondary students, first- or second-year undergraduates, or mathematically mature non-majors. Students should be comfortable with algebra, functions, and mathematical induction. No calculus or abstract algebra is required. A short ``proof studio'' in the first week can supply any missing experience with direct proof, contradiction, and induction.
+\subsection*{Audience and prerequisites}
+
+This book is written for a first proof-oriented course and for
+independent reading: strong secondary students, first- or second-year
+undergraduates, or mathematically mature non-majors. For the core
+chapters you should be comfortable with algebra, functions (including
+logarithms, which Chapter~\ref{chap:chebyshev} uses), and mathematical
+induction. No calculus or abstract algebra is required there. The
+fields, polynomials, and groups that appear are built where they are
+first used. Chapter~\ref{chap:continued-fractions} assumes one property
+of the real numbers, which it states at the point of use.
+
+A few optional passages assume more. Each is marked where it occurs,
+and the core chapters do not depend on them.
+\begin{itemize}
+  \item Section~\ref{sec:euler-product} adds infinitely many positive
+  numbers and lets a real exponent vary. Its main inequality is proved a
+  second time with finite sums.
+  \item Section~\ref{sec:typical-digits} quotes theorems about almost
+  every real number.
+  \item The \hyperref[aside:farey-averages]{Farey aside} in
+  Chapter~\ref{chap:mobius} uses limits and integrals.
+  \item The last sections of Chapter~\ref{chap:chebyshev}, ending with
+  Section~\ref{sec:zeta-prime-distribution}, use limits and quote
+  results from analysis.
+  \item Section~\ref{sec:reciprocity-gauss-sums} uses linear algebra.
+  What it needs is supplied in Appendix~\ref{app:matrices},
+  Section~\ref{sec:determinants}.
+  \item Chapters~\ref{chap:primality} and~\ref{chap:cryptography} use a
+  little probability, introduced by a short primer in
+  Chapter~\ref{chap:primality}.
+\end{itemize}
 
 The biographical boxes can be read on their own. To return to a person,
 a definition, or a particular proof, use the
 \hyperlink{book-index}{index of people and subjects} at the back.
 
-\section*{Learning goals}
+\subsection*{What you will be able to do}
 
-By the end, students should be able to:
+By the end, you should be able to:
 \begin{enumerate}
   \item use the Euclidean algorithm both computationally and as a source of proofs;
-  \item prove unique factorization from Euclid's lemma and use prime exponents to prove $\sqrt2$ irrational;
-  \item generate primes with the sieve of Eratosthenes and justify its stopping rule;
+  \item prove unique factorization from Euclid's lemma and use prime exponents to prove that square roots such as $\sqrt2$ are irrational;
+  \item prove that there are infinitely many primes, generate them with the sieve of Eratosthenes, and justify its stopping rule;
   \item encode continued-fraction convergents by unimodular $2\times2$ matrix products, connect them to extended-Euclidean coefficients, and use them as alternating bounds;
   \item explain rational base-$b$ periodicity and prove the Lagrange--Galois characterization of periodic continued fractions using fixed points, conjugation, and reduced surds;
   \item prove the symmetry of square-root periods and identify exactly
@@ -42,111 +73,109 @@ By the end, students should be able to:
   \item write short proofs that clearly separate evidence, claim, and justification.
 \end{enumerate}
 
-\section*{A 14-week route}
+\subsection*{Routes through the book}
 
-The design assumes two 75-minute meetings per week. ``Studio'' means that at least half the meeting is devoted to student work at boards or in small groups.
-
-\begin{center}
-\small
-\begin{tabularx}{\textwidth}{>{\bfseries}p{.07\textwidth}p{.39\textwidth}X}
-\toprule
-Week & Core mathematics & Suggested studio or assessment \\
-\midrule
-1 & Divisibility; gcd; Euclidean algorithm & Tiling model; proof diagnostic \\
-2 & B\'ezout identity; linear Diophantine equations & Extended Euclid relay \\
-3 & Primes; unique factorization; $\sqrt2\notin\Q$; the sieve & Sieve studio; repair a flawed proof; Problem Set 1 \\
-4 & Finite continued fractions; matrix products; extended Euclid; calendar design & Match remainders with convergent coefficients \\
-5 & Alternating convergents; Lagrange and Galois; Pell equations & Fixed points and reduced-state cycles; Problem Set 2 \\
-6 & Congruences; extended gcd; inverses; linear congruences & B\'ezout certificates and multiplication checks \\
-7 & CRT; Lagrange interpolation; Fibonacci pairs & Reconstruct remainders and values; prove periodicity \\
-8 & Necklaces; Fermat; prime powers and Euler & Count periods; assemble with CRT; Problem Set 3 \\
-9 & Multiplicative functions; M\"obius inversion; groups & Recover exact counts; inspect Cayley tables \\
-10 & Lagrange's theorem; Fermat and Euler via groups & Compare the proofs; Problem Set 4 \\
-11 & Binomial coefficients and Pascal's triangle & Identity stations \\
-12 & $p$-adic valuations; Kummer's carry idea & Color divisibility patterns; Problem Set 5 \\
-13 & Central binomial coefficient; Chebyshev functions & Prime-counting proof workshop \\
-14 & Chebyshev estimate; synthesis & Capstone presentations or oral exam \\
-\bottomrule
-\end{tabularx}
-\end{center}
-
-Readers working on their own can begin with Chapters~1 and 2. After that
-there are two natural paths. Follow Chapter~3 through its approximation
-theorem if you want to know what makes a fraction unusually good.
-Follow Chapters~4--6 if you want to understand how arithmetic changes
+Begin with Chapters~\ref{chap:euclid} and~\ref{chap:fta}. After that
+there are two natural paths. Follow Chapters~\ref{chap:continued-fractions}
+and~\ref{chap:periodic} if you want to know what makes a fraction
+unusually good, and which numbers have a continued fraction that
+repeats.
+Follow Chapters~\ref{chap:modular}, \ref{chap:necklaces}
+and~\ref{chap:groups} if you want to
+understand how arithmetic changes
 around a clock and why Fermat's and Euler's theorems hold. The paths
 meet again in the applications. A first reading of one path does not
 require finishing the other.
 
-Chapter~3 proves Lagrange and Galois through fixed points, conjugation,
-bounded states, and unique predecessors; use Exercises~20--26 for practice.
-Section~\ref{sec:pell} and Exercises~27--31 cover square-root symmetry
-and Pell solutions. The cattle application
-(Section~\ref{sec:archimedes-cattle}, Exercises~32--34, Notebook~1),
-metric theory, and astronomical asides are optional.
+Chapter~\ref{chap:continued-fractions} ends with the approximation
+theorem and Legendre's criterion. Its last section
+(Section~\ref{sec:typical-digits}, with
+Exercise~\ref{chap:continued-fractions}.\ref{ex:cf-typical}) and the
+calendar aside are optional.
 
-In Chapter~\ref{chap:modular}, make extended-gcd certificates the default
-method for division. Use them for linear congruences and CRT, then
-recognize the same selectors in Lagrange interpolation. Prove Fibonacci
-periodicity using reversible pairs; systematic order calculations can wait.
+Chapter~\ref{chap:periodic} has three stages, and a course can stop
+after any of them. The first proves the theorems of Lagrange and Galois
+through fixed points, conjugation, bounded states, and unique
+predecessors; practice with
+Exercises~\ref{ex:per-long-division}--\ref{ex:per-reversal}.
+Section~\ref{sec:pell} covers square-root symmetry and Pell solutions,
+with Exercises~\ref{ex:per-remainder-two}--\ref{ex:per-powers-13}. The
+cattle application (Section~\ref{sec:archimedes-cattle},
+Exercises~\ref{ex:per-cattle-table}--\ref{ex:per-cattle-search},
+Notebooks~1 and~5) is optional. From Chapter~\ref{chap:modular} the
+chapter needs only congruences and units, and it needs them only in
+Section~\ref{sec:base-b-periodicity} and in the cattle application.
 
-Chapter~5 extends necklaces to Euler, then develops multiplicative
-functions and M\"obius inversion. Bonus sections connect posets,
-inclusion--exclusion, interpolation, and Fourier inversion.
-Fermat's sum formula becomes a polynomial identity in Chapter~7.
-Optional Appendix~\ref{app:finite-fields} follows Chapters~4--7:
-develop rings, characteristic, bases, and prime-power size; build quadratic
-extensions; prove cyclicity and the existence and uniqueness of Galois
-fields; then study matrix counts, Frobenius, subfields, and Fibonacci
+In Chapter~\ref{chap:modular}, extended-gcd certificates are the default
+method for division. They solve linear congruences and build the CRT
+selectors, and the same selectors return in Lagrange interpolation.
+Fibonacci periodicity is proved with reversible pairs; systematic order
+calculations wait for Appendix~\ref{app:finite-fields}.
+
+Chapter~\ref{chap:necklaces} extends necklaces to Euler.
+Fermat's sum formula becomes a polynomial identity in
+Chapter~\ref{chap:binomial}.
+Chapter~\ref{chap:mobius} develops multiplicative
+functions and M\"obius inversion. Its bonus sections connect posets,
+inclusion--exclusion, interpolation, and Fourier inversion. The core of
+the later chapters does not depend on Chapter~\ref{chap:mobius}, so it
+can be postponed.
+Optional Appendix~\ref{app:finite-fields} follows
+Chapters~\ref{chap:modular}, \ref{chap:necklaces}, \ref{chap:groups}
+and~\ref{chap:binomial}. It
+develops rings, characteristic, bases, and prime-power size; builds quadratic
+extensions; proves cyclicity and the existence and uniqueness of Galois
+fields; then studies matrix counts, Frobenius, subfields, and Fibonacci
 periods. A final bonus proves Wedderburn's theorem on finite division rings.
 Its class equation and cyclotomic-polynomial lemmas are developed there.
 
-Chapter~\ref{chap:reciprocity} is an additional module that can follow
-Chapter~6. Allow three meetings for Legendre symbols and Gauss's lemma,
-the Zolotarev and Eisenstein grid proofs, and Jacobi descent. The Gauss-sum
-route can occupy a further meeting after the Fourier-inversion section;
-it includes the needed matrix facts and the exact phase evaluation.
-There are eighteen exercises with worked solutions and an executable
-Notebook~7. The fourteen-week table above is a core route: choose among
-the extensions to fit the available meetings.
+Three further chapters build on the core.
+Chapter~\ref{chap:reciprocity} can follow Chapter~\ref{chap:groups}. It
+treats Legendre symbols and Gauss's lemma, the Zolotarev and Eisenstein
+grid proofs, and Jacobi descent. The Gauss-sum route
+(Section~\ref{sec:reciprocity-gauss-sums}) comes after the
+Fourier-inversion section (Section~\ref{sec:fourier-interpolation}) and
+includes the exact phase evaluation; its
+matrix facts are in Appendix~\ref{app:matrices}. The exercises have
+worked solutions, and Notebook~7 is executable.
 
-Chapter~\ref{chap:primality} continues the Jacobi-symbol module with
-primality tests and factoring. Allow two meetings for repeated squaring,
-Solovay--Strassen, Miller--Rabin, and certificates, and one for elementary
-factoring and the optional elliptic-curve preview. The full
+Chapter~\ref{chap:primality} continues the Jacobi-symbol thread with
+primality tests and factoring: repeated squaring, Solovay--Strassen,
+Miller--Rabin, certificates, elementary factoring, and an optional
+elliptic-curve preview. The full
 Solovay--Strassen bound and Lucas criterion are proved; Rabin's stronger
 quarter-bound and the AKS complexity theorem are explicitly quoted.
-Notebook~8 and sixteen exercises accompany this chapter.
+Notebook~8 accompanies this chapter.
 
-Chapter~\ref{chap:cryptography} is a separate applications module.
-RSA needs only Chapters~4--6; the Bitcoin section develops its own
-elementary probability model. Allow one meeting for RSA and one for
-hash puzzles, target comparisons, and chain work. Twelve exercises and
-Notebook~9 include a complete small RSA example and verification of
-Bitcoin's genesis header. Select these modules in place of other
-extensions rather than treating them as extra weeks in the core route.
+Chapter~\ref{chap:cryptography} is a separate applications chapter.
+RSA needs only Chapters~\ref{chap:modular}, \ref{chap:necklaces}
+and~\ref{chap:groups}; the
+Bitcoin section develops its own
+elementary probability model, with hash puzzles, target comparisons, and
+chain work. Chapter~\ref{chap:primality} enters only through the
+probability primer in Section~\ref{par:probability-primer} and two
+short asides, on weak keys and on finding primes. Notebook~9 includes a complete small RSA example and
+verification of Bitcoin's genesis header.
 
-\section*{Assessment design}
+Chapter~\ref{chap:capstone} closes the book with a menu of projects.
+Ten of the fourteen need nothing beyond Chapter~\ref{chap:chebyshev}.
 
-One workable balance is 45\% problem sets, 20\% two short proof interviews, 15\% computational or visual labs, and 20\% capstone. Problem sets should mix three modes:
+\subsection*{Exercises, solutions, and appendices}
+
+Every exercise carries a label. Most use one of three:
 \begin{itemize}
   \item \textbf{Fluency}: focused calculations that make later proofs readable.
   \item \textbf{Reasoning}: multi-step proofs, often with a hint or intermediate claim.
   \item \textbf{Exploration}: generate data, state a conjecture, then test its limits.
 \end{itemize}
+A few carry other labels. \textbf{Challenge} marks a harder problem,
+\textbf{Bridge} one that points ahead to a later chapter,
+\textbf{Synthesis} one that draws several sections together, and
+\textbf{Project} an open-ended task.
 
-The exercises in each chapter carry these labels. A typical weekly assignment is two fluency problems, two reasoning problems, and one exploration. The appendices supply a short matrix toolkit, continued-fraction arithmetic, an astronomical Venus case study, finite fields and division rings with Fibonacci applications, hints and solutions to the numbered exercises, and reference sheets. An instructor can remove the solution pages when distributing assignments.
+The appendices supply a short matrix toolkit, continued-fraction arithmetic, an astronomical Venus case study, finite fields and division rings with Fibonacci applications, hints and solutions to the numbered exercises, and reference sheets.
 
-\section*{Teaching principles}
-
-\begin{itemize}
-  \item \textbf{Let the picture precede the notation.} Tiling, winding around a clock, rotating a necklace, and counting lattice paths give students something to reason about before symbols compress the idea.
-  \item \textbf{Prove a theorem twice.} Fermat and Euler connect the course: necklace rotations and CRT give concrete proofs, while finite groups reveal the reusable structure.
-  \item \textbf{Make proof choices visible.} Ask not only ``Is this correct?'' but ``Why did this definition unlock that step?''
-  \item \textbf{Use computation as a microscope, not an oracle.} The Sage notebooks help students find examples and conjectures. Written work explains why a pattern continues.
-\end{itemize}
-
-\section*{Dependency map}
+\subsection*{Dependency map}
 
 \begin{center}
 \begin{tikzpicture}[
@@ -162,17 +191,22 @@ The exercises in each chapter carry these labels. A typical weekly assignment is
 \node[box,right=of mod] (group) {Finite\\groups};
 \node[box,right=of neck] (flt) {Fermat and Euler\\theorems};
 \node[box,below=of fta] (binom) {Binomial\\coefficients};
-\node[box,below=of flt] (cheb) {Chebyshev's\\estimate};
+\node[box,below=of binom] (cheb) {Chebyshev's\\estimate};
+\node[box,below=of cf] (pell) {Periodicity\\and Pell};
+\node[box,below=of neck] (mob) {M\"obius\\inversion};
 \draw[arr] (euclid)--(fta);
 \draw[arr] (euclid)--(cf);
+\draw[arr] (cf)--(pell);
+\draw[arr] (neck)--(mob);
 \draw[arr] (fta)--(mod);
 \draw[arr] (mod)--(neck);
 \draw[arr] (mod)--(group);
 \draw[arr] (neck)--(flt);
 \draw[arr] (group)--(flt);
 \draw[arr] (fta)--(binom);
+\draw[arr] (mod)--(binom);
 \draw[arr] (binom)--(cheb);
-\draw[arr] (fta) to[bend left=18] (cheb);
+\draw[arr] ([xshift=2mm]fta.south west) to[out=-140,in=140] ([xshift=2mm]cheb.north west);
 \end{tikzpicture}
 \end{center}
 
@@ -180,41 +214,52 @@ The exercises in each chapter carry these labels. A typical weekly assignment is
 \toprule
 \textbf{Continue to} & \textbf{Bring from the earlier chapters} \\
 \midrule
-10. Quadratic reciprocity & Congruences, CRT and Fermat. One grid proof leads
+\ref{chap:reciprocity}. Quadratic reciprocity & Congruences, CRT,
+Fermat, and the polynomial root bound (Corollary~\ref{cor:root-bound}).
+One grid proof leads
 directly to the Jacobi algorithm. The Fourier proof is an optional second route.\\
-11. Primality and factoring & Modular powers and Jacobi symbols for testing.
+\ref{chap:primality}. Primality and factoring & Modular powers and Jacobi symbols for testing.
 Subgroups and cosets explain how often a composite can pass.\\
-12. Cryptography & Modular inverses and CRT for RSA. The hash-search section
+\ref{chap:cryptography}. Cryptography & Modular inverses and CRT for RSA. The hash-search section
 introduces the probability it uses.\\
 \bottomrule
 \end{tabularx}
 
-\clearpage
-\section*{Working with the notebooks}
+\subsection*{Working with the notebooks}
 All nine notebooks are available from the
 \href{https://numbertheoryintro.dimensionreducers.ai/\#sage}{SageMath companion}.\\
 \url{https://numbertheoryintro.dimensionreducers.ai/}
 
 Open a notebook with
 the SageMath kernel in Jupyter and run the cells in order. Each file
-includes its own definitions. You can start Notebook~7 without first
-running the other six.
+includes its own definitions, so you can start any notebook without
+first running the others.
 
 \begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
 \textbf{Notebook} & \textbf{Where it fits}\\
 \midrule
-1 & Chapters 1--3. Euclid, the sieve, convergents, and Pell equations.\\
-2 & Chapters 4--6 and Appendix D. Congruences, interpolation, necklaces,
+1 & Chapters~\ref{chap:euclid}--\ref{chap:continued-fractions}, and a
+first look at Chapter~\ref{chap:periodic}. Euclid,
+the sieve, convergents, Pell equations, and the cattle
+problem.\\
+2 & Chapters~\ref{chap:modular}, \ref{chap:necklaces}
+and~\ref{chap:groups}, and
+Appendix~\ref{app:finite-fields}. Congruences, interpolation, necklaces,
 and Fibonacci periods.\\
-3 & Chapters 2 and 7--9. Pascal's triangle, carries, prime counts,
+3 & Chapters~\ref{chap:fta}, \ref{chap:binomial}
+and~\ref{chap:chebyshev}, and Project~D of
+Chapter~\ref{chap:capstone}. Pascal's triangle, carries, prime counts,
 finite Euler products, and the logarithmic-integral experiment.\\
-4 and 5 & Chapter 3, second reading. Periodicity and Galois in 4,
+4 and 5 & Chapter~\ref{chap:periodic}.
+Periodicity and Galois in 4,
 then Pell and the cattle problem in 5.\\
-6 & Chapter 5. M\"obius inversion and the finite Fourier transform.\\
-7 & Chapters 10--11. Three approaches to reciprocity, Jacobi descent,
+6 & Chapter~\ref{chap:mobius}. M\"obius inversion and the finite Fourier transform.\\
+7 & Chapters~\ref{chap:reciprocity}--\ref{chap:primality}. Three
+approaches to reciprocity, Jacobi descent,
 and a complete Solovay--Strassen test.\\
-8 and 9 & Chapters 11--12. Prime tests, certificates, and factoring in 8,
+8 and 9 & Chapters~\ref{chap:primality}--\ref{chap:cryptography}. Prime
+tests, certificates, and factoring in 8,
 then RSA and proof of work in 9.\\
 \bottomrule
 \end{tabularx}
@@ -225,6 +270,77 @@ the question and ask whether $7$ is a square modulo $3$. Compare your
 two answers with the first cell. At the end of the notebook you can
 choose a candidate and a base yourself. For $561$, predict whether
 bases $2$ and $5$ will give the same verdict before running them.
+
+\section*{To the instructor}
+
+\subsection*{A 14-week route}
+
+The core of the book fits a one-semester course. The design below
+assumes two 75-minute meetings per week. ``Studio'' means that at least
+half the meeting is devoted to student work at boards or in small
+groups. A short ``proof studio'' in the first week can supply any
+missing experience with direct proof, contradiction, and induction.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{.07\textwidth}p{.39\textwidth}X}
+\toprule
+Week & Core mathematics & Suggested studio or assessment \\
+\midrule
+1 & Divisibility; gcd; Euclidean algorithm & Tiling model; proof diagnostic \\
+2 & B\'ezout identity; linear Diophantine equations & Extended Euclid relay \\
+3 & Primes; unique factorization; irrational square roots; the sieve; infinitely many primes & Sieve studio; repair a flawed proof; Problem Set 1 \\
+4 & Finite continued fractions; matrix products; extended Euclid; calendar design & Match remainders with convergent coefficients \\
+5 & Alternating convergents; best approximation; Lagrange and Galois; Pell equations & Fixed points and reduced-state cycles; Problem Set 2 \\
+6 & Congruences; extended gcd; inverses; linear congruences & B\'ezout certificates and multiplication checks \\
+7 & CRT; Lagrange interpolation; Fibonacci pairs & Reconstruct remainders and values; prove periodicity \\
+8 & Necklaces; Fermat; prime powers and Euler & Count periods; assemble with CRT; Problem Set 3 \\
+9 & Multiplicative functions; M\"obius inversion; groups & Recover exact counts; inspect Cayley tables \\
+10 & Lagrange's theorem; Fermat and Euler via groups & Compare the proofs; Problem Set 4 \\
+11 & Binomial coefficients and Pascal's triangle & Identity stations \\
+12 & $p$-adic valuations; Kummer's carry idea & Color divisibility patterns; Problem Set 5 \\
+13 & Central binomial coefficient; Chebyshev functions & Prime-counting proof workshop \\
+14 & Chebyshev estimate; synthesis & Capstone presentations or oral exam \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Week~5 reaches into Chapter~\ref{chap:periodic} before
+Chapter~\ref{chap:modular} has been taught. That order works, because
+Sections~\ref{sec:periodic-fixed-points}--\ref{sec:pell} do not use
+congruences. Section~\ref{sec:base-b-periodicity} does use units; it
+makes a good first application in week~6.
+
+\subsection*{Extensions and variants}
+
+The fourteen-week table is a core route: choose among the extensions
+below to fit the available meetings. Select them in place of other
+extensions rather than treating them as extra weeks in the core route.
+
+For Chapter~\ref{chap:reciprocity}, allow three meetings for Legendre
+symbols and Gauss's lemma,
+the Zolotarev and Eisenstein grid proofs, and Jacobi descent. The Gauss-sum
+route can occupy a further meeting after the Fourier-inversion section.
+
+For Chapter~\ref{chap:primality}, allow two meetings for repeated squaring,
+Solovay--Strassen, Miller--Rabin, and certificates, and one for elementary
+factoring and the optional elliptic-curve preview.
+
+For Chapter~\ref{chap:cryptography}, allow one meeting for RSA and one for
+hash puzzles, target comparisons, and chain work.
+
+\subsection*{Assessment design}
+
+One workable balance is 45\% problem sets, 20\% two short proof interviews, 15\% computational or visual labs, and 20\% capstone. Problem sets should mix the three main modes of exercise: fluency, reasoning, and exploration. A typical weekly assignment is two fluency problems, two reasoning problems, and one exploration. An instructor can remove the solution pages when distributing assignments.
+
+\subsection*{Teaching principles}
+
+\begin{itemize}
+  \item \textbf{Let the picture precede the notation.} Tiling, winding around a clock, rotating a necklace, and counting lattice paths give students something to reason about before symbols compress the idea.
+  \item \textbf{Prove a theorem twice.} Fermat and Euler connect the course: necklace rotations and CRT give concrete proofs, while finite groups reveal the reusable structure.
+  \item \textbf{Make proof choices visible.} Ask not only ``Is this correct?'' but ``Why did this definition unlock that step?''
+  \item \textbf{Use computation as a microscope, not an oracle.} The Sage notebooks help students find examples and conjectures. Written work explains why a pattern continues.
+\end{itemize}
 
 \begin{checkpoint}
 \textbf{Opening prompt.} What is the largest square tile that covers a

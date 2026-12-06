@@ -1,6 +1,7 @@
 # Two 50-minute continued-fraction lectures
 
 Prepared for Igor Rivin's introductory number theory course.
+The lectures follow Section 3.2 and Sections 5.2–5.5 of *Patterns, Proofs, and Primes*.
 
 - lecture-1-matrix-fixed-points.pdf: continued fractions and matrix fixed
   points; 22 main slides, followed by 3 optional backup slides.

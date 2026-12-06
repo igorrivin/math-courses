@@ -46,15 +46,20 @@ Then $13-1=12\mid60$, while the computed residue and gcd are
 \[
  2^{60}\congr170\pmod{299},\qquad\gcd(169,299)=13.
 \]
-The same choices on $65=5\cdot13$ give $d=65$, an unhelpful outcome.
+The same choices on $65=5\cdot13$ give $d=65$, an unhelpful outcome:
+both $5-1$ and $13-1$ divide $60$. The remedy is a smaller exponent.
+Already $M=4$ gives $\gcd(2^4-1,65)=5$. In practice one takes the gcd
+at intermediate exponents on the way up to $M$, or lowers $B$.
 
 \begin{warningbox}
-An integer is called $B$-smooth when every prime dividing it is at most
+An integer is called $B$-smooth\index{smooth integer} when every prime dividing it is at most
 $B$. For this particular exponent $M=\operatorname{lcm}(1,\ldots,B)$,
 we need the stronger condition that \emph{each full prime power}
 dividing $p-1$ is at most $B$. For example, $16$ is $5$-smooth but
-$16\nmid60$. The exact sufficient condition is $p-1\mid M$;
-the order of the chosen $a$ may divide $M$ even when $p-1$ does not.
+$16\nmid60$. The condition $p-1\mid M$ is sufficient for $p\mid d$.
+The exact condition is that the order of $a$ modulo $p$ divides $M$
+(Lemma~\ref{lem:order-divides}), which can hold even when
+$p-1\nmid M$.
 \end{warningbox}
 
 \subsection{Pollard's rho method: a collision we cannot see directly}
@@ -64,7 +69,7 @@ Iterate $f(x)=x^2+c\pmod n$. Modulo an unknown prime $p\mid n$,
 the same iterates move through only $p$ states, eventually forming a
 tail followed by a cycle, shaped like the Greek letter $\rho$.
 If two iterates coincide modulo $p$ but not modulo $n$, a gcd may
-reveal the hidden coincidence. Floyd's cycle search advances one
+reveal the hidden coincidence. Floyd's cycle search\index{Floyd's cycle search} advances one
 pointer once and the other twice:
 \[
  x\leftarrow f(x),\qquad y\leftarrow f(f(y)),\qquad
@@ -108,7 +113,7 @@ $p$ states, the probability of no repetition in $k$ samples is
 $\prod_{j=0}^{k-1}(1-j/p)$, approximately
 $\exp(-k(k-1)/(2p))$ when $k$ is small relative to $p$.
 This suggests a scale of $\sqrt p$ samples. A polynomial orbit is not
-independent random sampling: the birthday calculation motivates a
+independent random sampling: the birthday calculation\index{birthday heuristic} motivates a
 \emph{heuristic}, not a worst-case theorem for this fixed map.
 If the smaller prime factor is about $\sqrt n$, the heuristic scale
 is $n^{1/4}$, still exponential in the number of digits of $n$.
@@ -118,21 +123,25 @@ is $n^{1/4}$, still exponential in the number of digits of $n$.
 
 Pollard's $p-1$ method depends on the fixed group size $p-1$.
 Lenstra's elliptic-curve method changes the group. Over a prime field
-with $p>3$, an equation
+with $p>3$, take an equation
 \[
- E:\quad y^2=x^3+Ax+B,\qquad4A^3+27B^2\not\congr0\pmod p,
+ E:\quad y^2=x^3+Ax+B,\qquad4A^3+27B^2\not\congr0\pmod p.
 \]
-together with a point at infinity $O$, has an addition law. We will not
+Its set of solutions $(x,y)$, together with one extra point $O$ ``at
+infinity'', has an addition law\index{elliptic curve!addition law}
+that makes it a finite commutative group with identity $O$. We will not
 develop the theory of elliptic curves here. One formula is enough to
-see how it can help factoring. For doubling a point $P=(x,y)$ with
-$y\ne0$, the tangent slope and doubled point are
+see how it can help factoring. To double a point $P=(x,y)$ with
+$y\ne0$, define
 \[
  \lambda=\frac{3x^2+A}{2y},\qquad
  x(2P)=\lambda^2-2x,\qquad
  y(2P)=\lambda\bigl(x-x(2P)\bigr)-y.
 \]
+Over the real numbers $\lambda$ is the slope of the tangent line at
+$P$; here the formula is the definition, and no calculus is needed.
 These are field formulas: the denominator must be invertible.
-When $y=0$ over the field, the tangent is vertical and $2P=O$.
+When $y=0$ the rule is $2P=O$; the real picture is a vertical tangent.
 
 \begin{example}[A failed inverse becomes a factor]
 Work modulo $35$ with $E:y^2=x^3+x+15$ and $P=(2,5)$.

@@ -1,7 +1,7 @@
 # Continued fractions: editable lecture sources
 
 Two 50-minute lectures for Igor Rivin's introductory number theory course,
-following Chapter 3 of Patterns, Proofs, and Primes.
+following Chapters 3 and 5 of Patterns, Proofs, and Primes.
 
 ## Build
 

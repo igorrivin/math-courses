@@ -4,8 +4,14 @@ This folder contains an adaptable one-semester introductory number theory course
 
 ## Files
 
-- `main.tex`: master LaTeX source.
-- `chapters/`: course design, twelve chapters (including the capstone menu), appendices on matrix
+- `main.tex`: master LaTeX source (web edition: one-sided, tinted pages).
+- `print.tex`: print edition of the same text (two-sided, white pages,
+  binding margin, typeset title page). Its page numbers agree with the
+  web edition.
+- `RENUMBERING.md`: old and new chapter, section, theorem, equation and
+  exercise numbers after the December 2026 restructuring, with the public
+  links that depend on them.
+- `chapters/`: course design, fourteen chapters (including the capstone menu; the numeric prefixes of the file names are historical and no longer match the chapter numbers), appendices on matrix
   algebra, Gosper's continued-fraction arithmetic, and Venus's astronomical
   cycles, finite fields and division rings, hints or solutions to each numbered exercise, and reference sheets.
 - `figures/portraits/` contains the ten archival illustrations for the biographical boxes. Each caption links to its source. The [illustration credits](figures/portraits/credits.toml) record the collection, rights, and exact image used.
@@ -21,7 +27,8 @@ This folder contains an adaptable one-semester introductory number theory course
 Run from this folder:
 
 ```sh
-latexmk -pdf main.tex
+latexmk -pdf main.tex     # web edition
+latexmk -pdf print.tex    # print edition
 ```
 
 For a manual build, run `pdflatex main.tex`, then `makeindex main.idx`,
@@ -30,6 +37,8 @@ After repagination, rerun `makeindex main.idx` and `pdflatex main.tex` if
 any index entries have moved.
 Copy the finished `main.pdf` to `patterns_proofs_primes.pdf` and to
 `../website/public/course-packet.pdf` together.
+The web packet and its companion use the December 2026 numbering.
+Check the linked topics in `RENUMBERING.md` whenever the book is reordered.
 
 ## Cover
 
@@ -37,12 +46,13 @@ The [front cover](cover/front-cover.pdf) is the first page of the reading editio
 
 The cover draws the Ford circles from capstone project N. The circle at a reduced fraction $a/b$ touches the number line there and has radius $1/(2b^2)$. The front shows the proper fractions with denominators through 20, cropped between $1/4$ and $2/3$. On the back, the circle at the mediant $2/5$ touches both $1/3$ and $1/2$. The circles, engraved lines and lettering are vectors. The embedded typefaces are Cochineal and TeX Gyre Heros.
 
-The paperback example uses the book’s 8.5 × 11 inch trim and standard color on white paper. The current manuscript has 193 pages, which KDP rounds to 194. This gives a 0.436888-inch spine and a 17.686888 × 11.25 inch spread, including 0.125 inch of bleed at each outer edge. The back reserves 2 × 1.2 inches for the printer’s barcode. The source reads the dimensions and page count from the interior PDF. [KDP cover dimensions](https://kdp.amazon.com/en_US/help/topic/G201953020) · [Page count](https://kdp.amazon.com/en_US/help/topic/G202145060) · [Barcode placement](https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW)
+The paperback example uses the book’s 8.5 × 11 inch trim and standard color on white paper. The 253-page print interior rounds to 254 bound pages. This gives a 0.572008-inch spine and a 17.822008 × 11.25 inch spread, including 0.125 inch of bleed at each outer edge. The back reserves 2 × 1.2 inches for the printer’s barcode. The source reads the dimensions and page count from the interior PDF. [KDP cover dimensions](https://kdp.amazon.com/en_US/help/topic/G201953020) · [Page count](https://kdp.amazon.com/en_US/help/topic/G202145060) · [Barcode placement](https://kdp.amazon.com/en_US/help/topic/G5HDYGP4BXLX4RUW)
 
 To rebuild the artwork from this directory, use Python with ReportLab and pypdf, TeX Live for its fonts, and Poppler for the PNG.
 
 ```sh
-python3 cover/make_cover.py --interior patterns_proofs_primes.pdf
+latexmk -pdf print.tex
+python3 cover/make_cover.py --interior print.pdf
 pdftoppm -png -singlefile -r 300 cover/front-cover.pdf cover/front-cover
 ```
 
@@ -52,7 +62,7 @@ The source uses standard TeX Live packages: TikZ, tcolorbox, amsmath, hyperref, 
 
 ## Final projects
 
-Chapter 9 (`chapters/09_capstone.tex`) offers fourteen final-project
+Chapter 14 (`chapters/09_capstone.tex`) offers fourteen final-project
 choices. The original four cover Pell equations, necklaces, Pascal's
 triangle modulo a prime, and prime counting. Ten further options cover
 RSA, the history of Fermat's Last Theorem, Smith normal form, Shamir
@@ -70,7 +80,7 @@ projects share the same proof requirement.
 ## Suggested variants
 
 - **10-week course:** omit the Pell extension, compress CRT, and assign Chebyshev's proof as a guided capstone.
-- **High-school circle:** teach Chapters 1-5 and selected material from Chapter 7; make groups and Chebyshev optional.
+- **High-school circle:** teach Chapters 1-7 and selected material from Chapter 9; make groups and Chebyshev optional.
 - **Undergraduate seminar:** keep the full sequence and ask students to complete omitted estimates and Kummer's theorem details.
 - **Student edition:** remove `\input{chapters/solutions}` from `main.tex` before compiling.
 
@@ -81,15 +91,15 @@ Some commands in the other notebooks require Sage.
 
 ## Historical notes and index
 
-Ten illustrated notes introduce the mathematicians where their arguments enter the book. The linked index of people and subjects appears in the contents and at the back. Chapter 5 uses Möbius inversion on Farey fractions to connect smooth quadrature errors with the prime number theorem and the Riemann hypothesis. The cosine example needs only divisor sums and a regular polygon.
+Ten illustrated notes introduce the mathematicians where their arguments enter the book. The linked index of people and subjects appears in the contents and at the back. Chapter 7 uses Möbius inversion on Farey fractions to connect smooth quadrature errors with the prime number theorem and the Riemann hypothesis. The cosine example needs only divisor sums and a regular polygon.
 
 ## Euler products and prime counting
 
-Chapter 2 builds the finite Euler product from unique factorization, bounds it below by a harmonic number, and obtains a lower bound for the number of primes up to a power of two. Varying the exponent gives the zeta function and Euler’s proof of infinitude. Chapter 8 returns to the product after Chebyshev’s estimate and follows the prime-power coefficients to the prime number theorem. Notebook 3 computes the finite products and harmonic numbers with exact rational arithmetic.
+Chapter 2 builds the finite Euler product from unique factorization, bounds it below by a harmonic number, and obtains a lower bound for the number of primes up to a power of two. Varying the exponent gives the zeta function and Euler’s proof of infinitude. Chapter 10 returns to the product after Chebyshev’s estimate and follows the prime-power coefficients to the prime number theorem. Notebook 3 computes the finite products and harmonic numbers with exact rational arithmetic.
 
 ## Quadratic reciprocity
 
-Chapter 10 adds the Legendre symbol, Euler's criterion, Gauss's lemma,
+Chapter 11 adds the Legendre symbol, Euler's criterion, Gauss's lemma,
 and both supplements, followed by three complete proofs:
 
 - Zolotarev: signs of multiplication permutations and illustrated row,
@@ -104,7 +114,7 @@ and both supplements, followed by three complete proofs:
 
 The Jacobi section proves the extended laws, demonstrates why +1 need
 not mean a square, and supplies a factoring-free Python algorithm with
-its invariant, termination argument, and complete trace. There are 18
+its invariant, termination argument, and complete trace. There are 21
 exercises and worked solutions, including the generalized Zolotarev lemma.
 Notebook 7 runs in SageMath or standard Python and accompanies all three
 proofs. Its final lab builds Solovay–Strassen from the Jacobi algorithm
@@ -119,12 +129,12 @@ and `notebooks/07_quadratic_reciprocity.sage`.
 Run `python3 scripts/check-quadratic-reciprocity.py` from the repository
 root to check the algorithm against independent small-modulus oracles,
 grid permutations, floor counts, Fourier determinants, and Gauss sums.
-The new chapter is appended before the appendices to preserve earlier
-chapter and appendix destinations used by public links.
+The December 2026 restructuring changed this chapter's number from 10 to
+11. `RENUMBERING.md` lists the old and new destinations used by public links.
 
 ## Primality, factoring, and cryptographic applications
 
-Chapter 11 separates compositeness witnesses, probable primes, primality
+Chapter 12 separates compositeness witnesses, probable primes, primality
 certificates, and proper factors. It proves repeated squaring, the complete
 Solovay–Strassen half-bound, prime acceptance in Miller–Rabin, and Lucas's
 order criterion. Rabin's quarter-bound and the AKS polynomial-time theorem
@@ -132,16 +142,16 @@ are explicitly quoted rather than presented as proved here. Fermat's
 difference-of-squares method, Pollard's p−1, and Pollard's rho have worked
 examples and bounded notebook implementations. The elliptic-curve preview
 uses one exact doubling calculation modulo 35 to show how a failed inverse
-reveals a factor; it does not attempt a full ECM treatment. Sixteen exercises
+reveals a factor; it does not attempt a full ECM treatment. Nineteen exercises
 and solutions accompany Notebook 8.
 
-Chapter 12 develops RSA, proves correctness for all residues including
+Chapter 13 develops RSA, proves correctness for all residues including
 nonunits, and explains why deterministic raw RSA is not a complete secure
 encryption scheme. A separate Bitcoin treatment covers the 80-byte header,
 double SHA-256, inclusive target comparison, geometric search model, nonce
 exhaustion, target adjustment, and accumulated work versus block count.
 Notebook 9 checks every residue for the small RSA key, runs a bounded toy
-hash puzzle, and reconstructs Bitcoin's historical genesis header. Twelve
+hash puzzle, and reconstructs Bitcoin's historical genesis header. Thirteen
 exercises have worked solutions. The full course packet includes those
 solutions, following the existing convention; the student-edition switch
 above removes all solution sections together.
@@ -166,8 +176,8 @@ cryptographic security or the random-hash model.
 Editable sources: `chapters/11_primality_factoring.tex`,
 `chapters/factoring_methods.tex`, `chapters/primality_exercises.tex`,
 `chapters/12_cryptography.tex`, `chapters/cryptography_exercises.tex`,
-`chapters/primality_crypto_solutions.tex`, and Notebooks 8–9. Public links use
-`chapter.11` and `chapter.12`; earlier chapter and appendix anchors remain.
+`chapters/primality_crypto_solutions.tex`, and Notebooks 8–9. The packet's
+links use `chapter.12` and `chapter.13` (see `RENUMBERING.md`).
 
 ## Early-course lecture alignment
 
@@ -177,34 +187,35 @@ Editable sources: `chapters/11_primality_factoring.tex`,
   the explicit witness `a = sqrt(2)`, `b = log_(sqrt(2))(3)`, whose
   irrationality is certified by unique factorization. The chapter then
   develops and justifies the sieve of Eratosthenes.
-- Chapter 3 identifies Euclidean remainders with the signed linear combinations
+- Chapters 3 and 5 were a single Chapter 3 before December 2026.
+  Chapter 3 identifies Euclidean remainders with the signed linear combinations
   encoded by convergents, derives the recurrence from unimodular matrix
   products, and uses the derivative of a Mobius tail map to prove the
   alternating monotone bounds. It also connects repeating base expansions with
   finite remainder states and states Legendre's approximation criterion.
-  The linear fractional transformation toolkit now leads to complete
+  In Chapter 5, the linear fractional transformation toolkit leads to complete
   elementary proofs of Lagrange's eventual-periodicity theorem and Galois's
   reduced-surd criterion for pure periodicity: fixed-point equations,
   prefix conjugation, integer-state bounds, and unique reduced predecessors.
   Worked examples include the periods of square roots, a prefix that can
   be absorbed into a pure period, and reversal of a period by conjugation.
-  Exercises 20--26 and their solutions reinforce these arguments.
+  Chapter 5, Exercises 4--12 and their solutions reinforce these arguments.
   The chapter then proves the square-root palindrome, the exact identity
   `p_(n-1)^2 - D*q_(n-1)^2 = (-1)^n*Q_n`, and the return condition
   `Q_n = 1` exactly at multiples of the least period length. These identify
   every positive and negative Pell solution, with explicit indexing and a
   proof that powers of the fundamental positive solution generate all others.
-  Worked examples include `D = 13`; Exercises 27--31 add practice.
+  Worked examples include `D = 13`; Chapter 5, Exercises 13--20 add practice.
   An optional section develops Archimedes' Cattle of the Sun problem from
   its seven linear conditions through the square/triangle reduction to Pell,
   retaining the essential divisibility constraint. It cites Ilan Vardi's
   1998 exposition, explains the exponent 2329 and the 206,545-digit least
   total, and includes an exact computation in the first notebook plus
-  Exercises 32--34 and solutions. The editable sections are
+  Chapter 5, Exercises 21--23 and solutions. The editable sections are
   `chapters/cf_pell.tex` and `chapters/archimedes_cattle.tex`.
   A calendar-design aside derives the Julian rule from a convergent and reconstructs the
-  Gregorian $97/400$ rule after imposing a century-cycle constraint. A boxed
-  Khinchin--Levy--Lochs aside explains the surprising ``base 11'' information
+  Gregorian $97/400$ rule after imposing a century-cycle constraint. The optional
+  last section of Chapter 3 (Khinchin--Levy--Lochs) explains the surprising ``base 11'' information
   rate of a typical continued fraction, followed by empirical data for $\pi$
   and a proof that the structured continued fraction of $e$ is exceptional.
 - Appendix B first states the one- and two-input continued-fraction arithmetic
@@ -226,28 +237,28 @@ Editable sources: `chapters/11_primality_factoring.tex`,
   with examples over the rationals and a prime field. Reversible Fibonacci
   pairs prove periodicity without extension fields, and CRT combines periods
   for coprime moduli. Exercises 8–18 and solutions reinforce these steps.
-- Chapter 5 extends Fermat's necklace proof to Euler: begin with length 9,
+- Chapter 6 extends Fermat's necklace proof to Euler: begin with length 9,
   subtract all shorter-period words at prime-power lengths, cancel a unit,
   and combine the congruences with CRT. Counting units gives the totient
-  product formula without inclusion–exclusion. Exercises 8–14 have solutions.
-  Chapter 6 revisits Euler through Lagrange and the unit-permutation proof.
-- Sections 5.8–5.9 introduce multiplicative functions, divisor counts and
+  product formula without inclusion–exclusion. Exercises 8–16 have solutions.
+  Chapter 8 revisits Euler through Lagrange and the unit-permutation proof.
+- Sections 7.1–7.2 introduce multiplicative functions, divisor counts and
   sums, Dirichlet convolution, the gcd proof of the totient divisor-sum
   identity, and Möbius inversion. Applications recover the totient product
-  and count primitive and all necklaces. Section 5.10 is a bonus treatment
+  and count primitive and all necklaces. Section 7.3 is a bonus treatment
   of finite posets, incidence algebras, inclusion–exclusion, partition
   coefficients, products of orders, and the local-finiteness condition.
-- Bonus Section 5.11 connects Möbius inversion with interpolation and
+- Bonus Section 7.4 connects Möbius inversion with interpolation and
   Fourier inversion. Lagrange selectors at roots of unity give the discrete
   inverse transform, with explicit signs and normalization; polynomial CRT
   explains cyclic convolution. Worked examples use complex fourth roots and
-  the prime field with five elements. Exercises 15–31 have solutions.
+  the prime field with five elements. Chapter 7, Exercises 1–19 have solutions.
 - Notebook 6 follows these additions independently. It checks divisor sums,
   primitive periods against enumerated words, both poset inverses, partition
   counts, exact Gaussian-rational interpolation, and all 625 four-point
   transforms over the prime field with five elements.
-- Chapter 5 also derives `(a+b)^p = a^p + b^p` in the prime field directly
-  from Fermat. Chapter 7 distinguishes this equality of values
+- Chapter 6 also derives `(a+b)^p = a^p + b^p` in the prime field directly
+  from Fermat. Chapter 9 distinguishes this equality of values
   from the formal polynomial identity, whose binomial proof allows
   substitution in extension fields.
 - Appendix D develops the four finite-fields lectures in book form. It
@@ -273,9 +284,9 @@ Editable sources: `chapters/11_primality_factoring.tex`,
   size lemmas, then gives Witt's argument. Centralizers are treated as
   division rings, without assuming their commutativity. References include
   Witt's original paper, Weil's *Basic Number Theory*, Chapter I, §1, and
-  Milne's field-theory notes. There are 18 exercises with solutions,
+  Milne's field-theory notes. There are 24 exercises with solutions,
   retaining the original six extension/Fibonacci exercises as 1–6.
-  This appendix remains an optional route following Chapters 4–7.
+  This appendix remains an optional route following Chapters 4, 6, 8 and 9.
 - Editable sources are `chapters/finite_fields.tex` (the main route and
   exercises), `chapters/finite_field_foundations.tex`,
   `chapters/finite_field_structure.tex`, and

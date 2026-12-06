@@ -16,11 +16,14 @@ Read this after modular inverses and interpolation
 (Chapter~\ref{chap:modular}), Fermat's theorem
 (Chapter~\ref{chap:necklaces}), orders in finite groups
 (Chapter~\ref{chap:groups}), and the prime binomial identity
-(Chapter~\ref{chap:binomial}). The first three sections develop the
-material through finite-fields Lecture 2. Cyclicity, matrix counts, and
-Fibonacci periods follow in the order of Lectures 3--4, with the finite-field
-classification inserted after cyclicity. Frobenius also describes all
-automorphisms and subfields. Section~\ref{sec:wedderburn} is independent
+(Chapter~\ref{chap:binomial}).
+Sections~\ref{sec:finite-field-foundations}--\ref{sec:quadratic-field-arithmetic}
+set up rings, dimension, and a first quadratic extension.
+Sections~\ref{sec:finite-field-cyclic}--\ref{sec:finite-field-matrix-counts}
+prove cyclicity, classify the finite fields, and count matrices.
+Sections~\ref{sec:frobenius}--\ref{sec:exact-fibonacci-period} use
+Frobenius to describe all automorphisms and subfields, then compute
+Fibonacci periods. Section~\ref{sec:wedderburn} is independent
 bonus reading once dimensions and Lagrange's theorem are available;
 it supplies its own additional lemmas.
 
@@ -51,7 +54,8 @@ Formally, this is polynomial arithmetic modulo $X^2-5$:
  K=\F_7[X]/(X^2-5).
 \]
 The notation means that two polynomials represent the same element when
-their difference is a multiple of $X^2-5$. Polynomial division gives a
+their difference is a multiple of $X^2-5$. Polynomial division
+(Proposition~\ref{prop:poly-division}) gives a
 unique representative $a+bX$, so there are exactly $49$ elements.
 The usual arithmetic laws descend from polynomial addition and
 multiplication, just as they did for integer residues.
@@ -78,6 +82,8 @@ For instance, $4-5=-1=6$ has inverse $6$ modulo $7$, so
 Indeed, $(2+s)(5+s)=15+7s=1$.
 Extended gcd has not disappeared: it now performs the division of
 coefficients inside the extension.
+The name $\F_{49}$ anticipates Theorem~\ref{thm:galois-field-uniqueness}:
+all fields with $49$ elements are isomorphic.
 
 \begin{warningbox}
 $\F_{49}$ is not $\Z/49\Z$. In $\F_{49}$, seven copies of $1$ sum to
@@ -87,17 +93,22 @@ residue $7$ satisfies $7\cdot7=0$ and has no inverse.
 
 The construction works for any odd prime $p$ and any nonsquare
 $d\in\F_p$: the pairs $a+bs$ with $s^2=d$ form a field of $p^2$
-elements. The same inverse formula uses $a^2-db^2$ in the denominator.
+elements, which we write $\F_p(s)$. The same inverse formula uses $a^2-db^2$ in the denominator.
 Equivalently, $X^2-d$ has no root in $\F_p$, so, being quadratic,
-it is irreducible. If a chosen polynomial factors, its quotient need
-not be a field; irreducibility is doing the work.
+it is irreducible. If the chosen polynomial factors as $gh$ with both
+factors of positive degree, the classes of $g$ and $h$ are nonzero
+with product zero, and the quotient is never a field
+(Exercise~\ref{app:finite-fields}.\ref{ex:ff-f25}). Irreducibility is
+doing the work. For $p=2$ there is no nonsquare to use, since $0=0^2$
+and $1=1^2$; Example~\ref{ex:f4-f8} builds the field of four elements
+from a different quadratic.
 
 \input{chapters/finite_field_structure}
 
 \section{Frobenius moves the new elements}
 \label{sec:frobenius}\index{Frobenius automorphism}
 
-A field automorphism is a bijection from a field to itself preserving
+A \emph{field automorphism}\index{field!automorphism} is a bijection from a field to itself preserving
 addition, multiplication, and $1$. On a finite field $K$ containing
 $\F_p$, define
 \[
@@ -105,6 +116,7 @@ $\F_p$, define
 \]
 
 \begin{theorem}[Frobenius on a finite extension]
+\label{thm:frobenius}
 The map $\operatorname{Fr}$ is an automorphism of $K$. Its fixed
 elements are exactly the embedded prime field $\F_p$.
 \end{theorem}
@@ -117,7 +129,7 @@ Thus the map is injective, and finiteness makes it surjective.
 
 Fermat's theorem fixes every element of $\F_p$. There can be no
 additional fixed elements: the nonzero polynomial $X^p-X$ has degree
-$p$, so the root bound from interpolation allows at most $p$ roots in
+$p$, so the root bound (Corollary~\ref{cor:root-bound}) allows at most $p$ roots in
 $K$. The prime-field elements already supply all $p$ of them.
 \end{proof}
 
@@ -151,9 +163,11 @@ $\operatorname{Fr}^r$ with $0<r<n$ is the identity: otherwise the
 degree-$p^r$ polynomial $X^{p^r}-X$ would have all $p^n$ elements as roots.
 Thus Frobenius has order exactly $n$.
 
-\begin{proposition}
-The automorphisms of $\F_{p^n}$ are exactly
-$\operatorname{id},\operatorname{Fr},\ldots,\operatorname{Fr}^{n-1}$.
+\begin{proposition}[Automorphisms and subfields]
+\label{prop:finite-field-subfields}
+The field $\F_{p^n}$ has exactly $n$ automorphisms, the powers
+$\operatorname{id},\operatorname{Fr},\ldots,\operatorname{Fr}^{n-1}$
+of Frobenius.
 For each positive divisor $m$ of $n$, there is exactly one subfield
 with $p^m$ elements, namely
 \[
@@ -162,13 +176,15 @@ with $p^m$ elements, namely
 There are no other subfields.
 \end{proposition}
 \begin{proof}
-Every field automorphism fixes $1$ and hence $\F_p$. A multiplicative
-generator $g$ generates the whole field, so its image determines the
-automorphism. Its minimal polynomial has degree $n$: evaluation gives
-an isomorphism $\F_p[X]/(m_g)\simeq K$, and comparison of cardinalities
-gives $\deg m_g=n$. The image of $g$ must be one of its at most $n$
-roots. We have already found $n$ distinct Frobenius powers, so these
-are all the automorphisms. Their group is cyclic of order $n$.
+Every field automorphism $\sigma$ fixes $1$ and hence every element of
+$\F_p$. A multiplicative generator $g$ generates the whole field, so
+$\sigma(g)$ determines $\sigma$. The minimal polynomial $m_g$ of $g$
+over $\F_p$ has degree $n$ by
+Corollary~\ref{cor:irreducible-every-degree}. Apply $\sigma$ to the
+equation $m_g(g)=0$. The coefficients are fixed, so $m_g(\sigma(g))=0$.
+Thus $\sigma(g)$ is one of the at most $n$ roots of $m_g$, and there are
+at most $n$ automorphisms. We have already found $n$ distinct Frobenius
+powers, so these are all of them. Their group is cyclic of order $n$.
 
 If $m\mid n$, then $p^m-1\mid p^n-1$. In the cyclic group
 $K^\times$ of order $p^n-1$, there are exactly $p^m-1$ solutions of
@@ -186,7 +202,8 @@ Thus $m\mid n$, as claimed.
 
 For example, the subfield sizes in $\F_{64}$ are $2,4,8,64$, because
 the positive divisors of $6$ are $1,2,3,6$. The subfields of sizes $4$
-and $8$ are not contained in one another. The two automorphisms of
+and $8$ are not contained in one another; Example~\ref{ex:f4-f8}
+writes out fields of these two sizes. The two automorphisms of
 $\F_{49}$ are precisely the identity and the conjugation $a+bs\mapsto a-bs$.
 
 \begin{center}
@@ -205,7 +222,13 @@ fill=mist,minimum width=15mm,minimum height=8mm},thick]
 \section{Return to the Fibonacci roots}
 \label{sec:fibonacci-field-periods}
 
-Let $p\ne2,5$ be prime. If $5$ is a square in $\F_p$, work in $K=\F_p$;
+In this section and the next, $\pi(p)$\index{Fibonacci period $\pi(m)$} is the Fibonacci period of
+Section~\ref{sec:fibonacci-periodicity}: the least $t\ge1$ with
+$(F_t,F_{t+1})\congr(0,1)\pmod p$. It is not the prime-counting
+function of Chapter~\ref{chap:chebyshev}.
+
+Let $p\ne2,5$ be prime. If $5$ is a square in $\F_p$, choose
+$s\in\F_p$ with $s^2=5$ and work in $K=\F_p$;
 otherwise construct $K=\F_p(s)$ with $s^2=5$ as above.
 In either case, $K$ contains the two distinct nonzero roots
 \[
@@ -225,6 +248,7 @@ The resulting values are the images of the ordinary Fibonacci numbers
 in the subfield $\F_p$.
 
 \begin{proposition}[A period is a simultaneous multiplicative order]
+\label{prop:fibonacci-period-orders}
 For $p\ne2,5$,
 \[
  \pi(p)=\operatorname{lcm}\bigl(\operatorname{ord}(\alpha),
@@ -249,8 +273,8 @@ $\alpha^{p-1}=\beta^{p-1}=1$, and hence
 For $p=11$, choose $s=4$. The roots are $\alpha=8$, $\beta=4$.
 Their orders are $10$ and $5$: $8^5=-1$, $8^2=9\ne1$, while
 $4^5=1$ and $4\ne1$. Thus $\pi(11)=10$.
-The ambient orders divide $10$ by Fermat, which certifies the minimality
-claims in these power checks.
+Both orders divide $10$ by Fermat and Lemma~\ref{lem:order-divides},
+which certifies the minimality claims in these power checks.
 
 \subsection*{When Frobenius exchanges the roots}
 
@@ -277,7 +301,8 @@ Repeated squaring gives
  \alpha^2=5+4s,\qquad \alpha^4=5s,\qquad
  \alpha^8=-1,\qquad\alpha^{16}=1.
 \]
-Thus $\alpha$ has order $16$: every proper divisor of $16$ divides $8$,
+Thus $\alpha$ has order $16$: the order divides $16$
+(Lemma~\ref{lem:order-divides}), every proper divisor of $16$ divides $8$,
 and $\alpha^8\ne1$. Both roots have $16$th power $1$, so
 $\pi(7)=16$. This computation uses the arithmetic of the extension
 explicitly; it does not treat the missing square root as an ordinary
@@ -296,13 +321,36 @@ $x=\pm y$. Fermat makes each such square a root of
 $X^{(p-1)/2}-1$, and the root bound allows no others.
 Thus $5$ is a square exactly when $5^{(p-1)/2}=1\pmod p$.
 Repeated squaring computes this test efficiently.
+Quadratic reciprocity gives a shortcut
+(Proposition~\ref{prop:five-square}): for a prime $p\ne2,5$, the number
+$5$ is a square modulo $p$ exactly when $p\congr\pm1\pmod5$, that is,
+when the last decimal digit of $p$ is $1$ or $9$.
+
+For the odd primes below $50$ other than $5$, the table lists the
+bound $B$, which is $p-1$ in the square case and $2(p+1)$ otherwise,
+beside the true period.
+\begin{center}
+\small
+\begin{tabular}{l*{13}{r}}
+\toprule
+$p$ & 3&7&11&13&17&19&23&29&31&37&41&43&47\\
+$p\bmod5$ & 3&2&1&3&2&4&3&4&1&2&1&3&2\\
+bound $B$ & 8&16&10&28&36&18&48&28&30&76&40&88&96\\
+$\pi(p)$ & 8&16&10&28&36&18&48&14&30&76&40&88&32\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the bound is usually the period, but it fails in each case once:
+at $29$, where $5$ is a square, and at $47$, where it is not.
+The other primes below $200$ at which it fails are
+$89,101,107,113,139,151,181$, and $199$.
 
 A practical procedure after finding a valid multiple $B$ is:
 \begin{enumerate}
   \item Factor $B$ and set $t=B$.
-  \item For each prime divisor $q$ of $t$, test whether
-  $(F_{t/q},F_{t/q+1})=(0,1)\pmod p$.
-  If so, replace $t$ by $t/q$ and continue removing factors.
+  \item For each prime divisor $\ell$ of $t$, test whether
+  $(F_{t/\ell},F_{t/\ell+1})=(0,1)\pmod p$.
+  If so, replace $t$ by $t/\ell$ and continue removing factors.
   \item Stop when no prime factor can be removed. The remaining $t$
   is $\pi(p)$.
 \end{enumerate}
@@ -341,7 +389,7 @@ $A=\begin{psmallmatrix}0&1\\1&1\end{psmallmatrix}$. Direct computation
 gives $A^5=3I\pmod5$, hence $A^{20}=I$.
 But $A^{10}=4I\ne I$, and $A^4$ has off-diagonal entry $F_4=3\ne0$.
 Every proper divisor of $20$ divides $10$ or $4$, so the order of $A$
-is $20$. The displayed matrix formula shows that $A^t=I$ exactly when
+is $20$ (Lemma~\ref{lem:order-divides}). The displayed matrix formula shows that $A^t=I$ exactly when
 $(F_t,F_{t+1})=(0,1)$; therefore $\pi(5)=20$.
 
 \begin{checkpoint}
@@ -355,75 +403,214 @@ method and requires none of the later field theory.
 \input{chapters/finite_division_rings}
 
 \begin{exercisebox}
-\begin{enumerate}
-  \item In $\F_7(s)$ with $s^2=5$, compute $(1+2s)(3+s)$ and
+The exercises do not follow the order of the sections. This table
+shows which ones to try after each group of sections.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+After Sections & try Exercises\\
+\midrule
+\ref{sec:finite-field-foundations}--\ref{sec:quadratic-field-arithmetic}
+ & \ref{ex:ff-product}, \ref{ex:ff-z9}, \ref{ex:ff-basis},
+   \ref{ex:ff-f25}, \ref{ex:ff-exchange}\\
+\ref{sec:finite-field-cyclic}--\ref{sec:finite-field-classification}
+ & \ref{ex:ff-f4}, \ref{ex:ff-sizes}, \ref{ex:ff-f9-primitive},
+   \ref{ex:ff-f8-iso}, \ref{ex:ff-repeated-roots}, \ref{ex:ff-generator},
+   \ref{ex:ff-prime-power-units}\\
+\ref{sec:finite-field-matrix-counts} & \ref{ex:ff-matrix-counts}\\
+\ref{sec:frobenius}
+ & \ref{ex:ff-frobenius49}, \ref{ex:ff-f9-aut}, \ref{ex:ff-subfields},
+   \ref{ex:ff-necklaces}\\
+\ref{sec:fibonacci-field-periods}--\ref{sec:exact-fibonacci-period}
+ & \ref{ex:ff-fib29}, \ref{ex:ff-fib-nonsquare}, \ref{ex:ff-fib-implement}\\
+\ref{sec:wedderburn}
+ & \ref{ex:ff-class-64}, \ref{ex:ff-quaternions}, \ref{ex:ff-class-q8},
+   \ref{ex:ff-wedderburn-frobenius}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[ref=\arabic*]
+  \item\label{ex:ff-product} In $\F_7(s)$ with $s^2=5$, compute $(1+2s)(3+s)$ and
   $(1+2s)^{-1}$. Check the inverse by multiplication.
   \exlevel{Fluency}
-  \item Construct $\F_4$ using $t^2=t+1$ over $\F_2$.
+  \item\label{ex:ff-f4} Construct $\F_4$ using $t^2=t+1$ over $\F_2$.
   List its four elements and invert each nonzero element.
   Compute the square map and identify its fixed elements.
   \exlevel{Reasoning}
-  \item In $\F_7(s)$, show that $u^7=u$ exactly when $u\in\F_7$,
+  \item\label{ex:ff-frobenius49} In $\F_7(s)$, show that $u^7=u$ exactly when $u\in\F_7$,
   and that $u^{49}=u$ for every element. Explain which calculation
   exhibits Frobenius as a nonidentity automorphism.
   \exlevel{Reasoning}
-  \item In $\F_{29}$, verify that the roots of $X^2-X-1$ are $6$ and
+  \item\label{ex:ff-fib29} In $\F_{29}$, verify that the roots of $X^2-X-1$ are $6$ and
   $24$, of orders $14$ and $7$. Deduce the period by their orders
   and compare with the factor-removal calculation.
   \exlevel{Reasoning}
-  \item When $5$ is nonsquare in $\F_p$ for odd $p$, prove directly
+  \item\label{ex:ff-fib-nonsquare} When $5$ is nonsquare in $\F_p$ for odd $p$, prove directly
   that the Fibonacci pair at $p+1$ is $(0,-1)$. Use $p=3$ to connect
   the result with the pair table in Chapter~\ref{chap:modular}.
   \exlevel{Synthesis}
-  \item Implement the doubling identities and compare the exact
+  \item\label{ex:ff-fib-implement} Implement the doubling identities and compare the exact
   period procedure with direct pair iteration for several small
   primes. Treat $2$ and $5$ separately, and report candidate multiples
   as well as the least periods. \exlevel{Exploration}
-  \item Find the units and characteristic of $\Z/9\Z$. Compare them
+  \item\label{ex:ff-z9} Find the units and characteristic of $\Z/9\Z$. Compare them
   with those of $\F_3(s)$, $s^2=2$. Why does the number of elements
   alone not identify a ring? \exlevel{Fluency}
-  \item In $\F_5^2$, show $u=(1,2),v=(2,1)$ form a basis and find
-  the coordinates of $(3,4)$. Give a spanning list that is not a basis,
+  \item\label{ex:ff-basis} In $\F_5^2$, show $u=(1,2),v=(2,1)$ form a basis and find
+  the coordinates of $(4,0)$. Give a spanning list that is not a basis,
   and explain which coordinate property fails. \exlevel{Fluency}
-  \item Could a field have $18$, $27$, or $64$ elements? For each
+  \item\label{ex:ff-sizes} Could a field have $18$, $27$, or $64$ elements? For each
   possible size, give the characteristic and dimension over the prime
   field, and identify the result that guarantees existence.
   \exlevel{Reasoning}
-  \item Construct the field $\F_5(s)$ with $s^2=2$. Prove the
+  \item\label{ex:ff-f25} Construct the field $\F_5(s)$ with $s^2=2$. Prove the
   nonvanishing needed for division, and find $(1+s)^{-1}$. What fails
   if the relation is changed to $s^2=4$ on formal pairs?
   \exlevel{Reasoning}
-  \item In $\F_9=\F_3(s)$, $s^2=2$, show that $s$ generates the field
+  \item\label{ex:ff-f9-primitive} In $\F_9=\F_3(s)$, $s^2=2$, show that $s$ generates the field
   but not its multiplicative group. Show $1+s$ has order $8$ and
   find all primitive elements. \exlevel{Reasoning}
-  \item The cubics $X^3+X+1$ and $X^3+X^2+1$ over $\F_2$ give
+  \item\label{ex:ff-f8-iso} The cubics $X^3+X+1$ and $X^3+X^2+1$ over $\F_2$ give
   fields $K=\F_2(s)$ and $L=\F_2(t)$, respectively. Prove they are
   irreducible and exhibit an explicit isomorphism $K\to L$.
   \emph{Hint:} use $s\mapsto t^{-1}$. \exlevel{Synthesis}
-  \item Explain why $X^{p^n}-X$ has no repeated roots in any extension
+  \item\label{ex:ff-repeated-roots} Explain why $X^{p^n}-X$ has no repeated roots in any extension
   of $\F_p$. Contrast this with $X^p-1$ in characteristic $p$.
   Why does the existence proof need the distinct-root assertion?
   \exlevel{Reasoning}
-  \item Find every automorphism of $\F_9=\F_3(s)$, $s^2=2$.
+  \item\label{ex:ff-f9-aut} Find every automorphism of $\F_9=\F_3(s)$, $s^2=2$.
   Explain why uniqueness of a finite field up to isomorphism does not
   imply uniqueness of the isomorphism. \exlevel{Reasoning}
-  \item List all subfield sizes in $\F_{4096}$ and determine the
+  \item\label{ex:ff-subfields} List all subfield sizes in $\F_{4096}$ and determine the
   intersection of its subfields of sizes $16$ and $64$. Justify both
   the existence and the uniqueness used in your answer.
   \exlevel{Synthesis}
-  \item Compute $|\operatorname{GL}_2(\F_3)|$,
+  \item\label{ex:ff-matrix-counts} Compute $|\operatorname{GL}_2(\F_3)|$,
   $|\operatorname{SL}_2(\F_3)|$, and
   $|\operatorname{GL}_3(\F_2)|$ by choosing columns. Why does every
-  invertible matrix over $\F_2$ have determinant $1$?
+  invertible matrix over $\F_2$ have determinant $1$? Use the
+  determinant of Section~\ref{sec:determinants}.
   \exlevel{Fluency}
-  \item Compute $\Phi_6(X)$ by factoring $X^6-1$. In a hypothetical
+  \item\label{ex:ff-class-64} Compute $\Phi_6(X)$ by factoring $X^6-1$. In a hypothetical
   division ring of $64$ elements with center $\F_2$, list the possible
   sizes of noncentral conjugacy classes from the proof. Show directly
   that its class equation cannot hold. \exlevel{Synthesis}
-  \item Why cannot the finite-field cyclicity proof simply be applied
-  to a finite division ring before proving Wedderburn? Locate the field
-  property it uses. In the real quaternions, check that $i,j,k$ are
+  \item\label{ex:ff-quaternions} Why cannot the finite-field cyclicity proof simply be applied
+  to a finite division ring before proving Wedderburn? Locate the two
+  places where it needs multiplication to commute. In the real
+  quaternions, check that $i,j,k$ are
   distinct roots of $X^2+1$. What familiar polynomial assertion fails?
   \exlevel{Reasoning}
+  \item\label{ex:ff-exchange} In $\F_2^3$ the standard vectors
+  $e_1,e_2,e_3$ span, and $v_1=(1,1,0)$, $v_2=(0,1,1)$ are independent.
+  Run the proof of Lemma~\ref{lem:exchange}: insert $v_1$ and then
+  $v_2$, each time naming an old vector that can be discarded. Check
+  that the final list is a basis. Why is there no independent list of
+  four vectors? \exlevel{Fluency}
+  \item\label{ex:ff-generator} In $\F_{31}^\times$, check that $-1$,
+  $5$, and $2$ have orders $2$, $3$, and $5$. Use
+  Lemma~\ref{lem:coprime-orders} to write down a primitive element
+  without searching, and confirm it by computing its powers with
+  exponents $15$, $10$, and $6$. In the proof of
+  Theorem~\ref{thm:finite-field-cyclic}, why can the choice $a=2$
+  serve for only one of the three primes dividing $30$?
+  \exlevel{Reasoning}
+  \item\label{ex:ff-class-q8} The eight quaternions $\pm1,\pm i,\pm j,\pm k$
+  form a group under the multiplication rules of
+  Section~\ref{sec:wedderburn}. Find its center, the centralizer of
+  $i$, and all its conjugacy classes, and write its class equation as
+  in Example~\ref{ex:class-equation-gl2}. \exlevel{Reasoning}
+  \item\label{ex:ff-necklaces} \emph{Irreducible polynomials are
+  primitive necklaces.} Let $N_p(n)$ be the number of monic irreducible
+  polynomials of degree $n$ in $\F_p[X]$. For $a$ in a finite field of
+  characteristic $p$, let $d_a$ be the least $d\ge1$ with $a^{p^d}=a$.
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+    \item For $m\mid n$, show that $a\in\F_{p^n}$ lies in the subfield
+    with $p^m$ elements exactly when $d_a\mid m$. Deduce that
+    $p^n=\sum_{d\mid n}f(d)$ for every $n\ge1$, where $f(d)$ counts the
+    elements of $\F_{p^d}$ with $d_a=d$. Invert this sum.
+    \item Show that an element of $\F_{p^n}$ with $d_a=n$ has a minimal
+    polynomial of degree $n$ whose roots are exactly
+    $a,a^p,\ldots,a^{p^{n-1}}$, and that every monic irreducible
+    polynomial of degree $n$ arises in this way.
+    \item Conclude that
+    $N_p(n)=\frac1n\sum_{d\mid n}\mu(d)p^{n/d}$, the number of primitive
+    necklaces of length $n$ in $p$ colors
+    (page~\pageref{sec:primitive-necklaces}). Frobenius plays the part
+    of rotation. Check $N_2(3)$ in Example~\ref{ex:f4-f8}: which powers
+    of $s$ are the roots of $X^3+X+1$, and which cubic has the other
+    three powers as its roots?
+  \end{enumerate}
+  \exlevel{Synthesis}
+  \item\label{ex:ff-prime-power-units} \emph{A cyclic unit group that
+  does not come from a field.} Let $p$ be an odd prime and $n\ge2$.
+  The ring $\Z/p^n\Z$ has $p^n$ elements but is not a field, so
+  Theorem~\ref{thm:finite-field-cyclic} does not apply to it. Its unit
+  group, of order $p^{n-1}(p-1)$, is cyclic all the same.
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+    \item Show that $X^2$ has at least $p$ roots in $\Z/p^n\Z$. Which
+    step in the proof of Theorem~\ref{thm:finite-field-cyclic} is
+    therefore not available?
+    \item Prove by induction on $k\ge0$ that
+    \[
+     (1+p)^{p^k}\congr1+p^{k+1}\pmod{p^{k+2}}.
+    \]
+    Deduce that $1+p$ has order $p^{n-1}$ modulo $p^n$.
+    \item Let $g$ be a primitive root modulo $p$
+    (Theorem~\ref{thm:primitive-root}). Show that $h=g^{p^{n-1}}$ has
+    order $p-1$ modulo $p^n$.
+    \item Conclude from Lemma~\ref{lem:coprime-orders} that $h(1+p)$
+    generates $(\Z/p^n\Z)^\times$. Find this generator modulo $25$,
+    starting from $g=2$, and check its order.
+    \item Where does the induction in (b) break down for $p=2$? Show
+    that $(\Z/2^n\Z)^\times$ is not cyclic for $n\ge3$ by finding
+    three elements of order $2$. Show that $5$ nevertheless has order
+    $2^{n-2}$ modulo $2^n$, and that every unit is $\pm5^j$ for some
+    $j$.
+  \end{enumerate}
+  \exlevel{Synthesis}
+  \item\label{ex:ff-wedderburn-frobenius} \emph{Wedderburn's theorem
+  again, by Frobenius.} This second proof of
+  Theorem~\ref{thm:little-wedderburn} uses neither the class equation
+  nor cyclotomic polynomials. Let $D$ be a finite division ring of
+  characteristic $p$. Among its commutative subrings containing $1$,
+  choose one, $K$, with as many elements as possible. It is a field by
+  Proposition~\ref{prop:finite-domain-field}. Write $|K|=Q=p^e$ and
+  let $g$ generate $K^\times$
+  (Theorem~\ref{thm:finite-field-cyclic}). We must show that $D=K$.
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+    \item Let $y\in D$ commute with every element of $K$. Show that
+    the sums $\sum_ik_iy^i$ with $k_i\in K$ form a commutative subring,
+    and conclude that $y\in K$.
+    \item For $\lambda\in K^\times$ and $v\in D$ put
+    \[
+     E_\lambda=\{w\in D:gw=\lambda wg\},\qquad
+     P_\lambda(v)=-\sum_{i=0}^{Q-2}\lambda^{-i}g^ivg^{-i}.
+    \]
+    Show that $E_1=K$, that $P_\lambda(v)\in E_\lambda$, and that
+    $\sum_\lambda P_\lambda(v)=v$, the sum running over
+    $K^\times$. So every element of $D$ is a sum of elements of the
+    sets $E_\lambda$. (This is the Fourier inversion of
+    Section~\ref{sec:fourier-interpolation}, with $g$ as the root of
+    unity. Note that $Q-1=-1$ in $D$.)
+    \item Let $x\ne0$ lie in $E_\lambda$. Show that
+    $xgx^{-1}=\lambda^{-1}g$, and that $\sigma(k)=xkx^{-1}$ defines an
+    automorphism of $K$, which is the identity only if $\lambda=1$.
+    \item Suppose that $D\ne K$. By (b) some $E_\lambda$ with
+    $\lambda\ne1$ contains an $x\ne0$. Use
+    Proposition~\ref{prop:finite-field-subfields} and B\'ezout's
+    identity to replace $x$ by a power of itself for which
+    $xkx^{-1}=k^{P}$ for all $k\in K$, where $P=p^d$ with $d\mid e$
+    and $d<e$. Put $s=e/d$, so that $Q=P^s$. Show that $a=x^s$ lies
+    in $K$ and that $a^P=a$.
+    \item Show that $(bx)^s=b^{(Q-1)/(P-1)}a$ for every $b\in K$. Then
+    choose $b$ so that $y=bx$ satisfies $y^s=1$.
+    \item Show that $y^i\in E_{\lambda_i}$ with
+    $\lambda_i=g^{1-P^i}$, and that $\lambda_i\ne1$ for $0<i<s$.
+    Deduce that $y\ne1$, and hence that $1+y+\cdots+y^{s-1}=0$. Apply
+    $P_1$ to this equation to reach $1=0$. Conclude that $D=K$.
+  \end{enumerate}
+  \exlevel{Challenge}
 \end{enumerate}
 \end{exercisebox}

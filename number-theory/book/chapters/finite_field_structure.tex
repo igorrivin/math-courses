@@ -4,23 +4,29 @@
 For a field $K$ with $q$ elements, its nonzero elements form a
 commutative group $K^\times$ of order $N=q-1$. Lagrange gives
 $a^N=1$ for every $a\ne0$. The stronger claim is that some element
-has order exactly $N$.
+has order exactly $N$. For $K=\F_p$ the group is $(\Z/p\Z)^\times$,
+and the claim is the existence of a primitive root modulo $p$
+(Theorem~\ref{thm:primitive-root}). A reader who wants only that case
+can take $K=\F_p$ and $q=p$ throughout this section.
 
-Recall the polynomial root bound from interpolation: a nonzero polynomial
-of degree $d$ over a field has at most $d$ roots. Indeed, division by
-$X-a$ factors off a root $a$; another root $b\ne a$ must be a root of
-the remaining factor, because $b-a$ can be cancelled. Induction proves
-the bound. This cancellation is a field property.
+The proof needs two tools. The first is the root bound
+(Corollary~\ref{cor:root-bound}): a nonzero polynomial of degree $d$
+over a field has at most $d$ roots. A field is needed here: modulo $8$
+the quadratic $X^2-1$ has the four roots $1,3,5,7$.
+The second tool builds elements of large order from elements of
+smaller orders.
 
 \begin{lemma}[Combining coprime orders]
-If commuting elements $a,b$ have relatively prime finite orders $r,s$,
-then $ab$ has order $rs$.
+\label{lem:coprime-orders}
+If commuting elements $a,b$ of a group have relatively prime finite
+orders $r,s$, then $ab$ has order $rs$.
 \end{lemma}
 \begin{proof}
 Certainly $(ab)^{rs}=1$. If $(ab)^t=1$, put $z=a^t=b^{-t}$.
 Then $z^r=z^s=1$. Choose integers $u,v$ with $ur+vs=1$; inverses
 allow negative powers, so $z=(z^r)^u(z^s)^v=1$.
-Consequently $r\mid t$ and $s\mid t$, hence $rs\mid t$.
+Consequently $r\mid t$ and $s\mid t$ by Lemma~\ref{lem:order-divides},
+hence $rs\mid t$ because $r$ and $s$ are coprime.
 Thus $rs$ is the least positive return exponent.
 \end{proof}
 
@@ -29,33 +35,40 @@ Thus $rs$ is the least positive return exponent.
 The multiplicative group of every finite field is cyclic.
 \end{theorem}
 \begin{proof}
-If $N=1$, the group $\{1\}$ is cyclic. Otherwise, for each prime power
-$\ell^r$ occurring exactly in $N$, the polynomial $X^{N/\ell}-1$
-has fewer than $N$ roots. Choose $a\in K^\times$ with
-$a^{N/\ell}\ne1$ and put $g_\ell=a^{N/\ell^r}$. Then
+If $N=1$, the group $\{1\}$ is cyclic. Otherwise write $N$ as a product
+of powers $\ell^r$ of distinct primes, and fix one of them. The
+polynomial $X^{N/\ell}-1$ has at most $N/\ell<N$ roots, so some
+$a\in K^\times$ has $a^{N/\ell}\ne1$. Put $g_\ell=a^{N/\ell^r}$. Then
 \[
 g_\ell^{\ell^r}=a^N=1,\qquad
 g_\ell^{\ell^{r-1}}=a^{N/\ell}\ne1.
 \]
-Its order divides $\ell^r$ but not $\ell^{r-1}$, so it is exactly
-$\ell^r$. The product of these $g_\ell$ has order the product of their
-pairwise coprime orders, by the lemma. This order is $N$, so its powers
-exhaust $K^\times$.
+By Lemma~\ref{lem:order-divides} the order of $g_\ell$ divides $\ell^r$
+but not $\ell^{r-1}$, so it is exactly $\ell^r$. Do this for every
+prime $\ell$ dividing $N$. The orders $\ell^r$ are pairwise coprime.
+Multiply the $g_\ell$ together one at a time; by
+Lemma~\ref{lem:coprime-orders} the orders multiply at each step, so
+the full product has order $N$. Its powers exhaust $K^\times$.
 \end{proof}
 
 A generator of $K^\times$ is called a \emph{primitive element}.\index{primitive element}
 It also generates $K$ as a field over its prime field, since every
-nonzero element is a power of it. These two kinds of generation are
-not equivalent in the opposite direction: in $\F_{49}$ the element
+nonzero element is a power of it. The converse fails: in $\F_{49}$ the element
 $s$ with $s^2=5$ generates the field over $\F_7$, but
 $s^{12}=5^6=1$, so it does not generate the group of order $48$.
 
 \begin{example}
 In $\F_7^\times$, $6$ has order $2$ and $4$ has order $3$.
 Their product $3$ therefore has order $6$; its powers are
-$1,3,2,6,4,5$. A primitive element exists, but it is not a
-distinguished choice of coordinate for the field.
+$1,3,2,6,4,5$. In the notation of the proof, $N=6$ and one may take
+$g_2=3^{6/2}=6$ and $g_3=2^{6/3}=4$. A primitive element exists, but
+it is not a distinguished choice of coordinate for the field.
 \end{example}
+
+The theorem is about fields, but cyclic unit groups also occur
+elsewhere. The ring $\Z/p^n\Z$ is not a field when $n\ge2$, yet for
+odd $p$ its units form a cyclic group
+(Exercise~\ref{ex:ff-prime-power-units}).
 
 \section{Existence and uniqueness of Galois fields}
 \label{sec:finite-field-classification}\index{finite field!existence and uniqueness}
@@ -64,16 +77,25 @@ Two fields are \emph{isomorphic} if there is a bijection preserving
 addition, multiplication, and $1$. Their elements may have different
 names or polynomial presentations while obeying the same arithmetic.
 We will prove that cardinality completely determines a finite field
-up to isomorphism. A finite field is also called a \emph{Galois field},
-and $\operatorname{GF}(q)$ is another notation for $\F_q$.
+up to isomorphism. A finite field is also called a \emph{Galois field}\index{Galois field}.
+Once uniqueness is proved, we write $\F_q$ or $\operatorname{GF}(q)$
+for a field with $q$ elements.
 
 \subsection*{A polynomial construction supplies missing roots}
 
-A nonconstant polynomial over $k$ is \emph{irreducible} if it cannot
+A nonconstant polynomial over a field $k$ is \emph{irreducible}\index{irreducible polynomial} if it cannot
 be written as a product of two positive-degree polynomials over $k$.
 Every nonconstant polynomial has an irreducible factor: if it is
 reducible, factor it and continue with a factor of smaller positive
 degree. The decreasing degrees make this process terminate.
+
+For a monic polynomial $h\in k[X]$ of degree $r\ge1$, the
+\emph{residue ring} $k[X]/(h)$ is built as in
+Section~\ref{sec:quadratic-field-arithmetic}: two polynomials name the
+same element when their difference is a multiple of $h$. When $h$ is
+irreducible and the class of $X$ is called $t$, we also write $k(t)$
+for this ring, which the next lemma shows to be a field. Thus
+$\F_7(s)$ with $s^2=5$ is $\F_7[X]/(X^2-5)$.
 
 \begin{lemma}[Adjoin one root]
 \label{lem:adjoin-finite-root}
@@ -83,15 +105,57 @@ root of $h$. It has basis $1,t,\ldots,t^{r-1}$ over $k$, where $t$
 is the class of $X$. If $|k|=q$, it has $q^r$ elements.
 \end{lemma}
 \begin{proof}
-Division by the monic polynomial $h$ gives each residue a unique
+Division by the monic polynomial $h$
+(Proposition~\ref{prop:poly-division}) gives each residue a unique
 representative of degree less than $r$. Constants embed, and $h(t)=0$.
 If a representative $a$ is nonzero and has degree less than $r$,
 irreducibility gives $\gcd(a,h)=1$. The polynomial Euclidean algorithm
+of Section~\ref{sec:crt-interpolation}
 works over a field by successive divisions, just as for integers.
 Back substitution produces $u,v\in k[X]$ with $ua+vh=1$.
 Reducing modulo $h$ gives an inverse for $a$. Thus the residue ring
 is a field. Unique remainders give the stated basis and count.
 \end{proof}
+
+\begin{example}[Fields with four and eight elements]
+\label{ex:f4-f8}\index{finite field!with four and eight elements}
+Over $\F_2$ the quadratic $X^2+X+1$ takes the value $1$ at both $0$
+and $1$. It has no root, so, being quadratic, it is irreducible. The lemma gives the
+field $\F_2(t)$ with $t^2=t+1$ and four elements $0,1,t,t+1$. Addition
+is coefficientwise modulo $2$, so $x+x=0$ for every $x$. The tables are
+\[
+\begin{array}{c|cccc}
++&0&1&t&t+1\\\hline
+0&0&1&t&t+1\\
+1&1&0&t+1&t\\
+t&t&t+1&0&1\\
+t+1&t+1&t&1&0
+\end{array}
+\qquad\qquad
+\begin{array}{c|ccc}
+\times&1&t&t+1\\\hline
+1&1&t&t+1\\
+t&t&t+1&1\\
+t+1&t+1&1&t
+\end{array}
+\]
+For instance $t(t+1)=t^2+t=1$, so $t$ and $t+1$ are inverses of each
+other.
+
+The cubic $X^3+X+1$ also has no root in $\F_2$. A cubic that factors
+has a factor of degree one, hence a root, so this cubic is irreducible.
+The lemma gives the field $\F_2(s)$ with $s^3=s+1$ and eight elements
+$a+bs+cs^2$. Multiply by $s$ repeatedly, replacing $s^3$ by $s+1$:
+\[
+\begin{array}{c|ccccccc}
+k&0&1&2&3&4&5&6\\\hline
+s^k&1&s&s^2&s+1&s^2+s&s^2+s+1&s^2+1
+\end{array}
+\]
+and $s^7=1$. The seven nonzero elements are the powers of $s$, so $s$
+is a primitive element. To multiply, add exponents modulo $7$: for
+example $(s+1)(s^2+1)=s^{3+6}=s^2$.
+\end{example}
 
 It follows that any polynomial over a finite field splits into linear
 factors in some finite extension. To see the termination explicitly,
@@ -101,7 +165,7 @@ adjoin a root by the lemma (or use a root already present). Divide out
 the resulting linear factor and repeat. Each step lowers the remaining
 degree by one, and every extension in the chain is finite. No prior
 construction of an algebraic closure is required. A field generated by
-all the roots of a polynomial is called its \emph{splitting field}.
+all the roots of a polynomial is called its \emph{splitting field}\index{splitting field}.
 
 \begin{theorem}[Classification of finite fields]
 \label{thm:galois-field-uniqueness}
@@ -139,12 +203,18 @@ X^q-X=\prod_{b\in L}(X-b)\quad\text{over }L.
 \]
 Choose a generator $g$ of $K^\times$. There is a monic polynomial
 $m\in\F_p[X]$ of least positive degree with $m(g)=0$, since
-$g^q=g$. It is irreducible: a factorization into smaller positive
-degrees would force one factor to vanish at $g$. Division with remainder
-also shows that every polynomial vanishing at $g$ is divisible by $m$.
-In particular $m\mid X^q-X$.
+$g^q=g$. It is called the \emph{minimal polynomial}\index{minimal polynomial} of $g$ over
+$\F_p$. It is irreducible: a factorization into smaller positive
+degrees would force one factor to vanish at $g$. Every polynomial
+vanishing at $g$ is divisible by $m$: divide it by $m$
+(Proposition~\ref{prop:poly-division}); the remainder vanishes at $g$
+and has smaller degree than $m$, so it is zero.
+In particular $X^q-X=m(X)c(X)$ for some $c\in\F_p[X]$.
 
-Since $X^q-X$ splits over $L$, $m$ has a root $b\in L$.
+Now $m$ has a root in $L$. Indeed, each of the $q$ elements $b$ of $L$
+satisfies $m(b)c(b)=b^q-b=0$, so it is a root of $m$ or of $c$. By the
+root bound $c$ has at most $q-\deg m$ roots. Hence at least
+$\deg m\ge1$ elements of $L$ are roots of $m$. Let $b$ be one of them.
 The evaluation map
 \[
 \F_p[X]/(m)\longrightarrow L,\qquad [a(X)]\longmapsto a(b)
@@ -158,6 +228,33 @@ into $L$. Equal finite cardinalities make this embedding surjective,
 giving the required isomorphism.
 \end{proof}
 
+From now on $\F_q$ denotes a field with $q=p^n$ elements. The theorem
+says that this names the field up to isomorphism.
+
+\begin{corollary}[Irreducible polynomials of every degree]
+\label{cor:irreducible-every-degree}\index{irreducible polynomial!of every degree}
+Let $g$ generate the multiplicative group of $\F_{p^n}$. Its minimal
+polynomial $m$ over $\F_p$ is irreducible of degree $n$, and
+$\F_{p^n}\simeq\F_p[X]/(m)$. In particular $\F_p[X]$ contains a monic
+irreducible polynomial of every degree $n\ge1$.
+\end{corollary}
+\begin{proof}
+The uniqueness proof showed that $m$ is irreducible and that evaluation
+at $g$ identifies $\F_p[X]/(m)$ with $\F_{p^n}$. By
+Lemma~\ref{lem:adjoin-finite-root} the quotient has $p^{\deg m}$
+elements, so $\deg m=n$. A field with $p^n$ elements exists for every
+$n$, and its multiplicative group has a generator by
+Theorem~\ref{thm:finite-field-cyclic}.
+\end{proof}
+
+So every finite field can be presented by a single irreducible
+polynomial, as $\F_{49}$ and the fields of Example~\ref{ex:f4-f8} were.
+The same definition gives every element $a$ of a finite field a
+minimal polynomial over $\F_p$. It is monic and irreducible, and it
+divides every polynomial in $\F_p[X]$ that vanishes at $a$.
+Exercise~\ref{app:finite-fields}.\ref{ex:ff-necklaces} uses these
+polynomials to count the irreducible polynomials of each degree.
+
 \begin{warningbox}
 Uniqueness means \emph{up to isomorphism}, not that there is only one
 presentation or only one isomorphism. In
@@ -166,7 +263,28 @@ the arithmetic. Likewise $\F_{p^n}$ is not the residue ring
 $\Z/p^n\Z$ when $n>1$: their characteristics are $p$ and $p^n$.
 \end{warningbox}
 
+\begin{example}[The existence proof for $q=9$]
+\label{ex:existence-q9}
+Over $\F_3$,
+\[
+X^9-X=X(X-1)(X+1)(X^2+1)(X^2+X+2)(X^2+2X+2).
+\]
+The linear factors have the roots $0,1,2$ in $\F_3$. None of the
+quadratics has a root there. Adjoin a root $s$ of $X^2+1$, so that
+$s^2=-1=2$ and $E=\F_3(s)$ has nine elements. In $E$ the other factors
+split as well:
+\begin{align*}
+X^2+1&=(X-s)(X-2s),\\
+X^2+X+2&=\bigl(X-(1+s)\bigr)\bigl(X-(1+2s)\bigr),\\
+X^2+2X+2&=\bigl(X-(2+s)\bigr)\bigl(X-(2+2s)\bigr).
+\end{align*}
+The nine roots are distinct, as the derivative $-1$ predicts, and the
+root set $S$ is all of $E$. The proof did not need to know in advance
+that a single adjunction would be enough.
+\end{example}
+
 \begin{example}[Two presentations, one field]
+\label{ex:two-presentations}
 Let $K=\F_3(s)$ with $s^2=2$. The polynomial $X^2-X-1$ is also
 irreducible over $\F_3$, since its values at $0,1,2$ are $2,2,1$.
 If $L=\F_3(t)$ with $t^2=t+1$, then
@@ -175,17 +293,32 @@ If $L=\F_3(t)$ with $t^2=t+1$, then
 \]
 Thus $a+bs\mapsto a+b(t+1)$ is an isomorphism $K\to L$.
 The alternative root $-(t+1)$ gives another isomorphism.
+
+The uniqueness proof finds the same two maps. The element $g=1+s$
+generates $K^\times$
+(Exercise~\ref{app:finite-fields}.\ref{ex:ff-f9-primitive}). Since
+$g^2=2s$, we have $g^2+g+2=0$, so the minimal polynomial of $g$ is
+$m=X^2+X+2$, one of the factors in Example~\ref{ex:existence-q9}.
+Its roots in $L$ are $t+2$ and $2t$. Sending $g$ to $t+2$ sends
+$s=g-1$ to $t+1$. Sending $g$ to $2t$ sends $s$ to $2t-1=-(t+1)$.
 \end{example}
 
 \section{Count matrices by choosing a basis}
 \label{sec:finite-field-matrix-counts}
 
-An invertible $d\times d$ matrix over $\F_q$ is the same thing as an
-ordered basis of $\F_q^d$: its columns give the images of the standard
-basis, and a basis gives unique solutions to every linear system.
+A $d\times d$ matrix $A$ over $\F_q$ is invertible if $AB=BA=I$ for
+some matrix $B$. The invertible matrices form the group
+$\operatorname{GL}_d(\F_q)$\index{general linear group}. By
+Proposition~\ref{prop:det-invertible}, $A$ is invertible exactly when
+its columns form a basis of $\F_q^d$, and exactly when $\det A\ne0$.
+So counting invertible matrices means counting ordered bases, one
+column at a time.
 After $r$ independent columns have been chosen, their span has $q^r$
-vectors. The next column can be any of the $q^d-q^r$ vectors outside
-that span. A full independent list of length $d$ is a basis by exchange.
+vectors by Theorem~\ref{thm:finite-field-size}. The next column can be
+any of the $q^d-q^r$ vectors outside that span; the longer list is
+again independent, as in the basis-building step of
+Section~\ref{sec:finite-field-dimension}. A full independent list of
+length $d$ is a basis by exchange.
 Therefore, for $d\ge1$,
 \[
 \boxed{\left|\operatorname{GL}_d(\F_q)\right|
@@ -194,22 +327,29 @@ Therefore, for $d\ge1$,
 The factor for $r=0$ excludes the zero vector; order of columns matters.
 For example, $|\operatorname{GL}_2(\F_2)|=(4-1)(4-2)=6$.
 
-For $2\times2$ matrices, Appendix~\ref{app:matrices} defines
-$\det\begin{psmallmatrix}a&b\\c&e\end{psmallmatrix}=ae-bc$ and
-proves invertibility when this is nonzero. The matrices with determinant
-$1$ form $\operatorname{SL}_2(\F_q)$. Every $a\in\F_q^\times$ occurs
-as the determinant of $D_a=\operatorname{diag}(a,1)$, and
+For $2\times2$ matrices the determinant is
+$\det\begin{psmallmatrix}a&b\\c&e\end{psmallmatrix}=ae-bc$, as in
+Appendix~\ref{app:matrices}. The matrices with determinant
+$1$ form $\operatorname{SL}_2(\F_q)$\index{special linear group}. Every $a\in\F_q^\times$ occurs
+as the determinant of $D_a=\operatorname{diag}(a,1)$. Since
+determinants multiply (Proposition~\ref{prop:det-multiplicative}),
 \[
 S\longmapsto D_aS
 \]
 is a bijection from determinant $1$ matrices to determinant $a$
 matrices, with inverse multiplication by $D_a^{-1}$.
-There are $q-1$ disjoint fibers, all equally large. Thus
+The invertible matrices are exactly those of nonzero determinant.
+Sorting them by determinant therefore gives $q-1$ disjoint classes,
+all equally large. Thus
 \[
 \boxed{|\operatorname{SL}_2(\F_q)|
 =\frac{(q^2-1)(q^2-q)}{q-1}=q(q^2-1).}
 \]
-The same fiber argument with the usual higher-dimensional determinant
+For example $|\operatorname{GL}_2(\F_5)|=24\cdot20=480$ and
+$|\operatorname{SL}_2(\F_5)|=5\cdot24=120$, a quarter of it.
+The same argument works for $d\times d$ matrices, with the determinant
+of Section~\ref{sec:determinants} and
+$D_a=\operatorname{diag}(a,1,\ldots,1)$. It
 gives $|\operatorname{SL}_d(\F_q)|=|\operatorname{GL}_d(\F_q)|/(q-1)$.
 Neither matrix group is asserted to be cyclic; cyclicity above concerned
 the nonzero \emph{field elements} under multiplication.
