@@ -88,6 +88,12 @@ exercises with answers, and primary exposition links. `descent-math.mjs` contain
 the exact small-integer arithmetic used by the interactive component and tests.
 This lesson is a web supplement; the existing book PDF is unchanged.
 
+## Public teaching demo
+
+The homepage links to `/demo`, a standalone tour of Ford circles, Bresenham’s pixel lines, and a 50-minute necklace lesson. The ZIP at `/demo-assets/patterns-proofs-and-primes-demo.zip` includes the complete manuscript, the overview and class plan, three Sage notebooks, and both browser interactives. Extract it and open `START-HERE.html` to run the tour offline.
+
+From the number theory course directory, run `python3 book/outreach/build-demo.py` after editing the tour or its source materials. The `--check` option verifies every archive member and the public PDF and cover copies. The overview’s editable source is `book/outreach/course-demo-overview.tex`.
+
 ## Problem sets, quizzes, and instructor editions
 
 `/assessments` lists the student PDFs; `/instructors` requires the shared

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teaching demo · Patterns, Proofs, and Primes</title>
+  <meta name="description" content="Try Ford circles and Bresenham’s pixel lines, teach a necklace proof of Fermat’s little theorem, and explore Igor Rivin’s number theory manuscript and Sage notebooks.">
+  <link rel="canonical" href="https://numbertheoryintro.dimensionreducers.ai/demo">
+  <meta property="og:title" content="Patterns, Proofs, and Primes · Teaching demo">
+  <meta property="og:description" content="Two picture labs and a 50-minute class from Igor Rivin’s introduction to number theory.">
+  <meta property="og:image" content="https://numbertheoryintro.dimensionreducers.ai/notebook-figures/11_farey_fractions_and_ford_circles.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo-assets/tour.css">
+  <script src="demo-assets/pictures.js" defer></script>
+  <noscript><style>.controls { display: none; } .workbench { display: block; }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the demo</a>
+  <header class="mast">
+    <a class="wordmark" href="https://numbertheoryintro.dimensionreducers.ai/">Patterns, Proofs, and Primes</a>
+    <nav aria-label="In this demo"><a href="#ford">Ford circles</a><a href="#pixels">Pixel lines</a><a href="#necklaces">The class</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-inner">
+        <div class="intro">
+          <h1 id="title">Patterns, Proofs,<br><span class="nowrap">and <span class="accent">Primes</span></span></h1>
+          <p class="byline">Igor Rivin · Teaching demo</p>
+          <p class="lede">Which circle fits between a third and a half? The arithmetic that answers this question also tells a computer how to draw a straight line.</p>
+          <p>Try the two pictures below, or take a 50-minute lesson on Fermat’s little theorem into class.</p>
+          <div class="actions"><a class="button primary" href="#ford">Try the pictures</a> <a class="button secondary" data-bundle href="demo-assets/patterns-proofs-and-primes-demo.zip" download>Download demo (ZIP)</a></div>
+        </div>
+        <a class="jacket" href="course-packet.pdf" aria-label="Read the complete manuscript (PDF)">
+          <img src="demo-assets/front-cover.png" width="2550" height="3300" alt="Book cover with Ford circles on a number line">
+        </a>
+      </div>
+    </section>
+
+    <section id="ford" class="experiment section" aria-labelledby="ford-title">
+      <div class="experiment-heading">
+        <div><h2 id="ford-title">Draw the cover with Ford circles</h2><p class="reference">Chapter 14 · Project N</p></div>
+        <p>Above each reduced fraction <i>a/b</i>, draw a circle of radius 1/(2<i>b</i>²) tangent to the number line. The circles at 1/3 and 1/2 just touch. Which fraction between them has the smallest denominator?</p>
+      </div>
+      <div class="workbench">
+        <div class="plate">
+          <canvas id="ford-canvas" width="780" height="370" role="img" aria-label="Ford circles on the selected interval of the number line" aria-describedby="ford-summary"></canvas>
+          <img class="static-figure" src="notebook-figures/11_farey_fractions_and_ford_circles.png" width="1009" height="396" alt="Ford circles over 1/3, 2/5, and 1/2 and an enlargement of the smaller gap">
+        </div>
+        <aside class="controls" aria-label="Ford circle controls">
+          <div class="control"><label for="ford-order">Denominator limit <output id="ford-order-value" for="ford-order">7</output></label><input type="range" id="ford-order" min="3" max="32" value="7"></div>
+          <div class="control"><label for="ford-window">Number-line window</label><select id="ford-window"><option value="cover">The cover · 1/4 to 2/3</option><option value="gap">The smaller gap · 1/3 to 2/5</option></select></div>
+          <p class="prompt"><strong>Try it.</strong> Compare limits 4 and 5. Zoom into the smaller gap and compare 7 and 8.</p>
+        </aside>
+      </div>
+      <p class="observation" id="ford-summary" aria-live="polite">The circle at 2/5 touches the circles at both 1/3 and 1/2.</p>
+      <p class="chapter-link">For two neighbors <i>a/b</i> and <i>c/d</i> with <i>bc − ad</i> = 1, the fraction of smallest denominator between them is their mediant, <span class="nowrap">(<i>a + c</i>)/(<i>b + d</i>).</span> <a href="11_farey_fractions_and_ford_circles.ipynb" download>Explore in Sage · Notebook 11</a></p>
+    </section>
+
+    <section id="pixels" class="experiment section" aria-labelledby="pixel-title">
+      <div class="experiment-heading">
+        <div><h2 id="pixel-title">How does a line choose its pixels?</h2><p class="reference">Chapter 3 · Continued fractions</p></div>
+        <p>A line of slope 5/13 rises five rows in thirteen steps. Write <b>0</b> for a level step and <b>1</b> for a diagonal step. Bresenham picks the nearest pixel center in each column, choosing the higher one on a tie.</p>
+      </div>
+      <div class="workbench">
+        <div class="plate pixel-plate">
+          <canvas id="pixel-canvas" width="780" height="370" role="img" aria-label="The straight line and its nearest pixel centers" aria-describedby="pixel-summary"></canvas>
+          <img class="static-figure" src="notebook-figures/12_bresenham_and_continued_fractions.png" width="911" height="521" alt="A line of slope 5/13 crosses square pixels. The chosen centers lie within half a pixel of the line.">
+        </div>
+        <aside class="controls" aria-label="Pixel line controls">
+          <div class="control"><label for="pixel-run">Run <output id="pixel-run-value" for="pixel-run">13</output></label><input type="range" id="pixel-run" min="2" max="24" value="13"></div>
+          <div class="control"><label for="pixel-rise">Rise <output id="pixel-rise-value" for="pixel-rise">5</output></label><input type="range" id="pixel-rise" min="0" max="13" value="5"></div>
+          <button type="button" id="pixel-half">Try a halfway tie</button>
+        </aside>
+      </div>
+      <dl class="readouts">
+        <div><dt>Continued fraction</dt><dd><output id="pixel-cf">[0; 2, 1, 1, 2]</output></dd></div>
+        <div><dt>Lower steps</dt><dd><output id="pixel-lower">0010010100101</output></dd></div>
+        <div><dt>Nearest steps</dt><dd><output id="pixel-nearest">0101001001010</output></dd></div>
+      </dl>
+      <p class="observation" id="pixel-summary" aria-live="polite">For 5/13, shifting the lower step pattern nine places to the left gives the nearest steps.</p>
+      <p class="chapter-link">The same neighbors from the circle picture explain the steps. Always round down and the words for 1/3 and 1/2 are <code>001</code> and <code>01</code>. Join them to get <code>00101</code>, the lower word for 2/5. <a href="12_bresenham_and_continued_fractions.ipynb" download>Explore in Sage · Notebook 12</a></p>
+    </section>
+
+    <section id="necklaces" class="section class-section" aria-labelledby="necklace-title">
+      <div class="class-lead">
+        <h2 id="necklace-title">A theorem you can rotate</h2><p class="reference">Chapter 6 · A 50-minute class</p>
+        <p>Give students five beads, each dark or light. How many different necklaces can they make if turning the ring gives the same necklace?</p>
+        <p>Count the two solid necklaces first. Each remaining necklace can be read five ways, giving (32 − 2)/5 + 2 = 8 necklaces. Ask the class which part of that argument carries over to a prime number of beads, and which part breaks for six.</p>
+        <div class="actions"><a class="button primary" href="demo-assets/necklace-class.pdf">Open the lesson plan (PDF)</a><a href="02_modular_necklaces_and_groups.ipynb" download>Notebook 2</a></div>
+      </div>
+      <figure class="necklace-figure"><img src="notebook-figures/02_modular_necklaces_and_groups.png" width="735" height="361" alt="Two six-bead necklaces. One returns to its pattern after two turns, the other after six."><figcaption>With six beads, two rotations can already bring a nonconstant pattern back to its start.</figcaption></figure>
+    </section>
+
+    <section class="section reading" aria-labelledby="reading-title">
+      <div><h2 id="reading-title">Read further</h2>
+        <p>The 14-chapter course starts with school algebra and builds toward proof. The manuscript contains 247 exercises. The companion site has 12 Sage notebooks.</p></div>
+      <div class="reading-links">
+        <a href="demo-assets/course-overview.pdf">One-page overview <span>PDF</span></a>
+        <a href="course-packet.pdf">Complete manuscript <span>PDF</span></a>
+        <a href="https://numbertheoryintro.dimensionreducers.ai/#sage">All twelve notebooks <span>Online</span></a>
+      </div>
+      <p class="offline-note">For offline use, extract the ZIP and open <code>START-HERE.html</code>. Both picture labs run in your browser. To edit and run the three full notebooks, open the <code>.ipynb</code> files in Jupyter with a SageMath kernel and run the cells in order.</p>
+    </section>
+    <noscript><p class="no-script">Enable JavaScript to change the pictures. The figures, book, class plan, and notebooks are available below their respective headings.</p></noscript>
+  </main>
+  <footer><span>Patterns, Proofs, and Primes · Igor Rivin</span><a href="https://numbertheoryintro.dimensionreducers.ai/">Full course website</a></footer>
+</body>
+</html>

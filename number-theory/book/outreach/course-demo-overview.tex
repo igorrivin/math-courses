@@ -1,0 +1,138 @@
+% Build from book/outreach with: latexmk -pdf course-demo-overview.tex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.72in,top=.62in,bottom=.60in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{cochineal,tgheros,microtype,amsmath,graphicx,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{20313B}
+\definecolor{sea}{HTML}{20535A}
+\definecolor{rust}{HTML}{A83D26}
+\definecolor{sage}{HTML}{97C9C1}
+\definecolor{grid}{HTML}{CFDAD6}
+\definecolor{fordteal}{HTML}{287D79}
+\definecolor{fordgold}{HTML}{E4B557}
+\definecolor{fordred}{HTML}{C9674E}
+\hypersetup{pdfauthor={Igor Rivin},pdftitle={Patterns, Proofs, and Primes},
+  pdfsubject={A number theory course preview for instructors and editors},
+  pdfdisplaydoctitle=true,colorlinks=true,urlcolor=sea}
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\newcommand{\heading}[1]{{\fontsize{18}{21}\selectfont\bfseries\color{sea}#1\par}}
+\newcommand{\credit}[1]{{\sffamily\fontsize{9}{11}\selectfont\color{rust}#1\par}}
+\newcommand{\divider}{{\color{sea!65}\hrule height .55pt}}
+\newcommand{\picturebox}[1]{\vbox to 1.6in{\vfil
+  \hbox to \linewidth{\hfil#1\hfil}\vfil}}
+
+\begin{document}
+\color{ink}
+{\sffamily\small\color{sea} COURSE PREVIEW\hfill Igor Rivin\par}
+\vspace{6pt}\divider\vspace{12pt}
+{\fontsize{36}{40}\selectfont\bfseries Patterns, Proofs, and Primes\par}
+\vspace{4pt}
+{\fontsize{17}{20}\selectfont\itshape A first course in number theory\par}
+\vspace{10pt}
+Euclid's algorithm leads to continued fractions, necklaces to arithmetic modulo a
+prime, and lattice points to quadratic reciprocity. The book is written for
+early undergraduates, advanced secondary students, and independent readers
+comfortable with algebra, functions (including logarithms), and induction.
+
+\vspace{12pt}
+{\sffamily\fontsize{10.5}{13}\selectfont\color{sea}\bfseries
+14 chapters\hfill 247 exercises\hfill 9 core labs + 2 browser demos\hfill 12 Sage notebooks\par}
+\vspace{12pt}\divider
+\vspace{15pt}
+
+\heading{Five beads and Fermat's little theorem}
+\vspace{3pt}
+In a 50-minute class, ask pairs to color five beads on a ring using two colors.
+Of the 32 colorings with a marked start,
+two are solid. The other 30 fall into six groups of five rotations. Ask what
+changes with \(p\) beads and \(a\) colors. Students show that at prime length
+every nonconstant coloring has \(p\) distinct rotations, proving
+\(p\mid a^p-a\). An alternating six-bead necklace tests exactly where the proof
+needs primality.
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \turn in {0,...,4}{
+    \begin{scope}[xshift=\turn*2.12cm]
+      \draw[sea!70,line width=.8pt] (0,0) circle (.38);
+      \draw[ink,line width=.8pt] (0,.53)--(0,.62);
+      \foreach \bead in {0,...,4}{
+        \pgfmathtruncatemacro{\shadebead}{mod(\bead-\turn+5,5)==0 || mod(\bead-\turn+5,5)==2}
+        \ifnum\shadebead=1\relax\def\beadcolor{sea}\else\def\beadcolor{white}\fi
+        \filldraw[fill=\beadcolor,draw=ink,line width=.65pt]
+          (90-72*\bead:.38) circle (.082);
+      }
+    \end{scope}
+  }
+\end{tikzpicture}\par
+{\small\itshape Five readings of one necklace. Start at the mark and read clockwise.}
+\end{center}
+
+\vspace{8pt}\divider\vspace{15pt}
+\begin{minipage}[t]{.477\linewidth}
+  \raggedright
+  \credit{Sage notebook 11}
+  \vspace{2pt}\heading{Ford circles}
+  \vspace{5pt}
+  % Crop the notebook's cover panel and enlarge its three fraction labels
+  % for print. The circle geometry and points of contact are unaltered.
+  \picturebox{\begin{tikzpicture}
+    \node[anchor=south west,inner sep=0,outer sep=0] (ford) at (0,0) {%
+      \includegraphics[trim=25bp 23bp 337bp 96bp,clip,width=\linewidth]%
+        {../../website/public/notebook-figures/11_farey_fractions_and_ford_circles.png}};
+    \begin{scope}[x={(ford.south east)},y={(ford.north west)},
+                  every node/.style={inner sep=1pt,font=\normalsize}]
+      \node[fill=fordteal,text=white] at (.184,.308) {$\frac{1}{3}$};
+      \node[fill=fordgold,text=ink] at (.350,.117) {$\frac{2}{5}$};
+      \node[fill=fordred,text=black] at (.605,.707) {$\frac{1}{2}$};
+    \end{scope}
+  \end{tikzpicture}}
+  \vspace{6pt}
+  Draw a circle of radius \(1/(2b^2)\) tangent to the number line at each
+  reduced fraction \(a/b\). Raise the denominator limit from four to five. Why is \(2/5\)
+  the first fraction to appear between \(1/3\) and \(1/2\)? Prove that its
+  circle touches both neighbors on the book cover.
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\linewidth}
+  \raggedright
+  \credit{Sage notebook 12}
+  \vspace{2pt}\heading{Bresenham's digital line}
+  \vspace{5pt}
+  \picturebox{%
+    % Reproduce the notebook's nearest-center rule at slope 5/13.
+    \begin{tikzpicture}[x=.223in,y=.223in]
+      \foreach \edge in {0,...,14}
+        \draw[grid,line width=.35pt] (\edge-.5,-.5)--(\edge-.5,5.5);
+      \foreach \edge in {0,...,6}
+        \draw[grid,line width=.35pt] (-.5,\edge-.5)--(13.5,\edge-.5);
+      \foreach \column in {0,...,13}{
+        \pgfmathtruncatemacro{\pixelrow}{floor((10*\column+13)/26)}
+        \filldraw[fill=sage,draw=sea,line width=.35pt]
+          (\column-.5,\pixelrow-.5) rectangle (\column+.5,\pixelrow+.5);
+        \fill[ink] (\column,\pixelrow) circle (1.2pt);
+      }
+      \draw[rust,line width=.95pt] (0,0)--(13,5);
+      \node[anchor=south west,inner sep=1.3pt,font=\small] at (-.5,.6) {$(0,0)$};
+      \node[anchor=north east,inner sep=1.3pt,font=\small] at (13.5,4.3) {$(13,5)$};
+    \end{tikzpicture}}
+  \vspace{6pt}
+  Draw a line that rises five rows in thirteen columns. Pick the nearest pixel
+  center in each column and record horizontal and diagonal steps as zeros and
+  ones. Build the sequence for rounding down from the continued fraction of
+  \(5/13\). Which cyclic shift makes the two sequences agree?
+\end{minipage}
+
+\vfill\divider\vspace{7pt}
+{\sffamily\bfseries\color{sea} Explore the course\quad
+ \href{https://numbertheoryintro.dimensionreducers.ai/demo}%
+      {\nolinkurl{numbertheoryintro.dimensionreducers.ai/demo}}\par}
+\vspace{3pt}
+{\small The downloadable sample includes the full manuscript, the 50-minute
+ necklace lesson, and three Sage notebooks. Open \texttt{START-HERE.html}
+ after extracting it.\par}
+\end{document}

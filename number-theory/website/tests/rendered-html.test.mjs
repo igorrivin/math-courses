@@ -5,6 +5,31 @@ import { createCourseWorker } from "./course-worker.mjs";
 
 let html;
 
+test("opens the public teaching demo and serves its offline bundle and handouts", async () => {
+  assert.ok(html.includes('href="/demo"'));
+  for (const anchor of ["ford", "pixels"]) assert.ok(html.includes(`href="/demo#${anchor}"`));
+  const origin = "https://numbertheoryintro.dimensionreducers.ai";
+  const response = await worker.fetch(origin + "/demo", { headers: { Accept: "text/html" } });
+  assert.equal(response.status, 200);
+  const tour = await response.text();
+  for (const id of ["ford", "pixels", "necklaces", "ford-canvas", "pixel-canvas"]) {
+    assert.ok(tour.includes(`id="${id}"`), id);
+  }
+  for (const [path, type, signature] of [
+    ["demo-assets/patterns-proofs-and-primes-demo.zip", "application/zip", "504b0304"],
+    ["demo-assets/course-overview.pdf", "application/pdf", "25504446"],
+    ["demo-assets/necklace-class.pdf", "application/pdf", "25504446"],
+  ]) {
+    assert.ok(tour.includes(`href="${path}"`));
+    const download = await worker.fetch(`${origin}/${path}`);
+    assert.equal(download.status, 200);
+    assert.equal(download.headers.get("content-type")?.split(";")[0], type);
+    const data = Buffer.from(await download.arrayBuffer());
+    assert.equal(data.subarray(0, 4).toString("hex"), signature);
+    assert.deepEqual(data, await readFile(new URL(`../public/${path}`, import.meta.url)));
+  }
+});
+
 test("ships twelve illustrated Sage labs and their runnable scripts", async () => {
   assert.match(html, /12 Sage notebooks/);
   const files = await readdir(new URL("../public/", import.meta.url));

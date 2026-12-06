@@ -430,7 +430,7 @@ export default function Home() {
       </nav>
 
       <header className="hero" id="top">
-        <div className="hero-copy"><p className="kicker">An interactive introduction to number theory</p><h1>Patterns,<br />Proofs, <span>and Primes</span></h1><p className="lede">Start with a rectangle. Follow Venus around the Sun. Rotate a necklace. Then carry the patterns all the way to a proof.</p><div className="hero-actions"><a className="button primary" href="#labs">Open the math lab</a><a className="button quiet" href="#course">See the 14-week course</a></div><div className="hero-meta"><span>{`${chapters.length} chapters`}</span><span>9 live explorations</span><span>{`${notebooks.length} Sage notebooks`}</span><span>247 exercises</span></div></div>
+        <div className="hero-copy"><p className="kicker">An interactive introduction to number theory</p><h1>Patterns,<br />Proofs, <span>and Primes</span></h1><p className="lede">Start with a rectangle. Follow Venus around the Sun. Rotate a necklace. Then carry the patterns all the way to a proof.</p><div className="hero-actions"><a className="button primary" href="#labs">Open the math lab</a><a className="button quiet" href="/demo">Preview the book and labs</a></div><div className="hero-meta"><span>{`${chapters.length} chapters`}</span><span>9 core labs + 2 demos</span><span>{`${notebooks.length} Sage notebooks`}</span><span>247 exercises</span></div></div>
         <div className="hero-orbits" aria-hidden="true"><div className="orbit o1" /><div className="orbit o2" /><div className="orbit o3" /><div className="orbit o4" />{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ transform: `rotate(${i * 30}deg) translateY(-154px)` }} />)}<div className="hero-formula">a<sup>p</sup> ≡ a <span>(mod p)</span></div></div>
       </header>
 
@@ -449,7 +449,7 @@ export default function Home() {
 
       <section className="section labs-section" id="labs">
         <div className="section-heading light"><div><p className="eyebrow">Interactive companion</p><h2>Touch the structure.</h2></div><p>Every experiment is paired with a proof question. Computation is the microscope—not the oracle.</p></div>
-        <nav className="lab-jump-links" aria-label="Number theory labs"><a href="#fractions">Continued fractions</a><a href="#pell">Pell & palindromes</a><a href="#cattle">Archimedes’ cattle</a><a href="#sage">Sage notebooks</a></nav><div className="labs-stack"><EuclidLab /><ContinuedFractionLab /><VenusOrbitLab /><ModularLab /><NecklaceLab /><PascalLab /><PrimeLab /><PellLab /><CattleLab /></div>
+        <nav className="lab-jump-links" aria-label="Number theory labs"><a href="#fractions">Continued fractions</a><a href="#pell">Pell & palindromes</a><a href="#cattle">Archimedes’ cattle</a><a href="/demo#ford">Ford circles</a><a href="/demo#pixels">Pixel lines</a><a href="#sage">Sage notebooks</a></nav><div className="labs-stack"><EuclidLab /><ContinuedFractionLab /><VenusOrbitLab /><ModularLab /><NecklaceLab /><PascalLab /><PrimeLab /><PellLab /><CattleLab /></div>
       </section>
 
       <section className="section practice-section" id="practice">
@@ -463,7 +463,7 @@ export default function Home() {
       </section>
 
       <section className="section sage-section" id="sage">
-        <div className="section-heading"><div><p className="eyebrow">SageMath companion</p><h2>Compute exactly. Then explain why.</h2></div><p>Twelve illustrated notebooks pair experiments with proof questions. Select a figure to see it full size. To change the example, open its notebook in Jupyter with the SageMath kernel.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">SageMath companion</p><h2>Compute exactly. Then explain why.</h2></div><p>Twelve illustrated notebooks pair experiments with proof questions. Select a figure to see it full size, or open a notebook in Jupyter with the SageMath kernel. <a href="/demo">Try two picture labs in your browser</a>.</p></div>
         <div className="sage-grid">
           {notebooks.map(({ stem, topic, title, description, figure, script }, index) => {
             const number = stem.slice(0, 2);
