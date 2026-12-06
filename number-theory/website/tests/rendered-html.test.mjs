@@ -5,8 +5,13 @@ import { createCourseWorker } from "./course-worker.mjs";
 
 let html;
 
-test("ships the complete Sage notebook collection and runnable new scripts", async () => {
-  for (const stem of ["01_euclid_and_continued_fractions", "02_modular_necklaces_and_groups", "03_pascal_and_prime_counting", "04_mobius_lagrange_galois", "05_pell_and_archimedes", "06_mobius_inversion_and_fourier", "07_quadratic_reciprocity", "08_primality_and_factoring", "09_rsa_and_proof_of_work"]) {
+test("ships twelve illustrated Sage labs and their runnable scripts", async () => {
+  assert.match(html, /12 Sage notebooks/);
+  const files = await readdir(new URL("../public/", import.meta.url));
+  const stems = files.filter(name => /^\d{2}_.*\.ipynb$/.test(name)).sort().map(name => name.slice(0, -6));
+  assert.equal(stems.length, 12);
+  assert.equal((html.match(/class="notebook-figure"/g) ?? []).length, stems.length);
+  for (const stem of stems) {
     const name = `${stem}.ipynb`;
     assert.ok(html.includes(`href="/${name}"`), `Missing download: ${name}`);
     const source = await readFile(new URL(`../public/${name}`, import.meta.url));
@@ -15,12 +20,17 @@ test("ships the complete Sage notebook collection and runnable new scripts", asy
     const notebook = JSON.parse(source);
     assert.equal(notebook.metadata.kernelspec.name, "sagemath");
     assert.ok(notebook.cells.some(cell => cell.cell_type === "code"));
-    if (["02_", "04_", "05_", "06_", "07_", "08_", "09_"].some(prefix => stem.startsWith(prefix))) {
+    const figure = `notebook-figures/${stem}.png`;
+    assert.ok(html.includes(`href="/${figure}"`) && html.includes(`src="/${figure}"`), stem);
+    assert.ok(html.includes(`id="sage-${stem.slice(0, 2)}"`));
+    const png = await readFile(new URL(`../public/${figure}`, import.meta.url));
+    assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+    assert.deepEqual(await readFile(new URL(`../dist/client/${figure}`, import.meta.url)), png);
+    if (!["01", "03"].includes(stem.slice(0, 2))) {
       assert.ok(html.includes(`href="/${stem}.sage"`));
       assert.deepEqual(await readFile(new URL(`../dist/client/${stem}.sage`, import.meta.url)), await readFile(new URL(`../public/${stem}.sage`, import.meta.url)));
     }
   }
-  const files = await readdir(new URL("../public/", import.meta.url));
   assert.ok(!files.some(name => /instructor|solutions|\.tex$|\.zip$/i.test(name)));
 });
 

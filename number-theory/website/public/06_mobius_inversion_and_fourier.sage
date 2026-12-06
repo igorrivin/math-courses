@@ -267,6 +267,32 @@ print("Divisors of 12 and their coefficients:", [(d, divisor_mu(1, d)) for d in 
 # finite lower sets before writing cumulative sums.
 
 # %% [markdown]
+# ### See the cancellation in the divisor poset
+#
+# Order the divisors of 12 by magnitude. Compare a row of the divisibility matrix with a column of its inverse. Choose an off-diagonal entry of their product and explain exactly which signs cancel.
+
+# %%
+# Website preview
+import sys
+from importlib.util import find_spec
+
+if "ipykernel" in sys.modules and find_spec("matplotlib") is not None:
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
+    ds = divisors(12)
+    zeta = [[int(y % x == 0) for y in ds] for x in ds]
+    inverse = [[mobius(y//x) if y % x == 0 else 0 for y in ds] for x in ds]
+    fig, axes = plt.subplots(1,2,figsize=(8,3.6),layout="constrained")
+    for ax, entries, title in zip(axes, (zeta,inverse), ("Divisibility","Möbius inverse")):
+        ax.imshow(entries,cmap=ListedColormap(["#b65037","#f7f3e9","#237a78"]),vmin=-1,vmax=1)
+        for i, row in enumerate(entries):
+            for j, val in enumerate(row):
+                if val: ax.text(j,i,str(val),ha="center",va="center",color="white",weight="bold")
+        ax.set(xticks=range(len(ds)),xticklabels=ds,yticks=range(len(ds)),yticklabels=ds,
+               xlabel="Upper divisor",ylabel="Lower divisor",title=title)
+    plt.show()
+
+# %% [markdown]
 # ## 5. Bonus: partition coefficients need not be signs
 #
 # A coloring determines a partition into equal-color classes. If a partition

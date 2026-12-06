@@ -15,7 +15,7 @@ This folder contains an adaptable one-semester introductory number theory course
   algebra, Gosper's continued-fraction arithmetic, and Venus's astronomical
   cycles, finite fields and division rings, hints or solutions to each numbered exercise, and reference sheets.
 - `figures/portraits/` contains the ten archival illustrations for the biographical boxes. Each caption links to its source. The [illustration credits](figures/portraits/credits.toml) record the collection, rights, and exact image used.
-- `notebooks/`: nine optional SageMath/Jupyter labs. The first includes the
+- `notebooks/`: twelve optional SageMath/Jupyter labs. The first includes the
   sieve, extended-Euclidean/convergent correspondence, alternating bounds,
   Khinchin--Levy experiments, Gosper's homographic matrix updates, and exact
   Pell/Archimedes calculations. Its Pell and cattle cells also run unchanged
@@ -87,7 +87,11 @@ projects share the same proof requirement.
 The notebooks use the SageMath kernel. The second, sixth, seventh, eighth, and ninth run unchanged
 in standard Python too; their marked `.sage` sources are converted and mirrored
 to the website by `python3 scripts/sync-notebooks.py` from the repository root.
-Some commands in the other notebooks require Sage.
+The Jupyter figures use Matplotlib. Notebook 3 pairs Lucas residues with Kummer
+carries. Notebook 10 draws multiplication cycles and cosets, Notebook 11
+recreates the Ford-circle cover and magnifies its Farey neighbors, and
+Notebook 12 connects the pixel choices in Bresenham’s algorithm to repeated
+blocks from a continued fraction.
 
 ## Historical notes and index
 
@@ -156,7 +160,7 @@ exercises have worked solutions. The full course packet includes those
 solutions, following the existing convention; the student-edition switch
 above removes all solution sections together.
 
-Notebooks 8 and 9 use only the Python standard library. All nine numbered
+The calculations in scripts 8 and 9 use only the Python standard library. All twelve numbered
 notebooks have also run from the first cell in fresh SageMath 10.9 kernels.
 To repeat the Sage check, run the following in a Sage environment from the
 repository root.
@@ -164,7 +168,12 @@ repository root.
 ```sh
 python scripts/check-sage-notebooks.py --output-dir /tmp/number-theory-notebooks \
   number-theory/book/notebooks/[0-9][0-9]_*.ipynb
+python3 number-theory/book/notebooks/export_previews.py /tmp/number-theory-notebooks
 ```
+
+The second command extracts the PNG from the cell marked `# Website preview`
+in each executed notebook and checks its source against the current lab.
+The gallery images live in `number-theory/website/public/notebook-figures/`.
 
 Generate and mirror the notebooks with
 `python3 scripts/sync-notebooks.py`. Run

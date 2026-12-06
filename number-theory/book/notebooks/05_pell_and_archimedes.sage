@@ -112,6 +112,29 @@ for D in range(2, 301):
 print("All complete-quotient identities checked through D = 300.")
 
 # %% [markdown]
+# ### Find the Pell solutions by eye
+#
+# In these two periods, each stem is the exact integer $p_k^2-13q_k^2$. Predict the next hit on each dashed line from the period length. Can you identify the two fundamental solutions without looking at the convergent table?
+
+# %%
+# Website preview
+import matplotlib.pyplot as plt
+period_rows = pell_rows(13, 10)
+fig, ax = plt.subplots(figsize=(8,3.4), layout="constrained")
+ax.axhline(0, color="#98a39f", lw=0.8)
+for level in (-1,1):
+    ax.axhline(level, color="#a44d32", ls="--", lw=1)
+for k, a, num, den, Qnext, norm in period_rows:
+    hit = abs(norm) == 1
+    ax.vlines(k,0,norm,lw=3,color="#b95335" if hit else "#177477")
+    ax.plot(k,norm,"D" if hit else "o",color="#b95335" if hit else "#177477")
+    if hit:
+        ax.annotate(f"{num}/{den}",(k,norm),xytext=(-5,12),textcoords="offset points",ha="right")
+ax.set(xticks=range(10), xlabel="Convergent index k", ylabel="Exact norm",
+       title="Pell solutions occur at norm −1 or +1")
+plt.show()
+
+# %% [markdown]
 # ## 3. Generate every positive solution
 #
 # Multiplication in $\mathbb Z[\sqrt D]$ gives

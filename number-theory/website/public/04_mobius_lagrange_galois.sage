@@ -129,6 +129,29 @@ print(table([(n+1, P, Q, a) for n, (P, Q, a) in enumerate(cycle)],
             header_row=["n", "P_n", "Q_n", "a_n"]))
 
 # %% [markdown]
+# ### Follow one complete quotient around its cycle
+#
+# For $\sqrt{13}$ a point records the pair $(P,Q)$ in $(P+\sqrt{13})/Q$. Start at the hollow point. Follow its dashed arrow into the cycle and then the solid arrows. The labels are the corresponding partial quotients. Which state has the digit $2\lfloor\sqrt{13}\rfloor$?
+
+# %%
+# Website preview
+import matplotlib.pyplot as plt
+prefix, period = sqrt_states(13)
+states = prefix + period
+fig, ax = plt.subplots(figsize=(7.4,3.8), layout="constrained")
+for i, (P,Q,a) in enumerate(states):
+    target = states[i+1] if i+1 < len(states) else period[0]
+    preperiod = i < len(prefix)
+    ax.annotate("", xy=target[:2], xytext=(P,Q), arrowprops=dict(
+        arrowstyle="-|>", linestyle="--" if preperiod else "-", color="#526b75",
+        lw=1.6, shrinkA=13, shrinkB=13, connectionstyle="arc3,rad=0.18"))
+    ax.scatter(P,Q,s=230,fc="white" if preperiod else "#216d70",ec="#216d70",zorder=3)
+    ax.text(P,Q,str(a),ha="center",va="center",color="#183f47" if preperiod else "white",zorder=4)
+ax.set(xlim=(-0.5,3.5), ylim=(0.5,4.5), xticks=range(4), yticks=range(1,5),
+       xlabel="P", ylabel="Q", title="Complete quotients of the square root of 13")
+plt.show()
+
+# %% [markdown]
 # **Prove the missing step.** A computer finding a cycle for seven
 # examples does not prove Lagrange's theorem. Explain why the book's
 # reduced complete quotients satisfy $0<P_n<\sqrt D$ and

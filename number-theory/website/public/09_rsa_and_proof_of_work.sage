@@ -108,6 +108,30 @@ for suffix in (b"A", b"B", b"C", b"D"):
     print(suffix, "budget exhausted" if result is None else result[0] + 1)
 
 # %% [markdown]
+# ### How long until the first hit?
+#
+# Under the independent uniform-hash model, the chance of at least one hit in $t$ trials is $1-(1-2^{-b})^t$. Mark the median waiting time on the curve for $b=12$ and compare it with the mean. Predict how the curve moves when one more zero bit is required.
+
+# %%
+# Website preview
+import sys
+from importlib.util import find_spec
+
+if "ipykernel" in sys.modules and find_spec("matplotlib") is not None:
+    import matplotlib.pyplot as plt
+    from math import expm1, log1p
+    fig, ax = plt.subplots(figsize=(8,3.5),layout="constrained")
+    trials = list(range(0, 16001, 80))
+    for bits_required, color, style in ((11,"#a14f36",":"),(12,"#146c70","-"),(13,"#685178","--")):
+        log_failure = log1p(-(2.0**(-int(bits_required))))
+        ax.plot(trials,[-expm1(t*log_failure) for t in trials],ls=style,color=color,lw=2,
+                label=f"{bits_required} zero bits")
+    ax.axhline(0.5,color="#778985",lw=0.8)
+    ax.set(xlabel="Independent trials",ylabel="Chance of at least one hit",ylim=(0,1.02))
+    ax.legend(frameon=False)
+    plt.show()
+
+# %% [markdown]
 # ## The actual Bitcoin genesis header
 #
 # The constants are recorded in Bitcoin Core's src/kernel/chainparams.cpp:

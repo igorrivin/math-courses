@@ -41,7 +41,10 @@ Sections 7.1–7.4 cover multiplicative functions and Möbius inversion,
 then bonus treatments of posets, inclusion–exclusion, incidence algebras,
 and Fourier inversion as interpolation at roots of unity. Notebook 6 checks
 the counts and both kinds of inversion using exact arithmetic in SageMath
-or standard Python. The companion links these sections and all nine notebooks.
+or standard Python. The Sage gallery at `/#sage` links all twelve notebooks and a full-size figure
+from each. Labs 10–12 add finite groups, Ford circles, and Bresenham’s digital
+lines. Individual cards have stable links such as `/#sage-11`. The instructions
+in `../book/README.md` regenerate the gallery from executed notebooks.
 
 Chapter 11 develops quadratic reciprocity through Zolotarev's illustrated
 CRT grids, Eisenstein's lattice rectangle, and canonical Gauss sums.
@@ -187,7 +190,7 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 
 - `npm run dev`: start local development
 - `npm run build`: verify the vinext build output
-- `npm test`: build the course site and verify its rendered lessons, nine labs, protected instructor downloads, metadata, and PDF asset
+- `npm test`: build the course site and verify its rendered lessons, nine browser labs, twelve illustrated Sage notebooks, protected instructor downloads, metadata, and PDF asset
 - `npm run db:generate`: generate Drizzle migrations after schema changes
 
 ## Learn More

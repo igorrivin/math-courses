@@ -160,7 +160,7 @@ def back(c):
                   "series reveals why there are infinitely many primes. A question about squares "
                   "leads to quadratic reciprocity and a probabilistic test for primality.")
     paragraph(c, y, "For readers comfortable with algebra and induction, the book pairs its "
-                    "proofs with worked examples, exercises with hints and solutions, and nine "
+                    "proofs with worked examples, exercises with hints and solutions, and twelve "
                     "SageMath notebooks.")
 
     trio = [Fraction(1, 3), Fraction(2, 5), Fraction(1, 2)]

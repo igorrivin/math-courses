@@ -177,6 +177,34 @@ for p, q in [(7, 11), (5, 13), (3, 7)]:
     print(f"p={p}, q={q}: {below} below and {above} above")
 
 # %% [markdown]
+# ### Read the two floor sums as areas of dots
+#
+# Use $p=11$ and $q=17$. Count the solid dots column by column and the hollow dots row by row. The line cannot meet a dot inside this rectangle. Explain how interchanging $p$ and $q$ exchanges the two counts.
+
+# %%
+# Website preview
+import sys
+from importlib.util import find_spec
+
+if "ipykernel" in sys.modules and find_spec("matplotlib") is not None:
+    import matplotlib.pyplot as plt
+    p, q = 11, 17
+    fig, ax = plt.subplots(figsize=(7,4),layout="constrained")
+    for below in (True,False):
+        pts = [(x,y) for x in range(1,(p+1)//2) for y in range(1,(q+1)//2)
+               if (p*y < q*x) == below]
+        assert len(pts) == (floor_sum(p,q) if below else floor_sum(q,p))
+        xs,ys = zip(*pts)
+        ax.scatter(xs,ys,s=55,facecolors="#1e7775" if below else "none",
+                   edgecolors="#1e7775" if below else "#a44f36",
+                   label=f"{len(pts)} {'below' if below else 'above'}")
+    ax.plot([0,(p-1)/2+0.4],[0,(q/p)*((p-1)/2+0.4)],color="#24444a",lw=1.3)
+    ax.set(xlim=(0.5,(p-1)/2+0.5),ylim=(0.5,(q-1)/2+0.5),xticks=range(1,(p+1)//2),
+           yticks=range(1,(q+1)//2),xlabel="x",ylabel="y",title="Eisenstein’s lattice rectangle")
+    ax.legend(frameon=False)
+    plt.show()
+
+# %% [markdown]
 # ## Canonical Gauss sums: the positive exponential matters
 #
 # Use exp(+2 pi i/n) and the positive real square root of n.

@@ -295,6 +295,31 @@ for p in [2, 3, 5, 7, 11, 13, 17, 19]:
             assert pow(int(a + b), int(p), int(p)) == (pow(int(a), int(p), int(p)) + pow(int(b), int(p), int(p))) % p
 
 # %% [markdown]
+# ### Which rotations give a new word?
+#
+# Read each row from the marked starting bead. Each new row advances exactly one bead. The top row is the original word. Count the rows before it returns, then try replacing the repeated block with one changed bead.
+
+# %%
+# Website preview
+import sys
+from importlib.util import find_spec
+
+if "ipykernel" in sys.modules and find_spec("matplotlib") is not None:
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(8,3.5), layout="constrained")
+    for ax, word in zip(axes, ((0,1,0,1,0,1),(0,0,1,0,1,1))):
+        period = len(orbit(word))
+        for k in range(period):
+            for j, bead in enumerate(rotate(word,k)):
+                ax.scatter(j,k,s=130,marker=("o" if bead else "s"),
+                           color=("#bd5338" if bead else "#176d70"))
+        ax.set(title=f"Orbit of size {period}", xlabel="Bead position",
+               xticks=range(6), xticklabels=range(1,7), yticks=range(period), ylabel="Rotation",
+               xlim=(-0.5,5.5), ylim=(5.5,-0.5), aspect="equal")
+        ax.spines[:].set_visible(False)
+    plt.show()
+
+# %% [markdown]
 # **From nine beads to prime powers.** At length 9, the least period is
 # 1, 3, or 9. All words with a shorter period are three copies of their
 # first three entries, giving $a^3$ words, including constants. The

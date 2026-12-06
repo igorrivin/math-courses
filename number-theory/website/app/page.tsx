@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { notebooks } from "../content/notebooks";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CattleLab, PellLab } from "./quadratic-labs";
 
@@ -428,7 +430,7 @@ export default function Home() {
       </nav>
 
       <header className="hero" id="top">
-        <div className="hero-copy"><p className="kicker">An interactive introduction to number theory</p><h1>Patterns,<br />Proofs, <span>and Primes</span></h1><p className="lede">Start with a rectangle. Follow Venus around the Sun. Rotate a necklace. Then carry the patterns all the way to a proof.</p><div className="hero-actions"><a className="button primary" href="#labs">Open the math lab</a><a className="button quiet" href="#course">See the 14-week course</a></div><div className="hero-meta"><span>{`${chapters.length} chapters`}</span><span>9 live explorations</span><span>9 Sage notebooks</span><span>247 exercises</span></div></div>
+        <div className="hero-copy"><p className="kicker">An interactive introduction to number theory</p><h1>Patterns,<br />Proofs, <span>and Primes</span></h1><p className="lede">Start with a rectangle. Follow Venus around the Sun. Rotate a necklace. Then carry the patterns all the way to a proof.</p><div className="hero-actions"><a className="button primary" href="#labs">Open the math lab</a><a className="button quiet" href="#course">See the 14-week course</a></div><div className="hero-meta"><span>{`${chapters.length} chapters`}</span><span>9 live explorations</span><span>{`${notebooks.length} Sage notebooks`}</span><span>247 exercises</span></div></div>
         <div className="hero-orbits" aria-hidden="true"><div className="orbit o1" /><div className="orbit o2" /><div className="orbit o3" /><div className="orbit o4" />{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ transform: `rotate(${i * 30}deg) translateY(-154px)` }} />)}<div className="hero-formula">a<sup>p</sup> ≡ a <span>(mod p)</span></div></div>
       </header>
 
@@ -461,19 +463,28 @@ export default function Home() {
       </section>
 
       <section className="section sage-section" id="sage">
-        <div className="section-heading"><div><p className="eyebrow">SageMath companion</p><h2>Compute exactly. Then explain why.</h2></div><p>Nine notebooks pair executable calculations with proof questions. Open a notebook in Jupyter with the SageMath kernel and run from the first cell.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">SageMath companion</p><h2>Compute exactly. Then explain why.</h2></div><p>Twelve illustrated notebooks pair experiments with proof questions. Select a figure to see it full size. To change the example, open its notebook in Jupyter with the SageMath kernel.</p></div>
         <div className="sage-grid">
-          <article><span>01 · Foundations and extensions</span><h3>Euclid & continued fractions</h3><p>The sieve, Bézout, convergents, matrix identities, Pell, Khinchin–Lévy experiments, and Gosper’s arithmetic.</p><a href="/01_euclid_and_continued_fractions.ipynb" download>Download notebook ↓</a></article>
-          <article><span>02 · Arithmetic and symmetry</span><h3>Clocks, necklaces & groups</h3><p>Extended gcd, CRT, interpolation, Fibonacci pairs, and Euler’s theorem through necklaces. Later: extensions, Frobenius, and exact periods. Runs in SageMath or Python.</p><a href="/02_modular_necklaces_and_groups.ipynb" download>Download notebook ↓</a><a href="/02_modular_necklaces_and_groups.sage" download>Download script ↓</a></article>
-          <article><span>03 · Prime divisibility</span><h3>Pascal & prime counting</h3><p>Compute finite Euler products, then compare prime counts with Chebyshev’s bounds. Explore carries in Pascal’s triangle.</p><a href="/03_pascal_and_prime_counting.ipynb" download>Download notebook ↓</a></article>
-          <article className="sage-recent"><span>04 · New focused lab</span><h3>Möbius, Lagrange & Galois</h3><p>Compose matrices, conjugate a period, detect repeated integer states, test reduced surds, and reverse a period.</p><a href="/04_mobius_lagrange_galois.ipynb" download>Download notebook ↓</a><a href="/04_mobius_lagrange_galois.sage" download>Sage script ↓</a></article>
-          <article className="sage-recent"><span>05 · New focused lab</span><h3>Pell & the Cattle of the Sun</h3><p>Prove the exact norm identity, inspect palindromes, generate Pell units, and verify Archimedes’ complete herd.</p><a href="/05_pell_and_archimedes.ipynb" download>Download notebook ↓</a><a href="/05_pell_and_archimedes.sage" download>Sage script ↓</a></article>
-          <article className="sage-recent"><span>06 · Counts and inverses</span><h3>Möbius & Fourier inversion</h3><p>Recover totients and exact periods. Explore posets, partition coefficients, and Fourier inversion as interpolation at roots of unity. Runs in SageMath or Python.</p><a href="/06_mobius_inversion_and_fourier.ipynb" download>Download notebook ↓</a><a href="/06_mobius_inversion_and_fourier.sage" download>Download script ↓</a></article>
-          <article className="sage-recent"><span>07 · Quadratic reciprocity</span><h3>Grids, Gauss sums & Jacobi symbols</h3><p>Reconstruct the grid proofs, inspect Gauss sums, and compute Jacobi symbols. Use the same function to run Solovay–Strassen and find a witness for 561. Runs in SageMath or Python.</p><a href="/07_quadratic_reciprocity.ipynb" download>Download notebook ↓</a><a href="/07_quadratic_reciprocity.sage" download>Download script ↓</a></article>
-          <article className="sage-recent"><span>08 · Primality and factoring</span><h3>Witnesses, certificates & factors</h3><p>Compare prime tests, verify a certificate, try Fermat and Pollard methods, and discover a factor through a failed elliptic-curve inverse. Runs in SageMath or Python.</p><a href="/08_primality_and_factoring.ipynb" download>Download notebook ↓</a><a href="/08_primality_and_factoring.sage" download>Download script ↓</a></article>
-          <article className="sage-recent"><span>09 · Cryptographic applications</span><h3>RSA & proof of work</h3><p>Check RSA on every message residue, solve a small hash puzzle, and verify Bitcoin’s historical genesis header. Runs in SageMath or Python.</p><a href="/09_rsa_and_proof_of_work.ipynb" download>Download notebook ↓</a><a href="/09_rsa_and_proof_of_work.sage" download>Download script ↓</a></article>
+          {notebooks.map(({ stem, topic, title, description, figure, script }, index) => {
+            const number = stem.slice(0, 2);
+            const preview = `/notebook-figures/${stem}.png`;
+            return (
+              <article key={stem} id={`sage-${number}`} className={index >= 3 ? "sage-recent" : undefined}>
+                <span>{number} · {topic}</span>
+                <h3>{title}</h3>
+                <a className="notebook-figure" href={preview} title="View the full-size figure">
+                  <Image src={preview} alt={figure} fill unoptimized sizes="(max-width: 720px) 90vw, (max-width: 1000px) 45vw, 360px" />
+                </a>
+                <p>{description}</p>
+                <div className="notebook-downloads">
+                  <a href={`/${stem}.ipynb`} download>Download notebook ↓</a>
+                  {script && <a href={`/${stem}.sage`} download>Download script ↓</a>}
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <p className="sage-instructions">With SageMath installed, start <code>sage -n jupyterlab</code>, open the downloaded notebook, and select the SageMath kernel. The downloadable scripts run with <code>sage filename.sage</code>; Labs 2, 6, 7, 8, and 9 also run in standard Python. The notebooks distinguish computational evidence from the proof still required.</p>
+        <p className="sage-instructions">Start JupyterLab with <code>sage -n jupyterlab</code>, select the SageMath kernel, and run the cells in order. To run a script from the terminal, use <code>sage filename.sage</code>. The calculations in scripts 2, 6, 7, 8, and 9 also run in standard Python.</p>
       </section>
 
       <section className="closing"><div><p className="eyebrow">The central lesson</p><h2>Proof is a way of seeing why a pattern had to appear.</h2><p>Print the formal development. Use the web to experiment. Move between them until the computation and the proof tell the same story.</p><div className="hero-actions"><a className="button primary" href="#euclid">Begin with Euclid</a><a className="button quiet" href="/course-packet.pdf">Open the PDF edition</a></div></div><div className="closing-mark">∴</div></section>

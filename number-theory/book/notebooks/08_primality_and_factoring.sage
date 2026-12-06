@@ -301,6 +301,30 @@ assert x % 97 == y % 97 == 95
 assert [(v * v + 1) % 97 for v in (2, 5, 26, 95)] == [5, 26, 95, 5]
 
 # %% [markdown]
+# ### Where the rho comes from
+#
+# Reduce the iterates of $x\mapsto x^2+1$ modulo 97 after the factor has been found. Follow the arrow leaving 2. Mark where the tortoise and hare first coincide at the same positive iteration of the algorithm. Why can two distinct residues modulo 8051 have the same position in this picture?
+
+# %%
+# Website preview
+import sys
+from importlib.util import find_spec
+
+if "ipykernel" in sys.modules and find_spec("matplotlib") is not None:
+    import matplotlib.pyplot as plt
+    positions = {2:(0,0), 5:(1,0), 26:(2,0.65), 95:(2,-0.65)}
+    fig, ax = plt.subplots(figsize=(7.3,3.2),layout="constrained")
+    for v, pt in positions.items():
+        nxt = (v*v+1) % 97
+        ax.annotate("",xy=positions[nxt],xytext=pt,arrowprops=dict(
+            arrowstyle="-|>",lw=2,color="#385c65",shrinkA=17,shrinkB=17))
+        ax.text(*pt,str(v),ha="center",va="center",color="white",weight="bold",
+                bbox=dict(boxstyle="circle,pad=0.5",fc="#b65337" if v==95 else "#177477",ec="none"))
+    ax.set(xlim=(-0.3,2.35),ylim=(-0.95,0.95),aspect="equal",title="A tail entering a three-cycle modulo 97")
+    ax.axis("off")
+    plt.show()
+
+# %% [markdown]
 # ## Elliptic-curve idea: a failed inverse
 #
 # This is one doubling calculation, not a full ECM implementation.
