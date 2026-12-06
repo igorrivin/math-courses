@@ -1,18 +1,16 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { before, test } from "node:test";
+import { after, before, test } from "node:test";
+import { createCourseWorker } from "./course-worker.mjs";
 
-const origin = "https://course.example";
-const env = {
-  INSTRUCTOR_PASSWORD: "test-only-instructor-password-32chars",
-  ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
-};
-const ctx = { waitUntil() {}, passThroughOnException() {} };
-let worker, catalog;
-const fetchPage = (path, options = {}, bindings = env) => worker.fetch(new Request(origin + path, options), bindings, ctx);
+const password = "test-only-instructor-password-32chars";
+const worker = createCourseWorker(password);
+const fetchPage = (path, options = {}) => worker.fetch(path, { ...options, redirect: "manual" });
+let origin, catalog;
 
+after(() => worker.close());
 before(async () => {
-  worker = (await import("../dist/server/index.js")).default;
+  origin = (await worker.listen()).url.origin;
   catalog = JSON.parse(await readFile(new URL("../content/assessments.json", import.meta.url), "utf8"));
 });
 
@@ -36,7 +34,7 @@ test("homepage links to a public assessment library with every student edition",
   assert.ok(!html.includes("/instructors/files/"));
 });
 
-test("the compiled Worker guards instructor HTML, RSC, direct files, and HEAD requests", async () => {
+test("the compiled Worker guards instructor HTML, RSC, direct files, and HEAD requests", async (t) => {
   for (const path of ["/instructors", "/instructors?_rsc=1", `/instructors/files/${catalog[0].id}.pdf`]) {
     for (const method of ["GET", "HEAD"]) {
       const response = await fetchPage(path, { method, headers: { RSC: "1" } });
@@ -45,7 +43,10 @@ test("the compiled Worker guards instructor HTML, RSC, direct files, and HEAD re
       assert.match(response.headers.get("Cache-Control"), /no-store/);
     }
   }
-  const disabled = await fetchPage("/instructors", {}, { ASSETS: env.ASSETS });
+  const unconfigured = createCourseWorker();
+  t.after(() => unconfigured.close());
+  await unconfigured.listen();
+  const disabled = await unconfigured.fetch("/instructors", { redirect: "manual" });
   assert.equal(disabled.headers.get("Location"), "/instructor-access?error=unavailable");
 });
 
@@ -56,14 +57,14 @@ test("the sign-in form is accessible, handles errors, and is not cached or index
   assert.match(response.headers.get("X-Robots-Tag"), /noindex/);
   const html = await response.text();
   for (const text of ['action="/instructors/login"', 'type="password"', 'for="instructor-password"', 'role="alert"', "That password was not recognized"]) assert.ok(html.includes(text));
-  assert.ok(!html.includes(env.INSTRUCTOR_PASSWORD));
+  assert.ok(!html.includes(password));
   assert.ok(!html.includes("/instructors/files/"));
 });
 
 test("sign-in opens the instructor library, and every protected download matches its source", async () => {
   const login = await fetchPage("/instructors/login", {
     method: "POST", headers: { Origin: origin, "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ password: env.INSTRUCTOR_PASSWORD }),
+    body: new URLSearchParams({ password }),
   });
   assert.equal(login.status, 303);
   const Cookie = login.headers.get("Set-Cookie").split(";")[0];
@@ -108,7 +109,7 @@ test("public assets and client bundles contain no instructor PDFs, raw or encode
         assert.ok(!data.includes(pdf), `Private PDF exposed: ${path}`);
         assert.ok(!text.includes(pdf.toString("base64")), `Encoded private PDF exposed: ${path}`);
       }
-      assert.ok(!text.includes(env.INSTRUCTOR_PASSWORD), `Password leaked: ${path}`);
+      assert.ok(!text.includes(password), `Password leaked: ${path}`);
     }
   }
 });

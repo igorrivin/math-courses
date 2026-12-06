@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
-import { before, test } from "node:test";
+import { after, before, test } from "node:test";
+import { createCourseWorker } from "./course-worker.mjs";
 
 let html;
 
@@ -51,19 +52,13 @@ test("renders a valid inverse certificate and links current and later modular le
   assert.match(html, /Frobenius can move the new elements/);
 });
 
+const worker = createCourseWorker();
+after(() => worker.close());
 before(async () => {
-  const { default: worker } = await import("../dist/server/index.js");
-  const response = await worker.fetch(
-    new Request("https://numbertheoryintro.dimensionreducers.ai/", {
-      headers: {
-        accept: "text/html",
-        host: "numbertheoryintro.dimensionreducers.ai",
-        "x-forwarded-proto": "https",
-      },
-    }),
-    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
-    { waitUntil() {}, passThroughOnException() {} },
-  );
+  await worker.listen();
+  const response = await worker.fetch("https://numbertheoryintro.dimensionreducers.ai/", {
+    headers: { Accept: "text/html", "X-Forwarded-Proto": "https" },
+  });
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   html = await response.text();

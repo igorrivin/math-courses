@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CattleLab, PellLab } from "./quadratic-labs";
 
 type EuclidRow = { a: number; b: number; q: number; r: number };
@@ -177,34 +177,37 @@ const conjunctionPoints = Array.from({ length: 5 }, (_, i) => {
   return { x: 50 + 40 * Math.cos(angle), y: 50 + 40 * Math.sin(angle) };
 });
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
 function VenusOrbitLab() {
   const [days, setDays] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playOverride, setPlayOverride] = useState<boolean | null>(null);
   const [speed, setSpeed] = useState(1);
-  const lastFrame = useRef<number | null>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => true,
+  );
+  const playing = (playOverride ?? !reducedMotion) && days < venusDemoDays;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
-
-  useEffect(() => {
-    if (!playing) { lastFrame.current = null; return; }
-    let frame = 0;
-    const tick = (now: number) => {
-      if (lastFrame.current === null) lastFrame.current = now;
-      const elapsed = now - lastFrame.current;
-      lastFrame.current = now;
-      setDays(current => {
-        const next = current + elapsed * venusDemoDays / 24000 * speed;
-        return Math.min(next, venusDemoDays);
-      });
+    if (!playing) return;
+    let lastFrame: number | undefined;
+    let frame = requestAnimationFrame(tick);
+    function tick(now: number) {
+      const elapsed = now - (lastFrame ?? now);
+      lastFrame = now;
+      setDays(current => Math.min(current + elapsed * venusDemoDays / 24000 * speed, venusDemoDays));
       frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); lastFrame.current = null; };
+    }
+    return () => cancelAnimationFrame(frame);
   }, [playing, speed]);
-
-  useEffect(() => { if (days >= venusDemoDays) setPlaying(false); }, [days]);
 
   const earthTurns = days / earthPeriod;
   const venusTurns = days / venusPeriod;
@@ -222,15 +225,19 @@ function VenusOrbitLab() {
     const dx = to.x - from.x, dy = to.y - from.y;
     return { left: `${from.x}%`, top: `${from.y}%`, width: `${Math.hypot(dx, dy)}%`, transform: `rotate(${Math.atan2(dy, dx) * 180 / Math.PI}deg)` };
   };
-  const reset = () => { setPlaying(false); setDays(0); };
+  const reset = () => { setPlayOverride(false); setDays(0); };
+  const togglePlayback = () => {
+    if (days >= venusDemoDays) setDays(0);
+    setPlayOverride(!playing);
+  };
 
   return (
     <article className="lab-card venus-lab" id="venus">
       <LabHeader index="03" eyebrow="Astronomy and approximation lab" title="Watch Venus gain five laps" text="Follow two planets for eight Earth years. Each time Venus gains one complete lap, a new conjunction draws the next edge of the star." />
       <div className="venus-controls">
-        <button className="orbit-button primary" onClick={() => { if (days >= venusDemoDays) { setDays(0); setPlaying(true); } else setPlaying(value => !value); }}>{playing ? "Pause" : days >= venusDemoDays ? "Replay" : "Play"}</button>
+        <button className="orbit-button primary" onClick={togglePlayback}>{playing ? "Pause" : days >= venusDemoDays ? "Replay" : "Play"}</button>
         <button className="orbit-button" onClick={reset}>Reset</button>
-        <label className="field grow"><span>Time: day {Math.round(days).toLocaleString()} of {Math.round(venusDemoDays).toLocaleString()}</span><input aria-label="Time through the eight-year Venus demonstration" type="range" min="0" max={venusDemoDays} step="1" value={days} onChange={e => { setPlaying(false); setDays(Number(e.target.value)); }} /></label>
+        <label className="field grow"><span>Time: day {Math.round(days).toLocaleString()} of {Math.round(venusDemoDays).toLocaleString()}</span><input aria-label="Time through the eight-year Venus demonstration" type="range" min="0" max={venusDemoDays} step="1" value={days} onChange={e => { setPlayOverride(false); setDays(Number(e.target.value)); }} /></label>
         <label className="field speed-field"><span>Animation speed</span><select value={speed} onChange={e => setSpeed(Number(e.target.value))}><option value="0.5">½×</option><option value="1">1×</option><option value="2">2×</option></select></label>
       </div>
 
@@ -300,9 +307,18 @@ function ModularLab() {
 
 const palette = ["#16888c", "#e1a52c", "#dc684b", "#815ac7", "#3c78d8"];
 
+function necklaceWord(length: number, colors: number) {
+  return Array.from({ length }, (_, i) => i % colors);
+}
+
 function NecklaceLab() {
-  const [p, setP] = useState(5), [colors, setColors] = useState(3), [word, setWord] = useState([0, 1, 0, 2, 1]);
-  useEffect(() => setWord(Array.from({ length: p }, (_, i) => i % colors)), [p, colors]);
+  const [colors, setColors] = useState(3);
+  const [word, setWord] = useState(() => necklaceWord(5, 3));
+  const p = word.length;
+  const resetWord = (length: number, colorCount: number) => {
+    setColors(colorCount);
+    setWord(necklaceWord(length, colorCount));
+  };
   const rotations = Array.from({ length: p }, (_, k) => [...word.slice(k), ...word.slice(0, k)]);
   const distinct = Array.from(new Map(rotations.map(r => [r.join(""), r])).values());
   const total = powBig(BigInt(colors), p) - BigInt(colors);
@@ -311,8 +327,8 @@ function NecklaceLab() {
     <article className="lab-card" id="necklaces">
       <LabHeader index="05" eyebrow="Symmetry lab" title="Rotate a theorem" text="Color the beads, inspect the orbit, and see why prime length forces equal packets." />
       <div className="control-row">
-        <label className="field"><span>Prime length</span><select value={p} onChange={e => setP(Number(e.target.value))}><option>3</option><option>5</option><option>7</option><option>11</option></select></label>
-        <label className="field"><span>Colors</span><select value={colors} onChange={e => setColors(Number(e.target.value))}><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label className="field"><span>Prime length</span><select value={p} onChange={e => resetWord(Number(e.target.value), colors)}><option>3</option><option>5</option><option>7</option><option>11</option></select></label>
+        <label className="field"><span>Colors</span><select value={colors} onChange={e => resetWord(p, Number(e.target.value))}><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
       </div>
       <div className="necklace-layout">
         <div className="necklace" style={{ width: p > 7 ? 300 : 270, height: p > 7 ? 300 : 270 }}>
